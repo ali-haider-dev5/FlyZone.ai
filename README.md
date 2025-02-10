@@ -1,2 +1,9 @@
-# flyzone.ai
-Server IP: 10.229.222.21
+# Getting Started with Create React App
+
+### `npm install`
+
+### `npm start`
+
+### `npm test`
+
+### `npm run build`
