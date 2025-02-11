@@ -9,7 +9,6 @@ import Gallery from "./pages/Gallery";
 import ChampionShip from "./pages/ChampionShip";
 import Information from "./pages/Information";
 import ChubInformation from "./pages/Event/Information";
-
 import WahooOpen from "./pages/WahooOpen";
 import Rules from "./pages/Rules";
 import ResortAndMarina from "./pages/ResortAndMarina";
@@ -19,7 +18,6 @@ import Registration from "./pages/AdmainPanel/Registration";
 import InvoiceManagement from "./pages/AdmainPanel/CouponManagemen";
 import TeamRegister from "./pages/AdmainPanel/TeamRegister";
 import RegisterPageTable from './pages/RegisterFormTable'
-
 // import UploadReceipt from "./pages/UploadReceipt";
 import ScrollToTop from "./components/ScrollToTop";
 import LeaderBoard from "./pages/LeaderBoard";
@@ -33,6 +31,8 @@ import WestEndMeatfish from "./pages/Event-West/WestEndMeatfish";
 import WestEndMadness from "./pages/Event-West/WestEndMadness";
 import WestRules from "./pages/Event-West/Rules";
 
+
+// May no 08 --> Meat fish Mania
 function App() {
   return (
     <Router>

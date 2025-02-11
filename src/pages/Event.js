@@ -411,10 +411,7 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link
-              className="text-decoration-none text-white"
-              to="/events/chub"
-            >
+            <Link className="text-decoration-none text-white" to="/events/chub">
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -565,10 +562,7 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link
-              className="text-decoration-none text-white"
-              to="/events/chub"
-            >
+            <Link className="text-decoration-none text-white" to="/events/chub">
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -690,10 +684,7 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link
-              className="text-decoration-none text-white"
-              to="/events/chub"
-            >
+            <Link className="text-decoration-none text-white" to="/events/chub">
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -713,13 +704,13 @@ export default function Event() {
             />
           </div>
         </div>
-        <hr></hr>
+        {/* <hr></hr>
         <div className="container d-flex mt-5 flex-column flex-lg-row gap-5">
           <div className="">
             <motion.img
-              src={WestMadness}
+              src={WestFist}
               alt="fish"
-              width="450"
+              width="500"
               initial={{ x: "-100%" }}
               animate={{ x: "0%" }}
               transition={{
@@ -731,10 +722,16 @@ export default function Event() {
             />
           </div>
           <div className="hero-left">
-            <h1 className="champ-h1 ">West End Meatfish Mania</h1>
-
+            <h1 className="champ-h1 ">West End Meatfish Madness</h1>
             <p className="hero-p">
-              Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and Championship, an exciting series set to bring together top anglers for a competitive and engaging experience. The Wahoo Open will take place from January 16th to 18th, 2025, followed by the Championship on February 13th to 15th, 2025. This tournament promises a thrilling competition, showcasing talent and sportsmanship, while delivering an unforgettable experience for all participants.
+              The Chub Cay Classic, presented by Fly Zone Fishing, and hosted by
+              Chub Cay Marina and Resort is the 4th annual tournament of a
+              three-part fishing series set to take place from March 13 to March
+              15, 2025, at the beautiful Chub Cay Marina and Resort in the
+              Bahamas. This highly anticipated event is designed to bring
+              together anglers from across the globe, celebrating sport fishing
+              while promoting camaraderie and conservation in the stunning
+              waters surrounding Chub Cay.
             </p>
             <div className="row ">
               <ul className="list-unstyled text-start d-flex flex-column gap-4">
@@ -804,7 +801,6 @@ export default function Event() {
                 </li>
                 <li className="d-flex align-items-center">
                   <div className="checkmark-circle me-2">
-
                     <svg
                       width="32"
                       height="32"
@@ -837,21 +833,25 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link
-              className="text-decoration-none text-white"
-              to="/events/west"
-            >
+            <Link className="text-decoration-none text-white" to="/events/west">
               <button className="contact-button">More Information</button>
             </Link>
           </div>
-        </div>
+        </div> 
         <hr></hr>
         <div className="container d-flex mt-5 flex-column flex-lg-row gap-5">
           <div className="hero-left">
-            <h1 className="champ-h1 ">West End Meatfish Madness</h1>
+            <h1 className="champ-h1 ">West End Meatfish Mania</h1>
 
             <p className="hero-p">
-              The Chub Cay Classic, presented by Fly Zone Fishing, and hosted by Chub Cay Marina and Resort is the 4th annual tournament of a three-part fishing series set to take place from March 13 to March 15, 2025, at the beautiful Chub Cay Marina and Resort in the Bahamas. This highly anticipated event is designed to bring together anglers from across the globe, celebrating sport fishing while promoting camaraderie and conservation in the stunning waters surrounding Chub Cay.
+              Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and
+              Championship, an exciting series set to bring together top anglers
+              for a competitive and engaging experience. The Wahoo Open will
+              take place from January 16th to 18th, 2025, followed by the
+              Championship on February 13th to 15th, 2025. This tournament
+              promises a thrilling competition, showcasing talent and
+              sportsmanship, while delivering an unforgettable experience for
+              all participants.
             </p>
             <div className="row ">
               <ul className="list-unstyled text-start d-flex flex-column gap-4">
@@ -953,18 +953,15 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link
-              className="text-decoration-none text-white"
-              to="/events/west"
-            >
+            <Link className="text-decoration-none text-white" to="/events/west">
               <button className="contact-button">More Information</button>
             </Link>
           </div>
           <div className="">
             <motion.img
-              src={WestFist}
+              src={WestMadness}
               alt="fish"
-              width="500"
+              width="450"
               initial={{ x: "100%" }}
               animate={{ x: "0%" }}
               transition={{
@@ -975,11 +972,10 @@ export default function Event() {
               }}
             />
           </div>
-        </div>
+        </div> */}
         {/* Get Service */}
         <GetService />
       </div>
-
       <Footer />
     </div>
   );

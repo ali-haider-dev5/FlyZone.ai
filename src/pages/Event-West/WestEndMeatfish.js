@@ -43,10 +43,10 @@ const WestEndMeatfish = () => {
               </>}
           imgSrc={WestEndMeatfishImage}
           altText={WestEndMeatfishImage}
-          date={"April 24th to April 26th, 2025"}
+          date={"May 8th to May 10th, 2025"}
           description={
             <>
-              The West End Meatfish Mania, presented by Fly Zone Fishing, and hosted by Chub Cay Marina and Resort is the 4th annual tournament of a three-part fishing series set to take place from <b style={{ fontWeight: "bold" }}>April 24th to April 26th, 2025 ,</b> at the beautiful Chub Cay Marina and Resort in the Bahamas. This highly anticipated event is designed to bring together anglers from across the globe, celebrating sport fishing while promoting camaraderie and conservation in the stunning waters surrounding Chub Cay.
+              The West End Meatfish Mania, presented by Fly Zone Fishing, and hosted by Chub Cay Marina and Resort is the 4th annual tournament of a three-part fishing series set to take place from <b style={{ fontWeight: "bold" }}>May 8th to May 10th, 2025 ,</b> at the beautiful Chub Cay Marina and Resort in the Bahamas. This highly anticipated event is designed to bring together anglers from across the globe, celebrating sport fishing while promoting camaraderie and conservation in the stunning waters surrounding Chub Cay.
               <br></br>
               <br></br>
               Chub Cay Marina and Resort is renowned for its crystal-clear waters, diverse marine life, and exceptional fishing opportunities. The resort offers a picturesque setting, making it an ideal venue for both serious competitors and families looking to enjoy a fishing.
@@ -102,7 +102,7 @@ const WestEndMeatfish = () => {
                       </svg>
                     </div>
                     <span className="fw-bold">
-                      April 24th to April 26th, 2025
+                    May 8th to May 10th, 2025
                     </span>
                   </li>
                   <li className="d-flex">
@@ -180,7 +180,7 @@ const WestEndMeatfish = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 1 Fishing</h4>
-                <p>Friday, March 13th 2025</p>
+                <p>Friday, May 9th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -285,7 +285,7 @@ const WestEndMeatfish = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 2 Fishing</h4>
-                <p>Saturday, March 14th 2025</p>
+                <p>Saturday, May 10th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">

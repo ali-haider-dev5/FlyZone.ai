@@ -25,8 +25,8 @@ const EventsNavbar = ({ basePath, links }) => {
     ],
     west: [
       { path: "/west", label: "Information" },
-      { path: "/west-end-meatfish-mania", label: "West End Meatfish Mania" },
       { path: "/west-end-meatfish-madness", label: "West End Meatfish Madness" },
+      { path: "/west-end-meatfish-mania", label: "West End Meatfish Mania" },
       { path: "/west/rules", label: "Rules" },
     ],
   };

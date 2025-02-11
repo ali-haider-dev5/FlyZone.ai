@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Table from "./Table";
+import { object } from "framer-motion/client";
 
 const HeaviestFishofEachDay = ({ data, totalAmount }) => {
   const [heavistEachDay, setHeavistEachDay] = useState([]);
@@ -48,12 +49,14 @@ const HeaviestFishofEachDay = ({ data, totalAmount }) => {
       const day1Top = day1maxFishWeightObject;
       const day2Top = day2maxFishWeightObject;
 
-      day1Top.prizee = `$ ${dayOnePrize}`;
-      day1Top.day = "Day 1";
-      day2Top.prizee = `$ ${dayTwoPrize}`;
-      day2Top.day = "Day 2";
+      if (Object.keys(day1Top).length > 0 || Object.keys(day2Top).length > 0) {
+        day1Top.prizee = `$ ${dayOnePrize}`;
+        day1Top.day = "Day 1";
+        day2Top.prizee = `$ ${dayTwoPrize}`;
+        day2Top.day = "Day 2";
 
-      setHeavistEachDay([day1Top, day2Top]);
+        setHeavistEachDay([day1Top, day2Top]);
+      }
     }
   };
 
