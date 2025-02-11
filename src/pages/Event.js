@@ -704,7 +704,7 @@ export default function Event() {
             />
           </div>
         </div>
-        {/* <hr></hr>
+        <hr></hr>
         <div className="container d-flex mt-5 flex-column flex-lg-row gap-5">
           <div className="">
             <motion.img
@@ -837,7 +837,7 @@ export default function Event() {
               <button className="contact-button">More Information</button>
             </Link>
           </div>
-        </div> 
+        </div>
         <hr></hr>
         <div className="container d-flex mt-5 flex-column flex-lg-row gap-5">
           <div className="hero-left">
@@ -972,7 +972,7 @@ export default function Event() {
               }}
             />
           </div>
-        </div> */}
+        </div>
         {/* Get Service */}
         <GetService />
       </div>
