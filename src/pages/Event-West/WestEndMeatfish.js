@@ -40,19 +40,16 @@ const WestEndMeatfish = () => {
         <TournamentInfo
           title={<>
             West End <br></br> Meatfish Mania
-              </>}
+          </>}
           imgSrc={WestEndMeatfishImage}
           altText={WestEndMeatfishImage}
           date={"May 8th to May 10th, 2025"}
           description={
             <>
-              The West End Meatfish Mania, presented by Fly Zone Fishing, and hosted by Chub Cay Marina and Resort is the 4th annual tournament of a three-part fishing series set to take place from <b style={{ fontWeight: "bold" }}>May 8th to May 10th, 2025 ,</b> at the beautiful Chub Cay Marina and Resort in the Bahamas. This highly anticipated event is designed to bring together anglers from across the globe, celebrating sport fishing while promoting camaraderie and conservation in the stunning waters surrounding Chub Cay.
+              Fly Zone Fishing proudly presents the West End MeatFish Mania 2025, an electrifying fishing tournament set against the stunning backdrop of Blue Marlin Cove in West End, Grand Bahama. Taking place from <b style={{ fontWeight: "bold" }}>May 8 to May 10, 2025,</b> this action-packed event invites anglers from across the globe to battle it out for top prizes while targeting Tuna, Mahi-Mahi, and Wahoo in the pristine waters of the Bahamas.
               <br></br>
               <br></br>
-              Chub Cay Marina and Resort is renowned for its crystal-clear waters, diverse marine life, and exceptional fishing opportunities. The resort offers a picturesque setting, making it an ideal venue for both serious competitors and families looking to enjoy a fishing.
-              <br></br>
-              <br></br>
-              The Chub Cay Classic is set to kick off an exciting three-tournament series that promises thrilling competition, breathtaking scenery, and a strong commitment to conservation. With its focus on community and camaraderie among anglers, this event is poised to become a staple in the sport fishing calendar, attracting both seasoned anglers and newcomers alike. For the latest information and updates, participants should check the official Fly Zone Fishing website as the event approaches.
+              With its world-class fishing grounds, breathtaking scenery, and competitive yet welcoming atmosphere, West End MeatFish Mania is the ultimate event for fishing enthusiasts of all skill levels. Whether you're chasing the thrill of the catch or looking to connect with fellow anglers, this tournament delivers an unforgettable experience. Secure your spot today and get ready for an epic fishing adventure!
             </>
           }
         />
@@ -102,7 +99,7 @@ const WestEndMeatfish = () => {
                       </svg>
                     </div>
                     <span className="fw-bold">
-                    May 8th to May 10th, 2025
+                      May 8th to May 10th, 2025
                     </span>
                   </li>
                   <li className="d-flex">

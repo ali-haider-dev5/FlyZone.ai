@@ -724,14 +724,9 @@ export default function Event() {
           <div className="hero-left">
             <h1 className="champ-h1 ">West End Meatfish Madness</h1>
             <p className="hero-p">
-              The Chub Cay Classic, presented by Fly Zone Fishing, and hosted by
-              Chub Cay Marina and Resort is the 4th annual tournament of a
-              three-part fishing series set to take place from March 13 to March
-              15, 2025, at the beautiful Chub Cay Marina and Resort in the
-              Bahamas. This highly anticipated event is designed to bring
-              together anglers from across the globe, celebrating sport fishing
-              while promoting camaraderie and conservation in the stunning
-              waters surrounding Chub Cay.
+              Fly Zone Fishing is thrilled to announce the West End MeatFish Madness 2025, a premier fishing tournament hosted at the scenic Blue Marlin Cove in the beautiful West End of Grand Bahama. This exciting event will take place from April 24 to April 26, 2025, drawing anglers from around the world to compete for prizes while fishing for Tuna, Mahi-Mahi, and Wahoo in the crystal-clear waters of the Bahamas.
+
+              West End offers an ideal setting for anglers of all levels, providing exceptional fishing grounds, world-class competition, and unforgettable views. The tournament promises not only the thrill of fishing but also an opportunity to connect with fellow enthusiasts and experience the rich marine life of the Bahamas. Whether you're a seasoned pro or a newcomer, the West End MeatFish Madness guarantees a memorable and exhilarating experience. Don’t miss out—sign up now to be part of the action!
             </p>
             <div className="row ">
               <ul className="list-unstyled text-start d-flex flex-column gap-4">
@@ -844,14 +839,9 @@ export default function Event() {
             <h1 className="champ-h1 ">West End Meatfish Mania</h1>
 
             <p className="hero-p">
-              Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and
-              Championship, an exciting series set to bring together top anglers
-              for a competitive and engaging experience. The Wahoo Open will
-              take place from January 16th to 18th, 2025, followed by the
-              Championship on February 13th to 15th, 2025. This tournament
-              promises a thrilling competition, showcasing talent and
-              sportsmanship, while delivering an unforgettable experience for
-              all participants.
+            Fly Zone Fishing proudly presents the West End MeatFish Mania 2025, an electrifying fishing tournament set against the stunning backdrop of Blue Marlin Cove in West End, Grand Bahama. Taking place from May 8 to May 10, 2025, this action-packed event invites anglers from across the globe to battle it out for top prizes while targeting Tuna, Mahi-Mahi, and Wahoo in the pristine waters of the Bahamas.
+
+With its world-class fishing grounds, breathtaking scenery, and competitive yet welcoming atmosphere, West End MeatFish Mania is the ultimate event for fishing enthusiasts of all skill levels. Whether you're chasing the thrill of the catch or looking to connect with fellow anglers, this tournament delivers an unforgettable experience. Secure your spot today and get ready for an epic fishing adventure!
             </p>
             <div className="row ">
               <ul className="list-unstyled text-start d-flex flex-column gap-4">
