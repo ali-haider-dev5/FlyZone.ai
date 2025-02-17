@@ -1,25 +1,13 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
-
-import ChubInformation from "./pages/Event/Information";
-
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Registration from "./pages/AdmainPanel/Registration";
 import InvoiceManagement from "./pages/AdmainPanel/CouponManagemen";
 import TeamRegister from "./pages/AdmainPanel/TeamRegister";
-// import UploadReceipt from "./pages/UploadReceipt";
 import ScrollToTop from "./components/ScrollToTop";
 import LeaderBoardAdmin from "./pages/AdmainPanel/LeaderBoard";
-import ChubClayClassic from "./pages/Event/ChubClayClassic";
-import ChubClayOpen from "./pages/Event/ChubClayOpen";
-import ChubClayInvitations from "./pages/Event/ChubClayInvitational";
-import ChubRules from "./pages/Event/Rules";
-import WestInformation from "./pages/Event-West/Information";
-import WestEndMeatfish from "./pages/Event-West/WestEndMeatfish";
-import WestEndMadness from "./pages/Event-West/WestEndMadness";
-import WestRules from "./pages/Event-West/Rules";
-
+// import UploadReceipt from "./pages/UploadReceipt";
 import {
   Home,
   OurSolution,
@@ -34,6 +22,15 @@ import {
   BlueMarlinCoveRules,
   BlueMarlinCoveResortAndMarina,
   BlueMarlinCoveGallery,
+  ChubClayInfomation,
+  ChubClayInvitational,
+  ChubClayOpen,
+  ChubClayClassic,
+  ChubClayRules,
+  WestEndMeatFishInfomation,
+  WestEndMeatFishMadness,
+  WestEndMeatFishMania,
+  WestEndMeatFishRules
 } from "./pages";
 
 // May no 08 --> Meat fish Mania
@@ -77,38 +74,47 @@ function App() {
           path="/tournaments/blue-marlin-cove/gallery"
           element={<BlueMarlinCoveGallery />}
         />
+
         {/* Chub Clay Tournament Routes */}
-        <Route path="/tournaments/chub-clay" element={<ChubInformation />} />
         <Route
-          path="/tournaments/chub-clay-classic"
+          path="/tournaments/chub-clay/chub"
+          element={<ChubClayInfomation />}
+        />
+        <Route
+          path="/tournaments/chub-clay/classic"
           element={<ChubClayClassic />}
         />
-        <Route path="/tournaments/chub-clay-open" element={<ChubClayOpen />} />
         <Route
-          path="/tournaments/chub-clay-invitational"
-          element={<ChubClayInvitations />}
+          path="/tournaments/chub-clay/invitational"
+          element={<ChubClayInvitational />}
         />
-        <Route path="/tournaments/chub-clay/rules" element={<ChubRules />} />
+        <Route
+          path="/tournaments/chub-clay/open"
+          element={<ChubClayOpen />}
+        />
+        <Route
+          path="/tournaments/chub-clay/rules"
+          element={<ChubClayRules />}
+        />
         {/* west End Meatfish Tourament Routes */}
         <Route
-          path="/tournaments/west-end-meatfish"
-          element={<WestInformation />}
+          path="/tournaments/west-end-meatfish/west"
+          element={<WestEndMeatFishInfomation />}
         />
         <Route
-          path="/tournaments/west-end-meatfish-mania"
-          element={<WestEndMeatfish />}
+          path="/tournaments/west-end-meatfish/mania"
+          element={<WestEndMeatFishMania />}
         />
         <Route
-          path="/tournaments/west-end-meatfish-madness"
-          element={<WestEndMadness />}
+          path="/tournaments/west-end-meatfish/madness"
+          element={<WestEndMeatFishMadness />}
         />
         <Route
           path="/tournaments/west-end-meatfish/rules"
-          element={<WestRules />}
+          element={<WestEndMeatFishRules />}
         />
 
         {/* <Route path="/events/Register" element={<Register />} /> */}
-        <Route path="/login" element={<Login />} />
         {/* <Route
           path="/admin-dashboard/registration"
           element={<Registration />} 
@@ -117,6 +123,7 @@ function App() {
           path="/admin-dashboard/coupon-management"
           element={<InvoiceManagement />}
         /> */}
+        <Route path="/login" element={<Login />} />
         <Route
           path="/admin-dashboard/leaderboard"
           element={<LeaderBoardAdmin />}

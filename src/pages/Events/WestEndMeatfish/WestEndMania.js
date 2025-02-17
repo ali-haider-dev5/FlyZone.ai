@@ -1,38 +1,55 @@
 import React from "react";
-import Footer from "../../components/Footer";
-import ClubClayClassicImage from "../../assets/images/Chub-Cay-Classic.png";
-import EventInformationBg from "../../assets/images/event-informat-bg.png";
-import EventsNavbar from "../../components/EventsNavbar";
-import TournamentInfo from "../../components/TornamentInfo";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import WestEndMeatfishImage from "../../../assets/images/West-End-Meatfish-Mania_large.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import TournamentInfo from "../../../components/TornamentInfo";
+import Table from "../../../components/Table";
 
-const ChubClayClassic = () => {
+const WestEndMeatfish = () => {
+  const totalWeightRecordTableColumn = [
+    {
+      Header: "Boat Name",
+      accessor: "boat_name",
+    },
+    {
+      Header: "Captain Name",
+      accessor: "captain_name",
+    },
+    {
+      Header: "Day 1",
+      accessor: (row) => row.day_1_total || "---",
+    },
+    {
+      Header: "Day 2",
+      accessor: (row) => row.day_2_total || "---",
+    },
+    {
+      Header: "Total Weight (lbs)",
+      accessor: (row) => row.total_weight || "---",
+      id: "total_weight",
+      sortType: "basic",
+    },
+  ];
 
   return (
     <div>
       <section className="whoo-open-hero-section">
         <img className="wahoo-bg" src={EventInformationBg} alt="fish" />
-        <EventsNavbar basePath="/events" links="chub" />
+        <EventsNavbar basePath="/events" links="west" />
         <TournamentInfo
           title={<>
-          Chub Cay <br></br> Classic 2025
+            West End <br></br> Meatfish Mania
           </>}
-          imgSrc={ClubClayClassicImage}
-          altText={ClubClayClassicImage}
-          date={"March 13th to March 15th, 2025"}
+          imgSrc={WestEndMeatfishImage}
+          altText={WestEndMeatfishImage}
+          date={"May 8th to May 10th, 2025"}
           description={
             <>
-              The Chub Cay Classic, presented by Fly Zone Fishing, and hosted by Chub Cay Marina
-              and Resort is the 4th annual tournament of a three-part fishing series set to take
-              place from  <b style={{ fontWeight: "bold" }}>March 13 to March 15, 2025,</b> at the beautiful Chub Cay Marina and Resort
-              in the Bahamas. This highly anticipated event is designed to bring together anglers
-              from across the globe, celebrating sport fishing while promoting camaraderie and
-              conservation in the stunning waters surrounding Chub Cay.
+              Fly Zone Fishing proudly presents the West End MeatFish Mania 2025, an electrifying fishing tournament set against the stunning backdrop of Blue Marlin Cove in West End, Grand Bahama. Taking place from <b style={{ fontWeight: "bold" }}>May 8 to May 10, 2025,</b> this action-packed event invites anglers from across the globe to battle it out for top prizes while targeting Tuna, Mahi-Mahi, and Wahoo in the pristine waters of the Bahamas.
               <br></br>
               <br></br>
-              Chub Cay Marina and Resort is renowned for its crystal-clear waters, diverse marine life, and exceptional fishing opportunities. The resort offers a picturesque setting, making it an ideal venue for both serious competitors and families looking to enjoy a fishing.
-              <br></br>
-              <br></br>
-              The Chub Cay Classic is set to kick off an exciting three-tournament series that promises thrilling competition, breathtaking scenery, and a strong commitment to conservation. With its focus on community and camaraderie among anglers, this event is poised to become a staple in the sport fishing calendar, attracting both seasoned anglers and newcomers alike. For the latest information and updates, participants should check the official Fly Zone Fishing website as the event approaches.
+              With its world-class fishing grounds, breathtaking scenery, and competitive yet welcoming atmosphere, West End MeatFish Mania is the ultimate event for fishing enthusiasts of all skill levels. Whether you're chasing the thrill of the catch or looking to connect with fellow anglers, this tournament delivers an unforgettable experience. Secure your spot today and get ready for an epic fishing adventure!
             </>
           }
         />
@@ -41,7 +58,7 @@ const ChubClayClassic = () => {
         <div className="container">
           <div className="row g-4">
             <p id="chub-classic-para"> <span>Secure your spot today</span><br></br>
-              and make memories that will last a lifetime. Let's make this <b>Chub Cay Classic a real adventure!</b></p>
+              and make memories that will last a lifetime. Let's make this <b>West End Meatfish Mania a real adventure!</b></p>
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="text-left mb-4">
                 <p className="schedule-header">
@@ -51,7 +68,7 @@ const ChubClayClassic = () => {
               </div>
               <div className="section">
                 <ul className="list-unstyled text-start d-flex flex-column gap-4">
-                  <li className="d-flex me-2">
+                  <li className="d-flex">
                     <div className="checkmark-circle me-2">
                       <svg
                         width="32"
@@ -81,11 +98,11 @@ const ChubClayClassic = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">
-                      March 13th to March 15th, 2025
+                    <span className="fw-bold">
+                      May 8th to May 10th, 2025
                     </span>
                   </li>
-                  <li className="d-flex me-2">
+                  <li className="d-flex">
                     <div className="checkmark-circle me-2">
                       <svg
                         width="32"
@@ -115,11 +132,11 @@ const ChubClayClassic = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">
+                    <span className="fw-bold ">
                       Registration and Bag Pick up <br /> 4:00PM – 6:00PM
                     </span>
                   </li>
-                  <li className="d-flex me-2">
+                  <li className="d-flex ">
                     <div className="checkmark-circle me-2">
                       <svg
                         width="32"
@@ -149,7 +166,7 @@ const ChubClayClassic = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">
+                    <span className="fw-bold">
                       Captain’s Meeting 6:00PM
                     </span>
                   </li>
@@ -160,7 +177,7 @@ const ChubClayClassic = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 1 Fishing</h4>
-                <p>Friday, March 13th 2025</p>
+                <p>Friday, May 9th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -264,8 +281,8 @@ const ChubClayClassic = () => {
 
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
-                <h4 className="fw-bold" >Day 2 Fishing</h4>
-                <p>Saturday, March 14th 2025</p>
+                <h4 className="fw-bold">Day 2 Fishing</h4>
+                <p>Saturday, May 10th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -372,9 +389,21 @@ const ChubClayClassic = () => {
           </div>
         </div>
       </section>
+      {/* For Table */}
+      {/* <div className="leaderboard-page table-section container">
+        <div className="title">Overall Score</div>
+        <div className="table-row my-2">
+          <Table
+            columns={totalWeightRecordTableColumn}
+            data={[{ "data": "dahad" }]}
+            isEditable={false}
+            isDeletable={false}
+          />
+        </div>
+      </div> */}
       <Footer />
     </div>
   );
 };
 
-export default ChubClayClassic;
+export default WestEndMeatfish;

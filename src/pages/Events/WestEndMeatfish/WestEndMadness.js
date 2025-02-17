@@ -1,9 +1,9 @@
 import React from "react";
-import EventsNavbar from "../../components/EventsNavbar";
-import Footer from "../../components/Footer";
-import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
-import EventInformationBg from "../../assets/images/event-informat-bg.png";
-import TournamentInfo from "../../components/TornamentInfo";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import WestEndMadnessImage from "../../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import TournamentInfo from "../../../components/TornamentInfo";
 
 const WestEndMadness = () => {
   return (

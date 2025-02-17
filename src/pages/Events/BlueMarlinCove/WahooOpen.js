@@ -216,7 +216,9 @@ const WahooOpen = () => {
   return (
     <div>
       <section className="whoo-open-hero-section">
-        <img className="wahoo-bg" src={EventInformationBg} alt="fish" />
+        <div className="wahoo-bg">
+        <img  src={EventInformationBg} alt="fish" />
+        </div>
         <EventsNavbar basePath="/events" links="wahoo" />
         <TournamentInfo
           title="Blue Marlin Cove Wahoo Open"
