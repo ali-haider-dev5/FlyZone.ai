@@ -414,7 +414,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/chub-clay"
+              to="/tournaments/chub-clay/chub"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -568,7 +568,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/chub-clay"
+              to="/tournaments/chub-clay/chub"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -693,7 +693,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/chub-clay"
+              to="/tournaments/chub-clay/chub"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -851,7 +851,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/west-end-meatfish"
+              to="/tournaments/west-end-meatfish/west"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -979,7 +979,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/west-end-meatfish"
+              to="/tournaments/west-end-meatfish/west"
             >
               <button className="contact-button">More Information</button>
             </Link>

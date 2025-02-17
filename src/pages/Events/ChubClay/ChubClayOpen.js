@@ -1,9 +1,9 @@
 import React from "react";
-import EventsNavbar from "../../components/EventsNavbar";
-import Footer from "../../components/Footer";
-import ChubClayOpenImage from "../../assets/images/Chub-Cay-Open.png";
-import EventInformationBg from "../../assets/images/event-informat-bg.png";
-import TournamentInfo from "../../components/TornamentInfo";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import ChubClayOpenImage from "../../../assets/images/Chub-Cay-Open.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import TournamentInfo from "../../../components/TornamentInfo";
 
 const ChubClayOpen = () => {
   return (

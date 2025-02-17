@@ -6,6 +6,8 @@ import Dockage from "../../../components/dockage";
 import Line from "../../../assets/images/line.png";
 import Fish from "../../../assets/images/information-group-image.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import FlyZoneLogo from '../../../assets/images/Fly-Zone-Logo.png'
+
 
 const Information = () => {
   return (
@@ -48,7 +50,22 @@ const Information = () => {
                 </p>
               </div>
             </div>
-            <div className="col-sm-12 col-md-6">
+            <div className="col-sm-12 col-md-12 col-lg-6 d-flex  flex-column gap-4 justify-content-center">
+            <div className="d-flex justify-content-center">
+              <img src={FlyZoneLogo} alt='flyzonelogo' width='300'  />
+            </div>
+
+            <motion.div
+              className="d-flex justify-content-center "
+              initial={{ x: "100vw" }}
+              animate={{ x: 0 }}
+              transition={{ type: "spring", stiffness: 50 }}
+            >
+              <img src={Fish} alt="fish" width='300' />
+            </motion.div>
+
+          </div>
+            {/* <div className="col-sm-12 col-md-6">
               <motion.div
                 className="info-img-container"
                 initial={{ x: "100vw" }}
@@ -57,7 +74,7 @@ const Information = () => {
               >
                 <img src={Fish} alt="fish" />
               </motion.div>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
