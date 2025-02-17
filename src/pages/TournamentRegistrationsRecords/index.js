@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from "react";
-import "../assets/css/dashboard.css";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
 import { Spinner } from "react-bootstrap";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import MainNavbar from "../components/MainNavbar";
-import Footer from "../components/Footer";
-import MiniNavbar from "../components/MiniNavbar";
-import Tick_Blue_Icon from "../assets/images/tick-blue-icon.png";
+import MainNavbar from "../../components/MainNavbar";
+import Footer from "../../components/Footer";
+import MiniNavbar from "../../components/MiniNavbar";
+import Tick_Blue_Icon from "../../assets/images/tick-blue-icon.png";
+import "../../assets/css/dashboard.css";
 
-const LeaderBoardAdmin = () => {
+const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
   const [showRecords, setShowRecords] = useState([]);
@@ -228,4 +227,4 @@ const LeaderBoardAdmin = () => {
   );
 };
 
-export default LeaderBoardAdmin;
+export default TournamentRegistrationsRecords;

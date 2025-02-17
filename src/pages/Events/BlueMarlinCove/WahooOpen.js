@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import EventsNavbar from "../components/EventsNavbar";
-import Footer from "../components/Footer";
-import Blue_Marin from "../assets/images/blue-marlin.png";
-import EventInformationBg from "../assets/images/event-informat-bg.png";
-import TournamentInfo from "../components/TornamentInfo";
-import Table from "../components/Table";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import TournamentInfo from "../../../components/TornamentInfo";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import Blue_Marin from "../../../assets/images/blue-marlin.png";
 
 const WahooOpen = () => {
   const [loading, setLoading] = useState(false);
@@ -226,29 +225,27 @@ const WahooOpen = () => {
           date={"January 16th to 18th, 2025"}
           description={
             <>
-              Join us for the highly anticipated Blue Marlin Cove Wahoo
-              Open, a premier wahoo fishing tournament set against the
-              stunning backdrop of West End, Bahamas, from{" "}
+              Join us for the highly anticipated Blue Marlin Cove Wahoo Open, a
+              premier wahoo fishing tournament set against the stunning backdrop
+              of West End, Bahamas, from{" "}
               <b style={{ fontWeight: "bold" }}>January 16-18.</b> This
-              exhilarating event invites anglers from near and far to
-              compete for glory and prizes in one of the most sought-after
-              fishing destinations in the world.
+              exhilarating event invites anglers from near and far to compete
+              for glory and prizes in one of the most sought-after fishing
+              destinations in the world.
               <br></br>
               <br></br>
-              With an entry fee of{" "}
-              <b style={{ fontWeight: "bold" }}>$2,500</b>, participants
-              will have the chance to showcase their skills, compete with
-              fellow fishing enthusiasts, and experience the thrill of
-              reeling in trophy-sized wahoo. The tournament promises not
-              only fierce competition but also a vibrant atmosphere filled
-              with camaraderie and shared passion for the sport.
+              With an entry fee of <b style={{ fontWeight: "bold" }}>$2,500</b>,
+              participants will have the chance to showcase their skills,
+              compete with fellow fishing enthusiasts, and experience the thrill
+              of reeling in trophy-sized wahoo. The tournament promises not only
+              fierce competition but also a vibrant atmosphere filled with
+              camaraderie and shared passion for the sport.
               <br></br>
               <br></br>
               Whether you’re an experienced angler or a newcomer to wahoo
-              fishing, the Blue Marlin Cove Wahoo Open offers an
-              unforgettable experience amidst the breathtaking beauty of the
-              Bahamas. Don’t miss your chance to be part of this
-              extraordinary event!
+              fishing, the Blue Marlin Cove Wahoo Open offers an unforgettable
+              experience amidst the breathtaking beauty of the Bahamas. Don’t
+              miss your chance to be part of this extraordinary event!
             </>
           }
         />
@@ -373,7 +370,7 @@ const WahooOpen = () => {
 
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
-                <h4 className="fw-bold" >Day 1 Fishing</h4>
+                <h4 className="fw-bold">Day 1 Fishing</h4>
                 <p>Friday, January 17th 2025</p>
                 <ul className="list-unstyled text-start  p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
@@ -406,7 +403,9 @@ const WahooOpen = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -438,7 +437,9 @@ const WahooOpen = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -470,7 +471,9 @@ const WahooOpen = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -478,7 +481,7 @@ const WahooOpen = () => {
 
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
-                <h4 className="fw-bold" >Day 2 Fishing</h4>
+                <h4 className="fw-bold">Day 2 Fishing</h4>
                 <p className="text-muted">Saturday, January 18th 2025</p>
                 <ul className="list-unstyled text-start  p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
@@ -511,7 +514,9 @@ const WahooOpen = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -543,7 +548,9 @@ const WahooOpen = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -575,7 +582,9 @@ const WahooOpen = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>

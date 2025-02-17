@@ -1,11 +1,11 @@
 import React from "react";
-import EventsNavbar from "../components/EventsNavbar";
-import Footer from "../components/Footer";
-import Line from "../assets/images/line.png";
-import Fish from "../assets/images/information-group-image.png";
-import EventInformationBg from "../assets/images/event-informat-bg.png";
 import { motion } from "framer-motion";
-import Dockage from "../components/dockage";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import Dockage from "../../../components/dockage";
+import Line from "../../../assets/images/line.png";
+import Fish from "../../../assets/images/information-group-image.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 
 const Information = () => {
   return (

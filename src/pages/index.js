@@ -1,0 +1,13 @@
+export { default as Home } from "./Home";
+export { default as OurSolution } from "./OurSolutions";
+export { default as Events } from "./Events";
+export { default as TournamentRegistrationsRecords } from "./TournamentRegistrationsRecords";
+export { default as AboutUs } from "./AboutUs";
+export { default as ContactUs } from "./ContactUs";
+export { default as LeaderBoard } from "./LeaderBoard";
+export { default as BlueMarlinCoveInformation } from "./Events/BlueMarlinCove/Information";
+export { default as BlueMarlinCoveWahooOpen } from "./Events/BlueMarlinCove/WahooOpen";
+export { default as BlueMarlinCoveChampionShip } from "./Events/BlueMarlinCove/ChampionShip";
+export { default as BlueMarlinCoveRules } from "./Events/BlueMarlinCove/Rules";
+export { default as BlueMarlinCoveResortAndMarina } from "./Events/BlueMarlinCove/ResortAndMarina";
+export { default as BlueMarlinCoveGallery } from "./Events/BlueMarlinCove/Gallery";

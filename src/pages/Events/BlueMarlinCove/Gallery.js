@@ -1,36 +1,35 @@
 import React, { useState } from "react";
-import EventsNavbar from "../components/EventsNavbar";
-import Footer from "../components/Footer";
-import Line from "../assets/images/line.png";
-import Gallery01 from "../assets/images/new/gallery-01.png";
-import Gallery02 from "../assets/images/new/gallery-02.png";
-import Gallery03 from "../assets/images/new/gallery-03.png";
-import Gallery04 from "../assets/images/new/gallery-04.png";
-import Gallery05 from "../assets/images/new/gallery-05.png";
-import Gallery06 from "../assets/images/new/gallery-06.png";
-import Gallery07 from "../assets/images/new/gallery-07.png";
-import Gallery08 from "../assets/images/new/gallery-08.png";
-import Image8 from "../assets/images/new/image8.png";
-import Image9 from "../assets/images/new/image9.png";
-import Image10 from "../assets/images/new/10.png";
-import Image12 from "../assets/images/new/12.png";
-import Image13 from "../assets/images/new/13.png";
-import Image14 from "../assets/images/new/14.png";
-import Image16 from "../assets/images/new/16.png";
-import Image17 from "../assets/images/new/17.png";
-import Image18 from "../assets/images/new/18.png";
-import EventInformationBg from "../assets/images/event-informat-bg.png";
 import { Modal } from "react-bootstrap";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import Line from "../../../assets/images/line.png";
+import Gallery01 from "../../../assets/images/new/gallery-01.png";
+import Gallery02 from "../../../assets/images/new/gallery-02.png";
+import Gallery03 from "../../../assets/images/new/gallery-03.png";
+import Gallery04 from "../../../assets/images/new/gallery-04.png";
+import Gallery05 from "../../../assets/images/new/gallery-05.png";
+import Gallery06 from "../../../assets/images/new/gallery-06.png";
+import Gallery07 from "../../../assets/images/new/gallery-07.png";
+import Gallery08 from "../../../assets/images/new/gallery-08.png";
+import Image8 from "../../../assets/images/new/image8.png";
+import Image9 from "../../../assets/images/new/image9.png";
+import Image10 from "../../../assets/images/new/10.png";
+import Image12 from "../../../assets/images/new/12.png";
+import Image13 from "../../../assets/images/new/13.png";
+import Image14 from "../../../assets/images/new/14.png";
+import Image16 from "../../../assets/images/new/16.png";
+import Image17 from "../../../assets/images/new/17.png";
+import Image18 from "../../../assets/images/new/18.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 
 const Gallery = () => {
   const [modalImage, setModalImage] = useState(null);
   const [showModel, setShowModel] = useState(false);
 
-
   // Function to open modal
   const openModal = (src) => {
     setModalImage(src);
-    setShowModel(true)
+    setShowModel(true);
   };
 
   // Function to close modal
@@ -193,7 +192,7 @@ const Gallery = () => {
           </div>
         </div>
       )} */}
-     {modalImage && (
+      {modalImage && (
         <Modal
           show={showModel}
           onHide={() => setModalImage(false)}
@@ -205,14 +204,13 @@ const Gallery = () => {
           }}
         >
           <Modal.Body className="text-center">
-          <img
+            <img
               src={modalImage}
               alt="Modal Content"
               className="img-fluid"
               style={{ borderRadius: "4px" }}
             />
           </Modal.Body>
-     
         </Modal>
       )}
       <Footer />

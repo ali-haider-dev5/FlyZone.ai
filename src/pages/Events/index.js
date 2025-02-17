@@ -1,18 +1,19 @@
-import Footer from "../components/Footer";
-import MainNavbar from "../components/MainNavbar";
-import GetService from "../components/GetService";
-import Blue from "../assets/images/blue-marlin.png";
-import Classic from "../assets/images/Chub Cay Classic - TOURNAMENT LOGO (2) 1.svg";
-import Open from "../assets/images/Chub Cay Open LOGO 1.png";
-import Invit from "../assets/images/Chub Cay Invitational - TOURNAMENT LOGO 1.svg";
-import WestFist from "../assets/images/West-End-Meatfish-Madness.png";
-import WestMadness from "../assets/images/West-End-Meatfish-Mania_large.png";
-import Camp from "../assets/images/camp.png";
 import { Link } from "react-router-dom";
-import MiniNavbar from "../components/MiniNavbar";
 import { motion } from "framer-motion";
+import MiniNavbar from "../../components/MiniNavbar";
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import GetService from "../../components/GetService";
+// Images
+import Blue from "../../assets/images/blue-marlin.png";
+import Classic from "../../assets/images/Chub Cay Classic - TOURNAMENT LOGO (2) 1.svg";
+import Open from "../../assets/images/Chub Cay Open LOGO 1.png";
+import Invit from "../../assets/images/Chub Cay Invitational - TOURNAMENT LOGO 1.svg";
+import WestFist from "../../assets/images/West-End-Meatfish-Madness.png";
+import WestMadness from "../../assets/images/West-End-Meatfish-Mania_large.png";
+import Camp from "../../assets/images/camp.png";
 
-export default function Event() {
+export default function Events() {
   return (
     <div>
       <MiniNavbar />
@@ -137,7 +138,7 @@ export default function Event() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/events/wahoo"
+              to="/tournaments/blue-marlin-cove/wahoo"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -290,7 +291,7 @@ export default function Event() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/events/wahoo"
+              to="/tournaments/blue-marlin-cove/wahoo"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -411,7 +412,10 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link className="text-decoration-none text-white" to="/events/chub">
+            <Link
+              className="text-decoration-none text-white"
+              to="/tournaments/chub-clay"
+            >
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -562,7 +566,10 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link className="text-decoration-none text-white" to="/events/chub">
+            <Link
+              className="text-decoration-none text-white"
+              to="/tournaments/chub-clay"
+            >
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -684,7 +691,10 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link className="text-decoration-none text-white" to="/events/chub">
+            <Link
+              className="text-decoration-none text-white"
+              to="/tournaments/chub-clay"
+            >
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -724,9 +734,20 @@ export default function Event() {
           <div className="hero-left">
             <h1 className="champ-h1 ">West End Meatfish Madness</h1>
             <p className="hero-p">
-              Fly Zone Fishing is thrilled to announce the West End MeatFish Madness 2025, a premier fishing tournament hosted at the scenic Blue Marlin Cove in the beautiful West End of Grand Bahama. This exciting event will take place from April 24 to April 26, 2025, drawing anglers from around the world to compete for prizes while fishing for Tuna, Mahi-Mahi, and Wahoo in the crystal-clear waters of the Bahamas.
-
-              West End offers an ideal setting for anglers of all levels, providing exceptional fishing grounds, world-class competition, and unforgettable views. The tournament promises not only the thrill of fishing but also an opportunity to connect with fellow enthusiasts and experience the rich marine life of the Bahamas. Whether you're a seasoned pro or a newcomer, the West End MeatFish Madness guarantees a memorable and exhilarating experience. Don’t miss out—sign up now to be part of the action!
+              Fly Zone Fishing is thrilled to announce the West End MeatFish
+              Madness 2025, a premier fishing tournament hosted at the scenic
+              Blue Marlin Cove in the beautiful West End of Grand Bahama. This
+              exciting event will take place from April 24 to April 26, 2025,
+              drawing anglers from around the world to compete for prizes while
+              fishing for Tuna, Mahi-Mahi, and Wahoo in the crystal-clear waters
+              of the Bahamas. West End offers an ideal setting for anglers of
+              all levels, providing exceptional fishing grounds, world-class
+              competition, and unforgettable views. The tournament promises not
+              only the thrill of fishing but also an opportunity to connect with
+              fellow enthusiasts and experience the rich marine life of the
+              Bahamas. Whether you're a seasoned pro or a newcomer, the West End
+              MeatFish Madness guarantees a memorable and exhilarating
+              experience. Don’t miss out—sign up now to be part of the action!
             </p>
             <div className="row ">
               <ul className="list-unstyled text-start d-flex flex-column gap-4">
@@ -828,7 +849,10 @@ export default function Event() {
                 </li>
               </ul>
             </div>
-            <Link className="text-decoration-none text-white" to="/events/west">
+            <Link
+              className="text-decoration-none text-white"
+              to="/tournaments/west-end-meatfish"
+            >
               <button className="contact-button">More Information</button>
             </Link>
           </div>
@@ -839,9 +863,19 @@ export default function Event() {
             <h1 className="champ-h1 ">West End Meatfish Mania</h1>
 
             <p className="hero-p">
-            Fly Zone Fishing proudly presents the West End MeatFish Mania 2025, an electrifying fishing tournament set against the stunning backdrop of Blue Marlin Cove in West End, Grand Bahama. Taking place from May 8 to May 10, 2025, this action-packed event invites anglers from across the globe to battle it out for top prizes while targeting Tuna, Mahi-Mahi, and Wahoo in the pristine waters of the Bahamas.
-
-With its world-class fishing grounds, breathtaking scenery, and competitive yet welcoming atmosphere, West End MeatFish Mania is the ultimate event for fishing enthusiasts of all skill levels. Whether you're chasing the thrill of the catch or looking to connect with fellow anglers, this tournament delivers an unforgettable experience. Secure your spot today and get ready for an epic fishing adventure!
+              Fly Zone Fishing proudly presents the West End MeatFish Mania
+              2025, an electrifying fishing tournament set against the stunning
+              backdrop of Blue Marlin Cove in West End, Grand Bahama. Taking
+              place from May 8 to May 10, 2025, this action-packed event invites
+              anglers from across the globe to battle it out for top prizes
+              while targeting Tuna, Mahi-Mahi, and Wahoo in the pristine waters
+              of the Bahamas. With its world-class fishing grounds, breathtaking
+              scenery, and competitive yet welcoming atmosphere, West End
+              MeatFish Mania is the ultimate event for fishing enthusiasts of
+              all skill levels. Whether you're chasing the thrill of the catch
+              or looking to connect with fellow anglers, this tournament
+              delivers an unforgettable experience. Secure your spot today and
+              get ready for an epic fishing adventure!
             </p>
             <div className="row ">
               <ul className="list-unstyled text-start d-flex flex-column gap-4">
@@ -943,7 +977,10 @@ With its world-class fishing grounds, breathtaking scenery, and competitive yet 
                 </li>
               </ul>
             </div>
-            <Link className="text-decoration-none text-white" to="/events/west">
+            <Link
+              className="text-decoration-none text-white"
+              to="/tournaments/west-end-meatfish"
+            >
               <button className="contact-button">More Information</button>
             </Link>
           </div>

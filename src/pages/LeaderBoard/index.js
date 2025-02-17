@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
-import Footer from "../components/Footer";
 import axios from "axios";
-import MainNavbar from "../components/MainNavbar";
-import MiniNavbar from "../components/MiniNavbar";
-import Table from "../components/Table";
-import OverallHeaviest10Tournament from "../components/OverallHeaviest10Tournament";
-import HeaviestFishofEachDay from "../components/HeaviestFishofEachDay";
-import HeaviestFishOfTheTournament from "../components/HeaviestFishOfTheTournament";
-import DailyAggregate from "../components/DailyAggregate";
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import MiniNavbar from "../../components/MiniNavbar";
+import Table from "../../components/Table";
+import OverallHeaviest10Tournament from "../../components/OverallHeaviest10Tournament";
+import HeaviestFishofEachDay from "../../components/HeaviestFishofEachDay";
+import HeaviestFishOfTheTournament from "../../components/HeaviestFishOfTheTournament";
+import DailyAggregate from "../../components/DailyAggregate";
 
 const LeaderBoard = () => {
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");

@@ -1,8 +1,8 @@
 import React from "react";
-import EventsNavbar from "../components/EventsNavbar";
-import Footer from "../components/Footer";
-import Line from "../assets/images/line.png";
-import EventInformationBg from "../assets/images/event-informat-bg.png";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import Line from "../../../assets/images/line.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 
 const Rules = () => {
   return (
@@ -13,7 +13,7 @@ const Rules = () => {
         <div className="container mt-3 events-para">
           <h1 className="title">Tournament Rules</h1>
           <div className="d-flex justify-content-center my-3">
-            <img src={Line} alt="line"  className="responsive-line"/>
+            <img src={Line} alt="line" className="responsive-line" />
           </div>
           <div className="rules-s-container">
             <div className="rule-description">

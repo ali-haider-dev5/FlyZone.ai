@@ -1,11 +1,12 @@
-import Footer from "../components/Footer";
-import MainNavbar from "../components/MainNavbar";
-import GetService from "../components/GetService";
-import Solution1 from "../assets/images/solution.png";
-import MiniNavbar from "../components/MiniNavbar";
 import { motion } from "framer-motion";
-import Typical from "react-typical";
-export default function Solution() {
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import GetService from "../../components/GetService";
+import MiniNavbar from "../../components/MiniNavbar";
+// Images
+import Solution1 from "../../assets/images/solution.png";
+
+export default function OurSolution() {
   return (
     <div>
       <MiniNavbar />

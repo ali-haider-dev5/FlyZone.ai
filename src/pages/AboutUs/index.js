@@ -1,11 +1,11 @@
-import Footer from "../components/Footer";
-import MainNavbar from "../components/MainNavbar";
-import GetService from "../components/GetService";
-import AboutUs from "../assets/images/about-us.png";
-import MiniNavbar from "../components/MiniNavbar";
-import VideoPlayer from "../components/VideoPlayer";
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import GetService from "../../components/GetService";
+import MiniNavbar from "../../components/MiniNavbar";
+import VideoPlayer from "../../components/VideoPlayer";
+import About_Us_Image from "../../assets/images/about-us.png";
 
-export default function About() {
+export default function AboutUs() {
   return (
     <div>
       <MiniNavbar />
@@ -50,7 +50,7 @@ export default function About() {
             </ul>
           </div>
           <div className="solution-img">
-            <img src={AboutUs} alt="about us" width={350} height={350}/>
+            <img src={About_Us_Image} alt="about us" width={350} height={350} />
           </div>
         </div>
 
