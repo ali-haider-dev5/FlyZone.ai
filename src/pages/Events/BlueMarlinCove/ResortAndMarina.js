@@ -1,8 +1,8 @@
 import React from "react";
-import EventsNavbar from "../components/EventsNavbar";
-import Footer from "../components/Footer";
-import Line from "../assets/images/line.png";
-import EventInformationBg from "../assets/images/event-informat-bg.png";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import Line from "../../../assets/images/line.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 
 const ResortAndMarina = () => {
   return (
@@ -47,7 +47,9 @@ const ResortAndMarina = () => {
                 team.)
               </p>
               <div className="link-row mt-4 z-3">
-                <a href="https://www.oldbahamabayresorts.com/">Check Availability</a>
+                <a href="https://www.oldbahamabayresorts.com/">
+                  Check Availability
+                </a>
               </div>
             </div>
           </div>

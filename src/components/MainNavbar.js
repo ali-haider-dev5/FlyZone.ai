@@ -71,9 +71,10 @@ const MainNavbar = () => {
                 </Link>
                 <Link
                   className={`nav-anchor ${
-                    location.pathname === "/registerformtable" && "active-link"
+                    location.pathname === "/tournaments/registrations" &&
+                    "active-link"
                   }`}
-                  to="/registerformtable"
+                  to="/tournaments/registrations"
                 >
                   Registrations
                 </Link>

@@ -9,25 +9,40 @@ const EventsNavbar = ({ basePath, links }) => {
 
   const navLinks = {
     wahoo: [
-      { path: "/wahoo", label: "Information" },
-      { path: "/wahoo-open", label: "Wahoo Open" },
-      { path: "/championship", label: "Championship" },
-      { path: "/rules", label: "Rules" },
-      { path: "/resort-and-marina", label: "Resort & Marina" },
-      { path: "/gallery", label: "Gallery" },
+      { path: "/tournaments/blue-marlin-cove/wahoo", label: "Information" },
+      { path: "/tournaments/blue-marlin-cove-wahoo-open", label: "Wahoo Open" },
+      {
+        path: "/tournaments/blue-marlin-cove-championship",
+        label: "Championship",
+      },
+      { path: "/tournaments/blue-marlin-cove/rules", label: "Rules" },
+      {
+        path: "/tournaments/blue-marlin-cove/resort-and-marina",
+        label: "Resort & Marina",
+      },
+      { path: "/tournaments/blue-marlin-cove/gallery", label: "Gallery" },
     ],
     chub: [
-      { path: "/chub", label: "Information" },
-      { path: "/chub-clay-classic", label: "Chub Clay Classic" },
-      { path: "/chub-clay-open", label: "Chub Clay Open" },
-      { path: "/chub-clay-invitational", label: "Chub Clay Invitational" },
-      { path: "/chub/rules", label: "Rules" },
+      { path: "/tournaments/chub-clay", label: "Information" },
+      { path: "/tournaments/chub-clay-classic", label: "Chub Clay Classic" },
+      { path: "/tournaments/chub-clay-open", label: "Chub Clay Open" },
+      {
+        path: "/tournaments/chub-clay-invitational",
+        label: "Chub Clay Invitational",
+      },
+      { path: "/tournaments/chub-clay/rules", label: "Rules" },
     ],
     west: [
-      { path: "/west", label: "Information" },
-      { path: "/west-end-meatfish-madness", label: "West End Meatfish Madness" },
-      { path: "/west-end-meatfish-mania", label: "West End Meatfish Mania" },
-      { path: "/west/rules", label: "Rules" },
+      { path: "/tournaments/west-end-meatfish", label: "Information" },
+      {
+        path: "/tournaments/west-end-meatfish-madness",
+        label: "West End Meatfish Madness",
+      },
+      {
+        path: "/tournaments/west-end-meatfish-mania",
+        label: "West End Meatfish Mania",
+      },
+      { path: "/tournaments/west-end-meatfish/rules", label: "Rules" },
     ],
   };
 
@@ -65,9 +80,10 @@ const EventsNavbar = ({ basePath, links }) => {
                 {selectedLinks.map((link) => (
                   <Link
                     key={link.path}
-                    className={`nav-anchor mx-2 ${location.pathname === `${basePath}${link.path}` ? "active-link" : ""
-                      }`}
-                    to={`${basePath}${link.path}`}
+                    className={`nav-anchor mx-2 ${
+                      location.pathname === link.path ? "active-link" : ""
+                    }`}
+                    to={link.path}
                   >
                     {link.label}
                   </Link>

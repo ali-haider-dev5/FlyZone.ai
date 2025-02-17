@@ -1,15 +1,15 @@
-import Footer from "../components/Footer";
-import MainNavbar from "../components/MainNavbar";
-import GetService from "../components/GetService";
-import Phone from "../assets/images/phone.png";
-import Location from "../assets/images/location.png";
-import Bag from "../assets/images/bag.png";
-import Earth from "../assets/images/earth.png";
-import Earth01 from "../assets/images/earth01.png";
-import Map from "../assets/images/map.png";
-import MiniNavbar from "../components/MiniNavbar";
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import GetService from "../../components/GetService";
+import MiniNavbar from "../../components/MiniNavbar";
+import Phone from "../../assets/images/phone.png";
+import Map from "../../assets/images/map.png";
+import Location from "../../assets/images/location.png";
+import Bag from "../../assets/images/bag.png";
+import Earth from "../../assets/images/earth.png";
+import Earth01 from "../../assets/images/earth01.png";
 
-export default function Contact() {
+export default function ContactUs() {
   return (
     <div>
       <MiniNavbar />

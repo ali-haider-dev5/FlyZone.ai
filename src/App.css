@@ -425,7 +425,6 @@
       font-size: 16px;
       font-weight: 300;
       padding-top: 1rem;
-      
     }
     .des strong {
       font-weight: bolder;
@@ -719,7 +718,6 @@
     font-weight: 400;
     line-height: 25px;
     text-transform: capitalize;
-    
   }
 
   .key-difference-row {
@@ -1609,7 +1607,7 @@
   line-height: normal;
 }
 
-.hetel-detail>p {
+.hetel-detail > p {
   color: #292929;
   font-size: 18px;
   font-weight: 300;
@@ -1976,11 +1974,10 @@
   height: 100%;
   padding: 20px 20px;
 }
-.section-card-inner{
+.section-card-inner {
   text-align: justify;
-  background-color: #F9FAFB;
+  background-color: #f9fafb;
   border-radius: 10px;
-
 }
 
 .card-title {
@@ -2927,8 +2924,7 @@ thead.background-row th {
   font-size: 14px;
   font-weight: 400;
   text-align: center;
-  border-top-left-radius: 11px;
-  border-bottom-left-radius: 11px;
+  border-radius: 20px;
 }
 .registered-team-table tbody td,
 .registered-team-table tbody th {
@@ -2948,16 +2944,15 @@ thead.background-row th {
   border-radius: 6px;
 }
 
-
 /* Classic Chub Clay */
-#chub-classic-para{
+#chub-classic-para {
   font-size: 23px;
   font-weight: 400;
   line-height: 40px;
 }
-#chub-classic-para span{
+#chub-classic-para span {
   color: #049fff;
 }
-.events-para{
+.events-para {
   text-align: justify;
 }

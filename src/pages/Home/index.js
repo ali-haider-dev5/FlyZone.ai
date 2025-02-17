@@ -1,28 +1,28 @@
 import React, { useEffect, useState } from "react";
-import Footer from "../components/Footer";
-import MainNavbar from "../components/MainNavbar";
-import GetService from "../components/GetService";
-import HomeMain from "../assets/images/HomeMain.png";
-import AboutCircle from "../assets/images/AboutCircle.png";
-import AboutMain from "../assets/images/AboutMain.png";
-import Mike from "../assets/images/mike.png";
-import Linkedin from "../assets/images/linkedin.png";
-import Fly from "../assets/images/fly.png";
-import Bulb from "../assets/images/bulb.png";
-import Shakehand from "../assets/images/shakehand.png";
-import Security from "../assets/images/security.png";
-import Agreement from "../assets/images/agreement.png";
-import Game from "../assets/images/game.png";
-import Choose from "../assets/images/choose.png";
-import MiniNavbar from "../components/MiniNavbar";
-import Counter from "../components/Counter";
-import Typical from "react-typical";
 import { motion } from "framer-motion";
-import GetStartedButtonArrowImage from "../assets/images/get-started-btn-arrow.png";
-import Start1 from "../assets/images/start-heo-img-1.png";
-import Start2 from "../assets/images/start-heo-img-2.png";
 import { Link } from "react-router-dom";
-import { Typewriter } from "../utils/motion";
+import { Typewriter } from "../../utils/motion";
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import GetService from "../../components/GetService";
+import MiniNavbar from "../../components/MiniNavbar";
+import Counter from "../../components/Counter";
+// Images
+import HomeMain from "../../assets/images/HomeMain.png";
+import AboutCircle from "../../assets/images/AboutCircle.png";
+import AboutMain from "../../assets/images/AboutMain.png";
+import Mike from "../../assets/images/mike.png";
+import Linkedin from "../../assets/images/linkedin.png";
+import Fly from "../../assets/images/fly.png";
+import Bulb from "../../assets/images/bulb.png";
+import Shakehand from "../../assets/images/shakehand.png";
+import Security from "../../assets/images/security.png";
+import Agreement from "../../assets/images/agreement.png";
+import Game from "../../assets/images/game.png";
+import Choose from "../../assets/images/choose.png";
+import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
+import Start1 from "../../assets/images/start-heo-img-1.png";
+import Start2 from "../../assets/images/start-heo-img-2.png";
 
 export default function Home() {
   const [isInViewAboutUs, setIsInViewAboutUs] = useState(false);
@@ -31,17 +31,10 @@ export default function Home() {
   const [isInViewKeyDifferences, setIsInViewKeyDifferences] = useState(false);
   const [isInViewWhyChooseUsView, setIsInViewWhyChooseUsView] = useState(false);
 
-  // Scroll event to track visibility
   const handleScroll = () => {
     // About Us Section
     const aboutUsElement = document.getElementById("about-us-section");
     const aboutUsPosition = aboutUsElement.getBoundingClientRect();
-    // if (
-    //   aboutUsPosition.top >= 0 &&
-    //   aboutUsPosition.bottom <= window.innerHeight
-    // ) {
-    //   setIsInViewAboutUs(true);
-    // }
     if (aboutUsPosition.top >= 200) {
       setIsInViewAboutUs(true);
     }
@@ -66,6 +59,7 @@ export default function Home() {
       setIsInViewKeyDifferences(true);
     }
 
+    // Why Choose flyzone
     const whyChooseUsSectionElement = document.getElementById(
       "why-choose-us-section"
     );
@@ -80,8 +74,7 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const [hideCursor, setHideCursor] = useState(false);
-  const text = "Setting New Standards".split(" ");
+
   return (
     <div>
       <MiniNavbar />
@@ -93,8 +86,7 @@ export default function Home() {
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter
-                    text="Setting New Standards" />
+                  <Typewriter text="Setting New Standards" />
                 </h1>
                 <h2 className="sub-title">
                   in Sports and Entertainment with AI-Driven Experiences 
@@ -221,8 +213,7 @@ export default function Home() {
             <div className="col-md-6 col-sm-12">
               <div className="about-details-box">
                 <h1 className="title">
-                <Typewriter
-                    text="About Our Company" />
+                  <Typewriter text="About Our Company" />
                 </h1>
                 <p className="des">
                   Every great performance starts with the right foundation. At
@@ -559,8 +550,7 @@ export default function Home() {
             <div className="col-md-6 col-sm-12">
               <div className="details-box">
                 <h1 className="title">
-                <Typewriter
-                    text="Why Choose FlyZone" />
+                  <Typewriter text="Why Choose FlyZone" />
                 </h1>
                 <p className="des">
                   Choosing the right technology partner can make all the

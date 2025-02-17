@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
-import EventsNavbar from "../components/EventsNavbar";
-import Footer from "../components/Footer";
-import Camp from "../assets/images/camp.png";
-import EventInformationBg from "../assets/images/event-informat-bg.png";
-import TournamentInfo from "../components/TornamentInfo";
 import axios from "axios";
-import Table from "../components/Table";
+import TournamentInfo from "../../../components/TornamentInfo";
+import EventsNavbar from "../../../components/EventsNavbar";
+import Footer from "../../../components/Footer";
+import Camp from "../../../assets/images/camp.png";
+import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 
 const ChampionShip = () => {
   const [loading, setLoading] = useState(false);
@@ -198,25 +197,23 @@ const ChampionShip = () => {
           date={"February 13th thru 15th, 2025"}
           description={
             <>
-              Get ready for an exhilarating fishing experience at the 2025
-              Blue Marlin Cove Wahoo Championship, taking place from{" "}
-              <b style={{ fontWeight: "bold" }}>February 13 to 15 </b> in
-              the beautiful West End, Bahamas! This renowned event is set
-              against the pristine waters of the Bahamas, making it the
-              ideal setting for anglers to battle for the best wahoo catch.
-              With the promise of thrilling competition, outstanding prizes,
-              and an atmosphere filled with camaraderie, this is an event
-              not to be missed!.
+              Get ready for an exhilarating fishing experience at the 2025 Blue
+              Marlin Cove Wahoo Championship, taking place from{" "}
+              <b style={{ fontWeight: "bold" }}>February 13 to 15 </b> in the
+              beautiful West End, Bahamas! This renowned event is set against
+              the pristine waters of the Bahamas, making it the ideal setting
+              for anglers to battle for the best wahoo catch. With the promise
+              of thrilling competition, outstanding prizes, and an atmosphere
+              filled with camaraderie, this is an event not to be missed!.
               <br></br>
               <br></br>
-              Participants will compete for top honors and generous cash
-              awards, while enjoying daily weigh-ins, evening gatherings,
-              and the unparalleled hospitality that Blue Marlin Cove is
-              known for. Whether you're a seasoned competitor or a
-              passionate fishing enthusiast, this tournament provides an
-              unmatched opportunity to reel in monster wahoos, connect with
-              fellow anglers, and experience the warmth and beauty of the
-              West End.
+              Participants will compete for top honors and generous cash awards,
+              while enjoying daily weigh-ins, evening gatherings, and the
+              unparalleled hospitality that Blue Marlin Cove is known for.
+              Whether you're a seasoned competitor or a passionate fishing
+              enthusiast, this tournament provides an unmatched opportunity to
+              reel in monster wahoos, connect with fellow anglers, and
+              experience the warmth and beauty of the West End.
             </>
           }
         />
@@ -342,7 +339,7 @@ const ChampionShip = () => {
 
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
-                <h4 className="fw-bold" >Day 1 Fishing</h4>
+                <h4 className="fw-bold">Day 1 Fishing</h4>
                 <p>Friday, February 14th 2025</p>
                 <ul className="list-unstyled text-start  p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
@@ -375,7 +372,9 @@ const ChampionShip = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -407,7 +406,9 @@ const ChampionShip = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -439,7 +440,9 @@ const ChampionShip = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -447,7 +450,7 @@ const ChampionShip = () => {
 
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
-                <h4 className="fw-bold" >Day 2 Fishing</h4>
+                <h4 className="fw-bold">Day 2 Fishing</h4>
                 <p>Saturday, February 15th 2025</p>
                 <ul className="list-unstyled text-start  p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
@@ -480,7 +483,9 @@ const ChampionShip = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -512,7 +517,9 @@ const ChampionShip = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -544,7 +551,9 @@ const ChampionShip = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
