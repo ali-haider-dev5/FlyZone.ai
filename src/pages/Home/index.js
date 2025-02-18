@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
 import Footer from "../../components/Footer";
@@ -9,72 +10,254 @@ import MiniNavbar from "../../components/MiniNavbar";
 import Counter from "../../components/Counter";
 // Images
 import HomeMain from "../../assets/images/HomeMain.png";
-import AboutCircle from "../../assets/images/AboutCircle.png";
-import AboutMain from "../../assets/images/AboutMain.png";
-import Mike from "../../assets/images/mike.png";
-import Linkedin from "../../assets/images/linkedin.png";
-import Fly from "../../assets/images/fly.png";
-import Bulb from "../../assets/images/bulb.png";
-import Shakehand from "../../assets/images/shakehand.png";
-import Security from "../../assets/images/security.png";
-import Agreement from "../../assets/images/agreement.png";
-import Game from "../../assets/images/game.png";
-import Choose from "../../assets/images/choose.png";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
-
+import Blue from "../../assets/images/blue-marlin.png";
+import Correct from "../../assets/correct.svg";
+import Table from "../../components/Table";
 export default function Home() {
-  const [isInViewAboutUs, setIsInViewAboutUs] = useState(false);
-  const [isInViewAboutStackHolders, setIsInViewAboutStackHolders] =
-    useState(false);
-  const [isInViewKeyDifferences, setIsInViewKeyDifferences] = useState(false);
-  const [isInViewWhyChooseUsView, setIsInViewWhyChooseUsView] = useState(false);
+  const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
+  const [loading, setLoading] = useState(false);
+  const [coveChampionshipData, setCoveChampionshiData] = useState(null);
+  const [wahooOpenData, setWahooOpenData] = useState(null);
+  const [totalCalcutta, setTotalCalcutta] = useState({
+    total_heaviest_10: 0,
+    total_daily_heaviest_fish: 0,
+    total_daily_aggregate: 0,
+    total_overall_heavy_fish: 0,
+  });
 
-  const handleScroll = () => {
-    // About Us Section
-    const aboutUsElement = document.getElementById("about-us-section");
-    const aboutUsPosition = aboutUsElement.getBoundingClientRect();
-    if (aboutUsPosition.top >= 200) {
-      setIsInViewAboutUs(true);
+  const handleDropdownChange = (e) => {
+    const value = e.target.options[e.target.selectedIndex].value;
+    setTournament(value);
+  };
+  useEffect(() => {
+    getTournamentRecord();
+  }, []);
+  const dataSortingAndCalculatiing = (sortingAndCalculating) => {
+    const getTotalWeightList = calculateTotalWaight(sortingAndCalculating);
+    sortingAndCalculating["overall_weight"] = getTotalWeightList;
+
+    for (const key in sortingAndCalculating) {
+      const dataSorting = sortingRecordHandler(sortingAndCalculating[key]);
+      sortingAndCalculating[key] = dataSorting;
     }
 
-    // Stack Holder About Section
-    const aboutStckHoldersElement = document.getElementById(
-      "about-us-inro-section"
-    );
-    const aboutStckHoldersPosition =
-      aboutStckHoldersElement.getBoundingClientRect();
-    if (aboutStckHoldersPosition.top <= 600) {
-      setIsInViewAboutStackHolders(true);
-    }
+    return sortingAndCalculating;
+  };
+  const calculateTotalWaight = (data) => {
+    const overallWeight = [];
 
-    // Our Differentiations Section
-    const ourdifferentiationsElement = document.getElementById(
-      "our-differentiations-section"
-    );
-    const ourdifferentiationsPostition =
-      ourdifferentiationsElement.getBoundingClientRect();
-    if (ourdifferentiationsPostition.top <= 600) {
-      setIsInViewKeyDifferences(true);
-    }
+    data.day_1.forEach((day1) => {
+      const matchingDay2 = data.day_2.find(
+        (day2) => day2.boat_name === day1.boat_name
+      );
 
-    // Why Choose flyzone
-    const whyChooseUsSectionElement = document.getElementById(
-      "why-choose-us-section"
-    );
-    const whyChooseUsSectionPosition =
-      whyChooseUsSectionElement.getBoundingClientRect();
-    if (whyChooseUsSectionPosition.top <= 600) {
-      setIsInViewWhyChooseUsView(true);
-    }
+      const day1Total = day1.total_weight || 0;
+      const day2Total = matchingDay2 ? matchingDay2.total_weight || 0 : 0;
+
+      overallWeight.push({
+        tournament_category: day1.tournament_category,
+        boat_name: day1.boat_name,
+        captain_name: day1.captain_name,
+        email: day1.email,
+        angler_name: day1.angler_name,
+        base: day1.base,
+        heaviest_10: day1.heaviest_10,
+        daily_heaviest_fish: day1.daily_heaviest_fish,
+        daily_aggregate: day1.daily_aggregate,
+        overall_heavy_fish: day1.overall_heavy_fish,
+        day_1_total: parseFloat(day1Total.toFixed(2)),
+        day_2_total: parseFloat(day2Total.toFixed(2)),
+        total_weight: parseFloat((day1Total + day2Total).toFixed(2)),
+      });
+    });
+
+    data.day_2.forEach((day2) => {
+      const existsInDay1 = data.day_1.find(
+        (day1) => day1.boat_name === day2.boat_name
+      );
+      if (!existsInDay1) {
+        overallWeight.push({
+          tournament_category: day2.tournament_category,
+          boat_name: day2.boat_name,
+          captain_name: day2.captain_name,
+          email: day2.email,
+          angler_name: day2.angler_name,
+          base: day2.base,
+          heaviest_10: day2.heaviest_10,
+          daily_heaviest_fish: day2.daily_heaviest_fish,
+          daily_aggregate: day2.daily_aggregate,
+          overall_heavy_fish: day2.overall_heavy_fish,
+          day_1_total: 0,
+          day_2_total: parseFloat(day2.total_weight.toFixed(2)) || 0,
+          total_weight: parseFloat(day2.total_weight.toFixed(2)) || 0,
+        });
+      }
+    });
+
+    return overallWeight;
   };
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const sortingRecordHandler = (records) => {
+    records.sort((a, b) => b.total_weight - a.total_weight);
+    return records;
+  };
+  const getTournamentRecord = async () => {
+    setLoading(true);
 
+    try {
+      const response = await axios.get(
+        "https://flyzone.ai/flyzone_laravel/api/tournaments",
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      let total_heaviest_10 = 0;
+      let total_daily_heaviest_fish = 0;
+      let total_daily_aggregate = 0;
+      let total_overall_heavy_fish = 0;
+
+      if (response.data) {
+        const wahooOpen = { day_1: [], day_2: [] };
+        const coveChampionship = { day_1: [], day_2: [] };
+
+        response.data.forEach((record) => {
+          record.heaviest_10 && ++total_heaviest_10;
+          record.daily_heaviest_fish && ++total_daily_heaviest_fish;
+          record.daily_aggregate && ++total_daily_aggregate;
+          record.overall_heavy_fish && ++total_overall_heavy_fish;
+
+          if (record.tournament_category === "Blue Marline Cove Wahoo Open") {
+            if (record?.fish_weights.length > 0) {
+              for (const fw of record.fish_weights) {
+                const day = parseInt(fw.day_number, 10);
+                if (isNaN(day) || day < 1 || day > 2) {
+                  continue;
+                }
+                const dayKey = `day_${day}`;
+
+                const totalWeight = fw.fish_weight.reduce((total, r) => {
+                  if (r) {
+                    return total + parseFloat(r);
+                  } else {
+                    return total;
+                  }
+                }, 0);
+
+                const newRecord = {
+                  id: record.id,
+                  tournament_category: record.tournament_category,
+                  boat_name: record.boat_name,
+                  captain_name: record.captain_name,
+                  email: record.email,
+                  angler_name: record.angler_name,
+                  fish_weights: fw.fish_weight,
+                  base: record.base,
+                  heaviest_10: record.heaviest_10,
+                  daily_heaviest_fish: record.daily_heaviest_fish,
+                  daily_aggregate: record.daily_aggregate,
+                  overall_heavy_fish: record.overall_heavy_fish,
+                  total_weight: parseFloat(totalWeight.toFixed(2)),
+                };
+
+                wahooOpen[dayKey].push(newRecord);
+              }
+            }
+          } else if (
+            record.tournament_category === "Blue Marline Cove Championship"
+          ) {
+            // if (record?.fish_weights.length > 0) {
+            //   record.fish_weights.forEach((fw) => {
+            //     const day = parseInt(fw.day_number, 10);
+            //     const totalWeight = fw.fish_weight.reduce((total, r) => {
+            //       if (r) {
+            //         return total + parseInt(r);
+            //       } else {
+            //         return total;
+            //       }
+            //     }, 0);
+            //     const newRecord = {
+            //       id: record.id,
+            //       tournament_category: record.tournament_category,
+            //       boat_name: record.boat_name,
+            //       captain_name: record.captain_name,
+            //       email: record.email,
+            //       angler_name: record.angler_name,
+            //       fish_weights: fw.fish_weight,
+            //       base: record.base,
+            //       heaviest_10: record.heaviest_10,
+            //       daily_heaviest_fish: record.daily_heaviest_fish,
+            //       daily_aggregate: record.daily_aggregate,
+            //       overall_heavy_fish: record.overall_heavy_fish,
+            //       total_weight: totalWeight,
+            //     };
+            //     coveChampionship[`day_${day}`].push(newRecord);
+            //   });
+            // }
+          }
+        });
+
+        const sortedWahooOpen = dataSortingAndCalculatiing(wahooOpen);
+        setWahooOpenData(sortedWahooOpen);
+
+        // const sortedCoveChampionship =
+        //   dataSortingAndCalculatiing(coveChampionship);
+        // setCoveChampionshiData(sortedCoveChampionship);
+      }
+
+      setTotalCalcutta({
+        total_heaviest_10: total_heaviest_10 * 3000,
+        total_daily_heaviest_fish: total_daily_heaviest_fish * 3000,
+        total_daily_aggregate: total_daily_aggregate * 3000,
+        total_overall_heavy_fish: total_overall_heavy_fish * 3000,
+      });
+    } catch (err) {
+      console.log("Error : ", err);
+    }
+
+    setLoading(false);
+  };
+  const touranmentDayRecordsTableColumn = [
+    {
+      Header: "Boat Name",
+      accessor: "boat_name",
+    },
+    {
+      Header: "Captain Name",
+      accessor: "captain_name",
+    },
+    {
+      Header: "Fish Weight.1",
+      accessor: (row) => row.fish_weights?.[0] || "---",
+    },
+    {
+      Header: "Fish Weight.2",
+      accessor: (row) => row.fish_weights?.[1] || "---",
+    },
+    {
+      Header: "Fish Weight.3",
+      accessor: (row) => row.fish_weights?.[2] || "---",
+    },
+    {
+      Header: "Fish Weight.4",
+      accessor: (row) => row.fish_weights?.[3] || "---",
+    },
+    {
+      Header: "Fish Weight.5",
+      accessor: (row) => row.fish_weights?.[4] || "---",
+    },
+    {
+      Header: "Total Weight (lbs)",
+      accessor: (row) => row.total_weight || "---",
+      id: "total_weight",
+      sortType: "basic",
+    },
+  ];
   return (
     <div>
       <MiniNavbar />
@@ -89,7 +272,7 @@ export default function Home() {
                   <Typewriter text="Setting New Standards" />
                 </h1>
                 <h2 className="sub-title">
-                  in Sports and Entertainment with AI-Driven Experiences 
+                  in Sports and Entertainment with AI-Driven Experiences
                 </h2>
                 <p className="des">
                   Flyzone specializes in delivering IT solutions tailored to the
@@ -206,64 +389,197 @@ export default function Home() {
           </div>
         </div>
       </div>
-      {/* About Section */}
-      <div className="about-us-section" id="about-us-section">
-        <div className="container my-5">
-          <div className="row">
-            <div className="col-md-6 col-sm-12">
-              <div className="about-details-box">
-                <h1 className="title">
-                  <Typewriter text="About Our Company" />
-                </h1>
-                <p className="des">
-                  Every great performance starts with the right foundation. At
-                  Flyzone, we provide the technology that powers excellence in
-                  sports and entertainment. With a clear understanding of the
-                  industry’s fast-paced nature, we design IT solutions that
-                  simplify operations, elevate experiences, and ensure lasting
-                  impact.
-                </p>
-                <p className="des">
-                  From AI-driven systems that optimize decision-making to secure
-                  platforms that build trust, our work is grounded in one goal:
-                  to help your business achieve more.
-                </p>
-                <div className="d-flex flex-column gap-3 my-2 about-list">
-                  <div className="d-flex gap-2 ">
-                    <img src={AboutCircle} alt="" width="35px" />
-                    <span className="align-self-center">
-                      Operational Optimization
-                    </span>
-                  </div>
-                  <div className="d-flex gap-2">
-                    <img src={AboutCircle} alt="" width="35px" />
+      <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel">
+        <div class="carousel-indicators  ">
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div className="container d-flex mt-5 flex-column flex-lg-row gap-5 events-inner">
+              <div className="hero-left p-5">
+                <h1 className="champ-h1 ">Blue Marlin Cove Wahoo Open</h1>
 
-                    <span className=" align-self-center">
-                      Custom-Fit Strategies
-                    </span>
-                  </div>
-                  <div className="d-flex gap-2">
-                    <img src={AboutCircle} alt="" width="40" />
-                    <span className=" align-self-center">Tech Expertise</span>
-                  </div>
+                <p className="hero-p">
+                  Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and
+                  Championship, an exciting series set to bring together top anglers
+                  for a competitive and engaging experience. The Wahoo Open will
+                  take place from January 16th to 18th, 2025, followed by the
+                  Championship on February 13th to 15th, 2025. This tournament
+                  promises a thrilling competition, showcasing talent and
+                  sportsmanship, while delivering an unforgettable experience for
+                  all participants.
+                </p>
+                <div className="row ">
+                  <ul className="list-unstyled text-start d-flex flex-column gap-4">
+                    <li className="d-flex align-items-center gap-2">
+                      <div className="checkmark-circle">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong className="">
+                        Thursday, January 16th to 18th 2025
+                      </strong>
+                    </li>
+                    <li className="d-flex align-items-center">
+                      <div className="checkmark-circle me-2">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
+                    </li>
+                    <li className="d-flex align-items-center">
+                      <div className="checkmark-circle me-2">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong>Captain’s Meeting 6:00PM</strong>
+                    </li>
+                  </ul>
                 </div>
+                <Link
+                  className="text-decoration-none text-white"
+                  to="/tournaments/blue-marlin-cove"
+                >
+                  <button className="contact-button">More Information</button>
+                </Link>
               </div>
-            </div>
-            <div className="col-md-6 col-sm-12">
-              <div className="img-box">
+              <div className=" d-flex flex-column align-items-center justify-content-center p-2">
                 <motion.img
-                  src={AboutMain}
-                  alt="Fish"
-                  className="main-img"
-                  initial={{ x: "400%" }}
-                  animate={{
-                    x: isInViewAboutUs ? "0%" : "400%",
-                  }}
+                  src={Blue}
+                  alt="fish"
+                  width="500"
+                  initial={{ x: "100%" }}
+                  animate={{ x: "0%" }}
                   transition={{
                     type: "spring",
                     stiffness: 50,
                     damping: 20,
-                    duration: 5,
+                    duration: 2,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item ">
+            <div className="container d-flex mt-5 flex-column flex-lg-row gap-5 events-inner">
+              <div className="hero-left p-5">
+                <h1 className="champ-h1 ">Blue Marlin Cove Wahoo Open</h1>
+
+                <p className="hero-p">
+                  Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and
+                  Championship, an exciting series set to bring together top anglers
+                  for a competitive and engaging experience. The Wahoo Open will
+                  take place from January 16th to 18th, 2025, followed by the
+                  Championship on February 13th to 15th, 2025. This tournament
+                  promises a thrilling competition, showcasing talent and
+                  sportsmanship, while delivering an unforgettable experience for
+                  all participants.
+                </p>
+                <div className="row ">
+                  <ul className="list-unstyled text-start d-flex flex-column gap-4">
+                    <li className="d-flex align-items-center gap-2">
+                      <div className="checkmark-circle">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong className="">
+                        Thursday, January 16th to 18th 2025
+                      </strong>
+                    </li>
+                    <li className="d-flex align-items-center">
+                      <div className="checkmark-circle me-2  ">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
+                    </li>
+                    <li className="d-flex align-items-center">
+                      <div className="checkmark-circle me-2 ">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong>Captain’s Meeting 6:00PM</strong>
+                    </li>
+                  </ul>
+                </div>
+                <Link
+                  className="text-decoration-none text-white"
+                  to="/tournaments/blue-marlin-cove"
+                >
+                  <button className="contact-button">More Information</button>
+                </Link>
+              </div>
+              <div className=" d-flex flex-column align-items-center justify-content-center p-2">
+                <motion.img
+                  src={Blue}
+                  alt="fish"
+                  width="500"
+                  initial={{ x: "100%" }}
+                  animate={{ x: "0%" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 50,
+                    damping: 20,
+                    duration: 2,
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div className="container d-flex mt-5 flex-column flex-lg-row gap-5 events-inner">
+              <div className="hero-left p-5">
+                <h1 className="champ-h1 ">Blue Marlin Cove Wahoo Open</h1>
+
+                <p className="hero-p">
+                  Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and
+                  Championship, an exciting series set to bring together top anglers
+                  for a competitive and engaging experience. The Wahoo Open will
+                  take place from January 16th to 18th, 2025, followed by the
+                  Championship on February 13th to 15th, 2025. This tournament
+                  promises a thrilling competition, showcasing talent and
+                  sportsmanship, while delivering an unforgettable experience for
+                  all participants.
+                </p>
+                <div className="row ">
+                  <ul className="list-unstyled text-start d-flex flex-column gap-4">
+                    <li className="d-flex align-items-center gap-2">
+                      <div className="checkmark-circle">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong className="">
+                        Thursday, January 16th to 18th 2025
+                      </strong>
+                    </li>
+                    <li className="d-flex align-items-center">
+                      <div className="checkmark-circle me-2">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
+                    </li>
+                    <li className="d-flex align-items-center">
+                      <div className="checkmark-circle me-2">
+                        <img src={Correct} alt="" />
+                      </div>
+                      <strong>Captain’s Meeting 6:00PM</strong>
+                    </li>
+                  </ul>
+                </div>
+                <Link
+                  className="text-decoration-none text-white"
+                  to="/tournaments/blue-marlin-cove"
+                >
+                  <button className="contact-button">More Information</button>
+                </Link>
+              </div>
+              <div className=" d-flex flex-column align-items-center justify-content-center p-2">
+                <motion.img
+                  src={Blue}
+                  alt="fish"
+                  width="500"
+                  initial={{ x: "100%" }}
+                  animate={{ x: "0%" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 50,
+                    damping: 20,
+                    duration: 2,
                   }}
                 />
               </div>
@@ -271,304 +587,110 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="about-us-inro-section" id="about-us-inro-section">
-        <div className="container">
-          <h1 className="main-title">
-            About <span>Us</span>
-          </h1>
-          <div className="row">
-            <motion.div
-              initial={{ x: "-200%" }}
-              animate={{
-                x: isInViewAboutStackHolders ? "0%" : "-200%",
-              }}
-              className="col-sm-12 mb-5"
-              transition={{
-                duration: 2,
-                ease: "easeInOut",
-              }}
+      <div className="container">
+        <div className="my-2 filter-row d-flex justify-content-end align-items-center">
+          <div className="col-md-3 ms-1">
+            <select
+              id="dropdown"
+              className="form-select custom-select"
+              onChange={handleDropdownChange}
+              name="touranment"
+            value={tournament}
             >
-              <div className="team-container">
-                <div className="team-detail-container">
-                  <div className="d-flex flex-row justify-content-start align-items-center mb-2">
-                    <h2 className="title">Robert "Fly" Navarro</h2>
-                    <a
-                      href="https://www.linkedin.com/in/flynavarro/"
-                      target="_blank"
-                      className="me-5"
-                      rel="noreferrer"
-                    >
-                      <img
-                        src={Linkedin}
-                        className="linkedin-icon"
-                        alt="LinkedIn Logo"
-                      />
-                    </a>
-                  </div>
-                  <p>
-                    With over 30 years of experience in the fishing industry,
-                    Robert Fly has brought his expertise into a new chapter with
-                    FlyZone. Known for creating impactful sporting experiences
-                    across six continents, he is now combining his knowledge
-                    with advanced AI technology to transform the sports and
-                    entertainment industry.
-                  </p>
-                  <p>
-                    FlyZone focuses on improving event management, audience
-                    engagement, and business connectivity through innovative
-                    solutions, setting the standard for how sports and
-                    entertainment should be managed, ensuring every experience
-                    is smarter, smoother, and more impactful.
-                  </p>
-                  <p>
-                    By blending traditional sporting expertise with modern
-                    technology, Robert and Mike are creating new opportunities
-                    for partners and stakeholders, setting a new standard in the
-                    industry. Their shared vision is raising the bar in the
-                    management and experience of sports and entertainment.
-                  </p>
-                </div>
-                <div className="team-img-container">
-                  <img src={Fly} alt="mike" width="300" />
-                </div>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ x: "200%" }}
-              animate={{
-                x: isInViewAboutStackHolders ? "0%" : "200%",
-              }}
-              className="col-sm-12"
-              transition={{
-                duration: 2,
-                ease: "easeInOut",
-                delay: 2,
-              }}
-            >
-              <div className="team-container">
-                <div className="team-img-container">
-                  <img src={Mike} alt="mike" width="300" />
-                </div>
-                <div className="team-detail-container">
-                  <div className="d-flex flex-row justify-content-start align-items-center mb-2">
-                    <h2 className="title">Mike Callahan</h2>
-                    <a
-                      href="https://www.linkedin.com/in/mikecallahanjr/"
-                      target="_blank"
-                      className="me-5"
-                      rel="noreferrer"
-                    >
-                      <img
-                        src={Linkedin}
-                        className="linkedin-icon"
-                        alt="LinkedIn Logo"
-                      />
-                    </a>
-                  </div>
-                  <p>
-                    With years of experience in technology and business, Mike
-                    Callahan knows how to bring the right tools to the table and
-                    turn ideas into action. His expertise in building strong
-                    teams and creating winning strategies drives FlyZone’s
-                    mission to reshape the sports and entertainment industry
-                    through smart, AI-driven solutions.
-                  </p>
-                  <p>
-                    Whether it’s simplifying venue operations, boosting
-                    security, or enhancing audience experiences, Mike has a
-                    knack for tackling challenges head-on and turning roadblocks
-                    into stepping stones. He believes in solutions that don’t
-                    just work but leave a lasting impact.
-                  </p>
-                  <p>
-                    But FlyZone’s story is about more than just technology—it’s
-                    about a partnership built to last. For over 45 years, Mike
-                    and Robert Fly have shared a friendship that’s the heartbeat
-                    of the company. Their collaboration isn’t just about
-                    business; it’s about trust, shared vision, and creating a
-                    legacy that stands the test of time.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
+              <option value="Blue Marline Cove Wahoo Open">
+                Blue Marline Cove Wahoo Open
+              </option>
+              <option value="Blue Marline Cove Championship">
+                Blue Marline Cove Championship
+              </option>
+            </select>
           </div>
         </div>
       </div>
-      {/* Difference-section */}
-      <div className="difference-section" id="our-differentiations-section">
-        <div className="container">
-          <h1 className="title">
-            Our Key <span>Differentiators</span>
-          </h1>
-          <p className="des">
-            At Flyzone, we deliver IT solutions that tackle your most complex
-            challenges and drive meaningful results. Trusted by some of the
-            biggest names in the sports and entertainment industry, we harness
-            the power of data and AI technology to expand audience reach and
-            foster long-term engagement. From financial management to AI-powered
-            insights and seamless audience interactions, our solutions make your
-            daily operations smarter and more efficient.
-          </p>
-          <div className="row key-difference-row">
-            <div className="col-lg-7 col-md-12 order-lg-1 order-2">
-              <div className="detail-container">
-                <motion.div
-                  initial={{ x: "-400%" }}
-                  animate={{
-                    x: isInViewKeyDifferences ? "0%" : "-400%",
-                  }}
-                  className="detail-row"
-                  transition={{
-                    duration: 1,
-                    ease: "easeInOut",
-                    delay: 0,
-                  }}
-                >
-                  <div className="detail-img">
-                    <img src={Bulb} alt="" />
-                  </div>
-                  <div className="detail-content">
-                    <h6>Solutions That Fit Your Goals</h6>
-                    <p>
-                      At Flyzone, we know that every business has unique goals.
-                      That's why our solutions are tailored to your
-                      needs—whether it's enhancing audience engagement with
-                      advanced tools or streamlining backend processes for
-                      greater efficiency, we design strategies that align with
-                      your objectives.
-                    </p>
-                  </div>
-                </motion.div>
-                <motion.div
-                  initial={{ x: "-400%" }}
-                  animate={{
-                    x: isInViewKeyDifferences ? "0%" : "-400%",
-                  }}
-                  className="detail-row"
-                  transition={{
-                    duration: 1,
-                    ease: "easeInOut",
-                    delay: 0.5,
-                  }}
-                >
-                  <div className="detail-img">
-                    <img src={Security} alt="" />
-                  </div>
-                  <div className="detail-content">
-                    <h6>Partnerships That Power Growth</h6>
-                    <p>
-                      Our partnerships with industry leaders bring the latest
-                      tools and technologies directly to your business. This
-                      collaboration empowers you to stay agile, embrace
-                      innovation faster, and strengthen your position in a
-                      competitive market.
-                    </p>
-                  </div>
-                </motion.div>
-                <motion.div
-                  initial={{ x: "-400%" }}
-                  animate={{
-                    x: isInViewKeyDifferences ? "0%" : "-400%",
-                  }}
-                  className="detail-row"
-                  transition={{
-                    duration: 1,
-                    ease: "easeInOut",
-                    delay: 1,
-                  }}
-                >
-                  <div className="detail-img">
-                    <img src={Shakehand} alt="" />
-                  </div>
-                  <div className="detail-content">
-                    <h6>Your Security, Our Priority</h6>
-                    <p>
-                      Data breaches and system vulnerabilities cost more than
-                      money—they erode trust. With Flyzone, your business is
-                      protected by robust security protocols that evolve with
-                      the threats, keeping your operations safe and reliable.
-                    </p>
-                  </div>
-                </motion.div>
-                <motion.div
-                  initial={{ x: "-400%" }}
-                  animate={{
-                    x: isInViewKeyDifferences ? "0%" : "-400%",
-                  }}
-                  className="detail-row"
-                  transition={{
-                    duration: 1,
-                    ease: "easeInOut",
-                    delay: 1.5,
-                  }}
-                >
-                  <div className="detail-img">
-                    <img src={Agreement} alt="" />
-                  </div>
-                  <div className="detail-content">
-                    <h6>Multilingual Support</h6>
-                    <p>
-                      Whether your audience is local or global, our multilingual
-                      support ensures seamless communication at every
-                      touchpoint. We help you connect without limitations,
-                      opening new doors to growth.
-                    </p>
-                  </div>
-                </motion.div>
+      <div className="leaderboard-page">
+
+      {/* Day 1 Table */}
+      <div className="table-section ">
+        <div className="title">
+          Day 1 -
+          {tournament === "Blue Marline Cove Wahoo Open"
+            ? " 17th January 2025"
+            : " 14th February 2025"}
+        </div>
+        <div className="table-row my-2">
+          {tournament === "Blue Marline Cove Wahoo Open" &&
+            wahooOpenData?.day_1 && (
+              <Table
+                columns={touranmentDayRecordsTableColumn}
+                data={wahooOpenData?.day_1}
+                isEditable={false}
+                isDeletable={false}
+              />
+            )}
+          {tournament === "Blue Marline Cove Wahoo Open" &&
+            wahooOpenData?.day_1.length === 0 && (
+              <div className="empty-table-row text-center">
+                The board will be updated during the event day
               </div>
-            </div>
-            <div className="col-lg-5 col-md-12 order-lg-2 order-1">
-              <div className="img-box">
-                <img src={Game} alt="fish" className="img" />
+            )}
+          {tournament === "Blue Marline Cove Championship" &&
+            coveChampionshipData?.day_1 && (
+              <Table
+                columns={touranmentDayRecordsTableColumn}
+                data={coveChampionshipData?.day_1}
+                isEditable={false}
+                isDeletable={false}
+              />
+            )}
+          {tournament === "Blue Marline Cove Championship" &&
+            coveChampionshipData?.day_1.length === 0 && (
+              <div className="empty-table-row text-center">
+                The board will be updated during the event day
               </div>
-            </div>
-          </div>
+            )}
         </div>
       </div>
-      <div className="why-choose-us-section" id="why-choose-us-section">
-        <div className="container my-5">
-          <div className="row">
-            <div className="col-md-6 col-sm-12">
-              <div className="img-box">
-                <motion.img
-                  src={Choose}
-                  alt="Fish"
-                  className="main-img"
-                  initial={{ x: "-400%" }}
-                  animate={{
-                    x: isInViewWhyChooseUsView ? "0%" : "-400%",
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 50,
-                    damping: 20,
-                    duration: 5,
-                  }}
-                />
-              </div>
-            </div>
-            <div className="col-md-6 col-sm-12">
-              <div className="details-box">
-                <h1 className="title">
-                  <Typewriter text="Why Choose FlyZone" />
-                </h1>
-                <p className="des">
-                  Choosing the right technology partner can make all the
-                  difference. At Flyzone, we combine industry expertise with
-                  innovative IT solutions tailored for the sports and
-                  entertainment industry. With expertise in AI, data analytics,
-                  and cloud systems, we streamline operations, enhance audience
-                  engagement, and ensure robust security.
-                </p>
-                <p className="des">
-                  At Flyzone, it’s not just about keeping up—it’s about giving
-                  you the tools to lead, innovate, and succeed in a rapidly
-                  evolving industry.
-                </p>
-              </div>
-            </div>
-          </div>
+      {/* Day 2 Table */}
+      <div className="table-section ">
+        <div className="title">
+          Day 2 -
+          {tournament === "Blue Marline Cove Wahoo Open"
+            ? " 18th January 2025"
+            : " 15th February 2025"}
         </div>
+        <div className="table-row my-2">
+          {tournament === "Blue Marline Cove Wahoo Open" &&
+            wahooOpenData?.day_2 && (
+              <Table
+                columns={touranmentDayRecordsTableColumn}
+                data={wahooOpenData?.day_2}
+                isEditable={false}
+                isDeletable={false}
+              />
+            )}
+          {tournament === "Blue Marline Cove Wahoo Open" &&
+            wahooOpenData?.day_2.length === 0 && (
+              <div className="empty-table-row text-center">
+                The board will be updated during the event day
+              </div>
+            )}
+          {tournament === "Blue Marline Cove Championship" &&
+            coveChampionshipData?.day_2 && (
+              <Table
+                columns={touranmentDayRecordsTableColumn}
+                data={coveChampionshipData?.day_2}
+                isEditable={false}
+                isDeletable={false}
+              />
+            )}
+          {tournament === "Blue Marline Cove Championship" &&
+            coveChampionshipData?.day_2.length === 0 && (
+              <div className="empty-table-row text-center">
+                The board will be updated during the event day
+              </div>
+            )}
+        </div>
+      </div>
       </div>
 
       <GetService />

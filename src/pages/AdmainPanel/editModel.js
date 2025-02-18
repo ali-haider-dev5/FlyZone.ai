@@ -19,7 +19,7 @@ const EditRecordModal = ({ show, onClose }) => {
 
   return (
     <div className="modal">
-      <div className="modal-content">
+      <div className="modal-content-1 modal-content">
         <h2>Edit Record</h2>
         <label>
           Boat Name:

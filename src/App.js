@@ -1,7 +1,10 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
+
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import AuthLogin from "./pages/auth/Login";
+import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
 import InvoiceManagement from "./pages/AdmainPanel/CouponManagemen";
 import TeamRegister from "./pages/AdmainPanel/TeamRegister";
@@ -51,7 +54,7 @@ function App() {
         <Route path="/leaderboard" element={<LeaderBoard />} />
         {/* Blue Marlin Cove Tournament Routes */}
         <Route
-          path="/tournaments/blue-marlin-cove/wahoo"
+          path="/tournaments/blue-marlin-cove"
           element={<BlueMarlinCoveInformation />}
         />
         <Route
@@ -77,19 +80,19 @@ function App() {
 
         {/* Chub Clay Tournament Routes */}
         <Route
-          path="/tournaments/chub-clay/chub"
+          path="/tournaments/chub-clay"
           element={<ChubClayInfomation />}
         />
         <Route
-          path="/tournaments/chub-clay/classic"
+          path="/tournaments/chub-clay-classic"
           element={<ChubClayClassic />}
         />
         <Route
-          path="/tournaments/chub-clay/invitational"
+          path="/tournaments/chub-clay-invitational"
           element={<ChubClayInvitational />}
         />
         <Route
-          path="/tournaments/chub-clay/open"
+          path="/tournaments/chub-clay-open"
           element={<ChubClayOpen />}
         />
         <Route
@@ -98,23 +101,24 @@ function App() {
         />
         {/* west End Meatfish Tourament Routes */}
         <Route
-          path="/tournaments/west-end-meatfish/west"
+          path="/tournaments/west-end-meatfish"
           element={<WestEndMeatFishInfomation />}
         />
         <Route
-          path="/tournaments/west-end-meatfish/mania"
+          path="/tournaments/west-end-meatfish-mania"
           element={<WestEndMeatFishMania />}
         />
         <Route
-          path="/tournaments/west-end-meatfish/madness"
+          path="/tournaments/west-end-meatfish-madness"
           element={<WestEndMeatFishMadness />}
         />
         <Route
           path="/tournaments/west-end-meatfish/rules"
           element={<WestEndMeatFishRules />}
         />
+           <Route path="/auth/login" element={<AuthLogin />} />
+           <Route path="/auth/register" element={<AuthRegister />} />
 
-        {/* <Route path="/events/Register" element={<Register />} /> */}
         {/* <Route
           path="/admin-dashboard/registration"
           element={<Registration />} 
@@ -123,7 +127,8 @@ function App() {
           path="/admin-dashboard/coupon-management"
           element={<InvoiceManagement />}
         /> */}
-        <Route path="/login" element={<Login />} />
+        {/* <Route path="/login" element={<Login />} />
+        <Route path="/events/register" element={<Register />} /> */}
         <Route
           path="/admin-dashboard/leaderboard"
           element={<LeaderBoardAdmin />}
