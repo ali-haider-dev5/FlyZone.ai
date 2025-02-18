@@ -1,12 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
-
+import EventsModel from "./EventsModel";
+import '../assets/css/navbar.css'
 const MainNavbar = () => {
-  const location = useLocation();
+  const [showModal, setShowModal] = useState(false);
+  const [eventName, setEventName ] = useState('');
 
+
+  const handleOpenModal = (name) => {
+    setEventName(name)
+    setShowModal(true);
+  };
+  const handleCloseModal = () => {
+    setShowModal(false);
+  };
+  const location = useLocation();
   return (
     <div className="main-navbar">
       <div className="container">
@@ -33,63 +44,93 @@ const MainNavbar = () => {
               </span>
             </div>
           </button>
+
           {/* Navbar links, aligned to the right */}
           <div className="collapse navbar-collapse" id="navbarScroll">
             <ul className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
               <div className="nav-links">
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/" && "active-link"
+                    }`}
                   to="/"
                 >
                   Home
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/our-solutions" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/our-solutions" && "active-link"
+                    }`}
                   to="/our-solutions"
                 >
                   Our Solutions
                 </Link>
+                {/* Dropdown */}
+                <li class="dropdown">
+                  <a class="nav-anchor dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                    Tournaments
+                  </a>
+                  <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li>
+                      <a
+                        className="nav-anchor dropdown-item"
+                        href="#"
+                        onClick={() => handleOpenModal("Wahoo")}
+                      >
+                        Wahoo
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        className="nav-anchor dropdown-item"
+                        href="#"
+                        onClick={() => handleOpenModal("Chub")}
+                      >
+                        Chub Cay
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        className="nav-anchor dropdown-item"
+                        href="#"
+                        onClick={() => handleOpenModal("West")}
+                      >
+                        West End Meat
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/events" && "active-link"
-                  }`}
-                  to="/events"
+                  className={`nav-anchor ${location.pathname === "/event" && "active-link"
+                    }`}
+                  to="/event"
                 >
-                  Events
+                  Forums
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/leaderboard" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
+                    }`}
                   to="/leaderboard"
                 >
                   Leaderboard
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/tournaments/registrations" &&
+                  className={`nav-anchor ${location.pathname === "/tournaments/registrations" &&
                     "active-link"
-                  }`}
+                    }`}
                   to="/tournaments/registrations"
                 >
                   Registrations
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/about-us" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/about-us" && "active-link"
+                    }`}
                   to="/about-us"
                 >
                   About us
                 </Link>
                 <button
-                  className={`nav-btn ${
-                    location.pathname === "/contact-us" && "active-link"
-                  }`}
+                  className={`nav-btn ${location.pathname === "/contact-us" && "active-link"
+                    }`}
                 >
                   <Link className="nav-anchor text-white" to="/contact-us">
                     Contact
@@ -100,6 +141,10 @@ const MainNavbar = () => {
           </div>
         </nav>
       </div>
+
+      {showModal && (
+        <EventsModel event={eventName}  show={showModal} onClose={handleCloseModal} />
+      )}
     </div>
   );
 };

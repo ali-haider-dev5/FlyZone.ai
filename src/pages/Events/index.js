@@ -138,7 +138,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/blue-marlin-cove/wahoo"
+              to="/tournaments/blue-marlin-cove"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -291,7 +291,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/blue-marlin-cove/wahoo"
+              to="/tournaments/blue-marlin-cove"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -414,7 +414,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/chub-clay/chub"
+              to="/tournaments/chub-clay"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -568,7 +568,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/chub-clay/chub"
+              to="/tournaments/chub-clay"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -693,7 +693,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/chub-clay/chub"
+              to="/tournaments/chub-clay"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -851,7 +851,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/west-end-meatfish/west"
+              to="/tournaments/west-end-meatfish"
             >
               <button className="contact-button">More Information</button>
             </Link>
@@ -979,7 +979,7 @@ export default function Events() {
             </div>
             <Link
               className="text-decoration-none text-white"
-              to="/tournaments/west-end-meatfish/west"
+              to="/tournaments/west-end-meatfish"
             >
               <button className="contact-button">More Information</button>
             </Link>
