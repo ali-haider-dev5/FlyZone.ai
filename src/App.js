@@ -1,6 +1,5 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
-
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import AuthLogin from "./pages/auth/Login";
@@ -35,6 +34,8 @@ import {
   WestEndMeatFishMania,
   WestEndMeatFishRules
 } from "./pages";
+import Forum from "./pages/Forums";
+import ForumDetail from "./pages/Forums/forumDetail";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -51,6 +52,8 @@ function App() {
         />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/forums" element={<Forum />} />
+        <Route path="/forum/detail" element={<ForumDetail />} />
         <Route path="/leaderboard" element={<LeaderBoard />} />
         {/* Blue Marlin Cove Tournament Routes */}
         <Route

@@ -100,9 +100,9 @@ const MainNavbar = () => {
                 </li>
 
                 <Link
-                  className={`nav-anchor ${location.pathname === "/event" && "active-link"
+                  className={`nav-anchor ${location.pathname === "/forums" && "active-link"
                     }`}
-                  to="/event"
+                  to="/forums"
                 >
                   Forums
                 </Link>

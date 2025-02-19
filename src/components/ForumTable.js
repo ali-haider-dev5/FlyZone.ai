@@ -1,0 +1,97 @@
+import React , {useState} from "react";
+import "../assets/css/forumTable.css";
+import ForumImg from "../assets/images/forum-img.png";
+
+export default function ForumTable({ title }) {
+    const randomData = {
+        Podcast: [
+            {
+                id : 1, 
+                forumName : 'Podcasts' ,
+                forumDes : "Share your Boat Show and family friendly boating photos here...",
+                postTitle : 'New update for the Simrad NSX',
+                postBy : '02-12-2025 03:07 PM',
+                image : ForumImg,
+                threads : '57,266',
+                posts : '910'
+             },
+             {
+                id : 2, 
+                forumName : 'Podcasts' ,
+                forumDes : "Share your Boat Show and family friendly boating photos here...",
+                postTitle : 'New update for the Simrad NSX',
+                postBy : '02-12-2025 03:07 PM',
+                image : ForumImg,
+                threads : '57,266',
+                posts : '910'
+             },
+             {
+                id : 3, 
+                forumName : 'Podcasts' ,
+                forumDes : "Share your Boat Show and family friendly boating photos here...",
+                postTitle : 'New update for the Simrad NSX',
+                postBy : '02-12-2025 03:07 PM',
+                image : ForumImg,
+                threads : '57,266',
+                posts : '910'
+             },
+             {
+                id : 4, 
+                forumName : 'Podcasts' ,
+                forumDes : "Share your Boat Show and family friendly boating photos here...",
+                postTitle : 'New update for the Simrad NSX',
+                postBy : '02-12-2025 03:07 PM',
+                image : ForumImg,
+                threads : '57,266',
+                posts : '910'
+             },
+             {
+                id : 5, 
+                forumName : 'Podcasts' ,
+                forumDes : "Share your Boat Show and family friendly boating photos here...",
+                postTitle : 'New update for the Simrad NSX',
+                postBy : '02-12-2025 03:07 PM',
+                image : ForumImg,
+                threads : '57,266',
+                posts : '910'
+             },
+          ],
+        }
+        const formData = randomData[title] || []
+    return (
+        <div className="container forum-container mt-4">
+            <h1>{title} <span>Forums</span></h1>
+            <div className="main-forum-table">
+                {/* Table Header */}
+                <div className="forum-table-head">
+                    <div className="head"><p>Forum</p></div>
+                    <div className="head"><p>Last Post</p></div>
+                    <div className="head"><p>Threads</p></div>
+                    <div className="head"><p>Posts</p></div>
+                </div>
+
+                {/* Table Body - Dynamically Rendered */}
+                {formData?.map((forum, index) => (
+                    <div className="forum-table-body" key={index}>
+                        <div className="forum-column-1">
+                            <h2>{forum.forumName}</h2>
+                            <p>{forum.forumDes}</p>
+                        </div>
+                        <div className="forum-column-2">
+                            <h2>{forum.postTitle}</h2>
+                            <div className="forum-column-img">
+                                <p>By</p>
+                                <div className="forum-img">
+                                    <img src={forum.image} alt="forum-image" width={20} />
+                                </div>
+                                <p>{forum.postBy}</p>
+                            </div>
+                        </div>
+                        <h2>{forum.threads}</h2>
+                        <h2>{forum.posts}</h2>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
