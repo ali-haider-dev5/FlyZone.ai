@@ -1,0 +1,61 @@
+.main-forum-detail {
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.forum-detail-head {
+    display: flex;
+    background: linear-gradient(to bottom, #0c3df2 0%, #01b5ff 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    justify-content: space-between;
+    padding: 10px 20px;
+
+
+}
+
+.detail-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.detail-head p {
+    margin: 0;
+    padding: 0;
+}
+
+.forum-post {
+    display: flex;
+    padding: 1rem;
+}
+
+.post-sub-section-0 h1 {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 2rem;
+}
+
+.post-section-0 {
+    display: flex;
+    gap: 20px;
+}
+
+.post-social-media {
+    display: flex;
+    gap: 10px;
+}
+
+.post-social-media button {
+    background-color: black;
+    border: none;
+    padding: 0.5rem;
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+}

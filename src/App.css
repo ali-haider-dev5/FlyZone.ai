@@ -3025,16 +3025,3 @@ background: #F3FBFF;
 box-shadow: 6px 4px 33.1px 0px rgba(1, 177, 255, 0.10);
 
 }
-.carousel-indicators {
-  bottom: -42px !important;
-}
-.carousel-indicators button {
-  height: 7px !important;
-  border: none;
-  background-color: rgb(178, 177, 177) !important;
-
-}
-
-.carousel-indicators .active {
-  background: linear-gradient(95deg, #15AAFC 6.42%, #0771EF 94.85%);
-}
