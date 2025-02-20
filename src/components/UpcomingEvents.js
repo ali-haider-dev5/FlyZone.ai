@@ -7,7 +7,7 @@ import '../assets/css/upComingEvent.css'
 const UpcomingEvents = () => {
 
   return (
-    <div>
+    <div className="mb-4">
       <h1 className="upcoming-event-head">Upcoming <span>Events</span></h1>
       <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel">
         <div class="carousel-indicators  ">
@@ -17,8 +17,8 @@ const UpcomingEvents = () => {
         </div>
         <div class="carousel-inner">
           <div class="carousel-item active">
-            <div className="container d-flex mt-5 flex-column flex-lg-row gap-5 events-inner">
-              <div className="hero-left p-5">
+            <div className="container d-flex mt-5 flex-column  flex-xl-row gap-5 events-inner">
+              <div className="hero-left p-lg-5 p-3 pb-5">
                 <h1 className="champ-h1 ">Blue Marlin Cove Wahoo Open</h1>
 
                 <p className="hero-p">
@@ -35,7 +35,7 @@ const UpcomingEvents = () => {
                   <ul className="list-unstyled text-start d-flex flex-column gap-4">
                     <li className="d-flex align-items-center gap-2">
                       <div className="checkmark-circle">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong className="">
                         Thursday, January 16th to 18th 2025
@@ -43,13 +43,13 @@ const UpcomingEvents = () => {
                     </li>
                     <li className="d-flex align-items-center">
                       <div className="checkmark-circle me-2">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
                     </li>
                     <li className="d-flex align-items-center">
                       <div className="checkmark-circle me-2">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong>Captain’s Meeting 6:00PM</strong>
                     </li>
@@ -62,11 +62,12 @@ const UpcomingEvents = () => {
                   <button className="contact-button">More Information</button>
                 </Link>
               </div>
-              <div className=" d-flex flex-column align-items-center justify-content-center p-2">
+              <div className="  d-none  mb-5 d-lg-flex flex-column align-items-center justify-content-center p-2">
                 <motion.img
+                  className="upcoming-image"
                   src={Blue}
                   alt="fish"
-                  width="500"
+                  // width="500"
                   initial={{ x: "100%" }}
                   animate={{ x: "0%" }}
                   transition={{
@@ -80,8 +81,8 @@ const UpcomingEvents = () => {
             </div>
           </div>
           <div class="carousel-item ">
-            <div className="container d-flex mt-5 flex-column flex-lg-row gap-5 events-inner">
-              <div className="hero-left p-5">
+            <div className="container d-flex mt-5 flex-column  flex-xl-row gap-5 events-inner">
+              <div className="hero-left p-lg-5 p-3 pb-5">
                 <h1 className="champ-h1 ">Blue Marlin Cove Wahoo Open</h1>
 
                 <p className="hero-p">
@@ -98,21 +99,21 @@ const UpcomingEvents = () => {
                   <ul className="list-unstyled text-start d-flex flex-column gap-4">
                     <li className="d-flex align-items-center gap-2">
                       <div className="checkmark-circle">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong className="">
                         Thursday, January 16th to 18th 2025
                       </strong>
                     </li>
                     <li className="d-flex align-items-center">
-                      <div className="checkmark-circle me-2  ">
-                        <img src={Correct} alt="" width={30}/>
+                      <div className="checkmark-circle me-2">
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
                     </li>
                     <li className="d-flex align-items-center">
-                      <div className="checkmark-circle me-2 ">
-                        <img src={Correct} alt="" width={30}/>
+                      <div className="checkmark-circle me-2">
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong>Captain’s Meeting 6:00PM</strong>
                     </li>
@@ -125,11 +126,12 @@ const UpcomingEvents = () => {
                   <button className="contact-button">More Information</button>
                 </Link>
               </div>
-              <div className=" d-flex flex-column align-items-center justify-content-center p-2">
+              <div className="  d-none  mb-5 d-lg-flex flex-column align-items-center justify-content-center p-2">
                 <motion.img
+                  className="upcoming-image"
                   src={Blue}
                   alt="fish"
-                  width="500"
+                  // width="500"
                   initial={{ x: "100%" }}
                   animate={{ x: "0%" }}
                   transition={{
@@ -143,8 +145,8 @@ const UpcomingEvents = () => {
             </div>
           </div>
           <div class="carousel-item">
-            <div className="container d-flex mt-5 flex-column flex-lg-row gap-5 events-inner">
-              <div className="hero-left p-5">
+            <div className="container d-flex mt-5 flex-column  flex-xl-row gap-5 events-inner">
+              <div className="hero-left p-lg-5 p-3 pb-5">
                 <h1 className="champ-h1 ">Blue Marlin Cove Wahoo Open</h1>
 
                 <p className="hero-p">
@@ -161,7 +163,7 @@ const UpcomingEvents = () => {
                   <ul className="list-unstyled text-start d-flex flex-column gap-4">
                     <li className="d-flex align-items-center gap-2">
                       <div className="checkmark-circle">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong className="">
                         Thursday, January 16th to 18th 2025
@@ -169,13 +171,13 @@ const UpcomingEvents = () => {
                     </li>
                     <li className="d-flex align-items-center">
                       <div className="checkmark-circle me-2">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
                     </li>
                     <li className="d-flex align-items-center">
                       <div className="checkmark-circle me-2">
-                        <img src={Correct} alt="" width={30}/>
+                        <img src={Correct} alt="" width={30} />
                       </div>
                       <strong>Captain’s Meeting 6:00PM</strong>
                     </li>
@@ -188,11 +190,12 @@ const UpcomingEvents = () => {
                   <button className="contact-button">More Information</button>
                 </Link>
               </div>
-              <div className=" d-flex flex-column align-items-center justify-content-center p-2">
+              <div className="  d-none  mb-5 d-lg-flex flex-column align-items-center justify-content-center p-2">
                 <motion.img
+                  className="upcoming-image"
                   src={Blue}
                   alt="fish"
-                  width="500"
+                  // width="500"
                   initial={{ x: "100%" }}
                   animate={{ x: "0%" }}
                   transition={{

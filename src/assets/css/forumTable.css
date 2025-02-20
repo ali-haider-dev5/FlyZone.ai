@@ -54,7 +54,9 @@
     padding-inline: 2rem;
     padding-block: 1rem;
     margin-top: 1rem;
-
+}
+.last-item {
+    border-bottom: none !important;
 }
 
 .forum-table-body:hover {
