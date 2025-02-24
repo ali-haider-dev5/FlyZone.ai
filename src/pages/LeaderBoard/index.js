@@ -290,7 +290,7 @@ const LeaderBoard = () => {
         <div className="container">
           <div className="row">
             <div className="my-2 filter-row d-flex justify-content-end align-items-center">
-              <div className="col-md-3 ms-1">
+              <div>
                 <select
                   id="dropdown"
                   className="form-select custom-select"

@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
+import "./assets/css/home.css"
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import AuthLogin from "./pages/auth/Login";
@@ -47,6 +48,7 @@ import {
 } from "./pages";
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
+import NotFound from "./pages/NotFound";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -176,6 +178,10 @@ function App() {
         <Route
           path="/admin-dashboard/registerform"
           element={<TeamRegister />}
+        />
+         <Route
+          path="*"
+          element={<NotFound />}
         />
         {/* <Route path="/upload-receipt" element={<UploadReceipt />} /> */}
       </Routes>
