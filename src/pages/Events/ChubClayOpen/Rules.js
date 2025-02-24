@@ -4,12 +4,12 @@ import Footer from "../../../components/Footer";
 import Line from "../../../assets/images/line.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 
-const WestRules = () => {
+const Rules = () => {
   return (
     <div>
       <section className="rules-section">
         <img className="rules-bg" src={EventInformationBg} alt="fish" />
-        <EventsNavbar basePath="/events" links="west" />
+        <EventsNavbar basePath="/events" links="chubClayOpen" />
         <div className="container mt-3 events-para">
           <h1 className="title">Tournament Rules</h1>
           <div className="d-flex justify-content-center my-3">
@@ -227,10 +227,9 @@ const WestRules = () => {
           </div>
         </div>
       </section>
-
       <Footer />
     </div>
   );
 };
 
-export default WestRules;
+export default Rules;

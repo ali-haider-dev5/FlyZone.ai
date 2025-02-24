@@ -29,10 +29,21 @@ import {
   ChubClayOpen,
   ChubClayClassic,
   ChubClayRules,
-  WestEndMeatFishInfomation,
-  WestEndMeatFishMadness,
-  WestEndMeatFishMania,
-  WestEndMeatFishRules
+  WestEndMeatFishMadnessInfomation,
+  WestEndMeatFishMadnessRules,
+  WestEndMeatFishMadnessGallery,
+  WestEndMeatFishManiaInformation,
+  WestEndMeatFishManiaRules,
+  WestEndMeatFishManiaGallery,
+  ChubClayClassicInformation,
+  ChubClayClassicRules,
+  ChubClayClassicGallery,
+  ChubClayOpenInformation,
+  ChubClayOpenRules,
+  ChubClayOpenGallery,
+  ChubClayInvitationalInformation,
+  ChubClayInvitationalRules,
+  ChubClayInvitationalGallery,
 } from "./pages";
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
@@ -83,44 +94,70 @@ function App() {
 
         {/* Chub Clay Tournament Routes */}
         <Route
-          path="/tournaments/chub-clay"
-          element={<ChubClayInfomation />}
+          path="/tournaments/chub-clay-classic"
+          element={<ChubClayClassicInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-classic"
-          element={<ChubClayClassic />}
+          path="/tournaments/chub-clay-classic/rules"
+          element={<ChubClayClassicRules />}
+        />
+        <Route
+          path="/tournaments/chub-clay-classic/gallery"
+          element={<ChubClayClassicGallery />}
         />
         <Route
           path="/tournaments/chub-clay-invitational"
-          element={<ChubClayInvitational />}
+          element={<ChubClayInvitationalInformation />}
+        />
+        <Route
+          path="/tournaments/chub-clay-invitational/rules"
+          element={<ChubClayInvitationalRules />}
+        />
+        <Route
+          path="/tournaments/chub-clay-invitational/gallery"
+          element={<ChubClayInvitationalGallery />}
         />
         <Route
           path="/tournaments/chub-clay-open"
-          element={<ChubClayOpen />}
+          element={<ChubClayOpenInformation />}
         />
         <Route
-          path="/tournaments/chub-clay/rules"
-          element={<ChubClayRules />}
+          path="/tournaments/chub-clay-open/rules"
+          element={<ChubClayOpenRules />}
         />
+        <Route
+          path="/tournaments/chub-clay-open/gallery"
+          element={<ChubClayOpenGallery />}
+        />
+
         {/* west End Meatfish Tourament Routes */}
         <Route
-          path="/tournaments/west-end-meatfish"
-          element={<WestEndMeatFishInfomation />}
+          path="/tournaments/west-end-meatfish-madness"
+          element={<WestEndMeatFishMadnessInfomation />}
+        />
+        <Route
+          path="/tournaments/west-end-meatfish-madness/rules"
+          element={<WestEndMeatFishMadnessRules />}
+        />
+        <Route
+          path="/tournaments/west-end-meatfish-madness/gallery"
+          element={<WestEndMeatFishMadnessGallery />}
         />
         <Route
           path="/tournaments/west-end-meatfish-mania"
-          element={<WestEndMeatFishMania />}
+          element={<WestEndMeatFishManiaInformation />}
         />
         <Route
-          path="/tournaments/west-end-meatfish-madness"
-          element={<WestEndMeatFishMadness />}
+          path="/tournaments/west-end-meatfish-mania/rules"
+          element={<WestEndMeatFishManiaRules />}
         />
         <Route
-          path="/tournaments/west-end-meatfish/rules"
-          element={<WestEndMeatFishRules />}
+          path="/tournaments/west-end-meatfish-mania/gallery"
+          element={<WestEndMeatFishManiaGallery />}
         />
-           <Route path="/auth/login" element={<AuthLogin />} />
-           <Route path="/auth/register" element={<AuthRegister />} />
+
+        <Route path="/auth/login" element={<AuthLogin />} />
+        <Route path="/auth/register" element={<AuthRegister />} />
 
         {/* <Route
           path="/admin-dashboard/registration"

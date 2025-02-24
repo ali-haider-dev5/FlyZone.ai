@@ -23,7 +23,6 @@ const EventsNavbar = ({ basePath, links }) => {
       { path: "/tournaments/blue-marlin-cove/gallery", label: "Gallery" },
     ],
     chub: [
-      
       { path: "/tournaments/chub-clay", label: "Information" },
       { path: "/tournaments/chub-clay-classic", label: "Chub Clay Classic" },
       { path: "/tournaments/chub-clay-open", label: "Chub Clay Open" },
@@ -33,17 +32,46 @@ const EventsNavbar = ({ basePath, links }) => {
       },
       { path: "/tournaments/chub-clay/rules", label: "Rules" },
     ],
-    west: [
-      { path: "/tournaments/west-end-meatfish", label: "Information" },
+    chubClayInvitational: [
+      { path: "/tournaments/chub-clay-invitational", label: "Information" },
+      ,
+      { path: "/tournaments/chub-clay-invitational/rules", label: "Rules" },
       {
-        path: "/tournaments/west-end-meatfish-madness",
-        label: "West End Meatfish Madness",
+        path: "/tournaments/chub-clay-invitational/gallery",
+        label: "Gallery",
       },
+    ],
+    chubClayOpen: [
+      { path: "/tournaments/chub-clay-open", label: "Information" },
+      { path: "/tournaments/chub-clay-open/rules", label: "Rules" },
       {
-        path: "/tournaments/west-end-meatfish-mania",
-        label: "West End Meatfish Mania",
+        path: "/tournaments/chub-clay-open/gallery",
+        label: "Gallery",
       },
-      { path: "/tournaments/west-end-meatfish/rules", label: "Rules" },
+    ],
+    chubClayClassic: [
+      { path: "/tournaments/chub-clay-classic", label: "Information" },
+      { path: "/tournaments/chub-clay-classic/rules", label: "Rules" },
+      {
+        path: "/tournaments/chub-clay-classic/gallery",
+        label: "Gallery",
+      },
+    ],
+    westEndMeatFishMadness: [
+      { path: "/tournaments/west-end-meatfish-madness", label: "Information" },
+      { path: "/tournaments/west-end-meatfish-madness/rules", label: "Rules" },
+      {
+        path: "/tournaments/west-end-meatfish-madness/gallery",
+        label: "Gallery",
+      },
+    ],
+    westEndMeatFishMania: [
+      { path: "/tournaments/west-end-meatfish-mania", label: "Information" },
+      { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
+      {
+        path: "/tournaments/west-end-meatfish-mania/gallery",
+        label: "Gallery",
+      },
     ],
   };
 

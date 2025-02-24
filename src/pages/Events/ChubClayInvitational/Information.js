@@ -1,55 +1,53 @@
 import React from "react";
-import EventsNavbar from "../../../components/EventsNavbar";
 import Footer from "../../../components/Footer";
-import WestEndMeatfishImage from "../../../assets/images/West-End-Meatfish-Mania_large.png";
+import ChubClayInvitationsImage from "../../../assets/images/Chub-Cay-Invitational.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
-import Table from "../../../components/Table";
+import EventsNavbar from "../../../components/EventsNavbar";
 
-const WestEndMeatfish = () => {
-  const totalWeightRecordTableColumn = [
-    {
-      Header: "Boat Name",
-      accessor: "boat_name",
-    },
-    {
-      Header: "Captain Name",
-      accessor: "captain_name",
-    },
-    {
-      Header: "Day 1",
-      accessor: (row) => row.day_1_total || "---",
-    },
-    {
-      Header: "Day 2",
-      accessor: (row) => row.day_2_total || "---",
-    },
-    {
-      Header: "Total Weight (lbs)",
-      accessor: (row) => row.total_weight || "---",
-      id: "total_weight",
-      sortType: "basic",
-    },
-  ];
-
+const Information = () => {
   return (
     <div>
       <section className="whoo-open-hero-section">
         <img className="wahoo-bg" src={EventInformationBg} alt="fish" />
-        <EventsNavbar basePath="/events" links="west" />
+        <EventsNavbar basePath="/events" links="chubClayInvitational" />
         <TournamentInfo
-          title={<>
-            West End <br></br> Meatfish Mania
-          </>}
-          imgSrc={WestEndMeatfishImage}
-          altText={WestEndMeatfishImage}
-          date={"May 8th to May 10th, 2025"}
+          title="Chub Cay Invitational 2025 "
+          imgSrc={ChubClayInvitationsImage}
+          altText={ChubClayInvitationsImage}
+          date={"April 11th to April 13th, 2025"}
           description={
             <>
-              Fly Zone Fishing proudly presents the West End MeatFish Mania 2025, an electrifying fishing tournament set against the stunning backdrop of Blue Marlin Cove in West End, Grand Bahama. Taking place from <b style={{ fontWeight: "bold" }}>May 8 to May 10, 2025,</b> this action-packed event invites anglers from across the globe to battle it out for top prizes while targeting Tuna, Mahi-Mahi, and Wahoo in the pristine waters of the Bahamas.
+              The Chub Cay Invitational, presented by Fly Zone Fishing and
+              hosted by Chub Cay Marina and Resort, marks the third and final
+              leg of the highly competitive three-part fishing series. The Chub
+              Cay Invitational is Scheduled for{" "}
+              <b style={{ fontWeight: "bold" }}>April 11 to April 13, 2025,</b>{" "}
+              at the stunning Chub Cay Marina and Resort in the Bahamas, this
+              exclusive tournament is designed specifically for members of the
+              Chub Cay Club. Following the excitement of the previous two
+              events—the Chub Cay Classic and the Chub Cay Open—the invitational
+              promises to bring together a select group of anglers for a weekend
+              of camaraderie, competition, and celebration of sport fishing..
               <br></br>
               <br></br>
-              With its world-class fishing grounds, breathtaking scenery, and competitive yet welcoming atmosphere, West End MeatFish Mania is the ultimate event for fishing enthusiasts of all skill levels. Whether you're chasing the thrill of the catch or looking to connect with fellow anglers, this tournament delivers an unforgettable experience. Secure your spot today and get ready for an epic fishing adventure!
+              Chub Cay Marina and Resort is a premier destination known for its
+              picturesque landscapes, crystal-clear waters, and abundant marine
+              life. The resort offers luxurious accommodations and a range of
+              amenities, making it an ideal venue for the invitational
+              tournament and providing a perfect backdrop for an unforgettable
+              fishing experience.
+              <br></br>
+              <br></br>
+              The Chub Cay Invitational promises to be an exhilarating
+              conclusion to the three-part tournament series, offering a unique
+              opportunity for members of the Chub Cay Club to showcase their
+              fishing skills in a beautiful and exclusive setting. With a focus
+              on competition, camaraderie, and conservation, this event is
+              expected to foster lasting connections among participants while
+              celebrating the sport of fishing. Participants are encouraged to
+              check the official Fly Zone Fishing website for the latest updates
+              and details as the event date approaches.
             </>
           }
         />
@@ -57,8 +55,13 @@ const WestEndMeatfish = () => {
       <section className="schedule-section">
         <div className="container">
           <div className="row g-4">
-            <p id="chub-classic-para"> <span>Secure your spot today</span><br></br>
-              and make memories that will last a lifetime. Let's make this <b>West End Meatfish Mania a real adventure!</b></p>
+            <p id="chub-classic-para">
+              {" "}
+              <span>Secure your spot today</span>
+              <br></br>
+              and make memories that will last a lifetime. Let's make this{" "}
+              <b>Chub Cay Classic a Invitational adventure!</b>
+            </p>
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="text-left mb-4">
                 <p className="schedule-header">
@@ -68,7 +71,7 @@ const WestEndMeatfish = () => {
               </div>
               <div className="section">
                 <ul className="list-unstyled text-start d-flex flex-column gap-4">
-                  <li className="d-flex">
+                  <li className="d-flex me-2">
                     <div className="checkmark-circle me-2">
                       <svg
                         width="32"
@@ -99,10 +102,10 @@ const WestEndMeatfish = () => {
                       </svg>
                     </div>
                     <span className="fw-bold">
-                      May 8th to May 10th, 2025
+                      April 11th to April 13th, 2025
                     </span>
                   </li>
-                  <li className="d-flex">
+                  <li className="d-flex me-2">
                     <div className="checkmark-circle me-2">
                       <svg
                         width="32"
@@ -132,11 +135,11 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-bold ">
+                    <span className="fw-bold">
                       Registration and Bag Pick up <br /> 4:00PM – 6:00PM
                     </span>
                   </li>
-                  <li className="d-flex ">
+                  <li className="d-flex me-2">
                     <div className="checkmark-circle me-2">
                       <svg
                         width="32"
@@ -166,9 +169,7 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-bold">
-                      Captain’s Meeting 6:00PM
-                    </span>
+                    <span className="fw-bold">Captain’s Meeting 6:00PM</span>
                   </li>
                 </ul>
               </div>
@@ -177,7 +178,7 @@ const WestEndMeatfish = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 1 Fishing</h4>
-                <p>Friday, May 9th 2025</p>
+                <p>Saturday, April 12th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -209,7 +210,9 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -241,7 +244,9 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -273,7 +278,9 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -282,7 +289,7 @@ const WestEndMeatfish = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 2 Fishing</h4>
-                <p>Saturday, May 10th 2025</p>
+                <p>Sunday, April 13th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -314,7 +321,9 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -346,7 +355,9 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -378,7 +389,9 @@ const WestEndMeatfish = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -389,21 +402,9 @@ const WestEndMeatfish = () => {
           </div>
         </div>
       </section>
-      {/* For Table */}
-      {/* <div className="leaderboard-page table-section container">
-        <div className="title">Overall Score</div>
-        <div className="table-row my-2">
-          <Table
-            columns={totalWeightRecordTableColumn}
-            data={[{ "data": "dahad" }]}
-            isEditable={false}
-            isDeletable={false}
-          />
-        </div>
-      </div> */}
       <Footer />
     </div>
   );
 };
 
-export default WestEndMeatfish;
+export default Information;

@@ -12,15 +12,22 @@ export { default as BlueMarlinCoveChampionShip } from "./Events/BlueMarlinCove/C
 export { default as BlueMarlinCoveRules } from "./Events/BlueMarlinCove/Rules";
 export { default as BlueMarlinCoveResortAndMarina } from "./Events/BlueMarlinCove/ResortAndMarina";
 export { default as BlueMarlinCoveGallery } from "./Events/BlueMarlinCove/Gallery";
-// Chub Clay
-export { default as ChubClayInfomation } from "./Events/ChubClay/Information";
-export { default as ChubClayClassic } from "./Events/ChubClay/ChubClayClassic";
-export { default as ChubClayInvitational } from "./Events/ChubClay/ChubClayInvitational";
-export { default as ChubClayOpen } from "./Events/ChubClay/ChubClayOpen";
-export { default as ChubClayRules } from "./Events/ChubClay/Rules";
-// West End Meatfish
-export { default as WestEndMeatFishInfomation } from "./Events/WestEndMeatfish/Information";
-export { default as WestEndMeatFishMadness } from "./Events/WestEndMeatfish/WestEndMadness";
-export { default as WestEndMeatFishMania } from "./Events/WestEndMeatfish/WestEndMania";
-export { default as WestEndMeatFishRules } from "./Events/WestEndMeatfish/Rules";
 
+// Chub Clay
+export { default as ChubClayClassicInformation } from "./Events/ChubClayClassic/Information";
+export { default as ChubClayClassicRules } from "./Events/ChubClayClassic/Rules";
+export { default as ChubClayClassicGallery } from "./Events/ChubClayClassic/Gallery";
+export { default as ChubClayOpenInformation } from "./Events/ChubClayOpen/Information";
+export { default as ChubClayOpenRules } from "./Events/ChubClayOpen/Rules";
+export { default as ChubClayOpenGallery } from "./Events/ChubClayOpen/Gallery";
+export { default as ChubClayInvitationalInformation } from "./Events/ChubClayInvitational/Information";
+export { default as ChubClayInvitationalRules } from "./Events/ChubClayInvitational/Rules";
+export { default as ChubClayInvitationalGallery } from "./Events/ChubClayInvitational/Gallery";
+
+// West End Meatfish
+export { default as WestEndMeatFishMadnessInfomation } from "./Events/WestEndMeatfishMadness/Information";
+export { default as WestEndMeatFishMadnessRules } from "./Events/WestEndMeatfishMadness/Rules";
+export { default as WestEndMeatFishMadnessGallery } from "./Events/WestEndMeatfishMadness/Gallery";
+export { default as WestEndMeatFishManiaInformation } from "./Events/WestEndMeatfishMania/Information";
+export { default as WestEndMeatFishManiaRules } from "./Events/WestEndMeatfishMania/Rules";
+export { default as WestEndMeatFishManiaGallery } from "./Events/WestEndMeatfishMania/Gallery";

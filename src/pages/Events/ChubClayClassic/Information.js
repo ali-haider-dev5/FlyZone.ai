@@ -1,30 +1,53 @@
 import React from "react";
-import EventsNavbar from "../../../components/EventsNavbar";
 import Footer from "../../../components/Footer";
-import WestEndMadnessImage from "../../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
+import ClubClayClassicImage from "../../../assets/images/Chub-Cay-Classic.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import EventsNavbar from "../../../components/EventsNavbar";
 import TournamentInfo from "../../../components/TornamentInfo";
 
-const WestEndMadness = () => {
+const Information = () => {
   return (
     <div>
       <section className="whoo-open-hero-section">
         <img className="wahoo-bg" src={EventInformationBg} alt="fish" />
-        <EventsNavbar basePath="/events" links="west" />
+        <EventsNavbar basePath="/events" links="chubClayClassic" />
         <TournamentInfo
-          title={<>
-            West End <br></br> Meatfish Madness
-          </>}
-          imgSrc={WestEndMadnessImage}
-          altText={WestEndMadnessImage}
-          date={"April 24th to April 26th, 2025"}
+          title={
+            <>
+              Chub Cay <br></br> Classic 2025
+            </>
+          }
+          imgSrc={ClubClayClassicImage}
+          altText={ClubClayClassicImage}
+          date={"March 13th to March 15th, 2025"}
           description={
             <>
-              Fly Zone Fishing is thrilled to announce the West End MeatFish Madness 2025, a premier fishing tournament hosted at the scenic Blue Marlin Cove in the beautiful West End of Grand Bahama. This exciting event will take place from <b style={{ fontWeight: "bold" }}>April 24 to April 26, 2025, </b> drawing anglers from around the world to compete for prizes while fishing for Tuna, Mahi-Mahi, and Wahoo in the crystal-clear waters of the Bahamas.
+              The Chub Cay Classic, presented by Fly Zone Fishing, and hosted by
+              Chub Cay Marina and Resort is the 4th annual tournament of a
+              three-part fishing series set to take place from{" "}
+              <b style={{ fontWeight: "bold" }}>March 13 to March 15, 2025,</b>{" "}
+              at the beautiful Chub Cay Marina and Resort in the Bahamas. This
+              highly anticipated event is designed to bring together anglers
+              from across the globe, celebrating sport fishing while promoting
+              camaraderie and conservation in the stunning waters surrounding
+              Chub Cay.
               <br></br>
               <br></br>
-              West End offers an ideal setting for anglers of all levels, providing exceptional fishing grounds, world-class competition, and unforgettable views. The tournament promises not only the thrill of fishing but also an opportunity to connect with fellow enthusiasts and experience the rich marine life of the Bahamas. Whether you're a seasoned pro or a newcomer, the West End MeatFish Madness guarantees a memorable and exhilarating experience. Don’t miss out—sign up now to be part of the action!
-
+              Chub Cay Marina and Resort is renowned for its crystal-clear
+              waters, diverse marine life, and exceptional fishing
+              opportunities. The resort offers a picturesque setting, making it
+              an ideal venue for both serious competitors and families looking
+              to enjoy a fishing.
+              <br></br>
+              <br></br>
+              The Chub Cay Classic is set to kick off an exciting
+              three-tournament series that promises thrilling competition,
+              breathtaking scenery, and a strong commitment to conservation.
+              With its focus on community and camaraderie among anglers, this
+              event is poised to become a staple in the sport fishing calendar,
+              attracting both seasoned anglers and newcomers alike. For the
+              latest information and updates, participants should check the
+              official Fly Zone Fishing website as the event approaches.
             </>
           }
         />
@@ -32,8 +55,13 @@ const WestEndMadness = () => {
       <section className="schedule-section">
         <div className="container">
           <div className="row g-4">
-            <p id="chub-classic-para"> <span>Secure your spot today</span><br></br>
-              and make memories that will last a lifetime. Let's make this <b>West End Madness a Invitational adventure!</b></p>
+            <p id="chub-classic-para">
+              {" "}
+              <span>Secure your spot today</span>
+              <br></br>
+              and make memories that will last a lifetime. Let's make this{" "}
+              <b>Chub Cay Classic a real adventure!</b>
+            </p>
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="text-left mb-4">
                 <p className="schedule-header">
@@ -73,8 +101,8 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-bold">
-                      April 24th to April 26th, 2025
+                    <span className="fw-semibold">
+                      March 13th to March 15th, 2025
                     </span>
                   </li>
                   <li className="d-flex me-2">
@@ -107,7 +135,7 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-bold">
+                    <span className="fw-semibold">
                       Registration and Bag Pick up <br /> 4:00PM – 6:00PM
                     </span>
                   </li>
@@ -141,7 +169,7 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-bold">
+                    <span className="fw-semibold">
                       Captain’s Meeting 6:00PM
                     </span>
                   </li>
@@ -152,7 +180,7 @@ const WestEndMadness = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 1 Fishing</h4>
-                <p>Friday, April 25th 2025</p>
+                <p>Friday, March 13th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -184,7 +212,9 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -216,7 +246,9 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -248,7 +280,9 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -257,7 +291,7 @@ const WestEndMadness = () => {
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="section-card">
                 <h4 className="fw-bold">Day 2 Fishing</h4>
-                <p>Saturday, April 26th 2025</p>
+                <p>Saturday, March 14th 2025</p>
                 <ul className="list-unstyled text-start p-2 section-card-inner">
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -289,7 +323,9 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">6:00 AM Boats may leave Blue Marlin Cove Marina</span>
+                    <span className="fw-semibold">
+                      6:00 AM Boats may leave Blue Marlin Cove Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center mb-3">
                     <div className="checkmark-circle me-3">
@@ -321,7 +357,9 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">4:00 PM Boats must be checked into the Marina</span>
+                    <span className="fw-semibold">
+                      4:00 PM Boats must be checked into the Marina
+                    </span>
                   </li>
                   <li className="d-flex align-items-center">
                     <div className="checkmark-circle me-3">
@@ -353,7 +391,9 @@ const WestEndMadness = () => {
                         </defs>
                       </svg>
                     </div>
-                    <span className="fw-semibold">3:00 PM Weigh Station Open</span>
+                    <span className="fw-semibold">
+                      3:00 PM Weigh Station Open
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -369,4 +409,4 @@ const WestEndMadness = () => {
   );
 };
 
-export default WestEndMadness;
+export default Information;
