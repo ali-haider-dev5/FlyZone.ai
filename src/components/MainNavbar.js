@@ -68,7 +68,7 @@ const MainNavbar = () => {
                   Our Solutions
                 </Link>
                 {/* Dropdown */}
-                <li class="dropdown">
+                <li class="dropdown nav-anchor">
                   <a class="nav-anchor dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown">
                     Tournaments
                   </a>
@@ -103,13 +103,13 @@ const MainNavbar = () => {
                   </ul>
                 </li>
 
-                <Link
+                {/* <Link
                   className={`nav-anchor ${location.pathname === "/forums" && "active-link"
                     }`}
                   to="/forums"
                 >
                   Forums
-                </Link>
+                </Link> */}
                 <Link
                   className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
                     }`}
@@ -132,12 +132,15 @@ const MainNavbar = () => {
                 >
                   About us
                 </Link>
-                <Link className={`nav-anchor ${location.pathname === "/contact-us" && "active-link"
+                <button className="nav-btn">
+                <Link className={`nav-anchor  text-white ${location.pathname === "/contact-us" && "active-link"
                   }`}>
                   Contact
                 </Link>
+                </button>
+              
                 {/* Dropdown */}
-                <div className="d-flex gap-2 flex-column flex-lg-row ">
+                {/* <div className="d-flex gap-2 flex-column flex-lg-row ">
                   <li class="dropdown align-self-center">
                     <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
                       <img src={NotifyImg} alt="profile" width={40} />
@@ -230,7 +233,7 @@ const MainNavbar = () => {
                       </li>
                     </ul>
                   </li>
-                </div>
+                </div> */}
 
               </div>
             </ul>

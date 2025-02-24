@@ -618,187 +618,74 @@
 }
 
 /* Main Home Page End */
-
 /* About Our Company Start */
-.about-us-section {
-  margin-bottom: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  .about-details-box {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    .title {
-      color: #0b0b0b;
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 20px;
-    }
-
-    .des {
-      color: #535353;
-      font-size: 16px;
-      font-weight: 400;
-    }
-
-    .about-list {
-      color: #2d2d2d;
-      font-size: 14px;
-      font-weight: 600;
-    }
-  }
-
-  .img-box {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    position: relative;
-
-    .main-img {
-      width: 520px;
-      height: auto;
-    }
-  }
-}
-
-@media (max-width: 1240px) {
-  .about-us-section .img-box .main-img {
-    width: 400px;
-    height: auto;
-  }
-}
-
-@media (max-width: 1080px) {
-  .about-us-section .img-box .main-img {
-    width: 300px;
-    height: auto;
-  }
-}
-
-@media (max-width: 799px) {
-  .about-us-section .img-box {
-    margin-top: 40px;
-    justify-content: center;
-  }
-
-  .about-us-section .img-box .main-img {
-    width: 400px;
-    height: auto;
-  }
-}
-
-/* About Our Company Page End */
-
-/* Our Key Differentiators Start */
-.difference-section {
-  margin: 30px 0px;
-
+.about-details-box {
   .title {
-    color: #636363;
     font-size: 30px;
-    font-weight: 700;
-
-    span {
-      color: #06f;
-    }
+    font-weight: bold;
+    margin-bottom: 20px;
   }
 
   .des {
-    color: #7e7e7e;
+    color: #535353;
     font-size: 16px;
     font-weight: 400;
-    line-height: 25px;
+  }
+
+  .about-list {
+    color: #2d2d2d;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.about-details-img {
+  width: 100%;
+}
+
+/* About Our Company Page End */
+.difference-title {
+  color: #636363;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+
+  span {
+    color: #06f;
+  }
+}
+
+.difference-des {
+  color: #7e7e7e;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.detail-images-2 {
+  width: 100%;
+}
+
+.detail-content {
+  padding: 10px;
+
+  h6 {
+    color: #0781cf;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  p {
+    color: #636363;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 139%;
     text-transform: capitalize;
   }
-
-  .key-difference-row {
-    margin-top: 20px;
-
-    .detail-container {
-      display: flex;
-      flex-direction: column;
-
-      .detail-row {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-
-        .detail-img {
-          width: 120px;
-
-          img {
-            width: 100px;
-            height: auto;
-          }
-        }
-
-        .detail-content {
-          width: calc(100% - 120px);
-          padding: 10px;
-
-          h6 {
-            color: #0781cf;
-            font-size: 22px;
-            font-weight: 700;
-          }
-
-          p {
-            color: #636363;
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 139%;
-            text-transform: capitalize;
-          }
-        }
-      }
-    }
-
-    .img-box {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-
-      .img {
-        width: 450px;
-        height: 450px;
-        z-index: 1000;
-      }
-    }
-  }
 }
 
-@media (max-width: 1440px) {
-  .difference-section .img-box .img {
-    width: 350px !important;
-    height: 350px !important;
-  }
-
-  .difference-section .img-box .img-bg-box {
-    width: 350px !important;
-    height: 350px !important;
-    top: 95px !important;
-    right: 75px !important;
-  }
-}
-
-@media (max-width: 994px) {
-  .difference-section .img-box .img-bg-box {
-    width: 350px !important;
-    height: 350px !important;
-    top: 8px !important;
-    right: 10px !important;
-  }
-}
 
 /* Our Key Differentiators End */
 
@@ -876,85 +763,34 @@
 /* Our Our Company Section End */
 
 /* Why Choose Us Section Start */
-.why-choose-us-section {
-  margin-bottom: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  .details-box {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    .title {
-      color: #0b0b0b;
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 20px;
-    }
-
-    .des {
-      color: #535353;
-      font-size: 16px;
-      font-weight: 400;
-    }
-  }
-
-  .typical-text {
-    display: inline-block;
-    transition: opacity 0.3s ease;
-  }
-
-  .img-box {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    position: relative;
-
-    .main-img {
-      width: 520px;
-      height: auto;
-    }
-  }
+.details-title {
+  font-size: 2rem;
+  font-weight: bold;
 }
 
-@media (max-width: 1240px) {
-  .why-choose-us-section .img-box .main-img {
-    width: 400px;
-    height: auto;
-  }
+.details-des {
+  color: #535353;
+  font-weight: 400;
 }
 
-@media (max-width: 1080px) {
-  .why-choose-us-section .img-box .main-img {
-    width: 300px;
-    height: auto;
-  }
+.about-images {
+  width: 40%;
 }
 
-@media (max-width: 799px) {
-  .why-choose-us-section .img-box {
-    margin-top: 40px;
-    justify-content: center;
-  }
+.about-images-1 {
+  width: 80%;
+}
 
-  .why-choose-us-section .img-box .main-img {
-    width: 400px;
-    height: auto;
+@media (max-width: 980px) {
+  .about-images {
+    width: 80%;
   }
 }
 
 /* About Our Company Page End */
-
 /*Main Hero Section */
 .main-h1,
 .about-h1 {
-  color: #191a15;
   font-size: 48px;
   font-style: normal;
   font-weight: 700;
@@ -988,8 +824,9 @@
 }
 
 .main-left {
-  margin-top: 6rem;
-  margin-bottom: 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .contact-icon-01 img {
@@ -1166,9 +1003,12 @@
 }
 
 .solution-img {
-  margin-top: 4rem;
-  display: flex;
-  justify-content: left;
+  width: 100%;
+
+}
+
+.solution-motion {
+  width: 100%;
 }
 
 /* Our Team */
@@ -3020,4 +2860,8 @@ thead.background-row th {
   background: #F3FBFF;
   box-shadow: 6px 4px 33.1px 0px rgba(1, 177, 255, 0.10);
 
+}
+
+.video-player {
+  width: 55%;
 }

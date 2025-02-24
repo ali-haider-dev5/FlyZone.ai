@@ -8,12 +8,6 @@ import ChubClayOpenImage from "../assets/images/Chub-Cay-Open.png";
 import WestEndMadnessImage from "../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large.png";
 
-const eventDetail = {
-    Wahoo: { path: "/tournaments/blue-marlin-cove", title: "Wahoo" },
-    Chub: { path: "/tournaments/chub-clay", title: "Chub Cay" },
-    West: { path: "/tournaments/west-end-meatfish", title: "West End Meat" },
-};
-
 const navLinks = {
     Wahoo: [
         { path: "/tournaments/blue-marlin-cove-wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%" },
@@ -33,9 +27,7 @@ const navLinks = {
 export default function EventsModal({ event, onClose }) {
     const [isModalVisible, setModalVisible] = useState(true);
     const modalRef = useRef(null);
-
     const eventData = navLinks[event];
-    const eventTitle = eventDetail[event];
 
     useEffect(() => {
         const handleClickOutside = (e) => {
@@ -54,7 +46,7 @@ export default function EventsModal({ event, onClose }) {
         <div className="modal-backdrop">
             <div className="modal-container3" ref={modalRef}>
                 <h4 className="textHeading-1">
-                    {eventTitle.title}
+                    {eventData.title}
                 </h4>
                 <div className="modal-body event-model-container">
                     {eventData.map((event, index) => (
@@ -64,8 +56,8 @@ export default function EventsModal({ event, onClose }) {
                             </div>
                             <p className="card-text">{event.title}</p>
                             <div className="event-model-btn">
-                                <a href={eventTitle.path} className="btn-register">Register</a>
-                                <a href={eventTitle.path} className="btn-learn-more">Learn More</a>
+                                <a href={event.path} className="btn-register">Register</a>
+                                <a href={event.path} className="btn-learn-more">Learn More</a>
                             </div>
                         </div>
                     ))}
