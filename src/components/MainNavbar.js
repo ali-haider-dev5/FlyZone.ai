@@ -1,14 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
+import EventsModel from "./EventsModel";
+import ProfileImg from "../assets/images/forum-img.png";
+import NotifyImg from "../assets/images/notify.png";
 
+import '../assets/css/navbar.css'
+import { color } from "framer-motion";
 const MainNavbar = () => {
-  const location = useLocation();
+  const [showModal, setShowModal] = useState(false);
+  const [eventName, setEventName] = useState('');
 
+
+  const handleOpenModal = (name) => {
+    setEventName(name)
+    setShowModal(true);
+  };
+  const handleCloseModal = () => {
+    setShowModal(false);
+  };
+  const location = useLocation();
   return (
-    <div className="main-navbar">
+    <div className="main-navbar p-0">
       <div className="container">
         <nav className="navbar navbar-expand-lg">
           <Link className="nav-anchor" to="/">
@@ -33,72 +48,199 @@ const MainNavbar = () => {
               </span>
             </div>
           </button>
+
           {/* Navbar links, aligned to the right */}
           <div className="collapse navbar-collapse" id="navbarScroll">
             <ul className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
               <div className="nav-links">
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/" && "active-link"
+                    }`}
                   to="/"
                 >
                   Home
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/our-solutions" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/our-solutions" && "active-link"
+                    }`}
                   to="/our-solutions"
                 >
                   Our Solutions
                 </Link>
+                {/* Dropdown */}
+                <li class="dropdown">
+                  <a class="nav-anchor dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                    Tournaments
+                  </a>
+                  <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li>
+                      <a
+                        className="nav-anchor dropdown-item"
+                        href="#"
+                        onClick={() => handleOpenModal("Wahoo")}
+                      >
+                        Wahoo
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        className="nav-anchor dropdown-item"
+                        href="#"
+                        onClick={() => handleOpenModal("Chub")}
+                      >
+                        Chub Cay
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        className="nav-anchor dropdown-item"
+                        href="#"
+                        onClick={() => handleOpenModal("West")}
+                      >
+                        West End Meat
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/events" && "active-link"
-                  }`}
-                  to="/events"
+                  className={`nav-anchor ${location.pathname === "/forums" && "active-link"
+                    }`}
+                  to="/forums"
                 >
-                  Events
+                  Forums
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/leaderboard" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
+                    }`}
                   to="/leaderboard"
                 >
                   Leaderboard
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/registerformtable" && "active-link"
-                  }`}
-                  to="/registerformtable"
+                  className={`nav-anchor ${location.pathname === "/tournaments/registrations" &&
+                    "active-link"
+                    }`}
+                  to="/tournaments/registrations"
                 >
                   Registrations
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/about-us" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/about-us" && "active-link"
+                    }`}
                   to="/about-us"
                 >
                   About us
                 </Link>
-                <button
-                  className={`nav-btn ${
-                    location.pathname === "/contact-us" && "active-link"
-                  }`}
-                >
-                  <Link className="nav-anchor text-white" to="/contact-us">
-                    Contact
-                  </Link>
-                </button>
+                <Link className={`nav-anchor ${location.pathname === "/contact-us" && "active-link"
+                  }`}>
+                  Contact
+                </Link>
+                {/* Dropdown */}
+                <div className="d-flex gap-2 flex-column flex-lg-row ">
+                  <li class="dropdown align-self-center">
+                    <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                      <img src={NotifyImg} alt="profile" width={40} />
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                      <li>
+                        <a
+                          className="nav-anchor dropdown-item"
+                          href="#"
+                        >
+                          <div className="d-flex align-items-center justify-content-between gap-4">
+                            <div className="d-flex align-items-center justify-content-between gap-2">
+                              <img src={ProfileImg} alt="profile" width={40} />
+                              <div className="mt-3">
+                                <p className="mb-0 navbar-para">7 Things to Do be</p>
+                                <p  style={{fontWeight : 'lighter'}}>Lorem Ipsum is siimply dummy</p>
+                              </div>
+                            </div>
+                            <p className="mb-0 " style={{fontWeight : 'lighter'}}>45 min Ago</p>
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          className="nav-anchor dropdown-item"
+                          href="#"
+                        >
+                          <div className="d-flex align-items-center justify-content-between gap-4">
+                            <div className="d-flex align-items-center justify-content-between gap-2">
+                              <img src={ProfileImg} alt="profile" width={40} />
+                              <div className="mt-3">
+                                <p className="mb-0 navbar-para">7 Things to Do be</p>
+                                <p  style={{fontWeight : 'lighter'}}>Lorem Ipsum is siimply dummy</p>
+                              </div>
+                            </div>
+                            <p className="mb-0 " style={{fontWeight : 'lighter'}}>45 min Ago</p>
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          className="nav-anchor dropdown-item"
+                          href="#"
+                        >
+                          <div className="d-flex align-items-center justify-content-between gap-4">
+                            <div className="d-flex align-items-center justify-content-between gap-2">
+                              <img src={ProfileImg} alt="profile" width={40} />
+                              <div className="mt-3">
+                                <p className="mb-0 navbar-para">7 Things to Do be</p>
+                                <p  style={{fontWeight : 'lighter'}}>Lorem Ipsum is siimply dummy</p>
+                              </div>
+                            </div>
+                            <p className="mb-0 " style={{fontWeight : 'lighter'}}>45 min Ago</p>
+                          </div>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="dropdown">
+                    <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                      <img src={ProfileImg} alt="profile" width={50} />
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                      <li>
+                        <a
+                          className="nav-anchor dropdown-item"
+                          href="#"
+                        >
+                          <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
+                            <p className="mb-0">My Profile</p>
+                            <img src={ProfileImg} alt="profile" width={30} />
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          className="nav-anchor dropdown-item pt-2"
+                          href="#"
+                        >
+                          Settings
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          className="nav-anchor dropdown-item pt-2"
+                          href="#"
+                        >
+                          Log out
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </div>
+
               </div>
             </ul>
           </div>
         </nav>
       </div>
+
+      {showModal && (
+        <EventsModel event={eventName} show={showModal} onClose={handleCloseModal} />
+      )}
     </div>
   );
 };
