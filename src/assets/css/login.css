@@ -1,133 +1,51 @@
+/* Main Login */
 .login-page {
-  display: flex;
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(-135deg, #c850c0, #4158d0);
+  padding-block: 5rem;
+  background: linear-gradient(to top, rgba(1, 181, 255, 1) 20%,
+      rgba(12, 61, 242, 1) 100%);
 }
-.wrapper {
-  width: 380px;
+
+/* Login Left Side */
+.login-left {
+  color: white;
+  width: 100%;
+}
+
+.login-wrapper {
   background: #fff;
   border-radius: 15px;
+  padding: 2.5rem;
   box-shadow: 0px 15px 20px rgba(0, 0, 0, 0.1);
 }
-.wrapper .title {
-  font-size: 35px;
-  font-weight: 600;
-  text-align: center;
-  line-height: 100px;
-  color: #fff;
-  user-select: none;
-  border-radius: 15px 15px 0 0;
-  background: linear-gradient(-135deg, #c850c0, #4158d0);
+
+.login-wrapper h1 {
+  font-size: 2.188rem;
 }
-.wrapper form {
-  padding: 10px 30px 50px 30px;
-}
-.wrapper form .field {
-  height: 50px;
-  width: 100%;
-  margin-top: 40px;
+
+/* Login Right Side */
+.login-right {
+  width: 70%;
   position: relative;
 }
 
-.login-btn {
-  margin-top: 20px !important;
-}
-.wrapper form .field input {
-  height: 100%;
-  width: 100%;
-  outline: none;
-  font-size: 17px;
-  padding-left: 20px;
-  border: 1px solid lightgrey;
-  border-radius: 25px;
-  transition: all 0.3s ease;
-}
-.wrapper form .error {
-  font-size: 12px;
-  color: red;
-}
-.wrapper form .field input:focus,
-form .field input:valid {
-  border-color: #4158d0;
-}
-.wrapper form .field label {
+.start-1 {
   position: absolute;
-  top: 50%;
-  left: 20px;
-  color: #999999;
-  font-weight: 400;
-  font-size: 17px;
-  pointer-events: none;
-  transform: translateY(-50%);
-  transition: all 0.3s ease;
-}
-form .field input:focus ~ label,
-form .field input:valid ~ label {
-  top: 0%;
-  font-size: 16px;
-  color: #4158d0;
-  background: #fff;
-  transform: translateY(-50%);
-}
-form .content {
-  display: flex;
-  width: 100%;
-  height: 50px;
-  font-size: 16px;
-  align-items: center;
-  justify-content: space-around;
-}
-form .content .checkbox {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-form .content input {
-  width: 15px;
-  height: 15px;
-  background: red;
-}
-form .content label {
-  color: #262626;
-  user-select: none;
-  padding-left: 5px;
-}
-form .content .pass-link {
-  color: "";
-}
-form .field input[type="submit"] {
-  color: #fff;
-  border: none;
-  padding-left: 0;
-  margin-top: -10px;
-  font-size: 20px;
-  font-weight: 500;
-  cursor: pointer;
-  background: linear-gradient(-135deg, #c850c0, #4158d0);
-  transition: all 0.3s ease;
-}
-form .field input[type="submit"]:active {
-  transform: scale(0.95);
-}
-form .signup-link {
-  color: #262626;
-  margin-top: 20px;
-  text-align: center;
-}
-form .pass-link a,
-form .signup-link a {
-  color: #4158d0;
-  text-decoration: none;
-}
-form .pass-link a:hover,
-form .signup-link a:hover {
-  text-decoration: underline;
+  top: 0;
+  right: -0.938rem;
 }
 
-.fist_weight {
-  width: 100px;
+.start-2 {
+  position: absolute;
+  bottom: 0px;
+  right: -0.938rem;
+}
+
+.start-3 {
+  position: absolute;
+  bottom: -1.688rem;
+}
+@media (max-width: 768px) { 
+  .login-right {
+    width: 100%;
+  }
 }
