@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css"
-import Register from "./pages/Register";
+import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
@@ -49,6 +49,7 @@ import {
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
+import VerifyOtp from "./pages/auth/VerifyOtp";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -167,7 +168,9 @@ function App() {
           element={<InvoiceManagement />}
         /> */}
         <Route path="/login" element={<Login />} />
-        <Route path="/events/register" element={<Register />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/verify/otp" element={<VerifyOtp />} />
+
         <Route
           path="/admin-dashboard/leaderboard"
           element={<LeaderBoardAdmin />}
