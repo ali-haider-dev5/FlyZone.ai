@@ -1,19 +1,33 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const userApi = createApi({
-  reducerPath: "user",
+  reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://flyzone.ai/",
+    baseUrl: "https://flyzone.ai/flyzone_laravel",
   }),
   endpoints: (builder) => ({
-    createUser: builder.mutation({
+    LoginUser: builder.mutation({
       query: (data) => ({
-        url: `/user`,
-        method: 'POST', 
-        body: data
+        url: `/api/auth/login`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    RegisterUser: builder.mutation({
+      query: (data) => ({
+        url: `/api/auth/user/register`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    VerifyOtp: builder.mutation({
+      query: (data) => ({
+        url: `/api/auth/verify-otp`,
+        method: "POST",
+        body: data,
       }),
     }),
   }),
 });
 
-export const { usecreateUserMutation } = userApi;
+export const { useLoginUserMutation, useRegisterUserMutation , useVerifyOtpMutation } = userApi;

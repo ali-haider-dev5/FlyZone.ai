@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
-import ForumImage from '../../assets/forums.svg'
+import ForumImage from '../../assets/forumImage.jpg'
 import FlyZoneLogo from '../../assets/images/Fly-Zone-Logo.png'
 import ForumTable from "../../components/ForumTable";
 import UpcomingEvents from "../../components/UpcomingEvents";

@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css"
-import Register from "./pages/Register";
-import Login from "./pages/Login";
+import Register from "./pages/auth/Register";
+import Login from "./pages/auth/Login";
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
@@ -49,6 +49,7 @@ import {
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
+import VerifyOtp from "./pages/auth/VerifyOtp";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -158,9 +159,6 @@ function App() {
           element={<WestEndMeatFishManiaGallery />}
         />
 
-        <Route path="/auth/login" element={<AuthLogin />} />
-        <Route path="/auth/register" element={<AuthRegister />} />
-
         {/* <Route
           path="/admin-dashboard/registration"
           element={<Registration />} 
@@ -169,8 +167,10 @@ function App() {
           path="/admin-dashboard/coupon-management"
           element={<InvoiceManagement />}
         /> */}
-        {/* <Route path="/login" element={<Login />} />
-        <Route path="/events/register" element={<Register />} /> */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/verify/otp" element={<VerifyOtp />} />
+
         <Route
           path="/admin-dashboard/leaderboard"
           element={<LeaderBoardAdmin />}
