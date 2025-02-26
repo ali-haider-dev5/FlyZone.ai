@@ -99,7 +99,10 @@ export default function VerifyOtp() {
 
               <div className="text-center mt-4">
                 <button className="login-btn" type="submit" disabled={isLoading}>
-                  {isLoading ? "Verifying..." : "Verify"}
+                  {isLoading ? <>
+                    <div class="spinner-border text-light" role="status">
+                    </div>
+                  </> : "Verify"}
                 </button>
               </div>
             </form>

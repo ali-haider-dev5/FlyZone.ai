@@ -75,6 +75,7 @@ const WahooOpenLeaderBoard = ({ blueMarlineCovewahooOpen }) => {
 
       const sortedWahooOpen = dataSortingAndCalculatiing(wahooOpen);
       setWahooOpenData(sortedWahooOpen);
+      console.log(wahooOpen);
     }
 
     setTotalCalcutta({

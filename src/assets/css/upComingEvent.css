@@ -1,6 +1,5 @@
-
 .carousel-indicators button {
-    height: 7px ;
+    height: 7px;
     border: none;
     background-color: rgb(178, 177, 177) !important;
 }
@@ -13,11 +12,19 @@
     font-weight: bold;
     text-align: center;
 }
+
 .upcoming-event-head span {
     background: linear-gradient(90deg, #0c3df2 0%, #01b5ff 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-.upcoming-image{
+
+.upcoming-image {
     max-width: 30rem;
+}
+
+.carousel-indicators button {
+    width: 10px !important;
+    height: 10px !important;
+    border-radius: 100%;
 }
