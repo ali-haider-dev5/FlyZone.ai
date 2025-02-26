@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Table from "./Table";
+import Table from "../../Table";
 import { object } from "framer-motion/client";
 
 const HeaviestFishofEachDay = ({ data, totalAmount }) => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Table from "./Table";
+import Table from "../../Table";
 
 const OverallHeaviest10Tournament = ({ data, totalAmount }) => {
   const [top3, setTop3] = useState([]);

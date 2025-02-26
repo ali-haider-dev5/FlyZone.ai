@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Table from "./Table";
+import Table from "../../Table";
 
 const DailyAggregate = ({ day_1_data, day_2_data, totalAmount }) => {
   const [heavistEachDay, setHeavistEachDay] = useState([]);
