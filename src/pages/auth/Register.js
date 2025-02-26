@@ -135,7 +135,10 @@ export default function Register() {
                 {/* Submit Button */}
                 <div className="text-center mt-4">
                   <button className="login-btn" type="submit" disabled={isLoading}>
-                    {isLoading ? "Signing..." : "Sign Up"}
+                  {isLoading ? <>
+                      <div class="spinner-border text-light" role="status">
+                      </div>
+                    </> : "Sign Up"}
                   </button>
                 </div>
               </form>

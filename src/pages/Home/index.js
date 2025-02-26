@@ -268,7 +268,7 @@ export default function Home() {
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter text="Setting New Standards" />
+                  <Typewriter text="Setting New Standards" className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
                   in Sports and Entertainment with AI-Driven Experiences

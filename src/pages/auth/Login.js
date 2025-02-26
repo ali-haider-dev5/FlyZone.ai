@@ -41,7 +41,7 @@ export default function Login() {
       if (response.success) {
         dispatch(setUser({ user: response?.data }));
         toast.success(response?.messages[0]);
-        localStorage.setItem("_token", response.access_token);
+        localStorage.setItem("authToken", response.access_token);
         setTimeout(() => {
           navigate("/");
         }, 1000);
@@ -106,7 +106,10 @@ export default function Login() {
                 </div>
                 <div className="text-center mt-4">
                   <button className="login-btn" type="submit" disabled={isLoading}>
-                    {isLoading ? "Sign in..." : "Sign in"}
+                    {isLoading ? <>
+                      <div class="spinner-border text-light" role="status">
+                      </div>
+                    </> : "Sign In"}
                   </button>
                 </div>
               </form>

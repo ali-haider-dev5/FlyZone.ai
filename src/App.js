@@ -53,6 +53,7 @@ import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
 import VerifyOtp from "./pages/auth/VerifyOtp";
+import Profile from "./pages/profile";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -172,6 +173,7 @@ function App() {
         /> */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/profile/detail" element={<Profile />} />
         <Route path="/verify/otp" element={<VerifyOtp />} />
         {/* Admin Routes */}
         <Route
