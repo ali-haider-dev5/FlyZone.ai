@@ -308,10 +308,9 @@ const LeaderBoard = () => {
         boatName={selectedRow?.boat_name}
         captainName={selectedRow?.captain_name}
         selectedRow={selectedRow}
-
         isEditMode={isEditMode}
         onSave={getTournamentRecord}
-        onClose={ () => {
+        onClose={() => {
           setIsEditMode(false);
           setIsModalOpen(false);
           setSelectedRow(null);

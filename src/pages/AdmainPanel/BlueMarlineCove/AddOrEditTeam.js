@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 
-const AddTeamRecordModal = ({ show, onClose, onSave, record }) => {
+const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -49,7 +49,7 @@ const AddTeamRecordModal = ({ show, onClose, onSave, record }) => {
         email: "",
         base: "1",
         tournament: "",
-        noOfTeamMembers:"",
+        noOfTeamMembers: "",
         checkFields: {
           field1: false,
           field2: false,
@@ -263,7 +263,7 @@ const AddTeamRecordModal = ({ show, onClose, onSave, record }) => {
         </div>
         <form onSubmit={handleSubmit}>
           <div className="form-group mb-3">
-            <label>Tournament</label>
+            <label>Tournamen</label>
             <select
               className="form-select custom-select"
               name="tournament"
@@ -457,4 +457,4 @@ const AddTeamRecordModal = ({ show, onClose, onSave, record }) => {
   );
 };
 
-export default AddTeamRecordModal;
+export default AddOrEditTeamModal;

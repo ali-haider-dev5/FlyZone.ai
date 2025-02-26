@@ -1,18 +1,18 @@
 import React, { useState } from "react";
 
-const TeamDeleteModel = ({ show, onClose, onConfirm }) => {
+const DeleteTeamModal = ({ show, onClose, onConfirm }) => {
   const [loading, setLoading] = useState(false);
 
   if (!show) return null;
 
   const handleDelete = async () => {
-    setLoading(true); 
+    setLoading(true);
     try {
-      await onConfirm(true); 
+      await onConfirm(true);
     } catch (error) {
       console.error("Error deleting record", error);
     } finally {
-      setLoading(false); 
+      setLoading(false);
     }
   };
 
@@ -34,11 +34,7 @@ const TeamDeleteModel = ({ show, onClose, onConfirm }) => {
               onClick={handleDelete}
               disabled={loading}
             >
-              {loading ? (
-                <div className="loader"></div> 
-              ) : (
-                "Yes, Delete"
-              )}
+              {loading ? <div className="loader"></div> : "Yes, Delete"}
             </button>
           </div>
         </div>
@@ -47,4 +43,4 @@ const TeamDeleteModel = ({ show, onClose, onConfirm }) => {
   );
 };
 
-export default TeamDeleteModel;
+export default DeleteTeamModal;

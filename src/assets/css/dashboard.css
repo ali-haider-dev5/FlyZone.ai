@@ -214,20 +214,21 @@
 /* Sidebar styles */
 .sidebar ul li {
   list-style: none;
-  margin: 10px 0;
 }
 
 .sidebar ul li a {
   text-decoration: none;
-  color: black;
-  padding: 10px;
+  color: #000;
+  padding: 3px 5px;
   display: block;
   border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .sidebar ul li a.active-link {
-  background-color: #A0CEFF;
-  border: 1px solid #007BFF;
+  background-color: #a0ceff;
+  border: 1px solid #007bff;
   color: white;
 }
 
