@@ -1,15 +1,13 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
-import "./assets/css/home.css"
+import "./assets/css/home.css";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
 import InvoiceManagement from "./pages/AdmainPanel/CouponManagemen";
-import TeamRegister from "./pages/AdmainPanel/TeamRegister";
 import ScrollToTop from "./components/ScrollToTop";
-import LeaderBoardAdmin from "./pages/AdmainPanel/LeaderBoard";
 // import UploadReceipt from "./pages/UploadReceipt";
 import {
   Home,
@@ -46,6 +44,11 @@ import {
   ChubClayInvitationalRules,
   ChubClayInvitationalGallery,
 } from "./pages";
+import {
+  WahooOpenRegistration,
+  ClassicRegistration,
+  AdminLeaderBoard,
+} from "./pages/AdmainPanel";
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
@@ -170,19 +173,20 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verify/otp" element={<VerifyOtp />} />
-
+        {/* Admin Routes */}
         <Route
           path="/admin-dashboard/leaderboard"
-          element={<LeaderBoardAdmin />}
+          element={<AdminLeaderBoard />}
         />
         <Route
-          path="/admin-dashboard/registerform"
-          element={<TeamRegister />}
+          path="/admin-dashboard/blue-marline-cove-wahoo-open/registration"
+          element={<WahooOpenRegistration />}
         />
-         <Route
-          path="*"
-          element={<NotFound />}
+        <Route
+          path="/admin-dashboard/chub-clay-classic/registration"
+          element={<ClassicRegistration />}
         />
+        <Route path="*" element={<NotFound />} />
         {/* <Route path="/upload-receipt" element={<UploadReceipt />} /> */}
       </Routes>
     </Router>

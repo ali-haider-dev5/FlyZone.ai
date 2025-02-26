@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const DashboardLayout = ({ children }) => {
   const navigate = useNavigate();
-  const location = useLocation(); 
+  const location = useLocation();
 
   const logoutHandler = () => {
     localStorage.clear();
@@ -26,7 +26,11 @@ const DashboardLayout = ({ children }) => {
               <li>
                 <Link
                   to="/admin-dashboard/leaderboard"
-                  className={isActive("/admin-dashboard/leaderboard") ? "active-link" : ""}
+                  className={
+                    isActive("/admin-dashboard/leaderboard")
+                      ? "active-link"
+                      : ""
+                  }
                 >
                   Leaderboard
                 </Link>
@@ -34,10 +38,28 @@ const DashboardLayout = ({ children }) => {
               <hr />
               <li>
                 <Link
-                  to="/admin-dashboard/registerform"
-                  className={isActive("/admin-dashboard/registerform") ? "active-link" : ""}
+                  to="/admin-dashboard/blue-marline-cove-wahoo-open/registration"
+                  className={
+                    isActive(
+                      "/admin-dashboard/blue-marline-cove-wahoo-open/registration"
+                    )
+                      ? "active-link"
+                      : ""
+                  }
                 >
-                  Registration Form
+                  Wahoo Open
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/admin-dashboard/chub-clay-classic/registration"
+                  className={
+                    isActive("/admin-dashboard/chub-clay-classic/registration")
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Chub Clay Classic
                 </Link>
               </li>
               <li>

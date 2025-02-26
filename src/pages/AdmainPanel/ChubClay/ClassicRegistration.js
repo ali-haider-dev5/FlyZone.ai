@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from "react";
-import "../../assets/css/dashboard.css";
+import "../../../assets/css/dashboard.css";
 import axios from "axios";
-import DashboardLayout from "../../components/DashboardLayout";
-import EditIcon from "../../assets/images/editIcon.png";
+import DashboardLayout from "../../../components/DashboardLayout";
+import EditIcon from "../../../assets/images/editIcon.png";
 import { useNavigate } from "react-router-dom";
 import { Spinner } from "react-bootstrap";
-import { getTokenFromLocalStorage } from "../../utils/helpers";
+import { getTokenFromLocalStorage } from "../../../utils/helpers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import RemoveIcon from "../../assets/images/remove-icon.png";
-import AddTeamRecordModal from "./AddTeamRecord";
-import TeamDeleteModel from "./DeleteTeamModel";
+import RemoveIcon from "../../../assets/images/remove-icon.png";
+import AddOrEditTeamModal from "./AddOrEdtitTeam";
+import DeleteTeamModal from "./DeleteTeam";
 
-const LeaderBoardAdmin = () => {
+const ClassicRegistration = () => {
   const [loading, setLoading] = useState(true);
   const [showRecords, setShowRecords] = useState([]);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -31,7 +31,7 @@ const LeaderBoardAdmin = () => {
   };
 
   const pageInitialization = async () => {
-    await checkIsUserLoggedIn();
+    // await checkIsUserLoggedIn();
     await getTournamentRecord();
   };
 
@@ -80,15 +80,15 @@ const LeaderBoardAdmin = () => {
       return;
     }
     try {
-      const token = await localStorage.getItem("authToken");
-      await axios.delete(
-        `https://flyzone.ai/flyzone_laravel/api/tournaments/${deletingRecordId}`,
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
-      await getTournamentRecord();
-      toast.success("Tournament record deleted successfully");
+      // const token = await localStorage.getItem("authToken");
+      // await axios.delete(
+      //   `https://flyzone.ai/flyzone_laravel/api/tournaments/${deletingRecordId}`,
+      //   {
+      //     headers: { Authorization: `Bearer ${token}` },
+      //   }
+      // );
+      // await getTournamentRecord();
+      // toast.success("Tournament record deleted successfully");
     } catch (error) {
       toast.error("Something went wrong.");
     }
@@ -102,7 +102,7 @@ const LeaderBoardAdmin = () => {
       <div className="main-content">
         <div className="header">
           <div className="header-row">
-            <h1>Registration Form</h1>
+            <h1>Chub Clay Registration</h1>
           </div>
         </div>
 
@@ -146,10 +146,6 @@ const LeaderBoardAdmin = () => {
                     <th scope="col">Boat Name</th>
                     <th scope="col">Angler Name</th>
                     <th scope="col">No. Team Members</th>
-                    <th scope="col">Heaviest 10</th>
-                    <th scope="col">Daily Heaviest Fish</th>
-                    <th scope="col">Daily Aggregate</th>
-                    <th scope="col">Overall Heaviest Fish</th>
                     <th scope="col">Edit</th>
                     <th scope="col">Delete</th>
                   </tr>
@@ -165,34 +161,7 @@ const LeaderBoardAdmin = () => {
                         <td>{record.boat_name || "N/A"}</td>
                         <td>{record.angler_name || "N/A"}</td>
                         <td>{record.number_of_team_members || "N/A"}</td>
-                        <td>
-                          <input
-                            type="checkbox"
-                            checked={record.heaviest_10 || false}
-                            className="custom-checkbox"
-                          />
-                        </td>
-                        <td>
-                          <input
-                            type="checkbox"
-                            checked={record.daily_heaviest_fish || false}
-                            className="custom-checkbox"
-                          />
-                        </td>
-                        <td>
-                          <input
-                            type="checkbox"
-                            checked={record.daily_aggregate || false}
-                            className="custom-checkbox"
-                          />
-                        </td>
-                        <td>
-                          <input
-                            type="checkbox"
-                            checked={record.overall_heavy_fish || false}
-                            className="custom-checkbox"
-                          />
-                        </td>
+
                         <td className="image-pointer">
                           <img
                             onClick={() => handleEditClick(record)}
@@ -227,13 +196,13 @@ const LeaderBoardAdmin = () => {
           </div>
         </div>
       </div>
-      <AddTeamRecordModal
+      <AddOrEditTeamModal
         show={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
         onSave={getTournamentRecord}
         record={editingRecord}
       />
-      <TeamDeleteModel
+      <DeleteTeamModal
         show={showConfirmDeleteModal}
         onClose={() => setShowConfirmDeleteModal(false)}
         onConfirm={handleDeleteConfirmation}
@@ -242,4 +211,4 @@ const LeaderBoardAdmin = () => {
   );
 };
 
-export default LeaderBoardAdmin;
+export default ClassicRegistration;
