@@ -12,12 +12,14 @@ import Earth01 from "../../assets/images/earth01.png";
 export default function ContactUs() {
   return (
     <div>
+      <div className="fixed-navbar">
       <MiniNavbar />
       <MainNavbar />
+      </div>
       {/* Our Contact */}
       <div className="container mt-5">
         <div className="text-center">
-          <div className="main-h1">Lets Start a&nbsp;Conversation</div>
+          <div className="main-h1">Lets Start a Conversation</div>
           <div className="w-10 d-flex justify-content-center">
             <p className="main-p w-75">
               You will find yourself working in a true partnership that results

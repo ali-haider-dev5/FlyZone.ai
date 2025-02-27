@@ -598,8 +598,8 @@ const WahooOpen = () => {
         </div>
       </section>
 
-      <section className="leader-board-section">
-        <div className="container">
+      {/* <section className="leader-board-section">
+        <div className="container"> */}
           {/* <h4>Leader Board</h4> */}
           {/* {!loading && (
             <div className="table-section mb-3">
@@ -665,8 +665,8 @@ const WahooOpen = () => {
               </div>
             </div>
           )} */}
-        </div>
-      </section>
+        {/* </div>
+      </section> */}
 
       <Footer />
     </div>

@@ -4,28 +4,25 @@ import Linkedin from "../assets/images/linkedin-white-blue.svg";
 import Whatsapp from "../assets/images/whatsapp-white-blue.svg";
 import Twitter from "../assets/images/twitter-white-blue.svg";
 
+const socialLinks = [
+  { href: "https://www.facebook.com/flynavarro/", img: Facebook, alt: "Facebook" },
+  { href: "https://www.tiktok.com/@flyzonefishing?lang=en", img: Linkedin, alt: "LinkedIn" },
+  { href: "https://www.tiktok.com/@flyzonefishing?lang=en", img: Twitter, alt: "Twitter" },
+];
+
 const MiniNavbar = () => {
   return (
-    <div class="top-narbar">
+    <div className="top-navbar">
       <div className="container text-end">
-        <a href="/" className="me-2">
-          <img src={Facebook} alt="Facebook" width="20" />
-        </a>
-
-        <a href="/" className="me-2">
-          <img src={Linkedin} alt="linkedin" width="20" />
-        </a>
-
-        <a href="/" className="me-2">
-          <img src={Whatsapp} alt="Whatsapp" width="20" />
-        </a>
-
-        <a href="/" className="me-2">
-          <img src={Twitter} alt="Twitter" width="20" />
-        </a>
+        {socialLinks.map((link, index) => (
+          <a key={index} href={link.href} className="me-2" target="_blank" rel="noopener noreferrer">
+            <img src={link.img} alt={link.alt} width="20" />
+          </a>
+        ))}
       </div>
     </div>
   );
 };
 
 export default MiniNavbar;
+

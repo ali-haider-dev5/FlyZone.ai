@@ -70,9 +70,11 @@ const LeaderBoard = () => {
 
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
-      <section className="leaderboard-page">
+      <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
+      <section className="leaderboard-page layout-space">
         <div className="container">
           <div className="row">
             <div className="my-2 filter-row d-flex justify-content-end align-items-center">

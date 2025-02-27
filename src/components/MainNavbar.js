@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation,useNavigate } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
@@ -9,6 +9,7 @@ import NotifyImg from "../assets/images/notify.png";
 import { getTokenFromLocalStorage } from '../utils/helpers'
 import '../assets/css/navbar.css'
 const MainNavbar = () => {
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [eventName, setEventName] = useState('');
   const handleLogout = () => {
@@ -29,7 +30,7 @@ const MainNavbar = () => {
       <div className="container">
         <nav className="navbar navbar-expand-lg">
           <Link className="nav-anchor" to="/">
-            <img src={Logo} alt="flyzone" width="190" />
+            <img src={Logo} alt="flyzone" width="190"  />
           </Link>
 
           <button
@@ -71,36 +72,33 @@ const MainNavbar = () => {
                 </Link>
                 {/* Dropdown */}
                 <li class="dropdown nav-anchor">
-                  <a class="nav-anchor dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                  <span class="nav-anchor dropdown-toggle"  id="navbarDropdown" data-bs-toggle="dropdown">
                     Tournaments
-                  </a>
+                  </span>
                   <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
                     <li>
-                      <a
+                      <span
                         className="nav-anchor dropdown-item"
-                        href="#"
                         onClick={() => handleOpenModal("Wahoo")}
                       >
                         Wahoo
-                      </a>
+                      </span>
                     </li>
                     <li>
-                      <a
+                      <span
                         className="nav-anchor dropdown-item"
-                        href="#"
                         onClick={() => handleOpenModal("Chub")}
                       >
                         Chub Cay
-                      </a>
+                      </span>
                     </li>
                     <li>
-                      <a
+                      <span
                         className="nav-anchor dropdown-item"
-                        href="#"
                         onClick={() => handleOpenModal("West")}
                       >
                         West End Meat
-                      </a>
+                      </span>
                     </li>
                   </ul>
                 </li>
@@ -134,11 +132,8 @@ const MainNavbar = () => {
                 >
                   About us
                 </Link>
-                <button className="nav-btn">
-                <Link className={`nav-anchor text-white ${location.pathname === "/contact-us" && "active-link"
-                  }`} to="/contact-us">
+                <button className="nav-btn" onClick={() => navigate('/contact-us')} >
                   Contact
-                </Link>
                 </button>
 
                 {/* {token?.isValid === true ? <>

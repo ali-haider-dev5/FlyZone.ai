@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css";
 import Register from "./pages/Register";
+
 import Login from "./pages/auth/Login";
 import AllRegistration from './pages/AdmainPanel/AllRegistration'
 import AuthLogin from "./pages/auth/Login";
@@ -60,6 +61,7 @@ function App() {
 
   return (
     <Router>
+      
       <ScrollToTop />
       <ChatBotIcon />
       <Routes>

@@ -14,7 +14,7 @@ export default function Forum() {
         <>
             <MiniNavbar />
             <MainNavbar />
-            <div className="container mt-4">
+            <div className="container mt-4 add-z-index">
                 <div className="row">
                     <div className="col-sm-12 col-md-12 col-lg-6">
                         <div className="info-des-container">

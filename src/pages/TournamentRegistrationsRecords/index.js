@@ -78,11 +78,13 @@ const TournamentRegistrationsRecords = () => {
 
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
+         <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       <ToastContainer />
       <div className=" w-100">
-        <div className="header">
+        <div className="header layout-space">
           <div className="textHeading1">
             <h1>Registered Teams</h1>
             <div className="line">
@@ -147,6 +149,7 @@ const TournamentRegistrationsRecords = () => {
               // registered-team-table
               <div>
                 <h1 className="title">Registered Teams</h1>
+                <div className="table-responsive">
                 <table className="table m-0">
                   <thead>
                     <tr>
@@ -207,6 +210,7 @@ const TournamentRegistrationsRecords = () => {
                     </tr>
                   </tbody>
                 </table>
+                </div>
               </div>
 
             )}

@@ -38,10 +38,10 @@ const ChubClayClassic = () => {
         />
       </section>
       <section className="schedule-section">
-        <div className="container">
+        <div className="container add-z-index">
           <div className="row g-4">
-            <p id="chub-classic-para"> <span>Secure your spot today</span><br></br>
-              and make memories that will last a lifetime. Let's make this <b>Chub Cay Classic a real adventure!</b></p>
+            <p id="chub-classic-para"> <span>Secure your spot today</span>
+                And make memories that will last a lifetime. Let's make this <b>Chub Cay Classic a real adventure!</b></p>
             <div className="col-lg-4 col-md-6 col-sm-12">
               <div className="text-left mb-4">
                 <p className="schedule-header">
