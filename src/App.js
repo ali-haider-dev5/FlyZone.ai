@@ -53,6 +53,7 @@ import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
 import VerifyOtp from "./pages/auth/VerifyOtp";
 import Profile from "./pages/profile";
+import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -60,6 +61,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
+      <ChatBotIcon />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/our-solutions" element={<OurSolution />} />
