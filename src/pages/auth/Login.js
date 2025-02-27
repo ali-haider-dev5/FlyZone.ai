@@ -1,39 +1,47 @@
 import React, { useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup"
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { convertToFormData } from '../../utils/helpers'
-import "../../assets/css/login.css";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form"
+
 import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import "react-toastify/dist/ReactToastify.css";
-import { Link } from "react-router-dom";
-import Start1 from "../../assets/images/start-heo-img-1.png";
-import Start2 from "../../assets/images/start-heo-img-2.png";
-import { motion } from "framer-motion";
+
+import { useLoginUserMutation } from "../../features/user/api";
+import { setUser } from "../../features/user/userSlice";
+
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
-import { useForm } from "react-hook-form"
+import { StarImages } from "../../utils/common";
+
 import FlyZoneWhiteLogo from '../../assets/images/flyzone-white.svg'
-import { yupResolver } from "@hookform/resolvers/yup"
-import * as yup from "yup"
-import { useLoginUserMutation } from "../../features/user/api";
-import { useDispatch } from "react-redux";
-import { setUser } from "../../features/user/userSlice";
-import { useNavigate } from "react-router-dom";
-const schema = yup.object({
-  email: yup.string().email("Invalid email format").required("Email is required"),
-  password: yup.string().min(6, "Password must be at least 6 characters").required("Password is required"),
-}).required();
+import { getValidationSchema } from "../../utils/validationSchema";
+
+import "react-toastify/dist/ReactToastify.css";
+import "../../assets/css/login.css";
+
 
 export default function Login() {
+  const schema = getValidationSchema("login");
+
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) })
+
+
   const [createUser, { isLoading }] = useLoginUserMutation();
   const [showPassword, setShowPassword] = useState(false);
+
   const dispatch = useDispatch();
   const navigate = useNavigate()
+
+
   const onSubmit = async (data) => {
     try {
       const formData = convertToFormData(data)
@@ -114,51 +122,17 @@ export default function Login() {
                 </div>
               </form>
             </div>
-            <motion.img
-              src={Start1}
-              alt="Get Started Buttone Arrow"
-              className="start-1"
-
-              animate={{
-                x: ["0px", "10px", "0px"],
-              }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
-            <motion.img
-              src={Start1}
-              alt="Get Started Buttone Arrow"
-              className="start-2"
-
-              animate={{
-                x: ["0px", "10px", "0px"],
-              }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
-            <motion.img
-              src={Start2}
-              alt="Get Started Buttone Arrow"
-              className="start-3"
-
-              animate={{
-                x: ["0px", "10px", "0px"],
-              }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
+            {/* Star Motion Animation */}
+            {StarImages.map((image, index) => (
+              <motion.img
+                key={index}
+                src={image.src}
+                alt="Get Started Button Arrow"
+                className={image.className}
+                animate={{ x: ["0px", "10px", "0px"] }}
+                transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
+              />
+            ))}
           </div>
         </div>
       </div>

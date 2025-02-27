@@ -1,16 +1,21 @@
 import React, { useState, useRef } from "react";
-import { convertToFormData } from "../../utils/helpers";
-import "../../assets/css/login.css";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ToastContainer, toast } from "react-toastify";
+import { useLocation, useNavigate } from "react-router-dom";
+
 import { useVerifyOtpMutation } from "../../features/user/api";
+import { convertToFormData } from "../../utils/helpers";
+
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
-import Start1 from "../../assets/images/start-heo-img-1.png";
-import Start2 from "../../assets/images/start-heo-img-2.png";
+import { StarImages } from "../../utils/common";
+
+
+
+import "../../assets/css/login.css";
+import "react-toastify/dist/ReactToastify.css";
+
 
 export default function VerifyOtp() {
   const [otp, setOtp] = useState(["", "", "", ""]);
@@ -108,51 +113,17 @@ export default function VerifyOtp() {
             </form>
           </div>
 
-          <motion.img
-            src={Start1}
-            alt="Get Started Buttone Arrow"
-            className="start-1"
-
-            animate={{
-              x: ["0px", "10px", "0px"],
-            }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 2,
-              ease: "easeInOut",
-            }}
-          />
-          <motion.img
-            src={Start1}
-            alt="Get Started Buttone Arrow"
-            className="start-2"
-
-            animate={{
-              x: ["0px", "10px", "0px"],
-            }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 2,
-              ease: "easeInOut",
-            }}
-          />
-          <motion.img
-            src={Start2}
-            alt="Get Started Buttone Arrow"
-            className="start-3"
-
-            animate={{
-              x: ["0px", "10px", "0px"],
-            }}
-            transition={{
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 2,
-              ease: "easeInOut",
-            }}
-          />
+          {/* Star Motion Animation */}
+          {StarImages.map((image, index) => (
+            <motion.img
+              key={index}
+              src={image.src}
+              alt="Get Started Button Arrow"
+              className={image.className}
+              animate={{ x: ["0px", "10px", "0px"] }}
+              transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
+            />
+          ))}
         </div>
       </div>
       <Footer />

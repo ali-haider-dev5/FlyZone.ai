@@ -5,13 +5,18 @@ export { default as TournamentRegistrationsRecords } from "./TournamentRegistrat
 export { default as AboutUs } from "./AboutUs";
 export { default as ContactUs } from "./ContactUs";
 export { default as LeaderBoard } from "./LeaderBoard";
-// Blue Marlin
-export { default as BlueMarlinCoveInformation } from "./Events/BlueMarlinCove/Information";
-export { default as BlueMarlinCoveWahooOpen } from "./Events/BlueMarlinCove/WahooOpen";
-export { default as BlueMarlinCoveChampionShip } from "./Events/BlueMarlinCove/ChampionShip";
-export { default as BlueMarlinCoveRules } from "./Events/BlueMarlinCove/Rules";
-export { default as BlueMarlinCoveResortAndMarina } from "./Events/BlueMarlinCove/ResortAndMarina";
-export { default as BlueMarlinCoveGallery } from "./Events/BlueMarlinCove/Gallery";
+
+// Waho Open 
+export { default as WahooOpen } from "./Events/WahoOpen/WahooOpen";
+export { default as WahooOpenRules } from "./Events/WahoOpen/Rules";
+export { default as WahooOpenResortAndMarina } from "./Events/WahoOpen/ResortAndMarina";
+export { default as WahooOpenGallery } from "./Events/WahoOpen/Gallery";
+
+// ChampionShip
+export { default as ChampionShip } from "./Events/ChampionShip/ChampionShip";
+export { default as ChampionShipRules } from "./Events/ChampionShip/Rules";
+export { default as ChampionShipResortAndMarina } from "./Events/ChampionShip/ResortAndMarina";
+export { default as ChampionShipGallery } from "./Events/ChampionShip/Gallery";
 
 // Chub Clay
 export { default as ChubClayClassicInformation } from "./Events/ChubClayClassic/Information";

@@ -1,36 +1,31 @@
 import React, { useState } from "react";
-import { convertToFormData } from "../../utils/helpers";
-import "../../assets/css/login.css";
-import { ToastContainer, toast } from "react-toastify";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
-import "react-toastify/dist/ReactToastify.css";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
+
+import { ToastContainer, toast } from "react-toastify";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+
+import { convertToFormData } from "../../utils/helpers";
 import { useRegisterUserMutation } from "../../features/user/api";
 
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
+import { StarImages } from "../../utils/common";
+
 
 import FlyZoneWhiteLogo from "../../assets/images/flyzone-white.svg";
-import Start1 from "../../assets/images/start-heo-img-1.png";
-import Start2 from "../../assets/images/start-heo-img-2.png";
+import { getValidationSchema } from "../../utils/validationSchema";
 
-// ✅ **Validation Schema using Yup**
-const schema = yup.object({
-  name: yup.string().required("Full Name is required"),
-  email: yup.string().email("Invalid email format").required("Email is required"),
-  password: yup.string().min(6, "Password must be at least 6 characters").required("Password is required"),
-  password_confirmation: yup
-    .string()
-    .oneOf([yup.ref("password"), null], "Passwords must match")
-    .required("Confirm Password is required"),
-}).required();
+import "react-toastify/dist/ReactToastify.css";
+import "../../assets/css/login.css";
+
 
 export default function Register() {
+  const schema = getValidationSchema("register");
+
   const {
     register,
     handleSubmit,
@@ -85,9 +80,12 @@ export default function Register() {
                 {errors.name && <span className="error-text">{errors.name.message}</span>}
 
                 {/* Email */}
-                <label className="mt-3">Email</label>
-                <input type="email" className={`login-input ${errors.email ? "input-error" : ""}`} {...register("email")} />
-                {errors.email && <span className="error-text">{errors.email.message}</span>}
+                <div>
+                  <label className="mt-3">Email</label>
+                  <input type="email" className={`login-input ${errors.email ? "input-error" : ""}`} {...register("email")} />
+                  {errors.email && <span className="error-text">{errors.email.message}</span>}
+                </div>
+
 
                 {/* Password */}
                 <div className="password-container">
@@ -135,7 +133,7 @@ export default function Register() {
                 {/* Submit Button */}
                 <div className="text-center mt-4">
                   <button className="login-btn" type="submit" disabled={isLoading}>
-                  {isLoading ? <>
+                    {isLoading ? <>
                       <div class="spinner-border text-light" role="status">
                       </div>
                     </> : "Sign Up"}
@@ -144,52 +142,17 @@ export default function Register() {
               </form>
             </div>
 
-            {/* Animated Images */}
-            <motion.img
-              src={Start1}
-              alt="Get Started Buttone Arrow"
-              className="start-1"
-
-              animate={{
-                x: ["0px", "10px", "0px"],
-              }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
-            <motion.img
-              src={Start1}
-              alt="Get Started Buttone Arrow"
-              className="start-2"
-
-              animate={{
-                x: ["0px", "10px", "0px"],
-              }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
-            <motion.img
-              src={Start2}
-              alt="Get Started Buttone Arrow"
-              className="start-3"
-
-              animate={{
-                x: ["0px", "10px", "0px"],
-              }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 2,
-                ease: "easeInOut",
-              }}
-            />
+            {/* Star Motion Animation */}
+            {StarImages.map((image, index) => (
+              <motion.img
+                key={index}
+                src={image.src}
+                alt="Get Started Button Arrow"
+                className={image.className}
+                animate={{ x: ["0px", "10px", "0px"] }}
+                transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
+              />
+            ))}
           </div>
         </div>
       </div>
