@@ -45,12 +45,10 @@ const Information = () => {
         />
       </section>
       <section className="schedule-section">
-        <div className="container">
+        <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              {" "}
               <span>Secure your spot today</span>
-              <br></br>
               and make memories that will last a lifetime. Let's make this{" "}
               <b>West End Madness a Invitational adventure!</b>
             </p>

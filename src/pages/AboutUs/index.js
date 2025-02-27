@@ -72,17 +72,19 @@ export default function AboutUs() {
   }, []);
   return (
     <div>
-      <MiniNavbar />
-      <MainNavbar />
+      <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       {/* Our About */}
       <div className="container mt-5">
         <div className="text-center">
           <h1 className="main-h1">
-            We provide perfect <br></br>IT Solutions & Technology <br></br>
+            We provide perfect  IT Solutions & Technology 
             for any Business
           </h1>
           <div className="w-10 d-flex justify-content-center">
-            <p className="main-p w-75">
+            <p className="main-p">
               We specialize in providing comprehensive IT solutions and advanced
               technology tailored for your Business. Join our innovative team
               and be a part of our mission to empower businesses for success!

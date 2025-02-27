@@ -16,7 +16,7 @@ const Information = () => {
       <section className="info-hero-container">
         <img className="info-bg" src={EventInformationBg} alt="fish" />
         <EventsNavbar basePath="/events" links="wahoo" />
-        <div className="container mt-4">
+        <div className="container mt-4 add-z-index">
           <div className="row">
             <div className="col-sm-12 col-md-6">
               <div className="info-des-container">

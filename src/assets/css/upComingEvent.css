@@ -21,6 +21,7 @@
 
 .upcoming-image {
     max-width: 30rem;
+    max-height: 400px;
 }
 
 .carousel-indicators button {

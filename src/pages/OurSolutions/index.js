@@ -9,21 +9,23 @@ import Solution1 from "../../assets/images/solution.png";
 export default function OurSolution() {
   return (
     <div>
-      <MiniNavbar />
-      <MainNavbar />
+         <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       {/* Our Solution */}
       <div className="our-solutions-page">
         <div className="text-center">
           <h1 className="main-title">
-            We provide perfect<br></br>IT Solutions & Technology<br></br> for
+            We provide perfect IT Solutions & Technology for
             any Business
           </h1>
           <p className="main-des">
             Every business deserves solutions that match its ambition. At
-            Flyzone, Our IT expertise and<br></br> innovative technology empower
-            organizations to overcome challenges, seize new<br></br>
+            Flyzone, Our IT expertise and innovative technology empower
+            organizations to overcome challenges, seize new
             opportunities, and thrive in today’s competitive environment. Be
-            part of a journey <br></br>where success is redefined!
+            part of a journey where success is redefined!
           </p>
         </div>
 
