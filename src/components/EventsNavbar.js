@@ -4,23 +4,33 @@ import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
 
-const EventsNavbar = ({ basePath, links }) => {
+const EventsNavbar = ({ links }) => {
   const location = useLocation();
 
   const navLinks = {
     wahoo: [
-      { path: "/tournaments/blue-marlin-cove", label: "Information" },
-      { path: "/tournaments/blue-marlin-cove-wahoo-open", label: "Wahoo Open" },
+      { path: "/tournaments/wahoo-open", label: "Information" },
+      ,
+      { path: "/tournaments/wahoo-open/rules", label: "Rules" },
       {
-        path: "/tournaments/blue-marlin-cove-championship",
-        label: "Championship",
-      },
-      { path: "/tournaments/blue-marlin-cove/rules", label: "Rules" },
-      {
-        path: "/tournaments/blue-marlin-cove/resort-and-marina",
+        path: "/tournaments/wahoo-open/resort-and-marina",
         label: "Resort & Marina",
       },
-      { path: "/tournaments/blue-marlin-cove/gallery", label: "Gallery" },
+      {
+        path: "/tournaments/wahoo-open/gallery",
+        label: "Gallery",
+      },
+
+    ],
+    championship: [
+      { path: "/tournaments/championship", label: "Information" },
+      {
+        path: "/tournaments/championship/resort-and-marina",
+        label: "Resort & Marina",
+      },
+      { path: "/tournaments/championship/rules", label: "Rules" },
+
+      { path: "/tournaments/championship/gallery", label: "Gallery" },
     ],
     chub: [
       { path: "/tournaments/chub-clay", label: "Information" },
@@ -109,22 +119,23 @@ const EventsNavbar = ({ basePath, links }) => {
                 {selectedLinks.map((link) => (
                   <Link
                     key={link.path}
-                    className={`nav-anchor mx-2 ${
-                      location.pathname === link.path ? "active-link" : ""
-                    }`}
+                    className={`nav-anchor mx-2 ${location.pathname === link.path ? "active-link" : ""
+                      }`}
                     to={link.path}
                   >
                     {link.label}
                   </Link>
                 ))}
-                <a
-                  className="nav-btn"
-                  href="https://register.flyzone.ai/b/00gaI5b1V77Ja2IaEE"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Register
-                </a>
+                {links !== "wahoo" && links !== "championship" && (
+                  <a
+                    className="nav-btn"
+                    href="https://register.flyzone.ai/b/00gaI5b1V77Ja2IaEE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Register
+                  </a>
+                )}
               </div>
             </ul>
           </div>

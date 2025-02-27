@@ -38,28 +38,16 @@ const DashboardLayout = ({ children }) => {
               <hr />
               <li>
                 <Link
-                  to="/admin-dashboard/blue-marline-cove-wahoo-open/registration"
+                  to="/admin-dashboard/registration"
                   className={
                     isActive(
-                      "/admin-dashboard/blue-marline-cove-wahoo-open/registration"
+                      "/admin-dashboard/registration"
                     )
                       ? "active-link"
                       : ""
                   }
                 >
-                  Wahoo Open
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin-dashboard/chub-clay-classic/registration"
-                  className={
-                    isActive("/admin-dashboard/chub-clay-classic/registration")
-                      ? "active-link"
-                      : ""
-                  }
-                >
-                  Chub Clay Classic
+                 Registration
                 </Link>
               </li>
               <li>

@@ -10,17 +10,17 @@ import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large
 
 const navLinks = {
     Wahoo: [
-        { path: "/tournaments/blue-marlin-cove-wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%" },
-        { path: "/tournaments/blue-marlin-cove-championship", title: "February 13th to 15th 2025", image: Camp, width: "53%" },
+        { path: "/tournaments/wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%", register: false },
+        { path: "/tournaments/championship", title: "February 13th to 15th 2025", image: Camp, width: "53%", register: false },
     ],
     Chub: [
-        { path: "/tournaments/chub-clay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%" },
-        { path: "/tournaments/chub-clay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%" },
-        { path: "/tournaments/chub-clay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%" },
+        { path: "/tournaments/chub-clay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%", register: true },
+        { path: "/tournaments/chub-clay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%", register: true },
+        { path: "/tournaments/chub-clay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%", register: true },
     ],
     West: [
-        { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%" },
-        { path: "/tournaments/west-end-meatfish-mania", title: "May 8th to 10th, 2025", image: WestEndMeatfishImage, width: "71%" },
+        { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: true },
+        { path: "/tournaments/west-end-meatfish-mania", title: "May 8th to 10th, 2025", image: WestEndMeatfishImage, width: "71%", register: true },
     ],
 };
 
@@ -56,7 +56,14 @@ export default function EventsModal({ event, onClose }) {
                             </div>
                             <p className="card-text">{event.title}</p>
                             <div className="event-model-btn">
-                                <a href={event.path} className="btn-register">Register</a>
+                                <a
+                                    href={event.path}
+                                    className={` ${event.register ? "btn-register" : "disabled"}`}
+                                    onClick={(e) => event.register && e.preventDefault()}
+                                >
+                                    Register
+                                </a>
+
                                 <a href={event.path} className="btn-learn-more">Learn More</a>
                             </div>
                         </div>

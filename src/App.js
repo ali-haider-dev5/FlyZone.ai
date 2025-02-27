@@ -1,8 +1,9 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css";
-import Register from "./pages/auth/Register";
+import Register from "./pages/Register";
 import Login from "./pages/auth/Login";
+import AllRegistration from './pages/AdmainPanel/AllRegistration'
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
@@ -17,17 +18,14 @@ import {
   AboutUs,
   ContactUs,
   LeaderBoard,
-  BlueMarlinCoveInformation,
-  BlueMarlinCoveWahooOpen,
-  BlueMarlinCoveChampionShip,
-  BlueMarlinCoveRules,
-  BlueMarlinCoveResortAndMarina,
-  BlueMarlinCoveGallery,
-  ChubClayInfomation,
-  ChubClayInvitational,
-  ChubClayOpen,
-  ChubClayClassic,
-  ChubClayRules,
+  WahooOpen,
+  WahooOpenGallery,
+  WahooOpenResortAndMarina,
+  WahooOpenRules,
+  ChampionShip,
+  ChampionShipGallery,
+  ChampionShipResortAndMarina,
+  ChampionShipRules,
   WestEndMeatFishMadnessInfomation,
   WestEndMeatFishMadnessRules,
   WestEndMeatFishMadnessGallery,
@@ -43,6 +41,7 @@ import {
   ChubClayInvitationalInformation,
   ChubClayInvitationalRules,
   ChubClayInvitationalGallery,
+
 } from "./pages";
 import {
   WahooOpenRegistration,
@@ -57,6 +56,7 @@ import Profile from "./pages/profile";
 
 // May no 08 --> Meat fish Mania
 function App() {
+
   return (
     <Router>
       <ScrollToTop />
@@ -73,31 +73,43 @@ function App() {
         <Route path="/forums" element={<Forum />} />
         <Route path="/forum/detail" element={<ForumDetail />} />
         <Route path="/leaderboard" element={<LeaderBoard />} />
-        {/* Blue Marlin Cove Tournament Routes */}
+        {/* Waho Tournament Routes */}
         <Route
-          path="/tournaments/blue-marlin-cove"
-          element={<BlueMarlinCoveInformation />}
+          path="/tournaments/wahoo-open"
+          element={<WahooOpen />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove-wahoo-open"
-          element={<BlueMarlinCoveWahooOpen />}
+          path="/tournaments/wahoo-open/gallery"
+          element={<WahooOpenGallery />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove-championship"
-          element={<BlueMarlinCoveChampionShip />}
+          path="/tournaments/wahoo-open/rules"
+          element={<WahooOpenRules />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove/resort-and-marina"
-          element={<BlueMarlinCoveResortAndMarina />}
+          path="/tournaments/wahoo-open/resort-and-marina"
+          element={<WahooOpenResortAndMarina />}
+        />
+       
+        {/* ChampionShip Tournament Routes */}
+
+        <Route
+          path="/tournaments/championship"
+          element={<ChampionShip />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove/rules"
-          element={<BlueMarlinCoveRules />}
+          path="/tournaments/championship/resort-and-marina"
+          element={<ChampionShipResortAndMarina />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove/gallery"
-          element={<BlueMarlinCoveGallery />}
+          path="/tournaments/championship/rules"
+          element={<ChampionShipRules />}
         />
+        <Route
+          path="/tournaments/championship/gallery"
+          element={<ChampionShipGallery />}
+        />
+
 
         {/* Chub Clay Tournament Routes */}
         <Route
@@ -181,8 +193,8 @@ function App() {
           element={<AdminLeaderBoard />}
         />
         <Route
-          path="/admin-dashboard/blue-marline-cove-wahoo-open/registration"
-          element={<WahooOpenRegistration />}
+          path="/admin-dashboard/registration"
+          element={<AllRegistration />}
         />
         <Route
           path="/admin-dashboard/chub-clay-classic/registration"
@@ -193,6 +205,6 @@ function App() {
       </Routes>
     </Router>
   );
-}
+};
 
 export default App;

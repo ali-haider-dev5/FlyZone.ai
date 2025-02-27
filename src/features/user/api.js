@@ -1,9 +1,9 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-
+import { productionBaseUrl , DevbaseUrl } from "../../apis/base";
 export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://flyzone.ai/flyzone_laravel",
+    baseUrl: DevbaseUrl,
   }),
   endpoints: (builder) => ({
     LoginUser: builder.mutation({
