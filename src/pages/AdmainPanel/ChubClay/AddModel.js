@@ -11,7 +11,7 @@ import LineSvg from "../../../assets/line.svg";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/login.css";
 
-const AddModal = ({ show, onClose }) => {
+const AddModal = ({ show, onClose, refreshData }) => {
   const schema = getValidationSchema("tournament");
 
   const {
@@ -31,16 +31,15 @@ const AddModal = ({ show, onClose }) => {
       if (response?.success && response?.data) {
         dispatch(setTournament({ tournament: response.data }));
         toast.success(response?.messages[0]);
-        onClose()
+        refreshData(); // Fetch updated data after successful addition
+        onClose();
       } else {
         toast.error(response?.messages?.[0]);
       }
-
     } catch (error) {
       toast.error("An error occurred while submitting the form.");
     }
   };
-
   return (
     <div className="modal-backdrop">
       <div className="modal-container">
@@ -56,8 +55,14 @@ const AddModal = ({ show, onClose }) => {
           <div className="form-group mb-3">
             <label>Tournament</label>
             <select className="form-select custom-select" {...register("tournament_category")}>
-              <option value="Chub Cay">
-                Chub Cay
+              <option value="Chub Cay Classic">
+                Chub Cay Classic
+              </option>
+              <option value="Chub Cay Open">
+                Chub Cay Open
+              </option>
+              <option value="Chub Cay Invitational">
+                Chub Cay Invitational
               </option>
             </select>
             {errors.tournament_category && <p className="error-text">{errors.tournament_category.message}</p>}

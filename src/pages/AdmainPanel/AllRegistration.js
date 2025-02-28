@@ -16,7 +16,7 @@ const TournamentRegistration = () => {
     switch (tournament) {
       case "Wahoo Open":
         return <WahooOpenRegistration />;
-      case "Chub Clay":
+      case "Chub Cay":
         return <ChubCayRegistration />;
       default:
         return null;
@@ -42,7 +42,7 @@ const TournamentRegistration = () => {
               <option value="Wahoo Open">
                 Wahoo Open
               </option>
-              <option value="Chub Clay">Chub Clay</option>
+              <option value="Chub Cay">Chub Cay</option>
             </select>
           </div>
 
