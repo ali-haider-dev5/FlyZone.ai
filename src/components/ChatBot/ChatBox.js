@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import "./ChatBot.css";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 import Send_Text_Image from "../../assets/images/send_icon.png";
+import Close_Chat_Icon from "../../assets/images/chat-close-icon.png";
 import axios from "axios";
 
-const ChatBox = () => {
+const ChatBox = ({ closeChatBox }) => {
   const [messages, setMessages] = useState([
     { type: "incoming", text: "Hey, how can I help you today?" },
   ]);
@@ -65,6 +66,12 @@ const ChatBox = () => {
             <div className="sub-heading">24/7 support bot</div>
           </div>
         </div>
+        <img
+          className="header_close_img"
+          src={Close_Chat_Icon}
+          alt=""
+          onClick={closeChatBox}
+        />
       </header>
       <ul className="chatbox" ref={chatBoxRef}>
         {messages.map((message, index) => (

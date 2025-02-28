@@ -3,7 +3,7 @@ import ChatBox from "./ChatBox";
 import "./ChatBot.css";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 
-const ChatBotIcon = () => {
+const ChatBotIcon = ({}) => {
   const [showChatBot, setShowChatBot] = useState(false);
 
   return (
@@ -14,7 +14,7 @@ const ChatBotIcon = () => {
       >
         <img src={ChatBot_Image} alt="Chat bot icon" />
       </button>
-      {showChatBot && <ChatBox />}
+      {showChatBot && <ChatBox closeChatBox={() => setShowChatBot(false)} />}
     </>
   );
 };
