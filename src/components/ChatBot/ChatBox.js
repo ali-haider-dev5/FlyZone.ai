@@ -1,15 +1,64 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./ChatBot.css";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 import Send_Text_Image from "../../assets/images/send_icon.png";
+import axios from "axios";
 
 const ChatBox = () => {
+  const [messages, setMessages] = useState([
+    { type: "incoming", text: "Hey, how can I help you today?" },
+  ]);
+  const [inputText, setInputText] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const chatBoxRef = useRef(null);
+
+  useEffect(() => {
+    if (chatBoxRef.current) {
+      chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  const handleSendMessage = async () => {
+    if (inputText.trim() === "") return;
+
+    const userMessage = { type: "outgoing", text: inputText };
+    setMessages((prevMessages) => [...prevMessages, userMessage]);
+    setInputText("");
+
+    setIsLoading(true);
+    try {
+      const response = await axios.get(
+        `http://10.229.222.15:8000/flyzonebot/${inputText}`
+      );
+
+      if (response.status === 200) {
+        const botMessage = { type: "incoming", text: response.data };
+        setMessages((prevMessages) => [...prevMessages, botMessage]);
+      } else {
+        const errorMessage = {
+          type: "incoming",
+          error: true,
+          text: "Sorry, something went wrong. Please try again later.",
+        };
+        setMessages((prevMessages) => [...prevMessages, errorMessage]);
+      }
+    } catch (error) {
+      const errorMessage = {
+        type: "incoming",
+        error: true,
+        text: "Sorry, something went wrong. Please try again later.",
+      };
+      setMessages((prevMessages) => [...prevMessages, errorMessage]);
+    }
+    setIsLoading(false);
+  };
+
   return (
     <div className="chatbot">
       <header>
         <div className="header-container">
           <div className="header_icon">
-            <img src={ChatBot_Image} alt="" />
+            <img src={ChatBot_Image} alt="Chatbot Icon" />
           </div>
           <div className="header-detail">
             <div className="heading">Flyzone Chatbot</div>
@@ -17,50 +66,48 @@ const ChatBox = () => {
           </div>
         </div>
       </header>
-      <ul class="chatbox">
-        <li class="chat incoming">
-          <span>
-            <img src={ChatBot_Image} alt="" />
-          </span>
-          <p>
-            How can I help you today. How can I help you today. How can I help
-            you today. How can I help you today. How can I help you today. How
-            can I help you today.
-          </p>
-        </li>
-        <li class="chat outgoing">
-          <p>
-            Hi there 👋
-            <br />
-            How can I help you today?
-          </p>
-        </li>
-        <li class="chat incoming">
-          <span>
-            <img src={ChatBot_Image} alt="" />
-          </span>
-          <p>
-            How can I help you today. How can I help you today. How can I help
-            you today. How can I help you today. How can I help you today. How
-            can I help you today.
-          </p>
-        </li>
-        <li class="chat outgoing">
-          <p>
-            Hi there 👋
-            <br />
-            How can I help you today?
-          </p>
-        </li>
+      <ul className="chatbox" ref={chatBoxRef}>
+        {messages.map((message, index) => (
+          <li key={index} className={`chat ${message.type}`}>
+            {message.type === "incoming" && (
+              <span>
+                <img src={ChatBot_Image} alt="Chatbot Icon" />
+              </span>
+            )}
+            {message.error ? (
+              <p className="error">{message.text}</p>
+            ) : (
+              <p>{message.text}</p>
+            )}
+          </li>
+        ))}
+        {isLoading && (
+          <div className="loading">
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+          </div>
+        )}
       </ul>
-      <div class="chat-input">
+
+      <div className="chat-input">
         <textarea
           placeholder="Send Message..."
-          spellcheck="false"
+          spellCheck="false"
           required
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          onKeyPress={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              handleSendMessage();
+            }
+          }}
         ></textarea>
-        <span id="send-btn">
-          <img src={Send_Text_Image} alt="" />
+        <span id="send-btn" onClick={handleSendMessage} disabled={isLoading}>
+          <img src={Send_Text_Image} alt="Send Icon" />
         </span>
       </div>
     </div>
