@@ -1,7 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { toast } from "react-toastify";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { convertToFormData } from "../../../utils/helpers";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
 import { useUpdateTournamentMutation } from "../../../features/tournaments/api";
@@ -11,36 +10,57 @@ import LineSvg from "../../../assets/line.svg";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/login.css";
 
-const EditModal = ({ show, onClose, data }) => {
+const EditModal = ({ show, onClose, data, refreshData }) => {
     const schema = getValidationSchema("tournament");
 
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm({ resolver: yupResolver(schema) });
+    const { register, handleSubmit, setValue, formState: { errors } } = useForm({
+        resolver: yupResolver(schema),
+        defaultValues: {
+            tournament_category: data?.tournament_category || "Chub Cay Classic",
+            team_name: data?.team_name || "",
+            email: data?.email || "",
+            captain_name: data?.captain_name || "",
+            boat_name: data?.boat_name || "",
+            angler_name: data?.angler_name || "",
+            number_of_team_members: data?.number_of_team_members || "",
+        }
+    });
+
+
+
+    useEffect(() => {
+        if (data) {
+            setValue("tournament_category", data.tournament_category || "Chub Cay Classic");
+            setValue("team_name", data.team_name || "");
+            setValue("email", data.email || "");
+            setValue("captain_name", data.captain_name || "");
+            setValue("boat_name", data.boat_name || "");
+            setValue("angler_name", data.angler_name || "");
+            setValue("number_of_team_members", data.number_of_team_members || "");
+        }
+    }, [data, setValue]);
 
     const [updateTournament, { isLoading }] = useUpdateTournamentMutation();
 
     const dispatch = useDispatch();
-
-    const onSubmit = async (data) => {
+    const onSubmit = async (formData) => {
         try {
-            const id = data.id
-            const formData = convertToFormData({ ...data, id });
-            const response = await updateTournament(formData).unwrap();
+            const updatedData = { ...formData, id: data.id };
+            const response = await updateTournament(updatedData).unwrap();
+
             if (response?.success && response?.data) {
                 dispatch(setTournament({ tournament: response.data }));
-                toast.success(response?.messages[0]);
-                onClose()
+                toast.success("Tournament updated successfully!");
+                refreshData();
+                onClose();
             } else {
                 toast.error(response?.messages?.[0]);
             }
-
         } catch (error) {
-            toast.error("An error occurred while submitting the form.");
+            toast.error("An error occurred while updating.");
         }
     };
+
 
     return (
         <div className="modal-backdrop">
@@ -57,10 +77,17 @@ const EditModal = ({ show, onClose, data }) => {
                     <div className="form-group mb-3">
                         <label>Tournament</label>
                         <select className="form-select custom-select" {...register("tournament_category")}>
-                            <option value="Chub Cay">
-                                Chub Cay
+                            <option value="Chub Cay Classic" selected={data?.tournament_category === "Chub Cay Classic"}>
+                                Chub Cay Classic
+                            </option>
+                            <option value="Chub Cay Open" selected={data?.tournament_category === "Chub Cay Open"}>
+                                Chub Cay Open
+                            </option>
+                            <option value="Chub Cay Invitations" selected={data?.tournament_category === "Chub Cay Invitational"}>
+                                Chub Cay Invitational
                             </option>
                         </select>
+
                         {errors.tournament_category && <p className="error-text">{errors.tournament_category.message}</p>}
                     </div>
 

@@ -9,6 +9,7 @@ const AddRecordModal = ({
   captainName,
   selectedRow,
   isEditMode,
+  tournamentName,
   onClose,
   onSave,
 }) => {

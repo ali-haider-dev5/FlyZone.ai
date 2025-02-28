@@ -4,7 +4,7 @@ import { productionBaseUrl, DevbaseUrl } from "../../apis/base";
 export const TournamentApi = createApi({
   reducerPath: "Tournament",
   baseQuery: fetchBaseQuery({
-    baseUrl: DevbaseUrl,
+    baseUrl: 'https://flyzone.ai/flyzone_laravel',
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('authToken'); 
       if (token) {
@@ -37,7 +37,7 @@ export const TournamentApi = createApi({
     }),
     DeleteTournament: builder.mutation({
       query: (data) => ({
-        url: `/api/tournaments/${data.id}`, 
+        url: `/api/tournaments/${data}`, 
         method: "DELETE",
       }),
     }),

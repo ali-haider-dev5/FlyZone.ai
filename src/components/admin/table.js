@@ -17,8 +17,9 @@ const Table = ({ columns, data, renderRow }) => {
                     ) : (
                         <tr>
                             <td colSpan={columns.length} className="text-center p-4">
-                                <div class="spinner-border " role="status">
-                                </div>
+                                <h1> No Data Found</h1>
+                                {/* <div class="spinner-border " role="status">
+                                </div> */}
                             </td>
                         </tr>
                     )}

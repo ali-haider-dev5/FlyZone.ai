@@ -3,7 +3,7 @@ import { productionBaseUrl , DevbaseUrl } from "../../apis/base";
 export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: DevbaseUrl,
+    baseUrl: 'https://flyzone.ai/flyzone_laravel',
   }),
   endpoints: (builder) => ({
     LoginUser: builder.mutation({

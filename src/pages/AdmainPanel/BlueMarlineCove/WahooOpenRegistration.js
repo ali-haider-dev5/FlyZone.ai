@@ -103,7 +103,7 @@ const WahooOpenRegistration = () => {
       <ToastContainer />
       <div >
         <div className="d-flex">
-          <div className="d-flex justify-content-start filter-row w-100">
+          <div className="d-flex justify-content-end filter-row w-100">
             <div
               style={{
                 background: "",
