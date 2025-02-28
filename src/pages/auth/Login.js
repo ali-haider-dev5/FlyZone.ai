@@ -11,7 +11,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 import { useLoginUserMutation } from "../../features/user/api";
-import { setUser } from "../../features/user/userSlice";
+import {  setUser } from "../../features/user/userSlice";
 
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
@@ -48,8 +48,8 @@ export default function Login() {
       const response = await createUser(formData).unwrap();
       if (response.success) {
         dispatch(setUser({ user: response?.data }));
+        localStorage.setItem("authToken", response?.access_token);
         toast.success(response?.messages[0]);
-        localStorage.setItem("authToken", response.access_token);
         setTimeout(() => {
           navigate("/");
         }, 1000);

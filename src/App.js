@@ -4,7 +4,7 @@ import "./assets/css/home.css";
 import Register from "./pages/Register";
 
 import Login from "./pages/auth/Login";
-import AllRegistration from './pages/AdmainPanel/AllRegistration'
+import TournamentRegistration from './pages/AdmainPanel/AllRegistration'
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
@@ -198,12 +198,12 @@ function App() {
         />
         <Route
           path="/admin-dashboard/registration"
-          element={<AllRegistration />}
+          element={<TournamentRegistration />}
         />
-        <Route
+        {/* <Route
           path="/admin-dashboard/chub-clay-classic/registration"
           element={<ClassicRegistration />}
-        />
+        /> */}
         <Route path="*" element={<NotFound />} />
         {/* <Route path="/upload-receipt" element={<UploadReceipt />} /> */}
       </Routes>

@@ -53,9 +53,6 @@
   flex-direction: column;
 }
 
-.header {
-  padding: 10px;
-}
 
 .header-row {
   background-color: #007bff;
@@ -233,3 +230,19 @@
 }
 
 /* Leader Board Page End */
+
+
+/* 27-02-2025 dashboard styling */
+.add-btn {
+  border: 1px solid #007bff;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: #007bff; 
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.add-btn:hover {
+  background: #007bff;
+  color: #fff;
+}
