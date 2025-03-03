@@ -51,6 +51,20 @@ const DashboardLayout = ({ children }) => {
                 </Link>
               </li>
               <li>
+                <Link
+                  to="/admin-dashboard/applicants"
+                  className={
+                    isActive(
+                      "/admin-dashboard/applicants"
+                    )
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                 Applicants
+                </Link>
+              </li>
+              <li>
                 <button
                   onClick={logoutHandler}
                   className="btn"

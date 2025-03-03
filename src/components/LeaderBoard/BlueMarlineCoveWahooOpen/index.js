@@ -233,11 +233,11 @@ const WahooOpenLeaderBoard = ({ blueMarlineCovewahooOpen }) => {
               isDeletable={false}
             />
           )}
-          {wahooOpenData?.overall_weight.length === 0 && (
+          {/* {wahooOpenData?.overall_weight.length === 0 && (
             <div className="empty-table-row text-center">
               The board will be updated during the event day
             </div>
-          )}
+          )} */}
         </div>
       </div>
       {/* Day 1 Table */}
@@ -252,11 +252,11 @@ const WahooOpenLeaderBoard = ({ blueMarlineCovewahooOpen }) => {
               isDeletable={false}
             />
           )}
-          {wahooOpenData?.day_1.length === 0 && (
+          {/* {wahooOpenData?.day_1.length === 0 && (
             <div className="empty-table-row text-center">
               The board will be updated during the event day
             </div>
-          )}
+          )} */}
         </div>
       </div>
       {/* Day 2 Table */}
@@ -271,34 +271,34 @@ const WahooOpenLeaderBoard = ({ blueMarlineCovewahooOpen }) => {
               isDeletable={false}
             />
           )}
-          {wahooOpenData?.day_2.length === 0 && (
+          {/* {wahooOpenData?.day_2.length === 0 && (
             <div className="empty-table-row text-center">
               The board will be updated during the event day
             </div>
-          )}
+          )} */}
         </div>
       </div>
       {/* Heavist 10 Table */}
-      <OverallHeaviest10Tournament
+      {/* <OverallHeaviest10Tournament
         data={wahooOpenData?.overall_weight}
         totalAmount={totalCalcutta?.total_heaviest_10}
-      />
+      /> */}
       {/* Heavist Fish of the Tournament */}
-      <HeaviestFishofEachDay
+      {/* <HeaviestFishofEachDay
         data={wahooOpenData}
         totalAmount={totalCalcutta?.total_daily_heaviest_fish}
-      />
+      /> */}
       {/* Daily Aggregate */}
-      <DailyAggregate
+      {/* <DailyAggregate
         day_1_data={wahooOpenData?.day_1}
         day_2_data={wahooOpenData?.day_2}
         totalAmount={totalCalcutta?.total_daily_aggregate}
-      />
+      /> */}
       {/* Heaviest Fish Of The Tournament */}
-      <HeaviestFishOfTheTournament
+      {/* <HeaviestFishOfTheTournament
         data={wahooOpenData}
         totalAmount={totalCalcutta?.total_overall_heavy_fish}
-      />
+      /> */}
     </>
   );
 };

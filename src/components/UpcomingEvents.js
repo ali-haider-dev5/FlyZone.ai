@@ -114,10 +114,8 @@ const UpcomingEvents = () => {
   // Filter upcoming events
   const upcomingEvents = events.filter((event) => {
     const eventStartDate = parseStartDate(event.date);
-    console.log(eventStartDate);
     return eventStartDate && eventStartDate >= today;
   });
-  console.log(upcomingEvents);
 
   return (
     <div className="mb-4">

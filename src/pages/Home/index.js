@@ -15,6 +15,7 @@ import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
 import Table from "../../components/Table";
+import LeaderBoard from '../../pages/LeaderBoard/index'
 export default function Home() {
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
@@ -397,110 +398,7 @@ export default function Home() {
         </h1>
         <p className="leaderboard-p">{tournament}</p>
       </div>
-      <div className="container">
-        <div className="my-2 filter-row d-flex justify-content-center justify-content-lg-end align-items-center">
-          <div>
-            <select
-              id="dropdown"
-              className="form-select custom-select"
-              onChange={handleDropdownChange}
-              name="touranment"
-              value={tournament}
-            >
-              <option value="Blue Marline Cove Wahoo Open">
-                Blue Marline Cove Wahoo Open
-              </option>
-              <option value="Blue Marline Cove Championship">
-                Blue Marline Cove Championship
-              </option>
-            </select>
-          </div>
-        </div>
-      </div>
-      <div className="container leaderboard-page mb-5">
-        {/* Day 1 Table */}
-        <div className="table-section ">
-          <div className="title">
-            Day 1 -
-            {tournament === "Blue Marline Cove Wahoo Open"
-              ? " 17th January 2025"
-              : " 14th February 2025"}
-          </div>
-          <div className="table-row my-2">
-            {tournament === "Blue Marline Cove Wahoo Open" &&
-              wahooOpenData?.day_1 && (
-                <Table
-                  columns={touranmentDayRecordsTableColumn}
-                  data={wahooOpenData?.day_1}
-                  isEditable={false}
-                  isDeletable={false}
-                />
-              )}
-            {tournament === "Blue Marline Cove Wahoo Open" &&
-              wahooOpenData?.day_1.length === 0 && (
-                <div className="empty-table-row text-center">
-                  The board will be updated during the event day
-                </div>
-              )}
-            {tournament === "Blue Marline Cove Championship" &&
-              coveChampionshipData?.day_1 && (
-                <Table
-                  columns={touranmentDayRecordsTableColumn}
-                  data={coveChampionshipData?.day_1}
-                  isEditable={false}
-                  isDeletable={false}
-                />
-              )}
-            {tournament === "Blue Marline Cove Championship" &&
-              coveChampionshipData?.day_1.length === 0 && (
-                <div className="empty-table-row text-center">
-                  The board will be updated during the event day
-                </div>
-              )}
-          </div>
-        </div>
-        {/* Day 2 Table */}
-        <div className="table-section ">
-          <div className="title">
-            Day 2 -
-            {tournament === "Blue Marline Cove Wahoo Open"
-              ? " 18th January 2025"
-              : " 15th February 2025"}
-          </div>
-          <div className="table-row my-2">
-            {tournament === "Blue Marline Cove Wahoo Open" &&
-              wahooOpenData?.day_2 && (
-                <Table
-                  columns={touranmentDayRecordsTableColumn}
-                  data={wahooOpenData?.day_2}
-                  isEditable={false}
-                  isDeletable={false}
-                />
-              )}
-            {tournament === "Blue Marline Cove Wahoo Open" &&
-              wahooOpenData?.day_2.length === 0 && (
-                <div className="empty-table-row text-center">
-                  The board will be updated during the event day
-                </div>
-              )}
-            {tournament === "Blue Marline Cove Championship" &&
-              coveChampionshipData?.day_2 && (
-                <Table
-                  columns={touranmentDayRecordsTableColumn}
-                  data={coveChampionshipData?.day_2}
-                  isEditable={false}
-                  isDeletable={false}
-                />
-              )}
-            {tournament === "Blue Marline Cove Championship" &&
-              coveChampionshipData?.day_2.length === 0 && (
-                <div className="empty-table-row text-center">
-                  The board will be updated during the event day
-                </div>
-              )}
-          </div>
-        </div>
-      </div>
+      <LeaderBoard footer />
       <GetService />
       <Footer />
     </div>

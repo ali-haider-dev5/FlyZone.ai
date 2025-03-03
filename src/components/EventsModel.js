@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+
 import "../assets/css/eventModel.css";
 import BlueMarlin from "../assets/images/blue-marlin.png";
 import Camp from "../assets/images/camp.png";
@@ -25,6 +27,7 @@ const navLinks = {
 };
 
 export default function EventsModal({ event, onClose }) {
+    const navigate = useNavigate()
     const [isModalVisible, setModalVisible] = useState(true);
     const modalRef = useRef(null);
     const eventData = navLinks[event];
@@ -41,6 +44,12 @@ export default function EventsModal({ event, onClose }) {
     }, [onClose]);
 
     if (!isModalVisible || !eventData) return null;
+    const handleRegisterForm =()=>{
+      if(eventData[1].path === "/tournaments/chub-clay-open"){
+      navigate('/tournaments/register')
+      setModalVisible(false)
+      }
+    }
 
     return (
         <div className="modal-backdrop">
@@ -56,13 +65,14 @@ export default function EventsModal({ event, onClose }) {
                             </div>
                             <p className="card-text">{event.title}</p>
                             <div className="event-model-btn">
-                                <a
-                                    href={event.path}
+                              {!eventData[1].path.includes('west-end') &&     <a
+                                    // href={event.path}
                                     className={` ${event.register ? "btn-register" : "disabled"}`}
-                                    onClick={(e) => event.register && e.preventDefault()}
+                                    onClick={handleRegisterForm}
                                 >
                                     Register
-                                </a>
+                                </a>}
+                             
 
                                 <a href={event.path} className="btn-learn-more">Learn More</a>
                             </div>
