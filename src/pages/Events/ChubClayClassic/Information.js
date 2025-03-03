@@ -86,16 +86,16 @@ const Information = () => {
               ]}
             />
           </div>
-          {/* <div className="text-center mt-5">
+          <div className="text-center mt-5">
             <p className="award-text">Awards ceremony 7:00PM</p>
-          </div> */}
+          </div>
         </div>
       </section>
       <div className="award-dinner container">
-          <h1> Award Ceremony 7:00PM</h1>
+          <h1>Dinner</h1>
           <img src={AwardLine} alt="no-line" />
           <p className="mt-5"><b className="bold-text">6:00 p.m. – 9:00 p.m.</b> Complimentary buffet dinner for tournament entrants at <b className="bold-text">Clubhouse Restaurant</b>. In order to best accommodate everyone,
-             a maximum of <b className="bold-text">6 GUESTS PER BOAT </b> are welcome to attend. Dinner starts at<b className="bold-text"> 6:00 p.m. until 9:00 p.m.</b></p>
+             a maximum of <b>6 GUESTS PER BOAT </b> are welcome to attend. Dinner starts at<b className="bold-text"> 6:00 p.m. until 9:00 p.m.</b></p>
         </div>
       <Footer />
     </div>
