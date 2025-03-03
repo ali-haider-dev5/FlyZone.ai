@@ -57,13 +57,14 @@ import VerifyOtp from "./pages/auth/VerifyOtp";
 import Profile from "./pages/profile";
 import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
 import Applicants from "./pages/Applicants/applicants";
+import ProtectedRoute from "./protectedRoute";
+import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetails";
 
 // May no 08 --> Meat fish Mania
 function App() {
-
   return (
     <Router>
-      
+
       <ScrollToTop />
       <ChatBotIcon />
       <Routes>
@@ -96,7 +97,7 @@ function App() {
           path="/tournaments/wahoo-open/resort-and-marina"
           element={<WahooOpenResortAndMarina />}
         />
-       
+
         {/* ChampionShip Tournament Routes */}
 
         <Route
@@ -198,18 +199,26 @@ function App() {
         <Route path="/profile/detail" element={<Profile />} />
         <Route path="/verify/otp" element={<VerifyOtp />} />
         {/* Admin Routes */}
-        <Route
-          path="/admin-dashboard/leaderboard"
-          element={<AdminLeaderBoard />}
-        />
-        <Route
-          path="/admin-dashboard/registration"
-          element={<TournamentRegistration />}
-        />
-         <Route
-          path="/admin-dashboard/applicants"
-          element={<Applicants />}
-        />
+
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/admin-dashboard/leaderboard"
+            element={<AdminLeaderBoard />}
+          />
+          <Route
+            path="/admin-dashboard/registration"
+            element={<TournamentRegistration />}
+          />
+          <Route
+            path="/admin-dashboard/applicants"
+            element={<Applicants />}
+          />
+          <Route
+            path="/admin-dashboard/detail"
+            element={<ChubCayDatails />}
+          />
+        </Route>
+
         {/* <Route
           path="/admin-dashboard/chub-clay-classic/registration"
           element={<ClassicRegistration />}

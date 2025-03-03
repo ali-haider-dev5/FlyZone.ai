@@ -83,7 +83,7 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
                             <option value="Chub Cay Open" selected={data?.tournament_category === "Chub Cay Open"}>
                                 Chub Cay Open
                             </option>
-                            <option value="Chub Cay Invitations" selected={data?.tournament_category === "Chub Cay Invitational"}>
+                            <option value="Chub Cay Invitational" selected={data?.tournament_category === "Chub Cay Invitational"}>
                                 Chub Cay Invitational
                             </option>
                         </select>
