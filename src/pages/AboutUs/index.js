@@ -77,7 +77,7 @@ export default function AboutUs() {
         <MainNavbar />
       </div>
       {/* Our About */}
-      <div className="container mt-5">
+      <div className="container  layout-space">
         <div className="text-center">
           <h1 className="main-h1">
             We provide perfect  IT Solutions & Technology 

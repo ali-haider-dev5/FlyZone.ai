@@ -9,6 +9,7 @@ import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
 import InvoiceManagement from "./pages/AdmainPanel/CouponManagemen";
+import RegisterForm from './pages/RegisterForm';
 import ScrollToTop from "./components/ScrollToTop";
 // import UploadReceipt from "./pages/UploadReceipt";
 import {
@@ -55,6 +56,7 @@ import NotFound from "./pages/NotFound";
 import VerifyOtp from "./pages/auth/VerifyOtp";
 import Profile from "./pages/profile";
 import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
+import Applicants from "./pages/Applicants/applicants";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -178,6 +180,10 @@ function App() {
           path="/tournaments/west-end-meatfish-mania/gallery"
           element={<WestEndMeatFishManiaGallery />}
         />
+          <Route
+          path="/tournaments/register"
+          element={<RegisterForm />}
+        />
 
         {/* <Route
           path="/admin-dashboard/registration"
@@ -199,6 +205,10 @@ function App() {
         <Route
           path="/admin-dashboard/registration"
           element={<TournamentRegistration />}
+        />
+         <Route
+          path="/admin-dashboard/applicants"
+          element={<Applicants />}
         />
         {/* <Route
           path="/admin-dashboard/chub-clay-classic/registration"
