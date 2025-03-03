@@ -3,6 +3,7 @@ import MainNavbar from "../../components/MainNavbar";
 import GetService from "../../components/GetService";
 import MiniNavbar from "../../components/MiniNavbar";
 import Phone from "../../assets/images/phone.png";
+import IconMessage from "../../assets/icons/icon-message.svg";
 import Map from "../../assets/images/map.png";
 import Location from "../../assets/images/location.png";
 import Bag from "../../assets/images/bag.png";
@@ -10,14 +11,29 @@ import Earth from "../../assets/images/earth.png";
 import Earth01 from "../../assets/images/earth01.png";
 
 export default function ContactUs() {
+  const contactDetails = [
+    { imgSrc: Phone, text: "+1-800-561-2713" },
+    {
+      imgSrc: Location,
+      text: "Florida Office 2875 S Ocean Blvd, Ste. 200 Palm Beach, FL 33480",
+    },
+    { imgSrc: IconMessage, text: "info@cybergen.com" },
+  ];
+  const experienceDetails = [
+    { imgSrc: Bag, text: "Over a Decade of Experience", imgWidth: 70 },
+    { imgSrc: Earth, text: "Spanning Across 5 Continents", imgWidth: 60 },
+    { imgSrc: Earth01, text: "Global Footprint in 9+ Countries", imgWidth: 60 },
+  ];
   return (
     <div>
-      <MiniNavbar />
-      <MainNavbar />
+      <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       {/* Our Contact */}
-      <div className="container mt-5">
+      <div className="container layout-space">
         <div className="text-center">
-          <div className="main-h1">Lets Start a&nbsp;Conversation</div>
+          <div className="main-h1">Lets Start a Conversation</div>
           <div className="w-10 d-flex justify-content-center">
             <p className="main-p w-75">
               You will find yourself working in a true partnership that results
@@ -54,57 +70,43 @@ export default function ContactUs() {
               <button className="contact-button">Send Request</button>
             </form>
           </div>
-          <div className="contact-icons d-flex justify-content-center ">
-            <div className="contact-icon-01">
-              <img src={Phone} width="60" />
-              <p>+1-800-561-2713</p>
-            </div>
-            <div className="contact-icon-01">
-              <img src={Location} width="60" />
-              <p>
-                Florida Office 2875 S Ocean Blvd,<br></br> Ste. 200 Palm Beach,
-                FL 33480
-              </p>
-            </div>
-            <div className="contact-icon-01">
-              <img src={Phone} width="60" />
-              <p>info@cybergen.com</p>
-            </div>
+          <div className="row mb-5">
+            {contactDetails.map((item, index) => (
+              <div key={index} className="col-md-4">
+                <div className="d-flex align-items-center justify-content-center gap-3 flex-column">
+                  <img src={item.imgSrc} width="60" alt="Contact Icon" />
+                  <p className="max-width-para">{item.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="contact-icons d-flex justify-content-center">
-            <div className="contact-icon-01">
-              <img src={Bag} width="70" />
-              <p>
-                Over a Decade <br></br>
-                of Experience
-              </p>
-            </div>
-            <div className="contact-icon-01">
-              <img src={Earth} width="60" />
-              <p>
-                Spanning Across 5 <br></br>
-                Continents
-              </p>
-            </div>
-            <div className="contact-icon-01">
-              <img src={Earth01} width="60" />
-              <p>
-                Global Footprint in 9+ <br></br> Countries
-              </p>
-            </div>
+          <div className="row">
+            {experienceDetails.map((item, index) => (
+              <div key={index} className="col-md-4">
+                <div className="d-flex align-items-center justify-content-center gap-3 flex-column">
+                  <img
+                    src={item.imgSrc}
+                    width={item.imgWidth}
+                    alt="Experience Icon"
+                  />
+                  <p
+                    dangerouslySetInnerHTML={{
+                      __html: item.text.replace(" ", "<br>"),
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
           <h1 id="footprint-h1">
             Global&nbsp;<span>Footprints</span>{" "}
           </h1>
           <div>
-            <img src={Map} width="1200" />
+            <img src={Map} className="map-image" width="1200" alt="no-map" />
           </div>
         </div>
-
-        {/* Get Service */}
         <GetService />
       </div>
-
       <Footer />
     </div>
   );

@@ -7,10 +7,39 @@ import Face from "../assets/images/face-light-icon.svg";
 import Twitter from "../assets/images/twitter-icon.svg";
 import Linkedin from "../assets/images/linkedin-icon.svg";
 import Instagram from "../assets/images/instagram-icon.svg";
+import Tiktok from "../assets/icons/icon-tiktok.svg";
 import Youtube from "../assets/images/youtube-icon.svg";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
+  const socialLinks = [
+    {
+      href: "https://www.facebook.com/flynavarro/",
+      imgSrc: Face,
+      alt: "Facebook",
+    },
+    { href: "https://x.com/FlyZoneFishing", imgSrc: Twitter, alt: "Twitter" },
+    {
+      href: "https://www.tiktok.com/@flyzonefishing?lang=en",
+      imgSrc: Tiktok,
+      alt: "TikTok",
+    },
+    {
+      href: "https://www.linkedin.com/in/flynavarro/",
+      imgSrc: Linkedin,
+      alt: "LinkedIn",
+    },
+    {
+      href: "https://www.instagram.com/flyzonefishing/?hl=en",
+      imgSrc: Instagram,
+      alt: "Instagram",
+    },
+    {
+      href: "https://www.youtube.com/@FlyNavarro/videos",
+      imgSrc: Youtube,
+      alt: "YouTube",
+    },
+  ];
   return (
     <footer className="footer">
       <div className="container">
@@ -25,7 +54,6 @@ const Footer = () => {
             <a
               href="https://www.google.com/maps?q=2875+S+Ocean+Blvd,+Ste.+200+Palm+Beach,+FL+33480"
               target="_blank"
-              rel="noopener noreferrer"
               className="email-link mx-2"
             >
               Florida Office 2875 S Ocean Blvd, Ste. 200 Palm Beach, FL 33480
@@ -44,21 +72,11 @@ const Footer = () => {
             </a>{" "}
           </div>
           <div className="footer-row-box">
-            <a href="" className="social-icon">
-              <img src={Face} alt="face" />
-            </a>
-            <a href="" className="social-icon">
-              <img src={Twitter} alt="twitter" />
-            </a>
-            <a href="" className="social-icon">
-              <img src={Linkedin} alt="linkedin" />
-            </a>
-            <a href="" className="social-icon">
-              <img src={Instagram} alt="instagram" />
-            </a>
-            <a href="" className="social-icon">
-              <img src={Youtube} alt="youtube" />
-            </a>
+            {socialLinks.map(({ href, imgSrc, alt }) => (
+              <a key={href} href={href} target="_blank" className="social-icon">
+                <img src={imgSrc} alt={alt} />
+              </a>
+            ))}
           </div>
         </div>
         <div className="footer-b">

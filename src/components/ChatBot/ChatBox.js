@@ -1,0 +1,133 @@
+import React, { useState, useEffect, useRef } from "react";
+import "./ChatBot.css";
+import ChatBot_Image from "../../assets/images/chatbot-icon.png";
+import Send_Text_Image from "../../assets/images/send_icon.png";
+import Close_Chat_Icon from "../../assets/images/chat-close-icon.png";
+import axios from "axios";
+
+const ChatBox = ({ closeChatBox }) => {
+  const [messages, setMessages] = useState([
+    { type: "incoming", text: "Hey, how can I help you today?" },
+  ]);
+  const [inputText, setInputText] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const chatBoxRef = useRef(null);
+
+  useEffect(() => {
+    if (chatBoxRef.current) {
+      chatBoxRef.current.scrollTop = chatBoxRef.current.scrollHeight;
+    }
+  }, [messages]);
+
+  const handleSendMessage = async () => {
+    if (inputText.trim() === "") return;
+
+    const userMessage = { type: "outgoing", text: inputText };
+    setMessages((prevMessages) => [...prevMessages, userMessage]);
+    setInputText("");
+
+    setIsLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("query", inputText);
+
+      const response = await axios.post(
+        "http://10.229.220.21/api/chat_form",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+
+      if (response.status === 200) {
+        const botMessage = { type: "incoming", text: response.data };
+        setMessages((prevMessages) => [...prevMessages, botMessage]);
+      } else {
+        const errorMessage = {
+          type: "incoming",
+          error: true,
+          text: "Sorry, something went wrong. Please try again later.",
+        };
+        setMessages((prevMessages) => [...prevMessages, errorMessage]);
+      }
+    } catch (error) {
+      const errorMessage = {
+        type: "incoming",
+        error: true,
+        text: "Sorry, something went wrong. Please try again later.",
+      };
+      setMessages((prevMessages) => [...prevMessages, errorMessage]);
+    }
+    setIsLoading(false);
+  };
+
+  return (
+    <div className="chatbot">
+      <header>
+        <div className="header-container">
+          <div className="header_icon">
+            <img src={ChatBot_Image} alt="Chatbot Icon" />
+          </div>
+          <div className="header-detail">
+            <div className="heading">Ask Fly Anything</div>
+            <div className="sub-heading">24/7 support bot</div>
+          </div>
+        </div>
+        <img
+          className="header_close_img"
+          src={Close_Chat_Icon}
+          alt=""
+          onClick={closeChatBox}
+        />
+      </header>
+      <ul className="chatbox" ref={chatBoxRef}>
+        {messages.map((message, index) => (
+          <li key={index} className={`chat ${message.type}`}>
+            {message.type === "incoming" && (
+              <span>
+                <img src={ChatBot_Image} alt="Chatbot Icon" />
+              </span>
+            )}
+            {message.error ? (
+              <p className="error">{message.text}</p>
+            ) : (
+              <p>{message.text}</p>
+            )}
+          </li>
+        ))}
+        {isLoading && (
+          <div className="loading">
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+            <div className="dot"></div>
+          </div>
+        )}
+      </ul>
+
+      <div className="chat-input">
+        <textarea
+          placeholder="Send Message..."
+          spellCheck="false"
+          required
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          onKeyPress={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              handleSendMessage();
+            }
+          }}
+        ></textarea>
+        <span id="send-btn" onClick={handleSendMessage} disabled={isLoading}>
+          <img src={Send_Text_Image} alt="Send Icon" />
+        </span>
+      </div>
+    </div>
+  );
+};
+
+export default ChatBox;

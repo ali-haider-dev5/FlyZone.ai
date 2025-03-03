@@ -1,14 +1,16 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
+import "./assets/css/home.css";
 import Register from "./pages/Register";
-import Login from "./pages/Login";
+
+import Login from "./pages/auth/Login";
+import TournamentRegistration from './pages/AdmainPanel/AllRegistration'
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
 import Registration from "./pages/AdmainPanel/Registration";
 import InvoiceManagement from "./pages/AdmainPanel/CouponManagemen";
-import TeamRegister from "./pages/AdmainPanel/TeamRegister";
+import RegisterForm from './pages/RegisterForm';
 import ScrollToTop from "./components/ScrollToTop";
-import LeaderBoardAdmin from "./pages/AdmainPanel/LeaderBoard";
 // import UploadReceipt from "./pages/UploadReceipt";
 import {
   Home,
@@ -18,17 +20,14 @@ import {
   AboutUs,
   ContactUs,
   LeaderBoard,
-  BlueMarlinCoveInformation,
-  BlueMarlinCoveWahooOpen,
-  BlueMarlinCoveChampionShip,
-  BlueMarlinCoveRules,
-  BlueMarlinCoveResortAndMarina,
-  BlueMarlinCoveGallery,
-  ChubClayInfomation,
-  ChubClayInvitational,
-  ChubClayOpen,
-  ChubClayClassic,
-  ChubClayRules,
+  WahooOpen,
+  WahooOpenGallery,
+  WahooOpenResortAndMarina,
+  WahooOpenRules,
+  ChampionShip,
+  ChampionShipGallery,
+  ChampionShipResortAndMarina,
+  ChampionShipRules,
   WestEndMeatFishMadnessInfomation,
   WestEndMeatFishMadnessRules,
   WestEndMeatFishMadnessGallery,
@@ -44,15 +43,30 @@ import {
   ChubClayInvitationalInformation,
   ChubClayInvitationalRules,
   ChubClayInvitationalGallery,
+
 } from "./pages";
+import {
+  WahooOpenRegistration,
+  ClassicRegistration,
+  AdminLeaderBoard,
+} from "./pages/AdmainPanel";
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
+import NotFound from "./pages/NotFound";
+import VerifyOtp from "./pages/auth/VerifyOtp";
+import Profile from "./pages/profile";
+import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
+import Applicants from "./pages/Applicants/applicants";
+import ProtectedRoute from "./protectedRoute";
+import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetails";
 
 // May no 08 --> Meat fish Mania
 function App() {
   return (
     <Router>
+
       <ScrollToTop />
+      <ChatBotIcon />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/our-solutions" element={<OurSolution />} />
@@ -66,31 +80,43 @@ function App() {
         <Route path="/forums" element={<Forum />} />
         <Route path="/forum/detail" element={<ForumDetail />} />
         <Route path="/leaderboard" element={<LeaderBoard />} />
-        {/* Blue Marlin Cove Tournament Routes */}
+        {/* Waho Tournament Routes */}
         <Route
-          path="/tournaments/blue-marlin-cove"
-          element={<BlueMarlinCoveInformation />}
+          path="/tournaments/wahoo-open"
+          element={<WahooOpen />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove-wahoo-open"
-          element={<BlueMarlinCoveWahooOpen />}
+          path="/tournaments/wahoo-open/gallery"
+          element={<WahooOpenGallery />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove-championship"
-          element={<BlueMarlinCoveChampionShip />}
+          path="/tournaments/wahoo-open/rules"
+          element={<WahooOpenRules />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove/resort-and-marina"
-          element={<BlueMarlinCoveResortAndMarina />}
+          path="/tournaments/wahoo-open/resort-and-marina"
+          element={<WahooOpenResortAndMarina />}
+        />
+
+        {/* ChampionShip Tournament Routes */}
+
+        <Route
+          path="/tournaments/championship"
+          element={<ChampionShip />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove/rules"
-          element={<BlueMarlinCoveRules />}
+          path="/tournaments/championship/resort-and-marina"
+          element={<ChampionShipResortAndMarina />}
         />
         <Route
-          path="/tournaments/blue-marlin-cove/gallery"
-          element={<BlueMarlinCoveGallery />}
+          path="/tournaments/championship/rules"
+          element={<ChampionShipRules />}
         />
+        <Route
+          path="/tournaments/championship/gallery"
+          element={<ChampionShipGallery />}
+        />
+
 
         {/* Chub Clay Tournament Routes */}
         <Route
@@ -155,9 +181,10 @@ function App() {
           path="/tournaments/west-end-meatfish-mania/gallery"
           element={<WestEndMeatFishManiaGallery />}
         />
-
-        <Route path="/auth/login" element={<AuthLogin />} />
-        <Route path="/auth/register" element={<AuthRegister />} />
+          <Route
+          path="/register"
+          element={<RegisterForm />}
+        />
 
         {/* <Route
           path="/admin-dashboard/registration"
@@ -167,20 +194,40 @@ function App() {
           path="/admin-dashboard/coupon-management"
           element={<InvoiceManagement />}
         /> */}
-        {/* <Route path="/login" element={<Login />} />
-        <Route path="/events/register" element={<Register />} /> */}
-        <Route
-          path="/admin-dashboard/leaderboard"
-          element={<LeaderBoardAdmin />}
-        />
-        <Route
-          path="/admin-dashboard/registerform"
-          element={<TeamRegister />}
-        />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/profile/detail" element={<Profile />} />
+        <Route path="/verify/otp" element={<VerifyOtp />} />
+        {/* Admin Routes */}
+
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/admin-dashboard/leaderboard"
+            element={<AdminLeaderBoard />}
+          />
+          <Route
+            path="/admin-dashboard/registration"
+            element={<TournamentRegistration />}
+          />
+          <Route
+            path="/admin-dashboard/applicants"
+            element={<Applicants />}
+          />
+          <Route
+            path="/admin-dashboard/detail"
+            element={<ChubCayDatails />}
+          />
+        </Route>
+
+        {/* <Route
+          path="/admin-dashboard/chub-clay-classic/registration"
+          element={<ClassicRegistration />}
+        /> */}
+        <Route path="*" element={<NotFound />} />
         {/* <Route path="/upload-receipt" element={<UploadReceipt />} /> */}
       </Routes>
     </Router>
   );
-}
+};
 
 export default App;

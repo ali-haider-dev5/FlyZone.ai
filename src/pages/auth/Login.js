@@ -1,21 +1,142 @@
+import React, { useState } from "react";
+import { yupResolver } from "@hookform/resolvers/yup"
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { convertToFormData } from '../../utils/helpers'
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form"
 
-import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
-export default function AuthLogin() {
+import { useLoginUserMutation } from "../../features/user/api";
+import {  setUser } from "../../features/user/userSlice";
+
+import MiniNavbar from "../../components/MiniNavbar";
+import MainNavbar from "../../components/MainNavbar";
+import Footer from "../../components/Footer";
+import { StarImages } from "../../utils/common";
+
+import FlyZoneWhiteLogo from '../../assets/images/flyzone-white.svg'
+import { getValidationSchema } from "../../utils/validationSchema";
+
+import "react-toastify/dist/ReactToastify.css";
+import "../../assets/css/login.css";
+
+
+export default function Login() {
+  const schema = getValidationSchema("login");
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: yupResolver(schema) })
+
+
+  const [createUser, { isLoading }] = useLoginUserMutation();
+  const [showPassword, setShowPassword] = useState(false);
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate()
+
+
+  const onSubmit = async (data) => {
+    try {
+      const formData = convertToFormData(data)
+      const response = await createUser(formData).unwrap();
+      if (response.success) {
+        dispatch(setUser({ user: response?.data }));
+        localStorage.setItem("authToken", response?.access_token);
+        toast.success(response?.messages[0]);
+        setTimeout(() => {
+          navigate("/");
+        }, 1000);
+      }
+      else {
+        toast.error(response?.messages[0]);
+      }
+    } catch (error) {
+      toast.error(error)
+    }
+  };
+
+
   return (
-    <div className="login-page">
+    <>
+      <MiniNavbar />
+      <MainNavbar />
       <ToastContainer />
-      <div className="wrapper">
-        <div className="title">Login</div>
-        <form>
-            <input type="text"/>
-            <input type="text"/>
-            <input type="text"/>
-            <button>Submit button</button>
-        </form>
+      <div className="login-page d-flex justify-content-center align-items-center">
+        <div className="container d-flex gap-5 flex-column flex-lg-row ">
+          <div className="login-left">
+            <img src={FlyZoneWhiteLogo} alt="fly zone logo" className="flyzone-login-img" />
+            <h1 className="mt-3">
+              Setting New Standards
+              in Sports and Entertainment with AI-Driven Experiences
+            </h1>
+            <p className="mt-3 form-para">
+              Flyzone specializes in delivering IT solutions tailored to the unique needs of the sports and entertainment industry. Our AI-driven solutions enable businesses to improve audience engagement, streamline operations, and strengthen security
+            </p>
+          </div>
+          <div className="login-right">
+            <div className="login-wrapper">
+              <form onSubmit={handleSubmit(onSubmit)}>
+                <h1 className="mb-4 text-center fw-bold">Sign In</h1>
+                <label>Email</label>
+                <input
+                  type="text"
+                  className={`login-input ${errors.email ? "input-error" : ""}`}
+                  {...register("email")}
+                />
+                {errors.email && <span className="error-text">{errors.email.message}</span>}
+                <div className="password-container">
+                  <label className="mt-3">Password</label>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    className={`login-input ${errors.password ? "input-error" : ""}`}
+                    {...register("password")}
+                  />
+                  <span className="eye-icon" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  </span>
+                </div>
+                {errors.password && <span className="error-text">{errors.password.message}</span>}
+                <div className="mt-3 d-flex align-items-center gap-1">
+                  <input type="checkbox" id="remember-me" className="checkbox-large" />
+                  <label htmlFor="remember-me" className="text-muted">Remember me</label>
+                </div>
+                <hr />
+                <div className="text-center form-para text-muted mt-4">
+                  Don’t have an account?
+                  <Link to="/register" className="text-decoration-none fw-bold"> Sign Up here</Link>
+                </div>
+                <div className="text-center mt-4">
+                  <button className="login-btn" type="submit" disabled={isLoading}>
+                    {isLoading ? <>
+                      <div class="spinner-border text-light" role="status">
+                      </div>
+                    </> : "Sign In"}
+                  </button>
+                </div>
+              </form>
+            </div>
+            {/* Star Motion Animation */}
+            {StarImages.map((image, index) => (
+              <motion.img
+                key={index}
+                src={image.src}
+                alt="Get Started Button Arrow"
+                className={image.className}
+                animate={{ x: ["0px", "10px", "0px"] }}
+                transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
+              />
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

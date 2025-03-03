@@ -32,3 +32,12 @@ export const getCurrentDate = () => {
 
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 };
+
+
+export const convertToFormData = (dataObj) => {
+  const formData = new FormData();
+  Object.entries(dataObj).forEach(([key, value]) => {
+    formData.append(key, value);
+  });
+  return formData;
+};

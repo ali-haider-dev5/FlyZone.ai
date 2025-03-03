@@ -1,0 +1,32 @@
+import React from "react";
+
+const Table = ({ columns, data, renderRow }) => {
+    return (
+        <div className="table-responsive">
+            <table className="table m-0">
+                <thead>
+                    <tr>
+                        {columns.map((header, index) => (
+                            <th key={index} scope="col">{header}</th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {data?.length > 0 ? (
+                        data?.map((record, index) => renderRow(record, index))
+                    ) : (
+                        <tr>
+                            <td colSpan={columns.length} className="text-center p-4">
+                                <h1> No Data Found</h1>
+                                {/* <div class="spinner-border " role="status">
+                                </div> */}
+                            </td>
+                        </tr>
+                    )}
+                </tbody>
+            </table>
+        </div>
+    );
+};
+
+export default Table;

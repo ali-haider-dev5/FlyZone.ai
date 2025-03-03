@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
 import Footer from "../../components/Footer";
 import MainNavbar from "../../components/MainNavbar";
@@ -15,7 +15,9 @@ import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
 import Table from "../../components/Table";
+import LeaderBoard from '../../pages/LeaderBoard/index'
 export default function Home() {
+  const navigate = useNavigate();
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
   const [loading, setLoading] = useState(false);
   const [coveChampionshipData, setCoveChampionshiData] = useState(null);
@@ -259,16 +261,18 @@ export default function Home() {
   ];
   return (
     <div>
-      <MiniNavbar />
-      <MainNavbar />
+      <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       {/* Main Section */}
-      <div className="main-hero-section">
-        <div className="container my-5">
+      <div className="main-hero-section layout-space">
+        <div className="container ">
           <div className="row">
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter text="Setting New Standards" />
+                  <Typewriter text="Setting New Standards" className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
                   in Sports and Entertainment with AI-Driven Experiences
@@ -283,12 +287,10 @@ export default function Home() {
                   achieve growth opportunities in a highly competitive
                   landscape.
                 </p>
-                <Link to="/events/wahoo">
-                  <button className="btn">
-                    <span className="me-3">Get Started</span>
-                    <img src={GetStartedButtonArrowImage} alt="" />
-                  </button>
-                </Link>
+                <button className="btn" onClick={() => navigate("/contact-us")}>
+                  <span className="me-3">Get Started</span>
+                  <img src={GetStartedButtonArrowImage} alt="" />
+                </button>
               </div>
             </div>
             <div className="col-lg-6 col-md-12">
@@ -369,133 +371,34 @@ export default function Home() {
       <div className="rating-section">
         <div className="container">
           <div className="d-flex justify-content-between text-center flex-column flex-lg-row">
-            <div>
-              <Counter targetNumber={970} duration={2000} />
-              <p>Visitors</p>
-            </div>
-            <div>
-              <Counter targetNumber={30000} duration={2000} />
-              <p>Clients</p>
-            </div>
-            <div>
-              <Counter targetNumber={398} duration={2000} />
-              <p>Partners</p>
-            </div>
-            <div>
-              <Counter targetNumber={73870} duration={2000} />
-              <p>Awards</p>
-            </div>
+            {[
+              { targetNumber: 970, label: "Visitors" },
+              { targetNumber: 30, label: "Clients" },
+              { targetNumber: 10, label: "Partners" },
+              { targetNumber: 7, label: "Awards" },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="d-flex flex-column align-items-center"
+              >
+                <span className="d-flex">
+                  <Counter targetNumber={item.targetNumber} duration={2000} />
+                  <span className="fs-24">+</span>
+                </span>
+                <p>{item.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      <UpcomingEvents/>
+      <UpcomingEvents />
+      <div className="container text-center mt-5">
+        <h1 className="leaderboard-h1">
+          Events<span> Leaderboard</span>
+        </h1>
 
-      <div className="container">
-        <div className="my-2 filter-row d-flex justify-content-end align-items-center">
-          <div className="col-md-3 ms-1">
-            <select
-              id="dropdown"
-              className="form-select custom-select"
-              onChange={handleDropdownChange}
-              name="touranment"
-            value={tournament}
-            >
-              <option value="Blue Marline Cove Wahoo Open">
-                Blue Marline Cove Wahoo Open
-              </option>
-              <option value="Blue Marline Cove Championship">
-                Blue Marline Cove Championship
-              </option>
-            </select>
-          </div>
-        </div>
       </div>
-      <div className="leaderboard-page">
-
-      {/* Day 1 Table */}
-      <div className="table-section ">
-        <div className="title">
-          Day 1 -
-          {tournament === "Blue Marline Cove Wahoo Open"
-            ? " 17th January 2025"
-            : " 14th February 2025"}
-        </div>
-        <div className="table-row my-2">
-          {tournament === "Blue Marline Cove Wahoo Open" &&
-            wahooOpenData?.day_1 && (
-              <Table
-                columns={touranmentDayRecordsTableColumn}
-                data={wahooOpenData?.day_1}
-                isEditable={false}
-                isDeletable={false}
-              />
-            )}
-          {tournament === "Blue Marline Cove Wahoo Open" &&
-            wahooOpenData?.day_1.length === 0 && (
-              <div className="empty-table-row text-center">
-                The board will be updated during the event day
-              </div>
-            )}
-          {tournament === "Blue Marline Cove Championship" &&
-            coveChampionshipData?.day_1 && (
-              <Table
-                columns={touranmentDayRecordsTableColumn}
-                data={coveChampionshipData?.day_1}
-                isEditable={false}
-                isDeletable={false}
-              />
-            )}
-          {tournament === "Blue Marline Cove Championship" &&
-            coveChampionshipData?.day_1.length === 0 && (
-              <div className="empty-table-row text-center">
-                The board will be updated during the event day
-              </div>
-            )}
-        </div>
-      </div>
-      {/* Day 2 Table */}
-      <div className="table-section ">
-        <div className="title">
-          Day 2 -
-          {tournament === "Blue Marline Cove Wahoo Open"
-            ? " 18th January 2025"
-            : " 15th February 2025"}
-        </div>
-        <div className="table-row my-2">
-          {tournament === "Blue Marline Cove Wahoo Open" &&
-            wahooOpenData?.day_2 && (
-              <Table
-                columns={touranmentDayRecordsTableColumn}
-                data={wahooOpenData?.day_2}
-                isEditable={false}
-                isDeletable={false}
-              />
-            )}
-          {tournament === "Blue Marline Cove Wahoo Open" &&
-            wahooOpenData?.day_2.length === 0 && (
-              <div className="empty-table-row text-center">
-                The board will be updated during the event day
-              </div>
-            )}
-          {tournament === "Blue Marline Cove Championship" &&
-            coveChampionshipData?.day_2 && (
-              <Table
-                columns={touranmentDayRecordsTableColumn}
-                data={coveChampionshipData?.day_2}
-                isEditable={false}
-                isDeletable={false}
-              />
-            )}
-          {tournament === "Blue Marline Cove Championship" &&
-            coveChampionshipData?.day_2.length === 0 && (
-              <div className="empty-table-row text-center">
-                The board will be updated during the event day
-              </div>
-            )}
-        </div>
-      </div>
-      </div>
-
+      <LeaderBoard  show label />
       <GetService />
       <Footer />
     </div>

@@ -13,6 +13,7 @@ const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
   const [showRecords, setShowRecords] = useState([]);
+  const [filteredRecords, setFilteredRecords] = useState([]);
 
   const [totalCalcutta, setTotalCalcutta] = useState({
     total_heaviest_10: 0,
@@ -33,30 +34,9 @@ const TournamentRegistrationsRecords = () => {
         }
       );
 
-      let total_heaviest_10 = 0;
-      let total_daily_heaviest_fish = 0;
-      let total_daily_aggregate = 0;
-      let total_overall_heavy_fish = 0;
-
       if (response?.data) {
         setShowRecords(response?.data);
       }
-
-      if (response.data) {
-        response.data.forEach((record) => {
-          record.heaviest_10 && ++total_heaviest_10;
-          record.daily_heaviest_fish && ++total_daily_heaviest_fish;
-          record.daily_aggregate && ++total_daily_aggregate;
-          record.overall_heavy_fish && ++total_overall_heavy_fish;
-        });
-      }
-
-      setTotalCalcutta({
-        total_heaviest_10: total_heaviest_10,
-        total_daily_heaviest_fish: total_daily_heaviest_fish,
-        total_daily_aggregate: total_daily_aggregate,
-        total_overall_heavy_fish: total_overall_heavy_fish,
-      });
     } catch (err) {
       toast.error("Something went wrong.");
     }
@@ -67,22 +47,47 @@ const TournamentRegistrationsRecords = () => {
     getTournamentRecord();
   }, []);
 
-  const handleDropdownChange = (e) => {
-    const value = e.target.options[e.target.selectedIndex].value;
-    const name = e.target.name;
+  useEffect(() => {
+    // Filter records based on selected tournament category
+    const filtered = showRecords.filter(
+      (record) => record.tournament_category === tournament
+    );
 
-    if (name === "touranment") {
-      setTournament(value);
-    }
+    let total_heaviest_10 = 0;
+    let total_daily_heaviest_fish = 0;
+    let total_daily_aggregate = 0;
+    let total_overall_heavy_fish = 0;
+
+    filtered.forEach((record) => {
+      record.heaviest_10 && ++total_heaviest_10;
+      record.daily_heaviest_fish && ++total_daily_heaviest_fish;
+      record.daily_aggregate && ++total_daily_aggregate;
+      record.overall_heavy_fish && ++total_overall_heavy_fish;
+    });
+
+    setFilteredRecords(filtered);
+    setTotalCalcutta({
+      total_heaviest_10,
+      total_daily_heaviest_fish,
+      total_daily_aggregate,
+      total_overall_heavy_fish,
+    });
+  }, [showRecords, tournament]); // Runs when showRecords or tournament changes
+
+  const handleDropdownChange = (e) => {
+    setTournament(e.target.value);
   };
 
+  const isChubCay = tournament.includes("Chub Cay");
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
+      <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       <ToastContainer />
-      <div className=" w-100">
-        <div className="header">
+      <div className="w-100">
+        <div className="header layout-space">
           <div className="textHeading1">
             <h1>Registered Teams</h1>
             <div className="line">
@@ -96,8 +101,8 @@ const TournamentRegistrationsRecords = () => {
                 <path
                   d="M6 40C112.118 14.3428 406.682 -21.5773 736 40"
                   stroke="url(#paint0_linear_1006_343)"
-                  stroke-width="10.3215"
-                  stroke-linecap="round"
+                  strokeWidth="10.3215"
+                  strokeLinecap="round"
                 />
                 <defs>
                   <linearGradient
@@ -108,8 +113,8 @@ const TournamentRegistrationsRecords = () => {
                     y2="6"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop stop-color="#00B7FE" />
-                    <stop offset="1" stop-color="#5823FF" />
+                    <stop stopColor="#00B7FE" />
+                    <stop offset="1" stopColor="#5823FF" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -117,40 +122,31 @@ const TournamentRegistrationsRecords = () => {
           </div>
         </div>
 
-        <div className="content-section register-team-page">
-          <div className="d-flex">
-            <div className="d-flex justify-content-end filter-row w-100">
-              <div className="col-md-auto ms-1">
-                <select
-                  id="dropdown"
-                  onChange={handleDropdownChange}
-                  name="touranment"
-                  value={tournament}
-                >
-                  <option
-                    value="Blue Marline Cove Wahoo Open"
-                    style={{
-                      background: "white",
-                      color: "black",
-                    }}
-                  >
-                    Blue Marline Cove Wahoo Open
-                  </option>
-                  <option
-                    value="Blue Marline Cove Championship"
-                    style={{
-                      background: "white",
-                      color: "black",
-                    }}
-                  >
-                    Blue Marline Cove Championship
-                  </option>
-                </select>
-              </div>
-            </div>
+        <div className="container my-2 filter-row d-flex justify-content-end align-items-center">
+          <div>
+            <select
+              id="dropdown"
+              className="form-select custom-select"
+              onChange={handleDropdownChange}
+              value={tournament}
+            >
+              <option value="Blue Marline Cove Wahoo Open">
+                Blue Marline Cove Wahoo Open
+              </option>
+              <option value="Blue Marline Cove Championship">
+                Blue Marline Cove Championship
+              </option>
+              <option value="Chub Cay Classic">Chub Cay Classic</option>
+              <option value="Chub Cay Open">Chub Cay Open</option>
+              <option value="Chub Cay Invitational">
+                Chub Cay Invitational
+              </option>
+            </select>
           </div>
+        </div>
 
-          <div className="registered_team_container mt-2">
+        <div className="content-section container register-team-page leaderboard-page">
+          <div className="container registered_team_container mt-2">
             {loading ? (
               <div className="loading-overlay">
                 <Spinner animation="border" role="status" className="spinner">
@@ -158,66 +154,83 @@ const TournamentRegistrationsRecords = () => {
                 </Spinner>
               </div>
             ) : (
-              <table className="table registered-team-table m-0">
-                <thead>
-                  <tr>
-                    <th scope="col">No</th>
-                    <th scope="col">Team Name</th>
-                    <th scope="col">Captain Name</th>
-                    <th scope="col">Boat Name</th>
-                    <th scope="col">Heaviest 10</th>
-                    <th scope="col">Daily Heaviest Fish</th>
-                    <th scope="col">Daily Aggregate</th>
-                    <th scope="col">Overall Heaviest Fish</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {showRecords.length > 0 ? (
-                    showRecords.map((record, index) => (
-                      <tr key={index}>
-                        <th scope="row">{index + 1}</th>
-                        <td>{record.team_name || "N/A"}</td>
-                        <td>{record.captain_name || "N/A"}</td>
-                        <td>{record.boat_name || "N/A"}</td>
-                        <td>
-                          {record.heaviest_10 && (
-                            <img src={Tick_Blue_Icon} alt="" />
-                          )}
-                        </td>
-                        <td>
-                          {record.daily_heaviest_fish && (
-                            <img src={Tick_Blue_Icon} alt="" />
-                          )}
-                        </td>
-                        <td>
-                          {record.daily_aggregate && (
-                            <img src={Tick_Blue_Icon} alt="" />
-                          )}
-                        </td>
-                        <td>
-                          {record.overall_heavy_fish && (
-                            <img src={Tick_Blue_Icon} alt="" />
-                          )}
-                        </td>
+              <div>
+                <h1 className="title">Registered Teams</h1>
+                <div className="table-responsive">
+                  <table className="table m-0">
+                    <thead>
+                      <tr>
+                        <th scope="col">No</th>
+                        <th scope="col">Team Name</th>
+                        <th scope="col">Captain Name</th>
+                        <th scope="col">Boat Name</th>
+                        {!isChubCay && (
+                              <>
+                                <th scope="col">Heaviest 10</th>
+                                <th scope="col">Daily Heaviest Fish</th>
+                                <th scope="col">Daily Aggregate</th>
+                                <th scope="col">Overall Heaviest Fish</th>
+                              </>
+                            )}
+
+                  
                       </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan="12" className="text-center">
-                        No records found.
-                      </td>
-                    </tr>
-                  )}
-                  <tr className="total-row">
-                    <th scope="row">Total</th>
-                    <td colSpan="3"></td>
-                    <td>{totalCalcutta.total_heaviest_10}</td>
-                    <td>{totalCalcutta.total_daily_heaviest_fish}</td>
-                    <td>{totalCalcutta.total_daily_aggregate}</td>
-                    <td>{totalCalcutta.total_overall_heavy_fish}</td>
-                  </tr>
-                </tbody>
-              </table>
+                    </thead>
+                    <tbody>
+                      {filteredRecords.length > 0 ? (
+                        filteredRecords.map((record, index) => (
+                          <tr key={index}>
+                            <th scope="row">{index + 1}</th>
+                            <td>{record.team_name || "N/A"}</td>
+                            <td>{record.captain_name || "N/A"}</td>
+                            <td>{record.boat_name || "N/A"}</td>
+                            {!isChubCay &&
+                            <> 
+                            <td>
+                              {record.heaviest_10 && (
+                                <img src={Tick_Blue_Icon} alt="" />
+                              )}
+                            </td>
+                            <td>
+                              { record.daily_heaviest_fish &&  (
+                                <img src={Tick_Blue_Icon} alt="" />
+                              )}
+                            </td>
+                            <td>
+                              {record.daily_aggregate &&  (
+                                <img src={Tick_Blue_Icon} alt="" />
+                              )}
+                            </td>
+                            <td>
+                              { record.overall_heavy_fish &&  (
+                                <img src={Tick_Blue_Icon} alt="" />
+                              )}
+                            </td> 
+                            </>
+                              }
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan="8" className="text-center">
+                            No records found.
+                          </td>
+                        </tr>
+                      )}
+                      {!isChubCay &&
+                       <tr className="total-row">
+                       <th scope="row">Total</th>
+                       <td colSpan="3"></td>
+                       <td>{totalCalcutta.total_heaviest_10}</td>
+                       <td>{totalCalcutta.total_daily_heaviest_fish}</td>
+                       <td>{totalCalcutta.total_daily_aggregate}</td>
+                       <td>{totalCalcutta.total_overall_heavy_fish}</td>
+                     </tr> }
+                     
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             )}
           </div>
         </div>

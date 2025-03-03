@@ -1,18 +1,20 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation,useNavigate } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
 import EventsModel from "./EventsModel";
 import ProfileImg from "../assets/images/forum-img.png";
 import NotifyImg from "../assets/images/notify.png";
-
+import { getTokenFromLocalStorage } from '../utils/helpers'
 import '../assets/css/navbar.css'
-import { color } from "framer-motion";
 const MainNavbar = () => {
+  const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [eventName, setEventName] = useState('');
-
+  const handleLogout = () => {
+    localStorage.removeItem("authToken");
+  };
 
   const handleOpenModal = (name) => {
     setEventName(name)
@@ -21,13 +23,14 @@ const MainNavbar = () => {
   const handleCloseModal = () => {
     setShowModal(false);
   };
+  const token = getTokenFromLocalStorage()
   const location = useLocation();
   return (
     <div className="main-navbar p-0">
       <div className="container">
         <nav className="navbar navbar-expand-lg">
           <Link className="nav-anchor" to="/">
-            <img src={Logo} alt="flyzone" width="190" />
+            <img src={Logo} alt="flyzone" width="190"  />
           </Link>
 
           <button
@@ -68,48 +71,45 @@ const MainNavbar = () => {
                   Our Solutions
                 </Link>
                 {/* Dropdown */}
-                <li class="dropdown">
-                  <a class="nav-anchor dropdown-toggle" href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                <li class="dropdown nav-anchor">
+                  <span class="nav-anchor dropdown-toggle"  id="navbarDropdown" data-bs-toggle="dropdown">
                     Tournaments
-                  </a>
+                  </span>
                   <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
                     <li>
-                      <a
+                      <span
                         className="nav-anchor dropdown-item"
-                        href="#"
                         onClick={() => handleOpenModal("Wahoo")}
                       >
                         Wahoo
-                      </a>
+                      </span>
                     </li>
                     <li>
-                      <a
+                      <span
                         className="nav-anchor dropdown-item"
-                        href="#"
                         onClick={() => handleOpenModal("Chub")}
                       >
                         Chub Cay
-                      </a>
+                      </span>
                     </li>
                     <li>
-                      <a
+                      <span
                         className="nav-anchor dropdown-item"
-                        href="#"
                         onClick={() => handleOpenModal("West")}
                       >
                         West End Meat
-                      </a>
+                      </span>
                     </li>
                   </ul>
                 </li>
 
-                <Link
+                {/* <Link
                   className={`nav-anchor ${location.pathname === "/forums" && "active-link"
                     }`}
                   to="/forums"
                 >
                   Forums
-                </Link>
+                </Link> */}
                 <Link
                   className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
                     }`}
@@ -132,105 +132,116 @@ const MainNavbar = () => {
                 >
                   About us
                 </Link>
-                <Link className={`nav-anchor ${location.pathname === "/contact-us" && "active-link"
-                  }`}>
+                <button className="nav-btn" onClick={() => navigate('/contact-us')} >
                   Contact
-                </Link>
-                {/* Dropdown */}
-                <div className="d-flex gap-2 flex-column flex-lg-row ">
-                  <li class="dropdown align-self-center">
-                    <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
-                      <img src={NotifyImg} alt="profile" width={40} />
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                      <li>
-                        <a
-                          className="nav-anchor dropdown-item"
-                          href="#"
-                        >
-                          <div className="d-flex align-items-center justify-content-between gap-4">
-                            <div className="d-flex align-items-center justify-content-between gap-2">
-                              <img src={ProfileImg} alt="profile" width={40} />
-                              <div className="mt-3">
-                                <p className="mb-0 navbar-para">7 Things to Do be</p>
-                                <p  style={{fontWeight : 'lighter'}}>Lorem Ipsum is siimply dummy</p>
+                </button>
+
+                {/* {token?.isValid === true ? <>
+                  <div className="d-flex gap-2 flex-column flex-lg-row ">
+                    <li class="dropdown align-self-center">
+                      <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                        <img src={NotifyImg} alt="profile" width={40} />
+                      </a>
+                      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li>
+                          <a
+                            className="nav-anchor dropdown-item"
+                            href="#"
+                          >
+                            <div className="d-flex align-items-center justify-content-between gap-4">
+                              <div className="d-flex align-items-center justify-content-between gap-2">
+                                <img src={ProfileImg} alt="profile" width={40} />
+                                <div className="mt-3">
+                                  <p className="mb-0 navbar-para">7 Things to Do be</p>
+                                  <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
+                                </div>
                               </div>
+                              <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
                             </div>
-                            <p className="mb-0 " style={{fontWeight : 'lighter'}}>45 min Ago</p>
-                          </div>
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="nav-anchor dropdown-item"
-                          href="#"
-                        >
-                          <div className="d-flex align-items-center justify-content-between gap-4">
-                            <div className="d-flex align-items-center justify-content-between gap-2">
-                              <img src={ProfileImg} alt="profile" width={40} />
-                              <div className="mt-3">
-                                <p className="mb-0 navbar-para">7 Things to Do be</p>
-                                <p  style={{fontWeight : 'lighter'}}>Lorem Ipsum is siimply dummy</p>
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="nav-anchor dropdown-item"
+                            href="#"
+                          >
+                            <div className="d-flex align-items-center justify-content-between gap-4">
+                              <div className="d-flex align-items-center justify-content-between gap-2">
+                                <img src={ProfileImg} alt="profile" width={40} />
+                                <div className="mt-3">
+                                  <p className="mb-0 navbar-para">7 Things to Do be</p>
+                                  <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
+                                </div>
                               </div>
+                              <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
                             </div>
-                            <p className="mb-0 " style={{fontWeight : 'lighter'}}>45 min Ago</p>
-                          </div>
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="nav-anchor dropdown-item"
-                          href="#"
-                        >
-                          <div className="d-flex align-items-center justify-content-between gap-4">
-                            <div className="d-flex align-items-center justify-content-between gap-2">
-                              <img src={ProfileImg} alt="profile" width={40} />
-                              <div className="mt-3">
-                                <p className="mb-0 navbar-para">7 Things to Do be</p>
-                                <p  style={{fontWeight : 'lighter'}}>Lorem Ipsum is siimply dummy</p>
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="nav-anchor dropdown-item"
+                            href="#"
+                          >
+                            <div className="d-flex align-items-center justify-content-between gap-4">
+                              <div className="d-flex align-items-center justify-content-between gap-2">
+                                <img src={ProfileImg} alt="profile" width={40} />
+                                <div className="mt-3">
+                                  <p className="mb-0 navbar-para">7 Things to Do be</p>
+                                  <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
+                                </div>
                               </div>
+                              <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
                             </div>
-                            <p className="mb-0 " style={{fontWeight : 'lighter'}}>45 min Ago</p>
-                          </div>
-                        </a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="dropdown">
-                    <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
-                      <img src={ProfileImg} alt="profile" width={50} />
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                      <li>
-                        <a
-                          className="nav-anchor dropdown-item"
-                          href="#"
-                        >
-                          <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
-                            <p className="mb-0">My Profile</p>
-                            <img src={ProfileImg} alt="profile" width={30} />
-                          </div>
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="nav-anchor dropdown-item pt-2"
-                          href="#"
-                        >
-                          Settings
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          className="nav-anchor dropdown-item pt-2"
-                          href="#"
-                        >
-                          Log out
-                        </a>
-                      </li>
-                    </ul>
-                  </li>
-                </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="dropdown">
+                      <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
+                        <img src={ProfileImg} alt="profile" width={50} />
+                      </a>
+                      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                        <li>
+                          <a
+                            className="nav-anchor dropdown-item"
+                            href="/profile/detail"
+
+                          >
+                            <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
+                              <p className="mb-0">My Profile</p>
+                              <img src={ProfileImg} alt="profile" width={30} />
+                            </div>
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="nav-anchor dropdown-item pt-2"
+                            href="/"
+                          >
+                            Settings
+                          </a>
+                        </li>
+                        <li>
+                          <a
+                            className="nav-anchor dropdown-item pt-2"
+                            href="/"
+                            onClick={handleLogout}
+                          >
+                            Log out
+                          </a>
+                        </li>
+                      </ul>
+                    </li>
+                  </div>
+                </> : <>
+                  <button className="nav-btn">
+                    <Link className={`nav-anchor  text-white ${location.pathname === "/sign-in" && "active-link"
+                      }`} to="/login">
+                      Sign In
+                    </Link>
+                  </button>
+                </>} */}
+
 
               </div>
             </ul>

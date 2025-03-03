@@ -9,6 +9,7 @@ const AddRecordModal = ({
   captainName,
   selectedRow,
   isEditMode,
+  tournamentName,
   onClose,
   onSave,
 }) => {
@@ -18,6 +19,7 @@ const AddRecordModal = ({
     fishWeightId: 0,
     fishWeight: [],
   });
+  console.log(selectedRow);
 
   useEffect(() => {
     if (selectedRow) {

@@ -1,0 +1,11 @@
+.main-forum-detail {
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.profile-img{
+    border: 2px solid black;
+    border-radius: 50%;
+}
