@@ -18,6 +18,7 @@ const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
         toast.success(response?.messages?.[0] || "Record deleted successfully!");
         await refreshData(); 
         handleClose(); 
+        
       } 
     } catch (error) {
       console.error("Error deleting record:", error);
