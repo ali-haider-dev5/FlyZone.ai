@@ -19,44 +19,32 @@ const ChubCayDatails = ({ }) => {
   const [isEditMode, setIsEditMode] = useState(false);
   const location = useLocation();
   const row = location.state?.row;
-  const [selectedRow, setSelectedRow] = useState(row);
-  const [fishes, setFishes] = useState(row.fish_weights || []);
+  const [selectedRow, setSelectedRow] = useState(row?.id);
+  const [data, setData] = useState(null);
 
+
+  const [fishes, setFishes] = useState(row.fish_weights || []);
   const columns = [
     "No", "Fish Type", "Catch Up Time", "Day Number", "Hook Up Time", "Boat Name", "Edit", "Delete"
   ];
   const addChubCay = async () => {
     setIsChubModalOpen(true);
     setIsEditMode(false);
+
+
   };
 
-  const handleSave = (updatedRecord) => {
-    setFishes((prevFishes) => {
-      const recordIndex = prevFishes.findIndex(fish => fish.id === updatedRecord.id);
-
-      if (recordIndex !== -1) {
-        const updatedFishes = [...prevFishes];
-        updatedFishes[recordIndex] = updatedRecord;
-        return updatedFishes;
-      } else {
-        return [...prevFishes, updatedRecord];
-      }
-    });
-
-    // Close modal
-    setIsChubModalOpen(false);
-    setIsEditMode(false);
-  };
 
 
   // Open edit modal
   const handleEditClick = (record) => {
     setIsChubModalOpen(true);
     setIsEditMode(true);
-    setSelectedRow(record)
+    setData(record)
   };
   // Open delete confirmation modal
   const showDeleteModalHandler = (id) => {
+    console.log(id);
     setDeletingRecordId(id);
     setShowConfirmDeleteModal(true);
   };
@@ -66,6 +54,25 @@ const ChubCayDatails = ({ }) => {
     setDeletingRecordId(null);
   };
 
+
+
+  const handleData = async () => {
+    const token = await localStorage.getItem("authToken");
+    try {
+      const response = await axios.get(
+        `https://flyzone.ai/flyzone_laravel/api/tournaments/${selectedRow}`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      setFishes(response?.data[0]?.fish_weights);
+
+    } catch (error) {
+      console.error("Error deleting record:", error);
+    }
+  };
+  useEffect(() => {
+    handleData()
+
+  }, [selectedRow])
 
 
   const renderRow = (record, index) => (
@@ -106,9 +113,10 @@ const ChubCayDatails = ({ }) => {
           day={row?.day}
           boatName={row?.boat_name}
           captainName={row?.captain_name}
-          selectedRow={selectedRow}
+          tournamnetId ={row?.id}
+          selectedRow={data}
           isEditMode={isEditMode}
-          onSave={handleSave}
+          onSave={handleData}
           onClose={() => {
             setIsEditMode(false);
             setIsChubModalOpen(false);
@@ -120,6 +128,7 @@ const ChubCayDatails = ({ }) => {
             show={showConfirmDeleteModal}
             onClose={handleCloseDeleteModal}
             data={deletingRecordId}
+            refreshData={handleData}
           />
         )}
       </DashboardLayout >

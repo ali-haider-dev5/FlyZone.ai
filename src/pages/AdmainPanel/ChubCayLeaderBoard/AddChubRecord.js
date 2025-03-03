@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 const AddChubCayRecordModal = ({
   show,
   day,
+  tournamnetId,
   boatName,
   captainName,
   selectedRow,
@@ -14,14 +15,12 @@ const AddChubCayRecordModal = ({
 }) => {
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
-    tournament_id: 0,
-    fishWeightId: 0,
+    tournament_id: tournamnetId,
     fish_type: "",
     hook_up_time: "",
     catch_up_time: "",
   });
 
-  console.log(selectedRow);
   // Populate form when editing
   useEffect(() => {
     if (selectedRow) {
@@ -54,7 +53,6 @@ const AddChubCayRecordModal = ({
       [name]: value,
     }));
   };
-  console.log(day);
 
   // Handle form submission
   const handleSubmit = async (e) => {
@@ -63,7 +61,7 @@ const AddChubCayRecordModal = ({
 
     const token = await localStorage.getItem("authToken");
     const requestFormData = new FormData();
-
+    requestFormData.append("tournament_id", formData?.tournament_id);
     requestFormData.append("fish_type", formData.fish_type);
     requestFormData.append("hook_up_time", formData.hook_up_time);
     requestFormData.append("catch_up_time", formData.catch_up_time);
@@ -72,8 +70,7 @@ const AddChubCayRecordModal = ({
     try {
       let response;
       if (!isEditMode) {
-        requestFormData.append("tournament_id", formData?.id);
-
+        console.log(requestFormData);
         response = await axios.post(
           "https://flyzone.ai/flyzone_laravel/api/create-fish-weight",
           requestFormData,
@@ -81,8 +78,9 @@ const AddChubCayRecordModal = ({
         );
         if (response.status) {
           toast.success("Tournament record saved successfully");
+          onSave();
           onClose()
-          onSave(response?.data?.data);
+          // onSave(response?.data?.data);
 
         }
       } else {
@@ -95,7 +93,7 @@ const AddChubCayRecordModal = ({
           { headers: { Authorization: `Bearer ${token}` } }
         );
         if (response.status) toast.success("Tournament record updated successfully");
-        onSave(response?.data?.data);
+        onSave();
         onClose();
 
       }
@@ -138,8 +136,10 @@ const AddChubCayRecordModal = ({
               name="fish_type"
               value={formData.fish_type}
               onChange={handleChange}
+              required
               className="w-full p-2 border border-gray-300 rounded-lg  bg-white text-gray-700"
             >
+              <option value="">Select Fish Type</option>
               <option value="Blue Marlin">Blue Marlin</option>
               <option value="White Marlin">White Marlin</option>
               <option value="Salt Marlin">Salt Marlin</option>
