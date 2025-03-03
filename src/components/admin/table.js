@@ -12,8 +12,8 @@ const Table = ({ columns, data, renderRow }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {data.length > 0 ? (
-                        data.map((record, index) => renderRow(record, index))
+                    {data?.length > 0 ? (
+                        data?.map((record, index) => renderRow(record, index))
                     ) : (
                         <tr>
                             <td colSpan={columns.length} className="text-center p-4">

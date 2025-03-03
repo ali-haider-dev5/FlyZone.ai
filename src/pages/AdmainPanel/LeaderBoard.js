@@ -10,11 +10,11 @@ import { getTokenFromLocalStorage } from "../../utils/helpers";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AddRecordModal from "./AddRecord";
-import EditRecordModal from "./editModel";
+// import EditRecordModal from "./editModel";
 import CustomDeleteModal from "./deleteModel";
 import { backOut } from "framer-motion";
 import { caption, rect, tr } from "framer-motion/client";
-import AddChubRecordModal from "./AddChubRecord";
+import ChubCayDatails from "./ChubCayLeaderBoard/ChubCayDetails";
 
 const LeaderBoard = () => {
   const [day, setDay] = useState(1);
@@ -83,8 +83,9 @@ const LeaderBoard = () => {
               team_name: record.team_name,
               boat_name: record.boat_name,
               captain_name: record.captain_name,
-              fish_weights: [],
+              fish_weights: record.fish_weights,
               fish_weights_id: null,
+              day : day
             };
 
             if (record.fish_weights.length > 0) {
@@ -128,8 +129,9 @@ const LeaderBoard = () => {
               team_name: record.team_name,
               boat_name: record.boat_name,
               captain_name: record.captain_name,
-              fish_weights: [],
+              fish_weights: record.fish_weights,
               fish_weights_id: null,
+              day : day
             };
 
             if (record.fish_weights.length > 0) {
@@ -290,11 +292,11 @@ const LeaderBoard = () => {
   };
 
   const addChubCay = async (row) => {
-    setSelectedRow(row);
-    setIsChubModalOpen(true);
-    setIsEditMode(false);
+    navigate('/admin-dashboard/detail', { state: { row } });
+
 
   };
+
   const editChubCay = async (row) => {
     setSelectedRow(row);
     setIsChubModalOpen(true);
@@ -364,7 +366,7 @@ const LeaderBoard = () => {
       <ToastContainer />
       <div className="main-content">
         {/* Top Header */}
-        <div className="header">
+        <div className="header mt-4">
           <div className="header-row">
             <h1>Leaderboard</h1>
           </div>
@@ -436,19 +438,6 @@ const LeaderBoard = () => {
                         <th scope="col">Fish Weight 5 (lbs)</th>
                       </>
                     )}
-
-                    {/* Columns for "Chub Cay Classic" */}
-                    {(tournament === "Chub Cay Classic" ||
-                      tournament === "Chub Cay Open" ||
-                      tournament === "Chub Cay Invitational") && (
-                        <>
-                          <th scope="col">Fish Type</th>
-                          <th scope="col">Hook Up Time</th>
-                          <th scope="col">Catch Up Time</th>
-                        </>
-                      )}
-
-
                     <th scope="col">Action</th>
 
                   </tr>
@@ -494,31 +483,16 @@ const LeaderBoard = () => {
 
                       {tournament === "Chub Cay Classic" && (
                         dayChubCay?.map((record, index) => {
-                          const isDataMissing = !record.fish_type && !record.hook_up_time && !record.catch_up_time;
-
                           return (
                             <tr key={index}>
                               <th scope="row">{index + 1}</th>
                               <td>{record.boat_name}</td>
                               <td>{record.captain_name}</td>
-                              <td>{record.fish_type || "----"}</td>
-                              <td>{record.hook_up_time || "----"}</td>
-                              <td>{record.catch_up_time || "----"}</td>
                               <td className="image-pointer">
-                                {isDataMissing ? (
-                                  <button className="btn btn-success" onClick={() => addChubCay(record)}>
-                                    Add
-                                  </button>
-                                ) : (
-                                  <img
-                                    onClick={() => editChubCay(record)}
-                                    src={EditIcon}
-                                    alt="edit icon"
-                                    className="ms-1"
-                                    width={20}
-                                    height={20}
-                                  />
-                                )}
+                                <button className="btn btn-success" onClick={() => addChubCay(record)}>
+                                  Details
+                                </button>
+
                               </td>
                             </tr>
                           );
@@ -619,7 +593,7 @@ const LeaderBoard = () => {
         }}
       />
 
-      <AddChubRecordModal
+      {/* <ChubCayDatails
         show={isChubModalOpen}
         day={day}
         boatName={selectedRow?.boat_name}
@@ -632,7 +606,7 @@ const LeaderBoard = () => {
           setIsChubModalOpen(false);
           setSelectedRow(null);
         }}
-      />
+      /> */}
 
 
       {/* <AddRecordModal
