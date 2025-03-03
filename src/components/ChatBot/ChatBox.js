@@ -28,8 +28,17 @@ const ChatBox = ({ closeChatBox }) => {
 
     setIsLoading(true);
     try {
-      const response = await axios.get(
-        `http://10.229.222.15:8000/flyzonebot/${inputText}`
+      const formData = new FormData();
+      formData.append("query", inputText);
+
+      const response = await axios.post(
+        "http://10.229.220.21/api/chat_form",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
 
       if (response.status === 200) {
