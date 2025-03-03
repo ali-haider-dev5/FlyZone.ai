@@ -231,7 +231,7 @@
 .hero-h1 {
   color: #191a15;
   font-size: 80px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 90px;
 }
 
@@ -239,7 +239,7 @@
   color: #191a15;
   font-size: 48px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 60px;
   min-height: 100px;
 }
@@ -248,7 +248,7 @@
   color: #191a15;
   font-size: 50px;
 
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hero-p {
@@ -291,7 +291,7 @@
     color: #191a15;
     font-size: 30px;
   
-    font-weight: 700;
+    font-weight: 600;
   }
 }
 
@@ -417,7 +417,7 @@
       color: #191a15;
       font-size: 48px;
     
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .sub-title {
@@ -462,7 +462,7 @@
       background: #000;
       color: #fff;
     
-      font-weight: 700;
+      font-weight: 600;
       text-transform: capitalize;
       border: none;
       width: 200px;
@@ -658,7 +658,7 @@
 .difference-title {
   color: #636363;
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 
   span {
@@ -685,7 +685,7 @@
   h6 {
     color: #0781cf;
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   p {
@@ -708,7 +708,7 @@
     margin-bottom: 40px;
     color: #0b0b0b;
     font-size: 48px;
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
 
     span {
@@ -804,7 +804,7 @@
 .about-h1 {
   font-size: 48px;
 
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .about-h1 {
@@ -824,7 +824,7 @@
   flex-shrink: 0;
   color: #fff;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 119%;
   text-transform: capitalize;
 }
@@ -867,7 +867,7 @@
 
 .rating-section h1 {
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .rating-section p {
@@ -1104,7 +1104,7 @@
   color: #191a15;
   font-size: 36px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 57px;
 
   span {
@@ -1281,7 +1281,7 @@
   color: #252525;
   text-align: center;
   font-size: 46.24px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   max-width: 1000px;
   margin: 12px auto;
@@ -1325,7 +1325,7 @@
       margin-bottom: 20px;
       color: #000;
       font-size: 36.302px;
-      font-weight: 700;
+      font-weight: 600;
 
       span {
         color: #407bff;
@@ -1421,7 +1421,7 @@
   color: #191a15;
   font-size: 80px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 90px;
 }
 
@@ -1604,7 +1604,7 @@
   color: #191a15;
   font-size: 80px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 90px;
   text-align: center;
 }
@@ -1747,7 +1747,7 @@
   color: #191a15;
   font-size: 80px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 90px;
   text-align: center;
 }
@@ -1777,7 +1777,7 @@
   color: #191a15;
   font-size: 60px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 90px;
 }
 
@@ -1930,7 +1930,7 @@
   color: #191a15;
   font-size: 60px;
 
-  font-weight: 700;
+  font-weight: 600;
   line-height: 90px;
   text-align: center;
 }
@@ -2032,7 +2032,7 @@
 
 .card-price {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: #292929;
 }
 
@@ -2271,7 +2271,7 @@
   text-align: center;
   color: #1c1f1d;
   font-size: 36.302px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .leaderboard-page .title {
@@ -2287,7 +2287,7 @@
 
 .leaderboard-page .table th {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: #000000;
   white-space: nowrap;
 }
@@ -2327,7 +2327,7 @@
   text-align: center;
   color: #1c1f1d;
   font-size: 36.302px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .leader-board-section .title {
@@ -2343,7 +2343,7 @@
 
 .leader-board-section .table th {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: #000000;
 }
 
@@ -2973,12 +2973,12 @@ thead.background-row th {
 
 .bold-text{
   font-size: 18px;
-  color: #000;
+  text-transform: capitalize;
 }
 .award-dinner{
   padding: 92px 0;
   text-align: center;
 }
 .award-dinner h1{
-  font-weight: 700;
+  font-weight: 600;
 }
