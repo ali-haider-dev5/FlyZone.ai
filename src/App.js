@@ -181,7 +181,7 @@ function App() {
           element={<WestEndMeatFishManiaGallery />}
         />
           <Route
-          path="/tournaments/register"
+          path="/register"
           element={<RegisterForm />}
         />
 

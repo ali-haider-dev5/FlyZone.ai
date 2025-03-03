@@ -19,11 +19,11 @@ const Information = () => {
           description={
             <>
               The Chub Cay Invitational, presented by Fly Zone Fishing and
-              hosted by Chub Cay Marina and Resort, marks the third and final
+              hosted by   <strong className="bold-text"> Chub Cay Marina and Resort</strong>, marks the third and final
               leg of the highly competitive three-part fishing series. The Chub
               Cay Invitational is Scheduled for{" "}
               <b style={{ fontWeight: "bold" }}>April 11 to April 13, 2025,</b>{" "}
-              at the stunning Chub Cay Marina and Resort in the Bahamas, this
+              at the stunning <strong className="bold-text"> Chub Cay Marina and Resort</strong> in the Bahamas, this
               exclusive tournament is designed specifically for members of the
               Chub Cay Club. Following the excitement of the previous two
               events—the Chub Cay Classic and the Chub Cay Open—the invitational
@@ -31,7 +31,7 @@ const Information = () => {
               of camaraderie, competition, and celebration of sport fishing..
               <br></br>
               <br></br>
-              Chub Cay Marina and Resort is a premier destination known for its
+              <strong className="bold-text">Chub Cay Marina and Resort</strong> is a premier destination known for its
               picturesque landscapes, crystal-clear waters, and abundant marine
               life. The resort offers luxurious accommodations and a range of
               amenities, making it an ideal venue for the invitational
@@ -39,7 +39,7 @@ const Information = () => {
               fishing experience.
               <br></br>
               <br></br>
-              The Chub Cay Invitational promises to be an exhilarating
+              The Chub Cay promises to be an exhilarating
               conclusion to the three-part tournament series, offering a unique
               opportunity for members of the Chub Cay Club to showcase their
               fishing skills in a beautiful and exclusive setting. With a focus

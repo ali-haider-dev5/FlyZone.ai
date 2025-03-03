@@ -82,7 +82,7 @@ const ChubClayClassic = () => {
                       </svg>
                     </div>
                     <span className="fw-semibold">
-                      March 13th to March 15th, 2025
+                      Friday March 14t
                     </span>
                   </li>
                   <li className="d-flex me-2">

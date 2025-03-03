@@ -46,7 +46,7 @@ export default function EventsModal({ event, onClose }) {
     if (!isModalVisible || !eventData) return null;
     const handleRegisterForm =()=>{
       if(eventData[1].path === "/tournaments/chub-clay-open"){
-      navigate('/tournaments/register')
+      navigate('/register')
       setModalVisible(false)
       }
     }

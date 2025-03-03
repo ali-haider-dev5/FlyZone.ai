@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+//component
 import Footer from "../../components/Footer";
 import MainNavbar from "../../components/MainNavbar";
 import MiniNavbar from "../../components/MiniNavbar";
@@ -8,15 +10,17 @@ import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineCha
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
 import ChubClayOpen from "../../components/LeaderBoard/ChubClayOpen";
 import ChubClayInvitational from "../../components/LeaderBoard/ChubClayInvitational";
-import BannerBg from '../../assets/images/banner-background.svg';
-import MeatFishMania from '../../assets/images/west-end-meatfish-mania_large.svg';
-import MeatFishMadness from '../../assets/images/west_end_meatfish_madness.svg';
+//images
+import BannerBg from "../../assets/images/banner-background.svg";
+import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
+import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 
-
-const LeaderBoard = ({footer}) => {
+const LeaderBoard = ({ footer, show,label }) => {
+  const navigate = useNavigate();
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =useState([]);
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
+    useState([]);
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
@@ -66,11 +70,13 @@ const LeaderBoard = ({footer}) => {
         if (getChubClayClassic.length > 0) {
           setChubClayOpen(getChubClayOpen);
         }
+        
         const getChubClayInvitational = response.data.filter(
           (record) => record.tournament_category === "Chub Cay Invitational"
         );
-        if (getChubClayClassic.length > 0) {
-          chubClayInvitational(chubClayInvitational);
+        console.log(getChubClayInvitational,"getChubClayInvitational")
+        if (getChubClayInvitational.length > 0) {
+          setChubClayInvitational(getChubClayInvitational);
         }
       }
     } catch (err) {
@@ -84,10 +90,62 @@ const LeaderBoard = ({footer}) => {
     const value = e.target.options[e.target.selectedIndex].value;
     setTournament(value);
   };
-  // console.log(chubClayClassic.map(x => x.fish_weights),"ddd")  
+  const tournaments = [
+    {
+      id: "meatfish-mania",
+      image: MeatFishMania,
+      date: "May 8th to 10th, 2025",
+      isRegistrationOpen: false, // Set to false if registration is closed
+    },
+    {
+      id: "meatfish-madness",
+      image: MeatFishMadness,
+      date: "April 24th to 26th, 2025",
+      isRegistrationOpen: false, // Registration closed
+    },
+  ];
 
-
-
+  const TournamentCard = ({ image, date, link, isRegistrationOpen }) => {
+    return (
+      <div className="col-lg-6 col-md-12">
+        <div className="first-banner" onClick={(e) => {
+          if (!isRegistrationOpen) return; // Prevent navigation if registration is closed
+          navigate(link);
+        }}>
+          <div>
+            <img src={image} alt="Tournament Banner" />
+          </div>
+          <div className="d-flex flex-column info-event align-items-end gap-1">
+            <h4>Happening From</h4>
+            <span>{date}</span>
+            <span className="d-flex gap-2">
+              <button
+                className="btn btn-white mt-2"
+                onClick={(e) => {
+                  e.stopPropagation(); // Prevent parent div click
+                  navigate(link);
+                }}
+              >
+                Learn More
+              </button>
+              <button
+                className="btn btn-black mt-2"
+                onClick={(e) => {
+                  e.stopPropagation(); // Prevent parent div click
+                  if (isRegistrationOpen) {
+                    navigate(link);
+                  }
+                }}
+                disabled={!isRegistrationOpen}
+              >
+                {isRegistrationOpen ? "Register Now" : "Registration "}
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <>
@@ -95,7 +153,8 @@ const LeaderBoard = ({footer}) => {
         <MiniNavbar />
         <MainNavbar />
       </div>
-      <section className="leaderboard-page layout-space">
+       {label && <p className="leaderboard-p text-center">{tournament}</p> } 
+      <section className={`leaderboard-page ${label ? "" : "layout-space"}`}>
         <div className="container">
           <div className="row">
             <div className="my-2 filter-row d-flex justify-content-end align-items-center">
@@ -115,7 +174,9 @@ const LeaderBoard = ({footer}) => {
                   </option>
                   <option value="Chub Clay Classic">Chub Clay Classic</option>
                   <option value="Chub Clay Open">Chub Clay Open</option>
-                  <option value="Chub Clay Invitations">Chub Clay Invitational</option>
+                  <option value="Chub Clay Invitations">
+                    Chub Clay Invitational
+                  </option>
                 </select>
               </div>
             </div>
@@ -142,10 +203,10 @@ const LeaderBoard = ({footer}) => {
           {!loading && tournament == "Chub Clay Classic" && (
             <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
           )}
-           {!loading && tournament == "Chub Clay Open" && (
+          {!loading && tournament == "Chub Clay Open" && (
             <ChubClayOpen chubClayClassic={chubClayOpen} />
           )}
-            {!loading && tournament == "Chub Clay Invitational" && (
+          {!loading && tournament == "Chub Clay Invitations" && (
             <ChubClayInvitational chubClayClassic={chubClayInvitational} />
           )}
         </div>
@@ -154,37 +215,29 @@ const LeaderBoard = ({footer}) => {
         All payouts are unofficial. Displayed payouts may change throughout the
         tournament and may not reflect final amounts.
       </p>
-      <div className="container mb-5">
-      <div className="row">
-        <div className="col-lg-6 col-md-12" >
-          <div className="first-banner">
-            <div>
-            <img src={MeatFishMania} alt="no-svg" />
+      {show ? (
+        ""
+      ) : (
+        <>
+          {" "}
+      
+          <div className="container mb-5">
+          <div className="text-center mb-3"><b>See what’s coming next in FlyZone Fishing world:</b></div>
+            <div className="row">
+              {tournaments.map((tournament) => (
+                <TournamentCard
+                  key={tournament.id}
+                  image={tournament.image}
+                  date={tournament.date}
+                  link={`/tournaments/west-end-${tournament.id}`}
+                  isRegistrationOpen={tournament.isRegistrationOpen}
+                />
+              ))}
             </div>
-            <div className="d-flex flex-column info-event align-items-end gap-1">
-               <h4>Happening From</h4>
-               <span>May 8th to 10th, 2025</span>
-               <button className="btn btn-white mt-2" ><a href="/tournaments/west-end-meatfish-mania" style={{ textDecoration: "none" }}>Learn More</a></button>
-
-              </div>
-          </div>
-        </div>
-        <div className="col-lg-6 col-md-12">
-          <div className="first-banner">
-            <div>
-            <img src={MeatFishMadness} alt="no-svg" />
-            </div>
-            <div className="d-flex flex-column info-event align-items-end gap-1">
-               <h4>Happening From</h4>
-               <span>April 24th to  26th, 2025</span>
-               <button className="btn btn-white mt-2" ><a href="/tournaments/west-end-meatfish-madness" style={{ textDecoration: "none" }}>Learn More</a></button>
-
-              </div>
-          </div>
-        </div>
-        </div>
-        </div>
-      {footer  ? ""  : <Footer />} 
+          </div>{" "}
+        </>
+      )}
+      {show ? "" : <Footer />}
     </>
   );
 };

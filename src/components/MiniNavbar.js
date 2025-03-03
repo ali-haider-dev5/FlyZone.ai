@@ -6,8 +6,8 @@ import Twitter from "../assets/images/twitter-white-blue.svg";
 
 const socialLinks = [
   { href: "https://www.facebook.com/flynavarro/", img: Facebook, alt: "Facebook" },
-  { href: "https://www.tiktok.com/@flyzonefishing?lang=en", img: Linkedin, alt: "LinkedIn" },
-  { href: "https://www.tiktok.com/@flyzonefishing?lang=en", img: Twitter, alt: "Twitter" },
+  { href: "https://www.linkedin.com/in/flynavarro/", img: Linkedin, alt: "LinkedIn" },
+  { href: "https://x.com/FlyZoneFishing", img: Twitter, alt: "Twitter" },
 ];
 
 const MiniNavbar = () => {
