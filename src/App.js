@@ -181,13 +181,8 @@ function App() {
           path="/tournaments/west-end-meatfish-mania/gallery"
           element={<WestEndMeatFishManiaGallery />}
         />
-<<<<<<< Updated upstream
           <Route
           path="/register"
-=======
-        <Route
-          path="/tournaments/register"
->>>>>>> Stashed changes
           element={<RegisterForm />}
         />
 
