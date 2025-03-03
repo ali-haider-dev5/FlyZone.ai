@@ -71,7 +71,7 @@ const ChatBox = ({ closeChatBox }) => {
             <img src={ChatBot_Image} alt="Chatbot Icon" />
           </div>
           <div className="header-detail">
-            <div className="heading">Flyzone Chatbot</div>
+            <div className="heading">Ask Fly Anything</div>
             <div className="sub-heading">24/7 support bot</div>
           </div>
         </div>

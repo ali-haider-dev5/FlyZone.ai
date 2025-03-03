@@ -931,11 +931,10 @@
   .service-btn {
     background-color: #0493fb;
     border: none;
-    border-right: 3px solid #ac04fb;
-    border-bottom: 3px solid #ac04fb;
     padding: 1rem 2rem;
     font-weight: 500;
     color: white;
+    min-width: 200px;
     border-radius: 9999px;
     text-decoration: none;
     display: inline-block;
@@ -943,12 +942,12 @@
     transition: all 0.3s ease;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
   }
+  .service-btn:disabled{
+    opacity: 0.5;
+  }
 
   .service-btn:hover {
     color: white;
-    border-right: 3px solid #8e04d8;
-    border-bottom: 3px solid #8e04d8;
-    transform: translateY(-3px);
     box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.2);
   }
 
@@ -1883,7 +1882,9 @@
   -webkit-background-clip: text;
   color: transparent;
 }
-
+.award-text.fs-16 {
+  font-size: 16px;
+}
 .checkmark-circle {
   width: 25px;
   height: 25px;
@@ -2076,6 +2077,7 @@
   border-radius: 11px;
   border: 0.5px solid #a0a0a0;
   background: #fff;
+  cursor: pointer;
 }
 
 .custom-card-n .sub-sec {
@@ -2928,6 +2930,7 @@ thead.background-row th {
 .first-banner{
   background-image: url('./assets/images/banner-background.svg');
   background-repeat: no-repeat;
+  background-position: bottom;
   width: 100%;
   padding: 10px;
   background-size: 100%;
@@ -2938,9 +2941,6 @@ thead.background-row th {
   padding-left: 32px;
   padding-right: 32px;
   margin-bottom: 24px;
-}
-.first-banner img{
-  height: 120px;
 }
 .info-event{
   span{
@@ -2957,4 +2957,28 @@ thead.background-row th {
   font-weight: 600!important;
   text-transform: uppercase;
   letter-spacing: 1.2px;
+}
+.btn-black{
+  background-color: #000!important;
+  color: #fff!important;
+  border-radius: 4px!important;
+  font-weight: 600!important;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+.Toastify{
+  position:absolute;
+  z-index: 99999;
+}
+
+.bold-text{
+  font-size: 18px;
+  color: #000;
+}
+.award-dinner{
+  padding: 92px 0;
+  text-align: center;
+}
+.award-dinner h1{
+  font-weight: 700;
 }

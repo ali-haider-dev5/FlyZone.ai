@@ -10,7 +10,7 @@ const ChubClayOpen = ({ chubClayClassic }) => {
 
   useEffect(() => {
     leaderBoardDataHandler();
-  }, [chubClayClassic]); 
+  }, [chubClayClassic]);
 
   const leaderBoardDataHandler = () => {
     const transformedData = {
@@ -35,15 +35,22 @@ const ChubClayOpen = ({ chubClayClassic }) => {
           });
         }
       });
+
       transformedData.over_all.push({
         id: item.id,
         boat_name: item.boat_name,
         captain_name: item.captain_name,
-        day_1_total: transformedData.day_1.filter((d) => d.boat_name === item.boat_name).length * 100,
-        day_2_total: transformedData.day_2.filter((d) => d.boat_name === item.boat_name).length * 100,
+        day_1_total:
+          transformedData.day_1.filter((d) => d.boat_name === item.boat_name)
+            .length * 100,
+        day_2_total:
+          transformedData.day_2.filter((d) => d.boat_name === item.boat_name)
+            .length * 100,
         total_score:
-          (transformedData.day_1.filter((d) => d.boat_name === item.boat_name).length +
-            transformedData.day_2.filter((d) => d.boat_name === item.boat_name).length) *
+          (transformedData.day_1.filter((d) => d.boat_name === item.boat_name)
+            .length +
+            transformedData.day_2.filter((d) => d.boat_name === item.boat_name)
+              .length) *
           100,
       });
     });
@@ -54,8 +61,30 @@ const ChubClayOpen = ({ chubClayClassic }) => {
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
-    { Header: "Hook Up", accessor: "hookup" },
-    { Header: "Releases", accessor: "release" },
+    { 
+      Header: "Hook Up", 
+      accessor: "hookup",
+      Cell: ({ value }) =>
+        value
+          ? new Date(value).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })
+          : "N/A",
+    },
+    {
+      Header: "Releases",
+      accessor: "release",
+      Cell: ({ value }) =>
+        value
+          ? new Date(value).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })
+          : "N/A",
+    },
     { Header: "Species", accessor: "species" },
     { Header: "Points", accessor: "point" },
   ];
@@ -72,40 +101,52 @@ const ChubClayOpen = ({ chubClayClassic }) => {
     <>
       {/* Overall Chub Cay Classic */}
       <div className="table-section">
-        <div className="title">Over Score </div>
+        <div className="title">Overall Score</div>
         <div className="table-row my-2">
-          <Table
-            columns={ChubCayOverScore}
-            data={tournamentData?.over_all}
-            isEditable={false}
-            isDeletable={false}
-          />
+          {tournamentData?.over_all.length > 0 ? (
+            <Table
+              columns={ChubCayOverScore}
+              data={tournamentData?.over_all}
+              isEditable={false}
+              isDeletable={false}
+            />
+          ) : (
+            <div className="text-center my-3">No Data Found</div>
+          )}
         </div>
       </div>
 
       {/* Day 1 */}
       <div className="table-section">
-        <div className="title">Day no 01 </div>
+        <div className="title">Day no 1 - 13th March 2025</div>
         <div className="table-row my-2">
-          <Table
-            columns={ChubCayDays}
-            data={tournamentData?.day_1}
-            isEditable={false}
-            isDeletable={false}
-          />
+          {tournamentData?.day_1.length > 0 ? (
+            <Table
+              columns={ChubCayDays}
+              data={tournamentData?.day_1}
+              isEditable={false}
+              isDeletable={false}
+            />
+          ) : (
+            <div className="text-center my-3">No Data Found</div>
+          )}
         </div>
       </div>
 
       {/* Day 2 */}
       <div className="table-section">
-        <div className="title">Day no 02 </div>
+        <div className="title">Day no 2 - 14th March 2025</div>
         <div className="table-row my-2">
-          <Table
-            columns={ChubCayDays}
-            data={tournamentData?.day_2}
-            isEditable={false}
-            isDeletable={false}
-          />
+          {tournamentData?.day_2.length > 0 ? (
+            <Table
+              columns={ChubCayDays}
+              data={tournamentData?.day_2}
+              isEditable={false}
+              isDeletable={false}
+            />
+          ) : (
+            <div className="text-center my-3">No Data Found</div>
+          )}
         </div>
       </div>
     </>

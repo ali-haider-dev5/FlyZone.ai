@@ -64,6 +64,7 @@ const LeaderBoard = () => {
           },
         }
       );
+      console.log(response,"response")
 
       if (response.data) {
         const wahooOpen = { day_1: [], day_2: [] };

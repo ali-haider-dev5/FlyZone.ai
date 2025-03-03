@@ -129,9 +129,7 @@ const EventsNavbar = ({ links }) => {
                 {links !== "wahoo" && links !== "championship" && (
                   <a
                     className="nav-btn"
-                    href="https://register.flyzone.ai/b/00gaI5b1V77Ja2IaEE"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/register"
                   >
                     Register
                   </a>

@@ -396,9 +396,9 @@ export default function Home() {
         <h1 className="leaderboard-h1">
           Events<span> Leaderboard</span>
         </h1>
-        <p className="leaderboard-p">{tournament}</p>
+
       </div>
-      <LeaderBoard footer />
+      <LeaderBoard  show label />
       <GetService />
       <Footer />
     </div>
