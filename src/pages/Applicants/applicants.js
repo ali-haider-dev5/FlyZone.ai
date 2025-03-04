@@ -33,11 +33,11 @@ const Applicants = () => {
   }, []);
 
   return (
-    <DashboardLayout>
+    <>
       <ToastContainer />
-      <div className="main-content">
+      <div>
         {/* Top Header */}
-        <div className="header mt-5">
+        <div className="header mb-3">
           <div className="header-row">
             <h1>Applicants</h1>
           </div>
@@ -79,7 +79,7 @@ const Applicants = () => {
           </table>
         </div>
       </div>
-    </DashboardLayout>
+    </>
   );
 };
 

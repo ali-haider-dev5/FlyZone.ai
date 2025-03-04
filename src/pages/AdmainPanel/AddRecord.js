@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import Modal from '../../components/Modal';
 
 const AddRecordModal = ({
   show,
@@ -117,6 +118,7 @@ const AddRecordModal = ({
   if (!show) return null;
 
   return (
+    <Modal >
     <div className="modal-backdrop">
       <div className="modal-container2">
         <button className="modal-close" onClick={onClose}>
@@ -203,6 +205,7 @@ const AddRecordModal = ({
         </form>
       </div>
     </div>
+    </Modal>
   );
 };
 

@@ -24,8 +24,7 @@ const TournamentRegistration = () => {
   };
 
   return (
-    <DashboardLayout>
-      <div className="main-content content-section">
+      <div>
         <div className="header-row">
           <h1>Registration</h1>
         </div>
@@ -49,7 +48,6 @@ const TournamentRegistration = () => {
         </div>
         {renderTournamentComponent()}
       </div>
-    </DashboardLayout>
   );
 };
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import Modal from '../components/Modal';
 
 import "../assets/css/eventModel.css";
 import BlueMarlin from "../assets/images/blue-marlin.png";
@@ -52,12 +53,13 @@ export default function EventsModal({ event, onClose }) {
     }
 
     return (
-        <div className="modal-backdrop">
+      <Modal  show={isModalVisible}>
+        {/* <div className="modal-backdrop"> */}
             <div className="modal-container3" ref={modalRef}>
                 <h4 className="textHeading-1">
                     {eventData.title}
                 </h4>
-                <div className="modal-body event-model-container">
+                <div className="event-model-container">
                     {eventData.map((event, index) => (
                         <div key={index} className="event-model-card">
                             <div className="modal-img">
@@ -80,6 +82,7 @@ export default function EventsModal({ event, onClose }) {
                     ))}
                 </div>
             </div>
-        </div>
+        {/* </div> */}
+        </Modal>
     );
 }

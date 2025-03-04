@@ -6,7 +6,7 @@ import Close from "../assets/images/close.png";
 
 const EventsNavbar = ({ links }) => {
   const location = useLocation();
-
+  console.log(location.pathname.includes('west-end-meatfish-madness'),"location.pathname")
   const navLinks = {
     wahoo: [
       { path: "/tournaments/wahoo-open", label: "Information" },
@@ -128,7 +128,7 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className="nav-btn"
+                    className={`nav-btn ${location.pathname.includes('west-end-meatfish-madness') ? "disabled-button" : ""}`}
                     href="/register"
                   >
                     Register

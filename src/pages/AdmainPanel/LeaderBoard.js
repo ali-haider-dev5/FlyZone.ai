@@ -361,10 +361,10 @@ const LeaderBoard = () => {
   };
 
 
-  return (
-    <DashboardLayout>
+  return (  
+      <>
       <ToastContainer />
-      <div className="main-content">
+      <div>
         {/* Top Header */}
         <div className="header mt-4">
           <div className="header-row">
@@ -592,44 +592,7 @@ const LeaderBoard = () => {
           // await getTournamentRecord();
         }}
       />
-
-      {/* <ChubCayDatails
-        show={isChubModalOpen}
-        day={day}
-        boatName={selectedRow?.boat_name}
-        captainName={selectedRow?.captain_name}
-        selectedRow={selectedRow}
-        isEditMode={isEditMode}
-        onSave={getTournamentRecord}
-        onClose={() => {
-          setIsEditMode(false);
-          setIsChubModalOpen(false);
-          setSelectedRow(null);
-        }}
-      /> */}
-
-
-      {/* <AddRecordModal
-        show={isEditModalOpen}
-        onClose={async () => {
-          setIsEditModalOpen(false);
-          await getTournamentRecord();
-        }}
-        onSubmit={async () => {
-          await getTournamentRecord();
-          setIsEditModalOpen(false);
-        }}
-        day={day}
-        tournament={tournament}
-        record={editingRecord}
-      /> */}
-
-      {/*<CustomDeleteModal
-        show={showConfirmDeleteModal}
-        onClose={() => setShowConfirmDeleteModal(false)}
-        onConfirm={handleDeleteConfirmation}
-      /> */}
-    </DashboardLayout>
+      </>
   );
 };
 

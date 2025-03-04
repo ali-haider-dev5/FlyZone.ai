@@ -126,26 +126,40 @@ const UpcomingEvents = () => {
         <p className="text-center">No upcoming events.</p>
       ) : (
         <div id="carouselExampleDark" className="carousel carousel-dark slide" data-bs-ride="carousel">
-          <div className="carousel-indicators">
-            {upcomingEvents.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                data-bs-target="#carouselExampleDark"
-                data-bs-slide-to={index}
-                className={index === 0 ? "active" : ""}
-                aria-label={`Slide ${index + 1}`}
-              ></button>
-            ))}
-          </div>
-          <div className="carousel-inner">
-            {upcomingEvents.map((event, index) => (
-              <div key={index} className={`carousel-item ${index === 0 ? "active" : ""}`}>
-                <EventItem event={event} />
-              </div>
-            ))}
-          </div>
+        {/* Carousel Indicators */}
+        <div className="carousel-indicators">
+          {upcomingEvents.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              data-bs-target="#carouselExampleDark"
+              data-bs-slide-to={index}
+              className={index === 0 ? "active" : ""}
+              aria-label={`Slide ${index + 1}`}
+            ></button>
+          ))}
         </div>
+      
+        {/* Carousel Inner */}
+        <div className="carousel-inner">
+          {upcomingEvents.map((event, index) => (
+            <div key={index} className={`carousel-item ${index === 0 ? "active" : ""}`}>
+              <EventItem event={event} />
+            </div>
+          ))}
+        </div>
+      
+        {/* Left and Right Navigation Arrows */}
+        <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span className="visually-hidden">Previous</span>
+        </button>
+        <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+          <span className="carousel-control-next-icon" aria-hidden="true"></span>
+          <span className="visually-hidden">Next</span>
+        </button>
+      </div>
+      
       )}
     </div>
   );

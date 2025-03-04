@@ -368,6 +368,9 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <div className="my-5">
+      <UpcomingEvents />
+      </div>
       <div className="rating-section">
         <div className="container">
           <div className="d-flex justify-content-between text-center flex-column flex-lg-row">
@@ -391,7 +394,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <UpcomingEvents />
+
       <div className="container text-center mt-5">
         <h1 className="leaderboard-h1">
           Events<span> Leaderboard</span>
