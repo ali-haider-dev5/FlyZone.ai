@@ -9,7 +9,7 @@ import GetService from "../../components/GetService";
 import MiniNavbar from "../../components/MiniNavbar";
 import Counter from "../../components/Counter";
 // Images
-import HomeMain from "../../assets/images/HomeMain.png";
+import HomeMain from "../../assets/Group 1686555574.svg";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
@@ -368,6 +368,9 @@ export default function Home() {
           </div>
         </div>
       </div>
+      <div className="my-5">
+      <UpcomingEvents />
+      </div>
       <div className="rating-section">
         <div className="container">
           <div className="d-flex justify-content-between text-center flex-column flex-lg-row">
@@ -391,7 +394,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <UpcomingEvents />
+
       <div className="container text-center mt-5">
         <h1 className="leaderboard-h1">
           Events<span> Leaderboard</span>

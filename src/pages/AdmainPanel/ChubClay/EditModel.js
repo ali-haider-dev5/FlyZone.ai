@@ -8,6 +8,8 @@ import { getValidationSchema } from "../../../utils/validationSchema";
 import { setTournament } from "../../../features/tournaments/tournamentSlice";
 import LineSvg from "../../../assets/line.svg";
 import "react-toastify/dist/ReactToastify.css";
+import Modal from '../../../components/Modal';
+
 import "../../../assets/css/login.css";
 
 const EditModal = ({ show, onClose, data, refreshData }) => {
@@ -61,10 +63,11 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
         }
     };
 
+    if (!show) return null;
 
     return (
-        <div className="modal-backdrop">
-            <div className="modal-container">
+        <Modal centered show>
+            <div className="p-5">
                 <button className="modal-close" onClick={onClose}>
                     &times;
                 </button>
@@ -74,7 +77,7 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
                 </div>
 
                 <form onSubmit={handleSubmit(onSubmit)}>
-                    <div className="form-group mb-3">
+                    <div className=" mb-3">
                         <label>Tournament</label>
                         <select className="form-select custom-select" {...register("tournament_category")}>
                             <option value="Chub Cay Classic" selected={data?.tournament_category === "Chub Cay Classic"}>
@@ -135,7 +138,8 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
                     </button>
                 </form>
             </div>
-        </div>
+        </Modal>
+
     );
 };
 

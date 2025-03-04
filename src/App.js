@@ -2,8 +2,11 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css";
 import Register from "./pages/Register";
-
+import { ThemeProvider } from 'styled-components';
+import theme from './styles/theme-variable';
+import GlobalStyles from './styles/global-styles';
 import Login from "./pages/auth/Login";
+import DashboardLayout from "./components/DashboardLayout";
 import TournamentRegistration from './pages/AdmainPanel/AllRegistration'
 import AuthLogin from "./pages/auth/Login";
 import AuthRegister from "./pages/auth/Register";
@@ -43,6 +46,7 @@ import {
   ChubClayInvitationalInformation,
   ChubClayInvitationalRules,
   ChubClayInvitationalGallery,
+  
 
 } from "./pages";
 import {
@@ -50,6 +54,7 @@ import {
   ClassicRegistration,
   AdminLeaderBoard,
 } from "./pages/AdmainPanel";
+import ForumsUploads from './pages/AdmainPanel/ForumUploads'
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
@@ -63,6 +68,8 @@ import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetail
 // May no 08 --> Meat fish Mania
 function App() {
   return (
+    <ThemeProvider theme={theme}>
+      <GlobalStyles />
     <Router>
 
       <ScrollToTop />
@@ -120,39 +127,39 @@ function App() {
 
         {/* Chub Clay Tournament Routes */}
         <Route
-          path="/tournaments/chub-clay-classic"
+          path="/tournaments/chub-cay-classic"
           element={<ChubClayClassicInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-classic/rules"
+          path="/tournaments/chub-cay-classic/rules"
           element={<ChubClayClassicRules />}
         />
         <Route
-          path="/tournaments/chub-clay-classic/gallery"
+          path="/tournaments/chub-cay-classic/gallery"
           element={<ChubClayClassicGallery />}
         />
         <Route
-          path="/tournaments/chub-clay-invitational"
+          path="/tournaments/chub-cay-invitational"
           element={<ChubClayInvitationalInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-invitational/rules"
+          path="/tournaments/chub-cay-invitational/rules"
           element={<ChubClayInvitationalRules />}
         />
         <Route
-          path="/tournaments/chub-clay-invitational/gallery"
+          path="/tournaments/chub-cay-invitational/gallery"
           element={<ChubClayInvitationalGallery />}
         />
         <Route
-          path="/tournaments/chub-clay-open"
+          path="/tournaments/chub-cay-open"
           element={<ChubClayOpenInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-open/rules"
+          path="/tournaments/chub-cay-open/rules"
           element={<ChubClayOpenRules />}
         />
         <Route
-          path="/tournaments/chub-clay-open/gallery"
+          path="/tournaments/chub-cay-open/gallery"
           element={<ChubClayOpenGallery />}
         />
 
@@ -198,28 +205,16 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/profile/detail" element={<Profile />} />
         <Route path="/verify/otp" element={<VerifyOtp />} />
-        {/* Admin Routes */}
-
         <Route element={<ProtectedRoute />}>
-          <Route
-            path="/admin-dashboard/leaderboard"
-            element={<AdminLeaderBoard />}
-          />
-          <Route
-            path="/admin-dashboard/registration"
-            element={<TournamentRegistration />}
-          />
-          <Route
-            path="/admin-dashboard/applicants"
-            element={<Applicants />}
-          />
-          <Route
-            path="/admin-dashboard/detail"
-            element={<ChubCayDatails />}
-          />
+          <Route element={<DashboardLayout />}>
+            <Route path="/admin-dashboard/leaderboard" element={<AdminLeaderBoard />} />
+            <Route path="/admin-dashboard/registration" element={<TournamentRegistration />} />
+            <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
+            <Route path="/admin-dashboard/applicants" element={<Applicants />} />
+            <Route path="/admin-dashboard/detail" element={<ChubCayDatails />} />
+          </Route>
         </Route>
-
-        {/* <Route
+        {/* <Route  
           path="/admin-dashboard/chub-clay-classic/registration"
           element={<ClassicRegistration />}
         /> */}
@@ -227,6 +222,7 @@ function App() {
         {/* <Route path="/upload-receipt" element={<UploadReceipt />} /> */}
       </Routes>
     </Router>
+    </ThemeProvider>
   );
 };
 

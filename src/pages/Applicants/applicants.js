@@ -21,7 +21,7 @@ const Applicants = () => {
       );
 
       if (response?.data?.data) {
-        setShowRecords(response.data.data); // ✅ Set data properly
+        setShowRecords(response.data.data);
       }
     } catch (err) {
       toast.error("Something went wrong.");
@@ -33,11 +33,11 @@ const Applicants = () => {
   }, []);
 
   return (
-    <DashboardLayout>
+    <>
       <ToastContainer />
-      <div className="main-content">
+      <div>
         {/* Top Header */}
-        <div className="header mt-5">
+        <div className="header mb-3">
           <div className="header-row">
             <h1>Applicants</h1>
           </div>
@@ -70,8 +70,8 @@ const Applicants = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="8" className="text-center">
-                    No records found
+                  <td colSpan="8" className="text-center  p-4">
+                    <strong>No records found</strong>
                   </td>
                 </tr>
               )}
@@ -79,7 +79,7 @@ const Applicants = () => {
           </table>
         </div>
       </div>
-    </DashboardLayout>
+    </>
   );
 };
 

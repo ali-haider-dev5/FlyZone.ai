@@ -1,6 +1,6 @@
 import React from "react";
 
-const Table = ({ columns, data, renderRow }) => {
+const Table = ({ columns, data, renderRow, loading }) => {
     return (
         <div className="table-responsive">
             <table className="table m-0">
@@ -12,14 +12,21 @@ const Table = ({ columns, data, renderRow }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {data?.length > 0 ? (
-                        data?.map((record, index) => renderRow(record, index))
-                    ) : (
+                    {loading ? (
                         <tr>
                             <td colSpan={columns.length} className="text-center p-4">
-                                <h1> No Data Found</h1>
-                                {/* <div class="spinner-border " role="status">
-                                </div> */}
+                                <div className="spinner-border text-primary" role="status">
+                                    <span className="visually-hidden">Loading...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    ) : data?.length > 0 ? (
+                        data.map((record, index) => renderRow(record, index))
+                    ) : (
+                        <tr>
+                            
+                            <td colSpan={columns.length} className="text-center p-4">
+                            <strong>No Data Found</strong>
                             </td>
                         </tr>
                     )}

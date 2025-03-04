@@ -1,13 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
-import EditIcon from "../../../assets/images/editIcon.png";
-import RemoveIcon from "../../../assets/images/remove-icon.png";
 import Table from "../../../components/admin/table";
 import DeleteModal from "./DeleteTeam";
 import { useGetTournamentMutation } from "../../../features/tournaments/api";
 import AddModal from "./AddModel";
 import EditModal from "./EditModel";
-
+import { FaRegEdit } from "react-icons/fa";
+import { RiDeleteBin6Line } from "react-icons/ri";
 import "../../../assets/css/dashboard.css";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -18,8 +17,8 @@ const ChubCayRegistration = () => {
   const [deletingRecordId, setDeletingRecordId] = useState(null);
   const [showRecords, setShowRecords] = useState([]);
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
-  
   const [GetTournament, { isLoading: isFetching }] = useGetTournamentMutation();
+
 
   // Fetch tournament records
   const getTournamentRecord = async () => {
@@ -39,9 +38,7 @@ const ChubCayRegistration = () => {
     }
   };
 
-  useEffect(() => {
-    getTournamentRecord();
-  }, []);
+
 
   // Open add modal
   const handleCreateRegister = () => {
@@ -92,10 +89,10 @@ const ChubCayRegistration = () => {
       <td>{record.angler_name || "N/A"}</td>
       <td>{record.number_of_team_members || "N/A"}</td>
       <td className="image-pointer">
-        <img onClick={() => handleEditClick(record)} src={EditIcon} alt="Edit" width={20} height={20} />
+        <FaRegEdit onClick={() => handleEditClick(record)} className="fs-3 text-success" />
       </td>
       <td className="image-pointer">
-        <img onClick={() => showDeleteModalHandler(record.id)} src={RemoveIcon} alt="Delete" width={25} height={25} />
+        <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
       </td>
     </tr>
   );
@@ -104,29 +101,16 @@ const ChubCayRegistration = () => {
     <>
       <ToastContainer />
       <div className="d-flex justify-content-end">
-        <button onClick={handleCreateRegister} className="add-btn">Add +</button>
+        <button onClick={handleCreateRegister} className="add-btn">Add</button>
       </div>
 
       <div className="mt-4">
-        <Table columns={columns} data={showRecords} renderRow={renderRow} />
+        <Table columns={columns} data={showRecords} renderRow={renderRow} loading={isFetching} />
       </div>
-
-      {showModal && (
-        <AddModal show={showModal} onClose={handleCloseModal} refreshData={getTournamentRecord} />
-      )}
-
-      {showEditModal && (
-        <EditModal show={showEditModal} onClose={handleCloseEditModal} data={selectedData} refreshData={getTournamentRecord} />
-      )}
-
-      {showConfirmDeleteModal && (
-        <DeleteModal
-          show={showConfirmDeleteModal}
-          onClose={handleCloseDeleteModal}
-          data={deletingRecordId}
-          refreshData={getTournamentRecord}
-        />
-      )}
+      <AddModal show={showModal} onClose={handleCloseModal} refreshData={getTournamentRecord} />
+      <EditModal show={showEditModal} onClose={handleCloseEditModal} data={selectedData} refreshData={getTournamentRecord} />
+      <DeleteModal show={showConfirmDeleteModal} onClose={handleCloseDeleteModal} data={deletingRecordId} refreshData={getTournamentRecord}
+      />
     </>
   );
 };

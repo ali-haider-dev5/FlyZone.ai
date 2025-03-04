@@ -1,9 +1,9 @@
 import React from "react";
 import "../assets/css/dashboard.css";
 import Logo from "../assets/images/logo.png";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 
-const DashboardLayout = ({ children }) => {
+const DashboardLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -40,28 +40,36 @@ const DashboardLayout = ({ children }) => {
                 <Link
                   to="/admin-dashboard/registration"
                   className={
-                    isActive(
-                      "/admin-dashboard/registration"
-                    )
+                    isActive("/admin-dashboard/registration")
                       ? "active-link"
                       : ""
                   }
                 >
-                 Registration
+                  Registration
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/admin-dashboard/forum-uploads"
+                  className={
+                    isActive("/admin-dashboard/forum-uploads")
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Forums Uploads
                 </Link>
               </li>
               <li>
                 <Link
                   to="/admin-dashboard/applicants"
                   className={
-                    isActive(
-                      "/admin-dashboard/applicants"
-                    )
+                    isActive("/admin-dashboard/applicants")
                       ? "active-link"
                       : ""
                   }
                 >
-                 Applicants
+                  Applicants
                 </Link>
               </li>
               <li>
@@ -76,7 +84,10 @@ const DashboardLayout = ({ children }) => {
             </ul>
           </div>
         </div>
-        {children}
+        {/* Renders the nested routes */}
+        <div className="main-content">
+          <Outlet />
+        </div>
       </div>
     </div>
   );

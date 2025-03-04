@@ -6,7 +6,7 @@ import Close from "../assets/images/close.png";
 
 const EventsNavbar = ({ links }) => {
   const location = useLocation();
-
+  console.log(location.pathname.includes('west-end-meatfish-madness'),"location.pathname")
   const navLinks = {
     wahoo: [
       { path: "/tournaments/wahoo-open", label: "Information" },
@@ -33,37 +33,37 @@ const EventsNavbar = ({ links }) => {
       { path: "/tournaments/championship/gallery", label: "Gallery" },
     ],
     chub: [
-      { path: "/tournaments/chub-clay", label: "Information" },
-      { path: "/tournaments/chub-clay-classic", label: "Chub Clay Classic" },
-      { path: "/tournaments/chub-clay-open", label: "Chub Clay Open" },
+      { path: "/tournaments/chub-cay", label: "Information" },
+      { path: "/tournaments/chub-cay-classic", label: "Chub Cay Classic" },
+      { path: "/tournaments/chub-cay-open", label: "Chub Cay Open" },
       {
-        path: "/tournaments/chub-clay-invitational",
-        label: "Chub Clay Invitational",
+        path: "/tournaments/chub-cay-invitational",
+        label: "Chub Cay Invitational",
       },
-      { path: "/tournaments/chub-clay/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay/rules", label: "Rules" },
     ],
     chubClayInvitational: [
-      { path: "/tournaments/chub-clay-invitational", label: "Information" },
+      { path: "/tournaments/chub-cay-invitational", label: "Information" },
       ,
-      { path: "/tournaments/chub-clay-invitational/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-invitational/rules", label: "Rules" },
       {
-        path: "/tournaments/chub-clay-invitational/gallery",
+        path: "/tournaments/chub-cay-invitational/gallery",
         label: "Gallery",
       },
     ],
     chubClayOpen: [
-      { path: "/tournaments/chub-clay-open", label: "Information" },
-      { path: "/tournaments/chub-clay-open/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-open", label: "Information" },
+      { path: "/tournaments/chub-cay-open/rules", label: "Rules" },
       {
-        path: "/tournaments/chub-clay-open/gallery",
+        path: "/tournaments/chub-cay-open/gallery",
         label: "Gallery",
       },
     ],
     chubClayClassic: [
-      { path: "/tournaments/chub-clay-classic", label: "Information" },
-      { path: "/tournaments/chub-clay-classic/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-classic", label: "Information" },
+      { path: "/tournaments/chub-cay-classic/rules", label: "Rules" },
       {
-        path: "/tournaments/chub-clay-classic/gallery",
+        path: "/tournaments/chub-cay-classic/gallery",
         label: "Gallery",
       },
     ],
@@ -128,7 +128,7 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className="nav-btn"
+                    className={`nav-btn ${location.pathname.includes('west-end-meatfish-madness') ? "disabled-button" : ""}`}
                     href="/register"
                   >
                     Register
