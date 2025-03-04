@@ -1,6 +1,8 @@
 import React from "react";
 import { toast } from "react-toastify";
 import { useDeleteTournamentMutation } from "../../../features/tournaments/api";
+import Modal from '../../../components/Modal';
+
 
 const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
   const [deleteTournament, { isLoading }] = useDeleteTournamentMutation();
@@ -10,12 +12,12 @@ const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
     if (isLoading) return; // Prevent multiple clicks
 
     try {
-      const response = await deleteTournament(data).unwrap(); // Ensure correct API handling
+      const response = await deleteTournament(data).unwrap();
 
       if (response?.success) {
         toast.success(response?.messages?.[0] || "Record deleted successfully!");
-        await refreshData(); // Refresh data after deletion
-        handleClose(); // Close modal
+        await refreshData();
+        handleClose();
       } else {
         toast.error(response?.messages?.[0] || "Failed to delete record.");
       }
@@ -34,25 +36,32 @@ const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
   if (!show) return null;
 
   return (
-    <div className="custom-modal-backdrop">
-      <div className="custom-modal-container">
-        <div className="custom-modal-content">
-          <button className="modal-close" onClick={handleClose} disabled={isLoading}>
-            &times;
+    <Modal centered show>
+      <div className="py-5">
+        <button className="modal-close" onClick={handleClose} disabled={isLoading}>
+          &times;
+        </button>
+        <h5>Are you sure you want to delete this record?</h5>
+        <p>This action cannot be undone.</p>
+        <div className="modal-actions">
+          <button className="btn btn-secondary btn-lg" onClick={handleClose} disabled={isLoading}>
+            Cancel
           </button>
-          <h5>Are you sure you want to delete this record?</h5>
-          <p>This action cannot be undone.</p>
-          <div className="modal-actions">
-            <button className="btn btn-secondary" onClick={handleClose} disabled={isLoading}>
-              Cancel
-            </button>
-            <button className="btn btn-danger" onClick={handleDelete} disabled={isLoading}>
-              {isLoading ? "Deleting..." : "Yes, Delete"}
-            </button>
-          </div>
+          <button className="btn btn-danger btn-lg" onClick={handleDelete} disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                Deleting...
+              </>
+            ) : (
+              "Delete"
+            )}
+          </button>
+
         </div>
       </div>
-    </div>
+    </Modal>
+
   );
 };
 

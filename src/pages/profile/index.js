@@ -36,9 +36,9 @@ export default function Profile() {
       { path: "/tournaments/blue-marlin-cove-championship", title: "February 13th to 15th 2025", image: Camp, width: "53%" },
     ],
     Chub: [
-      { path: "/tournaments/chub-clay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%" },
-      { path: "/tournaments/chub-clay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%" },
-      { path: "/tournaments/chub-clay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%" },
+      { path: "/tournaments/chub-cay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%" },
+      { path: "/tournaments/chub-cay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%" },
+      { path: "/tournaments/chub-cay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%" },
     ],
     West: [
       { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%" },

@@ -9,7 +9,7 @@ import GetService from "../../components/GetService";
 import MiniNavbar from "../../components/MiniNavbar";
 import Counter from "../../components/Counter";
 // Images
-import HomeMain from "../../assets/images/HomeMain.png";
+import HomeMain from "../../assets/Group 1686555574.svg";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";

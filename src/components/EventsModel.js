@@ -17,9 +17,9 @@ const navLinks = {
         { path: "/tournaments/championship", title: "February 13th to 15th 2025", image: Camp, width: "53%", register: false },
     ],
     Chub: [
-        { path: "/tournaments/chub-clay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%", register: true },
-        { path: "/tournaments/chub-clay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%", register: true },
-        { path: "/tournaments/chub-clay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%", register: true },
+        { path: "/tournaments/chub-cay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%", register: true },
+        { path: "/tournaments/chub-cay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%", register: true },
+        { path: "/tournaments/chub-cay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%", register: true },
     ],
     West: [
         { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: true },
@@ -53,7 +53,7 @@ export default function EventsModal({ event, onClose }) {
     }
 
     return (
-      <Modal  show={isModalVisible}>
+      <Modal  show={isModalVisible} centered>
         {/* <div className="modal-backdrop"> */}
             <div className="modal-container3" ref={modalRef}>
                 <h4 className="textHeading-1">

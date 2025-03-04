@@ -127,39 +127,39 @@ function App() {
 
         {/* Chub Clay Tournament Routes */}
         <Route
-          path="/tournaments/chub-clay-classic"
+          path="/tournaments/chub-cay-classic"
           element={<ChubClayClassicInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-classic/rules"
+          path="/tournaments/chub-cay-classic/rules"
           element={<ChubClayClassicRules />}
         />
         <Route
-          path="/tournaments/chub-clay-classic/gallery"
+          path="/tournaments/chub-cay-classic/gallery"
           element={<ChubClayClassicGallery />}
         />
         <Route
-          path="/tournaments/chub-clay-invitational"
+          path="/tournaments/chub-cay-invitational"
           element={<ChubClayInvitationalInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-invitational/rules"
+          path="/tournaments/chub-cay-invitational/rules"
           element={<ChubClayInvitationalRules />}
         />
         <Route
-          path="/tournaments/chub-clay-invitational/gallery"
+          path="/tournaments/chub-cay-invitational/gallery"
           element={<ChubClayInvitationalGallery />}
         />
         <Route
-          path="/tournaments/chub-clay-open"
+          path="/tournaments/chub-cay-open"
           element={<ChubClayOpenInformation />}
         />
         <Route
-          path="/tournaments/chub-clay-open/rules"
+          path="/tournaments/chub-cay-open/rules"
           element={<ChubClayOpenRules />}
         />
         <Route
-          path="/tournaments/chub-clay-open/gallery"
+          path="/tournaments/chub-cay-open/gallery"
           element={<ChubClayOpenGallery />}
         />
 
@@ -214,7 +214,7 @@ function App() {
             <Route path="/admin-dashboard/detail" element={<ChubCayDatails />} />
           </Route>
         </Route>
-        {/* <Route
+        {/* <Route  
           path="/admin-dashboard/chub-clay-classic/registration"
           element={<ClassicRegistration />}
         /> */}

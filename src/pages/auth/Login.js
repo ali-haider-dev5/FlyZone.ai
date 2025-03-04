@@ -51,7 +51,7 @@ export default function Login() {
         localStorage.setItem("authToken", response?.access_token);
         toast.success(response?.messages[0]);
         setTimeout(() => {
-          navigate("/");
+          navigate("/admin-dashboard/registration");
         }, 1000);
       }
       else {

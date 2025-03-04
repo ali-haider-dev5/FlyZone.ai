@@ -21,7 +21,7 @@ const Applicants = () => {
       );
 
       if (response?.data?.data) {
-        setShowRecords(response.data.data); // ✅ Set data properly
+        setShowRecords(response.data.data);
       }
     } catch (err) {
       toast.error("Something went wrong.");
@@ -70,8 +70,8 @@ const Applicants = () => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="8" className="text-center">
-                    No records found
+                  <td colSpan="8" className="text-center  p-4">
+                    <strong>No records found</strong>
                   </td>
                 </tr>
               )}

@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import Modal from "../../../components/Modal";
 
 const AddChubCayRecordModal = ({
   show,
   day,
-  tournamnetId,
   boatName,
   captainName,
+  tournament_id,
   selectedRow,
   isEditMode,
   onClose,
@@ -15,7 +17,6 @@ const AddChubCayRecordModal = ({
 }) => {
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
-    tournament_id: tournamnetId,
     fish_type: "",
     hook_up_time: "",
     catch_up_time: "",
@@ -25,7 +26,7 @@ const AddChubCayRecordModal = ({
   useEffect(() => {
     if (selectedRow) {
       setFormData({
-        tournament_id: selectedRow.tournament_id,
+        tournament_id: tournament_id,
         fishWeightId: isEditMode ? selectedRow.fish_weights_id : 0,
         fish_type: selectedRow.fish_type || "",
         hook_up_time: selectedRow.hook_up_time || "",
@@ -61,7 +62,7 @@ const AddChubCayRecordModal = ({
 
     const token = await localStorage.getItem("authToken");
     const requestFormData = new FormData();
-    requestFormData.append("tournament_id", formData?.tournament_id);
+    requestFormData.append("tournament_id", tournament_id);
     requestFormData.append("fish_type", formData.fish_type);
     requestFormData.append("hook_up_time", formData.hook_up_time);
     requestFormData.append("catch_up_time", formData.catch_up_time);
@@ -70,37 +71,40 @@ const AddChubCayRecordModal = ({
     try {
       let response;
       if (!isEditMode) {
-        console.log(requestFormData);
         response = await axios.post(
           "https://flyzone.ai/flyzone_laravel/api/create-fish-weight",
           requestFormData,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        if (response.status) {
-          toast.success("Tournament record saved successfully");
+        if (response?.data?.success) {
+          toast.success(response?.data?.messages[0]);
           onSave();
-          onClose()
-          // onSave(response?.data?.data);
+          setTimeout(() => {
+            onClose();
 
+          }, 1000);
         }
       } else {
         requestFormData.append("id", selectedRow?.id);
-        requestFormData.append("tournament_id", formData?.tournament_id);
-
         response = await axios.post(
           "https://flyzone.ai/flyzone_laravel/api/update-fish-weight",
           requestFormData,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        if (response.status) toast.success("Tournament record updated successfully");
-        onSave();
-        onClose();
 
+        if (response?.data?.success) {
+          toast.success(response?.data?.messages[0]);
+          onSave();
+          setTimeout(() => {
+            onClose();
+
+          }, 1000);
+        }
       }
 
       setFormData({ fish_type: "", hook_up_time: "", catch_up_time: "" });
     } catch (err) {
-      toast.error("Something went wrong.");
+      console.log(err);
     } finally {
       setLoading(false);
     }
@@ -109,8 +113,8 @@ const AddChubCayRecordModal = ({
   if (!show) return null;
 
   return (
-    <div className="modal-backdrop">
-      <div className="modal-container2">
+    <Modal centered show>
+      <div className="py-5">
         <button className="modal-close" onClick={onClose}>&times;</button>
         <h4 className="textHeading">{isEditMode ? "Edit" : "Add"} Fish Types</h4>
 
@@ -175,7 +179,8 @@ const AddChubCayRecordModal = ({
           </button>
         </form>
       </div>
-    </div>
+      <ToastContainer />
+    </Modal>
   );
 };
 

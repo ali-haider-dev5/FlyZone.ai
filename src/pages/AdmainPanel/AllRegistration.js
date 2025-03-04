@@ -1,15 +1,32 @@
-import React, { useState } from "react";
-import DashboardLayout from "../../components/DashboardLayout";
+import React, { useState , useEffect } from "react";
 import WahooOpenRegistration from "./BlueMarlineCove/WahooOpenRegistration";
 import ChubCayRegistration from "./ChubClay/ChubCayRegistration";
-
+import { getTokenFromLocalStorage } from "../../utils/helpers";
+import { useNavigate } from "react-router-dom";
 import "../../assets/css/dashboard.css";
 
 const TournamentRegistration = () => {
   const [tournament, setTournament] = useState("Wahoo Open");
+  const navigate = useNavigate()
 
   const handleDropdownChange = (e) => {
     setTournament(e.target.value);
+  };
+
+  useEffect(() => {
+    pageInitialization();
+  }, []);
+
+  const pageInitialization = async () => {
+    await checkIsUserLoggedIn();
+  };
+
+  const checkIsUserLoggedIn = async () => {
+    const tokenValidation = await getTokenFromLocalStorage();
+    if (!tokenValidation.token) {
+      localStorage.clear();
+      navigate("/login");
+    }
   };
 
   const renderTournamentComponent = () => {
@@ -24,30 +41,30 @@ const TournamentRegistration = () => {
   };
 
   return (
-      <div>
-        <div className="header-row">
-          <h1>Registration</h1>
-        </div>
-        {/* Dropdown for selecting tournament */}
-        <div className="d-flex justify-content-start mt-4">
-          <div>
-            <select
-              id="dropdown"
-              className="form-select custom-select"
-              onChange={handleDropdownChange}
-              name="tournament"
-              value={tournament}
-            >
-              <option value="Wahoo Open">
-                Wahoo Open
-              </option>
-              <option value="Chub Cay">Chub Cay</option>
-            </select>
-          </div>
-
-        </div>
-        {renderTournamentComponent()}
+    <div>
+      <div className="header-row">
+        <h1>Registration</h1>
       </div>
+      {/* Dropdown for selecting tournament */}
+      <div className="d-flex justify-content-start mt-4">
+        <div>
+          <select
+            id="dropdown"
+            className="form-select custom-select"
+            onChange={handleDropdownChange}
+            name="tournament"
+            value={tournament}
+          >
+            <option value="Wahoo Open">
+              Wahoo Open
+            </option>
+            <option value="Chub Cay">Chub Cay</option>
+          </select>
+        </div>
+
+      </div>
+      {renderTournamentComponent()}
+    </div>
   );
 };
 

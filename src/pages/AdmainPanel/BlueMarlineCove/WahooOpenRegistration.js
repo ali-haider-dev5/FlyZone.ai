@@ -73,8 +73,8 @@ const WahooOpenRegistration = () => {
 
   const showDeleteModalHandler = (id) => {
     return;
-    // setDeletingRecordId(id);
-    // setShowConfirmDeleteModal(true);
+    setDeletingRecordId(id);
+    setShowConfirmDeleteModal(true);
   };
   const handleDeleteConfirmation = async (confirm) => {
     if (!confirm) {
@@ -105,12 +105,7 @@ const WahooOpenRegistration = () => {
         <div className="d-flex">
           <div className="d-flex justify-content-end filter-row w-100">
             <div
-              style={{
-                background: "",
-                border: "1px solid #0584FA",
-                borderRadius: "6px",
-                color: "black",
-              }}
+
             >
               <button
                 style={{ color: "#0584FA" }}
@@ -125,103 +120,99 @@ const WahooOpenRegistration = () => {
         </div>
 
         <div className="leader_board_table_container">
-          {loading ? (
-            <div className="loading-overlay">
-              <Spinner animation="border" role="status" className="spinner">
-                <span className="visually-hidden">Loading...</span>
-              </Spinner>
-            </div>
-          ) : (
-            <table className="table m-0">
-              <thead>
-                <tr>
-                  <th scope="col">No</th>
-                  <th scope="col">Team Name</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Captain Name</th>
-                  <th scope="col">Boat Name</th>
-                  <th scope="col">Angler Name</th>
-                  <th scope="col">No. Team Members</th>
-                  <th scope="col">Heaviest 10</th>
-                  <th scope="col">Daily Heaviest Fish</th>
-                  <th scope="col">Daily Aggregate</th>
-                  <th scope="col">Overall Heaviest Fish</th>
-                  <th scope="col">Edit</th>
-                  <th scope="col">Delete</th>
-                </tr>
-              </thead>
-              <tbody>
-                {showRecords.length > 0 ? (
-                  showRecords.map((record, index) => (
-                    <tr key={index}>
-                      <th scope="row">{index + 1}</th>
-                      <td>{record.team_name || "N/A"}</td>
-                      <td>{record.email || "N/A"}</td>
-                      <td>{record.captain_name || "N/A"}</td>
-                      <td>{record.boat_name || "N/A"}</td>
-                      <td>{record.angler_name || "N/A"}</td>
-                      <td>{record.number_of_team_members || "N/A"}</td>
-                      <td>
-                        <input
-                          type="checkbox"
-                          checked={record.heaviest_10 || false}
-                          className="custom-checkbox"
-                        />
-                      </td>
-                      <td>
-                        <input
-                          type="checkbox"
-                          checked={record.daily_heaviest_fish || false}
-                          className="custom-checkbox"
-                        />
-                      </td>
-                      <td>
-                        <input
-                          type="checkbox"
-                          checked={record.daily_aggregate || false}
-                          className="custom-checkbox"
-                        />
-                      </td>
-                      <td>
-                        <input
-                          type="checkbox"
-                          checked={record.overall_heavy_fish || false}
-                          className="custom-checkbox"
-                        />
-                      </td>
-                      <td className="image-pointer">
-                        <img
-                          disabled
-                          onClick={() => handleEditClick(record)}
-                          src={EditIcon}
-                          alt="edit icon"
-                          width={20}
-                          height={20}
-                          className=""
-                        />
-                      </td>
-                      <td className="image-pointer">
-                        <img
-                          disabled
-                          onClick={() => showDeleteModalHandler(record.id)}
-                          src={RemoveIcon}
-                          alt="remove icon"
-                          width={25}
-                          height={25}
-                        />
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="12" className="text-center">
-                      No records found.
+
+          <table className="table m-0">
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Team Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Captain Name</th>
+                <th scope="col">Boat Name</th>
+                <th scope="col">Angler Name</th>
+                <th scope="col">No. Team Members</th>
+                <th scope="col">Heaviest 10</th>
+                <th scope="col">Daily Heaviest Fish</th>
+                <th scope="col">Daily Aggregate</th>
+                <th scope="col">Overall Heaviest Fish</th>
+                <th scope="col">Edit</th>
+                <th scope="col">Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              {showRecords.length > 0 ? (
+                showRecords.map((record, index) => (
+                  <tr key={index}>
+                    <th scope="row">{index + 1}</th>
+                    <td>{record.team_name || "N/A"}</td>
+                    <td>{record.email || "N/A"}</td>
+                    <td>{record.captain_name || "N/A"}</td>
+                    <td>{record.boat_name || "N/A"}</td>
+                    <td>{record.angler_name || "N/A"}</td>
+                    <td>{record.number_of_team_members || "N/A"}</td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={record.heaviest_10 || false}
+                        className="custom-checkbox"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={record.daily_heaviest_fish || false}
+                        className="custom-checkbox"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={record.daily_aggregate || false}
+                        className="custom-checkbox"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={record.overall_heavy_fish || false}
+                        className="custom-checkbox"
+                      />
+                    </td>
+                    <td className="image-pointer">
+                      <img
+                        disabled
+                        onClick={() => handleEditClick(record)}
+                        src={EditIcon}
+                        alt="edit icon"
+                        width={20}
+                        height={20}
+                        className=""
+                      />
+                    </td>
+                    <td className="image-pointer">
+                      <img
+                        disabled
+                        onClick={() => showDeleteModalHandler(record.id)}
+                        src={RemoveIcon}
+                        alt="remove icon"
+                        width={25}
+                        height={25}
+                      />
                     </td>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          )}
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="13" className="text-center  p-4">
+                    <div className="spinner-border text-primary" role="status">
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+
         </div>
       </div>
       <AddOrEditTeamModal
