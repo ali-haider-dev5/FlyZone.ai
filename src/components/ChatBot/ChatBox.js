@@ -7,11 +7,13 @@ import axios from "axios";
 
 const ChatBox = ({ closeChatBox }) => {
   const [messages, setMessages] = useState([
-    { type: "incoming", text: "Hey, how can I help you today?" },
+    { type: "incoming", text: "<p>Hey, how can I help you today?</p>" },
   ]);
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const chatBoxRef = useRef(null);
+
+  console.log("messages : ", messages);
 
   useEffect(() => {
     if (chatBoxRef.current) {
@@ -90,10 +92,21 @@ const ChatBox = ({ closeChatBox }) => {
                 <img src={ChatBot_Image} alt="Chatbot Icon" />
               </span>
             )}
-            {message.error ? (
-              <p className="error">{message.text}</p>
-            ) : (
-              <p>{message.text}</p>
+            {message.type === "incoming" && (
+              <div
+                className="message"
+                dangerouslySetInnerHTML={{ __html: message.text }}
+              />
+            )}
+            {message.type === "incoming" && message.error && (
+              <div className="error">
+                <p>{message.text}</p>
+              </div>
+            )}
+            {message.type === "outgoing" && (
+              <div className="message">
+                <p>{message.text}</p>
+              </div>
             )}
           </li>
         ))}
