@@ -1968,7 +1968,7 @@ cursor: pointer;
   justify-content: center;
   align-items: center;
   position: relative;
-  z-index: 1000;
+  /* z-index: 1000; */
 }
 
 .form-section .form-container {

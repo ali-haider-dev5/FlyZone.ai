@@ -19,6 +19,12 @@ export const ForumApi = createApi({
         method: "GET",
       }),
     }),
+    GetByIdCategory: builder.mutation({
+      query: (id) => ({
+        url: `/api/forum-categories/${id}`,
+        method: "GET",
+      }),
+    }),
     CreateCategory: builder.mutation({
       query: (data) => ({
         url: `/api/forum-categories`,
@@ -55,4 +61,5 @@ export const {
   useCreateSubCategoryMutation,
   useUpdateForumMutation,
   useDeleteCategoryMutation,
+  useGetByIdCategoryMutation
 } = ForumApi;

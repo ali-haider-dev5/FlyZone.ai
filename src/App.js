@@ -62,6 +62,7 @@ import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
 import Applicants from "./pages/Applicants/applicants";
 import ProtectedRoute from "./protectedRoute";
 import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetails";
+import SubCategoryTable from "./pages/Forums/subCategory";
 
 // May no 08 --> Meat fish Mania
 function App() {
@@ -84,6 +85,7 @@ function App() {
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/forums" element={<Forum />} />
         <Route path="/forum/detail" element={<ForumDetail />} />
+        <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} />
         <Route path="/leaderboard" element={<LeaderBoard />} />
         {/* Waho Tournament Routes */}
         <Route

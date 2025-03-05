@@ -42,13 +42,9 @@ export default function Forum() {
                     </div>
                 </div>
             </div>
-            <ForumTable title='Podcast'/>
-            <ForumTable title='Podcast'/>
-            <ForumTable title='Podcast'/>
-            <ForumTable title='Podcast'/>
+            <ForumTable />
             <div className="mb-5">
-            <UpcomingEvents/>
-
+                <UpcomingEvents />
             </div>
             <Footer />
         </>

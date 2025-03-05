@@ -1,3 +1,11 @@
+.forum-container {
+    min-height: 70vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
 .forum-container h1 {
     font-weight: bold;
     text-align: center;
