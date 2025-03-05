@@ -34,6 +34,20 @@ export const getValidationSchema = (formType) => {
             .max(10, "Maximum 10 team members allowed")
             .required("Number of team members is required"),
         });
+        case "category": 
+        return yup.object({
+          title: yup.string().trim().required("Title is required"),
+          event: yup.object().shape({
+            value: yup.string().required("Event selection is required"),
+            label: yup.string().required(),
+          }),
+          description: yup
+            .string()
+            .trim()
+            .min(10, "Description must be at least 10 characters")
+            .max(500, "Description cannot exceed 500 characters")
+            .required("Description is required"),
+        });
     default:
       return yup.object({});
   }

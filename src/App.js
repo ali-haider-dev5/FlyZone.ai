@@ -50,8 +50,6 @@ import {
 
 } from "./pages";
 import {
-  WahooOpenRegistration,
-  ClassicRegistration,
   AdminLeaderBoard,
 } from "./pages/AdmainPanel";
 import ForumsUploads from './pages/AdmainPanel/ForumUploads'

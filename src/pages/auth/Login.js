@@ -6,21 +6,16 @@ import { convertToFormData } from '../../utils/helpers'
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
-
 import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-
 import { useLoginUserMutation } from "../../features/user/api";
 import {  setUser } from "../../features/user/userSlice";
-
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
 import { StarImages } from "../../utils/common";
-
 import FlyZoneWhiteLogo from '../../assets/images/flyzone-white.svg'
 import { getValidationSchema } from "../../utils/validationSchema";
-
 import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
 

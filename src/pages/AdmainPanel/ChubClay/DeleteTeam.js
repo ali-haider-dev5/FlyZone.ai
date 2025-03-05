@@ -9,7 +9,7 @@ const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
 
   // Handle delete action
   const handleDelete = async () => {
-    if (isLoading) return; // Prevent multiple clicks
+    if (isLoading) return; 
 
     try {
       const response = await deleteTournament(data).unwrap();
@@ -23,7 +23,6 @@ const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
       }
     } catch (error) {
       console.error("Error deleting record:", error);
-      toast.error("An error occurred while deleting the record.");
     }
   };
 
