@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { toast } from "react-toastify";
+import React, { useState } from "react";
 import LineSvg from '../../../assets/line.svg'
 
 const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
@@ -30,7 +29,6 @@ const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
       requestFormData.append("team_name", formData.teamName);
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong.");
     }
     setLoading(false);
   };

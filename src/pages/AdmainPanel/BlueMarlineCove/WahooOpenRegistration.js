@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from "react";
-import "../../../assets/css/dashboard.css";
 import axios from "axios";
-import DashboardLayout from "../../../components/DashboardLayout";
-import EditIcon from "../../../assets/images/editIcon.png";
 import { useNavigate } from "react-router-dom";
-import { Spinner } from "react-bootstrap";
-import { getTokenFromLocalStorage } from "../../../utils/helpers";
 import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import RemoveIcon from "../../../assets/images/remove-icon.png";
+import { FaRegEdit } from "react-icons/fa";
+import { RiDeleteBin6Line } from "react-icons/ri";
 import AddOrEditTeamModal from "./AddOrEditTeam";
 import DeleteTeamModal from "./DeleteTeam";
+import "react-toastify/dist/ReactToastify.css";
+import "../../../assets/css/dashboard.css";
+
 
 const WahooOpenRegistration = () => {
   const [loading, setLoading] = useState(true);
@@ -31,21 +29,7 @@ const WahooOpenRegistration = () => {
     setIsEditModalOpen(true);
   };
 
-  const pageInitialization = async () => {
-    // await checkIsUserLoggedIn();
-    await getTournamentRecord();
-  };
-
-  const checkIsUserLoggedIn = async () => {
-    const tokenValidation = await getTokenFromLocalStorage();
-    if (!tokenValidation.token) {
-      localStorage.clear();
-      navigate("/login");
-    }
-  };
-
   const getTournamentRecord = async () => {
-    const token = await localStorage.getItem("authToken");
     setLoading(true);
     try {
       const response = await axios.get(
@@ -53,12 +37,15 @@ const WahooOpenRegistration = () => {
         {
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
           },
         }
       );
       if (response?.data) {
-        setShowRecords(response?.data);
+        const filteredData = response.data.filter(
+          (tournament) =>
+            tournament?.tournament_category === "Blue Marline Cove Wahoo Open"
+        );
+        setShowRecords(filteredData);
       }
     } catch (err) {
       toast.error("Something went wrong.");
@@ -67,7 +54,6 @@ const WahooOpenRegistration = () => {
   };
 
   useEffect(() => {
-    pageInitialization();
     getTournamentRecord();
   }, []);
 
@@ -102,25 +88,11 @@ const WahooOpenRegistration = () => {
     <>
       <ToastContainer />
       <div >
-        <div className="d-flex">
-          <div className="d-flex justify-content-end filter-row w-100">
-            <div
-
-            >
-              <button
-                style={{ color: "#0584FA" }}
-                className="btn c-btn"
-                onClick={() => onAddClick()}
-                disabled
-              >
-                Add +
-              </button>
-            </div>
-          </div>
+        <div className="d-flex justify-content-end">
+          <button onClick={() => onAddClick()} className="add-btn" disabled>Add</button>
         </div>
 
         <div className="leader_board_table_container">
-
           <table className="table m-0">
             <thead>
               <tr>
@@ -179,25 +151,10 @@ const WahooOpenRegistration = () => {
                       />
                     </td>
                     <td className="image-pointer">
-                      <img
-                        disabled
-                        onClick={() => handleEditClick(record)}
-                        src={EditIcon}
-                        alt="edit icon"
-                        width={20}
-                        height={20}
-                        className=""
-                      />
+                      <FaRegEdit onClick={() => handleEditClick(record)} className="fs-3 text-success" />
                     </td>
                     <td className="image-pointer">
-                      <img
-                        disabled
-                        onClick={() => showDeleteModalHandler(record.id)}
-                        src={RemoveIcon}
-                        alt="remove icon"
-                        width={25}
-                        height={25}
-                      />
+                      <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
                     </td>
                   </tr>
                 ))

@@ -8,7 +8,6 @@ import { useCreateTournamentMutation } from "../../../features/tournaments/api";
 import { getValidationSchema } from "../../../utils/validationSchema";
 import { setTournament } from "../../../features/tournaments/tournamentSlice";
 import Modal from '../../../components/Modal';
-
 import LineSvg from "../../../assets/line.svg";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/login.css";

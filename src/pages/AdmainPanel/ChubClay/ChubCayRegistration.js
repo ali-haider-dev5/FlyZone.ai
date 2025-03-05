@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { ToastContainer, toast } from "react-toastify";
 import Table from "../../../components/admin/table";
 import DeleteModal from "./DeleteTeam";
-import { useGetTournamentMutation } from "../../../features/tournaments/api";
 import AddModal from "./AddModel";
 import EditModal from "./EditModel";
+import { useGetTournamentMutation } from "../../../features/tournaments/api";
+import { ToastContainer, toast } from "react-toastify";
 import { FaRegEdit } from "react-icons/fa";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import "../../../assets/css/dashboard.css";
@@ -38,7 +38,9 @@ const ChubCayRegistration = () => {
     }
   };
 
-
+  useEffect(() => {
+    getTournamentRecord();
+  }, []);
 
   // Open add modal
   const handleCreateRegister = () => {
