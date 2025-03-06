@@ -19,10 +19,6 @@ export default function Home() {
 
   return (
     <div>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       {/* Main Section */}
       <div className="main-hero-section layout-space">
         <div className="container ">
@@ -161,7 +157,6 @@ export default function Home() {
       </div>
       <LeaderBoard show label />
       <GetService />
-      <Footer />
     </div>
   );
 }

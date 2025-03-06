@@ -427,7 +427,6 @@ const Information = () => {
           />
         </div>
       </div> */}
-      <Footer />
     </div>
   );
 };

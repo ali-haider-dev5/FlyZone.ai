@@ -117,10 +117,10 @@ const MainNavbar = () => {
                   Leaderboard
                 </Link>
                 <Link
-                  className={`nav-anchor ${location.pathname === "/tournaments/registrations" &&
+                  className={`nav-anchor ${location.pathname === "/registrations" &&
                     "active-link"
                     }`}
-                  to="/tournaments/registrations"
+                  to="/registrations"
                 >
                   Registrations
                 </Link>

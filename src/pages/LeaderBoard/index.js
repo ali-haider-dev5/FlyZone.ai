@@ -148,10 +148,6 @@ const LeaderBoard = ({ footer, show, label }) => {
 
   return (
     <>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       {label && <p className="leaderboard-p text-center">{tournament}</p>}
       <section className={`leaderboard-page ${label ? "" : "layout-space"}`}>
         <div className="container">
@@ -237,7 +233,6 @@ const LeaderBoard = ({ footer, show, label }) => {
           </div>{" "}
         </>
       )}
-      {show ? "" : <Footer />}
     </>
   );
 };
