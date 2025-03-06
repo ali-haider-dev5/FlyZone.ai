@@ -56,7 +56,6 @@ const events = [
 
   },
 ];
-
 // Function to extract and parse start date
 const parseStartDate = (dateString) => {
   const match = dateString.match(/([A-Za-z]+) (\d+)[a-z]* to/);
@@ -78,18 +77,52 @@ const EventItem = ({ event }) => (
           </div>
           <strong>{event.date}</strong>
         </li>
-        <li className="d-flex align-items-center">
-          <div className="checkmark-circle me-2">
-            <img src={Correct} alt="Checkmark" width={30} />
-          </div>
-          <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
-        </li>
-        <li className="d-flex align-items-center">
-          <div className="checkmark-circle me-2">
-            <img src={Correct} alt="Checkmark" width={30} />
-          </div>
-          <strong>Captain’s Meeting 6:00PM</strong>
-        </li>
+        <ul className="list-unstyled text-start d-flex flex-column gap-4">
+          {["Chub Cay Classic", "Chub Cay Open", "Chub Cay Invitational"].includes(event.title) ? (
+            <>
+              <li className="d-flex align-items-center gap-2">
+                <div className="checkmark-circle">
+                  <img src={Correct} alt="Checkmark" width={30} />
+                </div>
+                <strong>8:00AM - Call for 'Lines In'</strong>
+              </li>
+              <li className="d-flex align-items-center gap-2">
+                <div className="checkmark-circle">
+                  <img src={Correct} alt="Checkmark" width={30} />
+                </div>
+                <strong>3:00PM - Lines OUT</strong>
+              </li>
+              <li className="d-flex align-items-center gap-2">
+                <div className="checkmark-circle">
+                  <img src={Correct} alt="Checkmark" width={30} />
+                </div>
+                <strong>5:00PM - All boats must be back in channel marker lines</strong>
+              </li>
+              <li className="d-flex align-items-center gap-2">
+                <div className="checkmark-circle">
+                  <img src={Correct} alt="Checkmark" width={30} />
+                </div>
+                <strong>5:30PM - Scale closes</strong>
+              </li>
+            </>
+          ) : (
+            <>
+              <li className="d-flex align-items-center">
+                <div className="checkmark-circle me-2">
+                  <img src={Correct} alt="Checkmark" width={30} />
+                </div>
+                <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
+              </li>
+              <li className="d-flex align-items-center">
+                <div className="checkmark-circle me-2">
+                  <img src={Correct} alt="Checkmark" width={30} />
+                </div>
+                <strong>Captain’s Meeting 6:00PM</strong>
+              </li>
+            </>
+          )}
+        </ul>
+
       </ul>
       <Link className="text-decoration-none text-white" to={event.link}>
         <button className="contact-button">More Information</button>
@@ -126,40 +159,40 @@ const UpcomingEvents = () => {
         <p className="text-center">No upcoming events.</p>
       ) : (
         <div id="carouselExampleDark" className="carousel carousel-dark slide" data-bs-ride="carousel">
-        {/* Carousel Indicators */}
-        <div className="carousel-indicators">
-          {upcomingEvents.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              data-bs-target="#carouselExampleDark"
-              data-bs-slide-to={index}
-              className={index === 0 ? "active" : ""}
-              aria-label={`Slide ${index + 1}`}
-            ></button>
-          ))}
+          {/* Carousel Indicators */}
+          <div className="carousel-indicators">
+            {upcomingEvents.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                data-bs-target="#carouselExampleDark"
+                data-bs-slide-to={index}
+                className={index === 0 ? "active" : ""}
+                aria-label={`Slide ${index + 1}`}
+              ></button>
+            ))}
+          </div>
+
+          {/* Carousel Inner */}
+          <div className="carousel-inner">
+            {upcomingEvents.map((event, index) => (
+              <div key={index} className={`carousel-item ${index === 0 ? "active" : ""}`}>
+                <EventItem event={event} />
+              </div>
+            ))}
+          </div>
+
+          {/* Left and Right Navigation Arrows */}
+          <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+            <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span className="visually-hidden">Previous</span>
+          </button>
+          <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+            <span className="carousel-control-next-icon" aria-hidden="true"></span>
+            <span className="visually-hidden">Next</span>
+          </button>
         </div>
-      
-        {/* Carousel Inner */}
-        <div className="carousel-inner">
-          {upcomingEvents.map((event, index) => (
-            <div key={index} className={`carousel-item ${index === 0 ? "active" : ""}`}>
-              <EventItem event={event} />
-            </div>
-          ))}
-        </div>
-      
-        {/* Left and Right Navigation Arrows */}
-        <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
-          <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span className="visually-hidden">Previous</span>
-        </button>
-        <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
-          <span className="carousel-control-next-icon" aria-hidden="true"></span>
-          <span className="visually-hidden">Next</span>
-        </button>
-      </div>
-      
+
       )}
     </div>
   );

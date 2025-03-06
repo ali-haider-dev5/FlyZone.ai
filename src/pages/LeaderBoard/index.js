@@ -15,9 +15,9 @@ import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 
-const LeaderBoard = ({ footer, show,label }) => {
+const LeaderBoard = ({ footer, show, label }) => {
   const navigate = useNavigate();
-  const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
+  const [tournament, setTournament] = useState("Chub Cay Classic");
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
   const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
     useState([]);
@@ -70,11 +70,10 @@ const LeaderBoard = ({ footer, show,label }) => {
         if (getChubClayClassic.length > 0) {
           setChubClayOpen(getChubClayOpen);
         }
-        
+
         const getChubClayInvitational = response.data.filter(
           (record) => record.tournament_category === "Chub Cay Invitational"
         );
-        console.log(getChubClayInvitational,"getChubClayInvitational")
         if (getChubClayInvitational.length > 0) {
           setChubClayInvitational(getChubClayInvitational);
         }
@@ -153,7 +152,7 @@ const LeaderBoard = ({ footer, show,label }) => {
         <MiniNavbar />
         <MainNavbar />
       </div>
-       {label && <p className="leaderboard-p text-center">{tournament}</p> } 
+      {label && <p className="leaderboard-p text-center">{tournament}</p>}
       <section className={`leaderboard-page ${label ? "" : "layout-space"}`}>
         <div className="container">
           <div className="row">
@@ -166,17 +165,18 @@ const LeaderBoard = ({ footer, show,label }) => {
                   name="touranment"
                   value={tournament}
                 >
+                  <option value="Chub Cay Classic">Chub Cay Classic</option>
+                  <option value="Chub Cay Open">Chub Cay Open</option>
+                  <option value="Chub Cay Invitational">
+                    Chub Cay Invitational
+                  </option>
                   <option value="Blue Marline Cove Wahoo Open">
                     Blue Marline Cove Wahoo Open
                   </option>
                   <option value="Blue Marline Cove Championship">
                     Blue Marline Cove Championship
                   </option>
-                  <option value="Chub Clay Classic">Chub Clay Classic</option>
-                  <option value="Chub Clay Open">Chub Clay Open</option>
-                  <option value="Chub Clay Invitations">
-                    Chub Clay Invitational
-                  </option>
+
                 </select>
               </div>
             </div>
@@ -200,13 +200,13 @@ const LeaderBoard = ({ footer, show,label }) => {
             />
           )}
 
-          {!loading && tournament == "Chub Clay Classic" && (
+          {!loading && tournament == "Chub Cay Classic" && (
             <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
           )}
-          {!loading && tournament == "Chub Clay Open" && (
+          {!loading && tournament == "Chub Cay Open" && (
             <ChubClayOpen chubClayClassic={chubClayOpen} />
           )}
-          {!loading && tournament == "Chub Clay Invitations" && (
+          {!loading && tournament == "Chub Cay Invitational" && (
             <ChubClayInvitational chubClayClassic={chubClayInvitational} />
           )}
         </div>
@@ -220,9 +220,9 @@ const LeaderBoard = ({ footer, show,label }) => {
       ) : (
         <>
           {" "}
-      
-          <div className="container mb-5">
-          <div className="text-center mb-3"><b>See what’s coming next in FlyZone Fishing world:</b></div>
+
+          <div className="container mb-5 mt-5">
+            <div className="text-center mb-3"><b>See what’s coming next in FlyZone Fishing world:</b></div>
             <div className="row">
               {tournaments.map((tournament) => (
                 <TournamentCard
