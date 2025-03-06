@@ -46,7 +46,6 @@ export default function Forum() {
             <div className="mb-5">
                 <UpcomingEvents />
             </div>
-            <Footer />
         </>
     );
 }

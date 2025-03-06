@@ -72,10 +72,7 @@ export default function AboutUs() {
   }, []);
   return (
     <div>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
+   
       {/* Our About */}
       <div className="container  layout-space">
         <div className="text-center">
@@ -467,7 +464,6 @@ export default function AboutUs() {
         </div>
         <GetService />
       </div>
-      <Footer />
     </div>
   );
 }

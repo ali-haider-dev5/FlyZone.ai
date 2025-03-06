@@ -26,10 +26,6 @@ export default function ContactUs() {
   ];
   return (
     <div>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       {/* Our Contact */}
       <div className="container layout-space">
         <div className="text-center">
@@ -107,7 +103,6 @@ export default function ContactUs() {
         </div>
         <GetService />
       </div>
-      <Footer />
     </div>
   );
 }

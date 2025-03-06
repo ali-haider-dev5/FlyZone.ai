@@ -66,10 +66,11 @@ const parseStartDate = (dateString) => {
 };
 
 const EventItem = ({ event }) => (
-  <div className="container d-flex mt-5 flex-column flex-xl-row gap-5 events-inner">
+  <div className="container d-flexflex-column flex-xl-row gap-5 events-inner">
     <div className="hero-left p-lg-5 p-3 pb-5">
       <h1 className="champ-h1">{event.title}</h1>
       <p className="hero-p">{event.description}</p>
+      <span className="d-flex justify-content-between">
       <ul className="list-unstyled text-start d-flex flex-column gap-4">
         <li className="d-flex align-items-center gap-2">
           <div className="checkmark-circle">
@@ -77,7 +78,6 @@ const EventItem = ({ event }) => (
           </div>
           <strong>{event.date}</strong>
         </li>
-        <ul className="list-unstyled text-start d-flex flex-column gap-4">
           {["Chub Cay Classic", "Chub Cay Open", "Chub Cay Invitational"].includes(event.title) ? (
             <>
               <li className="d-flex align-items-center gap-2">
@@ -121,14 +121,13 @@ const EventItem = ({ event }) => (
               </li>
             </>
           )}
-        </ul>
-
-      </ul>
-      <Link className="text-decoration-none text-white" to={event.link}>
-        <button className="contact-button">More Information</button>
+          <li>
+          <Link className="text-decoration-none text-white" to={event.link}>
+        <button className="contact-button mt-0">More Information</button>
       </Link>
-    </div>
-    <div className="d-none mb-5 d-lg-flex flex-column align-items-center justify-content-center p-2">
+          </li>
+      </ul>
+      <div className="d-none mb-5 d-lg-flex flex-column align-items-center justify-content-center p-2">
       <motion.img
         className="upcoming-image"
         src={event.image}
@@ -138,6 +137,9 @@ const EventItem = ({ event }) => (
         transition={{ type: "spring", stiffness: 50, damping: 20, duration: 2 }}
       />
     </div>
+    </span>
+    </div>
+          
   </div>
 );
 
@@ -158,7 +160,7 @@ const UpcomingEvents = () => {
       {upcomingEvents.length === 0 ? (
         <p className="text-center">No upcoming events.</p>
       ) : (
-        <div id="carouselExampleDark" className="carousel carousel-dark slide" data-bs-ride="carousel">
+        <div id="carouselExampleDark" className="carousel slide" data-bs-interval="false">
           {/* Carousel Indicators */}
           <div className="carousel-indicators">
             {upcomingEvents.map((_, index) => (

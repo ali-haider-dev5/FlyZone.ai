@@ -81,10 +81,6 @@ const TournamentRegistrationsRecords = () => {
   const isChubCay = tournament.includes("Chub Cay");
   return (
     <>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       <ToastContainer />
       <div className="w-100">
         <div className="header layout-space">
@@ -234,7 +230,6 @@ const TournamentRegistrationsRecords = () => {
             )}
           </div>
         </div>
-        <Footer />
       </div>
     </>
   );

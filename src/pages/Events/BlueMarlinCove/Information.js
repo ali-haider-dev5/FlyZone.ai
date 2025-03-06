@@ -10,6 +10,9 @@ import FlyZoneLogo from '../../../assets/images/Fly-Zone-Logo.png'
 
 
 const Information = () => {
+  const [top, setTop] = useState(true);
+
+
   return (
     <div>
       {/* Hero section */}
@@ -79,8 +82,6 @@ const Information = () => {
         </div>
       </section>
       <Dockage />
-
-      <Footer />
     </div>
   );
 };

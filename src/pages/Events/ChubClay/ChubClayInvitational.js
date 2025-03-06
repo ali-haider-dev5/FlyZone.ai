@@ -364,7 +364,6 @@ const ChubClayInvitations = () => {
           </div>
         </div>
       </section>
-      <Footer />
     </div>
   );
 };

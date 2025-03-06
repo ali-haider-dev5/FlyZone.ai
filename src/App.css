@@ -109,6 +109,9 @@ cursor: pointer;
   z-index: 999;
   /* border-bottom: 1px solid rgb(210, 217, 220); */
 }
+.fixed-navbar.add-box-shadow{
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
 .main-navbar {
   width: 100%;
   padding: 0px 30px;
@@ -3020,4 +3023,23 @@ thead.background-row th {
 }
 .add-top-space{
   margin-top: 32px;
+}
+.carousel-control-prev,.carousel-control-next{
+  opacity: 1!important;
+  filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.5));
+}
+@media (max-width:992px){
+  .carousel-control-prev,.carousel-control-next{
+    display: none!important;
+  }
+}
+.carousel-control-prev-icon,.carousel-control-next-icon{
+  background-color: #007bff;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.6);
+  filter: none;
+  background-size: 65% 94%!important;
+  width: 42px!important;
+  height: 42px!important;
+  border-radius: 50px;
+
 }

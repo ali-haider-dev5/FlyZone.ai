@@ -116,7 +116,6 @@ const ChubClayOpen = () => {
           <p className="mt-5"><b className="bold-text">6:00 p.m. – 9:00 p.m.</b> Complimentary buffet dinner for tournament entrants at <b className="bold-text">Clubhouse Restaurant</b>. In order to best accommodate everyone,
              a maximum of <b>6 GUESTS PER BOAT </b> are welcome to attend. Dinner starts at<b className="bold-text"> 6:00 p.m. until 9:00 p.m.</b></p>
         </div>
-      <Footer />
     </div>
   );
 };
