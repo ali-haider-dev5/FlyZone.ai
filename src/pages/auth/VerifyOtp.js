@@ -77,8 +77,7 @@ export default function VerifyOtp() {
 
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
+
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="login-right w-25">
@@ -126,7 +125,6 @@ export default function VerifyOtp() {
           ))}
         </div>
       </div>
-      <Footer />
     </>
   );
 }

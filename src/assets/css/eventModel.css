@@ -33,7 +33,7 @@
 
 
 .btn-learn-more,
-.btn-register  , .disabled {
+.btn-register  , .disabled-new {
   border-radius: 4px;
   background: linear-gradient(100deg, #0C3EF2 0%, #01B4FF 100%);
   color: white;
@@ -52,7 +52,7 @@
   color: black;
   border: 1px solid black;
 }
-.disabled {
+.disabled-new {
   background: #b0b0b0 ; 
   border: 1px solid #999 ; 
   pointer-events: none; 

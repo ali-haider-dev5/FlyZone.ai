@@ -69,7 +69,7 @@ export default function EventsModal({ event, onClose }) {
                             <div className="event-model-btn">
                               {!eventData[1].path.includes('west-end') &&     <a
                                     href='/register'
-                                    className={` ${event.register ? "btn-register" : "disabled"}`}
+                                    className={` ${event.register ? "btn-register" : "disabled-new"}`}
                                     // onClick={handleRegisterForm}
                                 >
                                     Register
