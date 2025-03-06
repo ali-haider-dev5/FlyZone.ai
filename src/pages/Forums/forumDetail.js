@@ -19,8 +19,6 @@ import UpcomingEvents from "../../components/UpcomingEvents";
 export default function ForumDetail() {
     return (
         <>
-            <MiniNavbar />
-            <MainNavbar />
             <div className="container mt-4">
                 <div className="main-forum-detail">
                     <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
@@ -242,7 +240,6 @@ export default function ForumDetail() {
                 </div>
                 <UpcomingEvents />
             </div>
-            <Footer />
         </>
     );
 }

@@ -146,7 +146,7 @@ const AddChubCayRecordModal = ({
               <option value="">Select Fish Type</option>
               <option value="Blue Marlin">Blue Marlin</option>
               <option value="White Marlin">White Marlin</option>
-              <option value="Salt Marlin">Salt Marlin</option>
+              <option value="Sail Fish">Sail Fish</option>
             </select>
           </div>
 

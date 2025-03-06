@@ -60,8 +60,6 @@ export default function Login() {
 
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="container d-flex gap-5 flex-column flex-lg-row ">
@@ -105,7 +103,7 @@ export default function Login() {
                 <hr />
                 <div className="text-center form-para text-muted mt-4">
                   Don’t have an account?
-                  <Link to="/register" className="text-decoration-none fw-bold"> Sign Up here</Link>
+                  <Link to="/signup" className="text-decoration-none fw-bold"> Sign Up here</Link>
                 </div>
                 <div className="text-center mt-4">
                   <button className="login-btn" type="submit" disabled={isLoading}>
@@ -131,7 +129,6 @@ export default function Login() {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 }

@@ -1,9 +1,9 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-
+import {DevbaseUrl} from '../../apis/base'
 export const ForumApi = createApi({
   reducerPath: "Forum",
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://flyzone.ai/flyzone_laravel',
+    baseUrl: DevbaseUrl,
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('authToken');
       if (token) {
@@ -19,10 +19,29 @@ export const ForumApi = createApi({
         method: "GET",
       }),
     }),
+    GetTypes: builder.mutation({
+      query: () => ({
+        url: `/api/forum-types`,
+        method: "GET",
+      }),
+    }),
     GetByIdCategory: builder.mutation({
       query: (id) => ({
         url: `/api/forum-categories/${id}`,
         method: "GET",
+      }),
+    }),
+    GetByIdTypes: builder.mutation({
+      query: (id) => ({
+        url: `/api/forum-subcategories/${id}`,
+        method: "GET",
+      }),
+    }),
+    CreateTypes: builder.mutation({
+      query: (data) => ({
+        url: `/api/forum-types`,
+        method: "POST",
+        body: data,
       }),
     }),
     CreateCategory: builder.mutation({
@@ -52,14 +71,24 @@ export const ForumApi = createApi({
         method: "DELETE",
       }),
     }),
+    DeleteTypes: builder.mutation({
+      query: (data) => ({
+        url: `/api/forum-types/${data}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
 export const {
   useGetCategoryMutation,
+  useGetTypesMutation,
   useCreateCategoryMutation,
+  useCreateTypesMutation,
   useCreateSubCategoryMutation,
   useUpdateForumMutation,
   useDeleteCategoryMutation,
-  useGetByIdCategoryMutation
+  useDeleteTypesMutation,
+  useGetByIdCategoryMutation,
+  useGetByIdTypesMutation
 } = ForumApi;

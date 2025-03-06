@@ -1,9 +1,6 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
 import ForumImage from '../../assets/forumImage.jpg'
 import FlyZoneLogo from '../../assets/images/Fly-Zone-Logo.png'
 import ForumTable from "../../components/ForumTable";
@@ -12,11 +9,9 @@ import UpcomingEvents from "../../components/UpcomingEvents";
 export default function Forum() {
     return (
         <>
-            <MiniNavbar />
-            <MainNavbar />
-            <div className="container mt-4 add-z-index">
+            <div className="container layout-space">
                 <div className="row">
-                    <div className="col-sm-12 col-md-12 col-lg-6">
+                    <div className="col-sm-12 col-md-12 col-lg-6  mt-4">
                         <div className="info-des-container">
                             <h1 className="">
                                 {" "}

@@ -23,7 +23,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
 
 
-export default function Register() {
+export default function SignUp() {
   const schema = getValidationSchema("register");
 
   const {
@@ -43,7 +43,6 @@ export default function Register() {
       const response = await createUser(formData).unwrap();
       if (response.success) {
         toast.success(response?.messages[0]);
-        console.log(response);
         setTimeout(() => {
           navigate("/verify/otp", { state: { userId: response?.data?.id } });
         }, 1000);
@@ -57,8 +56,7 @@ export default function Register() {
 
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
+
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="container d-flex gap-5 flex-column flex-lg-row">
@@ -156,7 +154,6 @@ export default function Register() {
           </div>
         </div>
       </div>
-      <Footer />
     </>
   );
 }

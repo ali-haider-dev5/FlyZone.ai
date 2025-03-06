@@ -7,10 +7,12 @@ import { ThemeProvider } from "styled-components";
 import theme from "./styles/theme-variable";
 import GlobalStyles from "./styles/global-styles";
 import Login from "./pages/auth/Login";
+import SignUp from "./pages/auth/SignUp";
+
 import DashboardLayout from "./components/DashboardLayout";
-import TournamentRegistration from "./pages/AdmainPanel/AllRegistration";
-import Registration from "./pages/AdmainPanel/Registration";
-// import InvoiceManagement from "./pages/AdmainPanel/CouponManagement"; // Fixed Typo
+import TournamentRegistration from "./pages/AdminPanel/AllRegistration";
+import Registration from "./pages/AdminPanel/Registration";
+// import InvoiceManagement from "./pages/AdminPanel/CouponManagement"; // Fixed Typo
 import RegisterForm from "./pages/RegisterForm";
 import ScrollToTop from "./components/ScrollToTop";
 import {
@@ -45,21 +47,22 @@ import {
   ChubClayInvitationalRules,
   ChubClayInvitationalGallery,
 } from "./pages";
-import { AdminLeaderBoard } from "./pages/AdmainPanel";
-import ForumsUploads from "./pages/AdmainPanel/ForumUploads";
+import { AdminLeaderBoard } from "./pages/AdminPanel";
+import ForumsUploads from "./pages/AdminPanel/ForumUploads/index";
 import Forum from "./pages/Forums";
 import ForumDetail from "./pages/Forums/forumDetail";
 import NotFound from "./pages/NotFound";
 import VerifyOtp from "./pages/auth/VerifyOtp";
 import Profile from "./pages/profile";
 import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
-import Applicants from "./pages/Applicants/applicants";
+import Applicants from "./pages/AdminPanel/Applicants/applicants";
 import Footer from "./components/Footer";
 import MainNavbar from "./components/MainNavbar";
 import MiniNavbar from "./components/MiniNavbar";
 import ProtectedRoute from "./protectedRoute";
-import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetails";
+import ChubCayDatails from "./pages/AdminPanel/ChubCayLeaderBoard/ChubCayDetails";
 import SubCategoryTable from "./pages/Forums/subCategory";
+import Category from './pages/Forums/category';
 
 function App() {
   const [top, setTop] = useState(true);
@@ -106,6 +109,7 @@ function App() {
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/forums" element={<Forum />} />
           <Route path="/forum/detail" element={<ForumDetail />} />
+          <Route path="/forum/category/:id" element={<Category />} />
           <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} />
           <Route path="/leaderboard" element={<LeaderBoard />} />
 
@@ -142,6 +146,7 @@ function App() {
 
           {/* Authentication Routes */}
           <Route path="/register" element={<RegisterForm />} />
+          <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<Login />} />
           <Route path="/profile/detail" element={<Profile />} />
           <Route path="/verify/otp" element={<VerifyOtp />} />

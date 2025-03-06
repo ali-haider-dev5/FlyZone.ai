@@ -18,11 +18,30 @@ const ChubClayOpen = ({ chubClayClassic }) => {
       day_2: [],
       over_all: [],
     };
-
+  
     chubClayClassic.forEach((item) => {
+      let day1Score = 0;
+      let day2Score = 0;
+  
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-
+  
+        // Assign points based on fish type
+        let points = 0;
+        switch (fish.fish_type) {
+          case "Blue Marlin":
+            points = 500;
+            break;
+          case "White Marlin":
+            points = 200;
+            break;
+          case "Sail Fish":
+            points = 100;
+            break;
+          default:
+            points = 0;
+        }
+  
         if (transformedData[dayKey]) {
           transformedData[dayKey].push({
             id: item.id,
@@ -31,32 +50,42 @@ const ChubClayOpen = ({ chubClayClassic }) => {
             hookup: fish.hook_up_time,
             release: fish.catch_up_time,
             species: fish.fish_type,
-            point: "100",
+            point: points, // Assign calculated points
           });
+  
+          // Accumulate total score for the day
+          if (fish.day_number === 1) {
+            day1Score += points;
+          } else if (fish.day_number === 2) {
+            day2Score += points;
+          }
         }
       });
-
-      transformedData.over_all.push({
-        id: item.id,
-        boat_name: item.boat_name,
-        captain_name: item.captain_name,
-        day_1_total:
-          transformedData.day_1.filter((d) => d.boat_name === item.boat_name)
-            .length * 100,
-        day_2_total:
-          transformedData.day_2.filter((d) => d.boat_name === item.boat_name)
-            .length * 100,
-        total_score:
-          (transformedData.day_1.filter((d) => d.boat_name === item.boat_name)
-            .length +
-            transformedData.day_2.filter((d) => d.boat_name === item.boat_name)
-              .length) *
-          100,
-      });
+  
+      // Ensure unique boat entries in overall leaderboard
+      const existingBoat = transformedData.over_all.find(
+        (entry) => entry.boat_name === item.boat_name
+      );
+  
+      if (existingBoat) {
+        existingBoat.day_1_total += day1Score;
+        existingBoat.day_2_total += day2Score;
+        existingBoat.total_score += day1Score + day2Score;
+      } else {
+        transformedData.over_all.push({
+          id: item.id,
+          boat_name: item.boat_name,
+          captain_name: item.captain_name,
+          day_1_total: day1Score,
+          day_2_total: day2Score,
+          total_score: day1Score + day2Score,
+        });
+      }
     });
-
+  
     setTournamentData(transformedData);
   };
+  
 
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
