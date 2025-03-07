@@ -9,7 +9,6 @@ import DeleteTeamModal from "./DeleteTeam";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/dashboard.css";
 
-
 const WahooOpenRegistration = () => {
   const [loading, setLoading] = useState(true);
   const [showRecords, setShowRecords] = useState([]);
@@ -62,6 +61,7 @@ const WahooOpenRegistration = () => {
     setDeletingRecordId(id);
     setShowConfirmDeleteModal(true);
   };
+
   const handleDeleteConfirmation = async (confirm) => {
     if (!confirm) {
       setShowConfirmDeleteModal(false);
@@ -87,9 +87,11 @@ const WahooOpenRegistration = () => {
   return (
     <>
       <ToastContainer />
-      <div >
+      <div>
         <div className="d-flex justify-content-end">
-          <button onClick={() => onAddClick()} className="add-btn" disabled>Add</button>
+          <button onClick={() => onAddClick()} className="add-btn" disabled>
+            Add
+          </button>
         </div>
 
         <div className="leader_board_table_container">
@@ -151,10 +153,16 @@ const WahooOpenRegistration = () => {
                       />
                     </td>
                     <td className="image-pointer">
-                      <FaRegEdit onClick={() => handleEditClick(record)} className="fs-3 text-success" />
+                      <FaRegEdit
+                        onClick={() => handleEditClick(record)}
+                        className="fs-3 text-success"
+                      />
                     </td>
                     <td className="image-pointer">
-                      <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
+                      <RiDeleteBin6Line
+                        onClick={() => showDeleteModalHandler(record.id)}
+                        className="fs-3 text-danger"
+                      />
                     </td>
                   </tr>
                 ))
@@ -169,7 +177,6 @@ const WahooOpenRegistration = () => {
               )}
             </tbody>
           </table>
-
         </div>
       </div>
       <AddOrEditTeamModal

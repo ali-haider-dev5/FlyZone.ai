@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { BiPlus, BiListPlus, BiSolidTrash } from "react-icons/bi";
-import { yupResolver } from "@hookform/resolvers/yup"
+import { yupResolver } from "@hookform/resolvers/yup";
 import {
   useCreateCategoryMutation,
   useDeleteCategoryMutation,
@@ -9,9 +9,12 @@ import {
   useGetCategoryMutation,
   useCreateSubCategoryMutation,
   useCreateTypesMutation,
-  useGetTypesMutation
+  useGetTypesMutation,
 } from "../../../features/forum/api";
-import { getTokenFromLocalStorage } from "../../../utils/helpers";
+import {
+  getTokenFromLocalStorage,
+  IsAdminLoggedIn,
+} from "../../../utils/helpers";
 import { getValidationSchema } from "../../../utils/validationSchema";
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
@@ -28,20 +31,27 @@ const Index = () => {
   const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState("");
   const [forumType, setForumType] = useState([]);
-  const [selectedForumTypes, setSelectedForumTypes] = useState('')
+  const [selectedForumTypes, setSelectedForumTypes] = useState("");
   const [newForumType, setNewForumType] = useState("");
-  const [CreateTypes, { isLoading: isTypesCreating }] = useCreateTypesMutation();
-  const [CreateCategory, { isLoading: isCreating }] = useCreateCategoryMutation();
-  const [CreateSubCategory, { isLoading: isSubCreating }] = useCreateSubCategoryMutation();
+  const [CreateTypes, { isLoading: isTypesCreating }] =
+    useCreateTypesMutation();
+  const [CreateCategory, { isLoading: isCreating }] =
+    useCreateCategoryMutation();
+  const [CreateSubCategory, { isLoading: isSubCreating }] =
+    useCreateSubCategoryMutation();
   const [DeleteCategory] = useDeleteCategoryMutation();
   const [DeleteTypes] = useDeleteTypesMutation();
   const [GetCategory, { isLoading: isFetching }] = useGetCategoryMutation();
   const [GetTypes, { isLoading: isTypesFetch }] = useGetTypesMutation();
 
   const validationSchema = getValidationSchema("category");
-  const navigate = useNavigate()
-  const { handleSubmit, control, reset, formState: { errors } } = useForm({ resolver: yupResolver(validationSchema) })
-
+  const navigate = useNavigate();
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+  } = useForm({ resolver: yupResolver(validationSchema) });
 
   // Get Category
   const GetCategoryData = async () => {
@@ -62,15 +72,14 @@ const Index = () => {
     }
   };
 
-
   useEffect(() => {
     pageInitialization();
   }, []);
 
-  // For Logout 
+  // For Logout
   const pageInitialization = async () => {
     GetCategoryData();
-    GetTypeData()
+    GetTypeData();
     await checkIsUserLoggedIn();
   };
 
@@ -79,6 +88,11 @@ const Index = () => {
     if (!tokenValidation.token) {
       localStorage.clear();
       navigate("/login");
+    }
+
+    const isAdmin = await IsAdminLoggedIn();
+    if (!isAdmin) {
+      navigate("/");
     }
   };
 
@@ -121,11 +135,14 @@ const Index = () => {
         if (response?.success) {
           toast.success(response?.message);
 
-          setItems([...items, {
-            id: response?.data?.id,
-            name: response?.data?.name,
-            forum_type: selectedForumTypes.label,
-          }]);
+          setItems([
+            ...items,
+            {
+              id: response?.data?.id,
+              name: response?.data?.name,
+              forum_type: selectedForumTypes.label,
+            },
+          ]);
 
           GetCategoryData();
           setNewItem("");
@@ -140,7 +157,6 @@ const Index = () => {
       toast.error("Please enter a category name and select a topic.");
     }
   };
-
 
   // Remove Category
   const removeItem = async (index) => {
@@ -197,8 +213,16 @@ const Index = () => {
         <h1>Forums Upload</h1>
       </div>
       <div className="my-4 d-flex justify-content-end gap-4">
-        <Button startIcon={<BiPlus />} onClick={() => setAddTopic(true)} text="Add Forum Type" />
-        <Button startIcon={<BiPlus />} onClick={() => setAddCategory(true)} text="Add Category" />
+        <Button
+          startIcon={<BiPlus />}
+          onClick={() => setAddTopic(true)}
+          text="Add Forum Type"
+        />
+        <Button
+          startIcon={<BiPlus />}
+          onClick={() => setAddCategory(true)}
+          text="Add Category"
+        />
       </div>
       <FormWrapper>
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -210,8 +234,16 @@ const Index = () => {
                 control={control}
                 render={({ field }) => (
                   <>
-                    <Input {...field} label="Title" placeholder="Add Title here" />
-                    {errors.title && <span className="text-danger">{errors.title.message}</span>}
+                    <Input
+                      {...field}
+                      label="Title"
+                      placeholder="Add Title here"
+                    />
+                    {errors.title && (
+                      <span className="text-danger">
+                        {errors.title.message}
+                      </span>
+                    )}
                   </>
                 )}
               />
@@ -227,12 +259,21 @@ const Index = () => {
                   <>
                     <Select
                       {...field}
-                      options={items.map((item) => ({ value: item.id, label: item.name }))}
+                      options={items.map((item) => ({
+                        value: item.id,
+                        label: item.name,
+                      }))}
                       isSearchable
                       placeholder="Select category..."
-                      onChange={(selectedOption) => field.onChange(selectedOption)}
+                      onChange={(selectedOption) =>
+                        field.onChange(selectedOption)
+                      }
                     />
-                    {errors.event && <span className="text-danger">{errors.event.message}</span>}
+                    {errors.event && (
+                      <span className="text-danger">
+                        {errors.event.message}
+                      </span>
+                    )}
                   </>
                 )}
               />
@@ -252,7 +293,11 @@ const Index = () => {
                       className="textarea-height"
                       placeholder="Add Description here"
                     />
-                    {errors.description && <span className="text-danger">{errors.description.message}</span>}
+                    {errors.description && (
+                      <span className="text-danger">
+                        {errors.description.message}
+                      </span>
+                    )}
                   </>
                 )}
               />
@@ -266,12 +311,10 @@ const Index = () => {
                   type="submit"
                   text={isSubCreating ? "Submitting..." : "Submit"}
                 />
-
               </div>
             </div>
           </div>
         </form>
-
       </FormWrapper>
       <Modal show={addCategory} handleClose={() => setAddCategory(false)}>
         <div className="text-center">
@@ -298,16 +341,22 @@ const Index = () => {
                   <>
                     <Select
                       {...field}
-                      options={forumType.map((item) => ({ value: item.id, label: item.name }))}
+                      options={forumType.map((item) => ({
+                        value: item.id,
+                        label: item.name,
+                      }))}
                       isSearchable
                       placeholder="Select Topic..."
                       onChange={(selectedOption) => {
                         field.onChange(selectedOption);
-                        setSelectedForumTypes(selectedOption)
-                      }
-                      }
+                        setSelectedForumTypes(selectedOption);
+                      }}
                     />
-                    {errors.event && <span className="text-danger">{errors.event.message}</span>}
+                    {errors.event && (
+                      <span className="text-danger">
+                        {errors.event.message}
+                      </span>
+                    )}
                   </>
                 )}
               />
@@ -318,7 +367,10 @@ const Index = () => {
               className="icon-button add-top-space"
               startIcon={
                 isCreating ? (
-                  <div className="spinner-border text-primary" role="status"></div>
+                  <div
+                    className="spinner-border text-primary"
+                    role="status"
+                  ></div>
                 ) : (
                   <BiListPlus />
                 )
@@ -326,7 +378,6 @@ const Index = () => {
               onClick={addItem}
               disabled={isCreating}
             />
-
           </div>
           {isFetching ? (
             <div className="d-flex justify-content-center align-items-center mt-4">
@@ -346,7 +397,10 @@ const Index = () => {
                     }}
                   >
                     {item.name}
-                    <button onClick={() => removeItem(item.id)} className="btn trash-button">
+                    <button
+                      onClick={() => removeItem(item.id)}
+                      className="btn trash-button"
+                    >
                       <BiSolidTrash />
                     </button>
                   </li>
@@ -356,10 +410,13 @@ const Index = () => {
           ) : (
             <div className="text-center mt-4 text-muted">No category added</div>
           )}
-
         </div>
         <div className="text-center">
-          <Button width="180px" text="Close" onClick={() => setAddCategory(false)} />
+          <Button
+            width="180px"
+            text="Close"
+            onClick={() => setAddCategory(false)}
+          />
         </div>
       </Modal>
       <Modal show={addTopic} handleClose={() => setAddTopic(false)}>
@@ -369,7 +426,6 @@ const Index = () => {
         </div>
         <div className="modal-inner-content">
           <div className="d-flex gap-2 align-items-center">
-
             <Input
               label="Forum Type Name"
               type="text"
@@ -385,14 +441,16 @@ const Index = () => {
               className="icon-button add-top-space"
               startIcon={
                 isCreating ? (
-                  <div className="spinner-border text-primary" role="status"></div>
+                  <div
+                    className="spinner-border text-primary"
+                    role="status"
+                  ></div>
                 ) : (
                   <BiListPlus />
                 )
               }
               onClick={handleTopic}
             />
-
           </div>
 
           {isTypesFetch ? (
@@ -413,7 +471,10 @@ const Index = () => {
                     }}
                   >
                     {item.name}
-                    <button onClick={() => removeTypes(item.id)} className="btn trash-button">
+                    <button
+                      onClick={() => removeTypes(item.id)}
+                      className="btn trash-button"
+                    >
                       <BiSolidTrash />
                     </button>
                   </li>
@@ -423,13 +484,15 @@ const Index = () => {
           ) : (
             <div className="text-center mt-4 text-muted">No Topics added</div>
           )}
-
         </div>
         <div className="text-center">
-          <Button width="180px" text="Close" onClick={() => setAddCategory(false)} />
+          <Button
+            width="180px"
+            text="Close"
+            onClick={() => setAddCategory(false)}
+          />
         </div>
       </Modal>
-
 
       <ToastContainer />
     </>

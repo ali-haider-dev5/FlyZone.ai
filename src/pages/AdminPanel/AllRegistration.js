@@ -1,13 +1,13 @@
-import React, { useState , useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import WahooOpenRegistration from "./BlueMarlineCove/WahooOpenRegistration";
 import ChubCayRegistration from "./ChubClay/ChubCayRegistration";
-import { getTokenFromLocalStorage } from "../../utils/helpers";
+import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
 import { useNavigate } from "react-router-dom";
 import "../../assets/css/dashboard.css";
 
 const TournamentRegistration = () => {
   const [tournament, setTournament] = useState("Wahoo Open");
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const handleDropdownChange = (e) => {
     setTournament(e.target.value);
@@ -26,6 +26,11 @@ const TournamentRegistration = () => {
     if (!tokenValidation.token) {
       localStorage.clear();
       navigate("/login");
+    }
+
+    const isAdmin = await IsAdminLoggedIn();
+    if (!isAdmin) {
+      navigate("/");
     }
   };
 
@@ -55,13 +60,10 @@ const TournamentRegistration = () => {
             name="tournament"
             value={tournament}
           >
-            <option value="Wahoo Open">
-              Wahoo Open
-            </option>
+            <option value="Wahoo Open">Wahoo Open</option>
             <option value="Chub Cay">Chub Cay</option>
           </select>
         </div>
-
       </div>
       {renderTournamentComponent()}
     </div>
