@@ -43,8 +43,24 @@ const ChatBox = ({ closeChatBox }) => {
         }
       );
 
+      const cleanedResponse = response;
+
       if (response.status === 200) {
-        const botMessage = { type: "incoming", text: response.data };
+        // const botMessage = {
+        //   type: "incoming",
+        //   text: response.data
+        //     .replace(/\\n|\\/g, "")
+        //     .replace(/<br\s*\/?>/g, " ")
+        //     .replace(/<\/?em>/g, "")
+        //     .replace(/<\/?strong>/g, "")
+        //     .replace(/\s*\n\s*/g, " ")
+        //     .replace(/>\s+</g, "><"),
+        // };
+
+        const botMessage = {
+          type: "incoming",
+          text: response.data.replace(/\s*\n\s*/g, " ").replace(/>\s+</g, "><"),
+        };
         setMessages((prevMessages) => [...prevMessages, botMessage]);
       } else {
         const errorMessage = {
