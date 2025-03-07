@@ -4,11 +4,17 @@ import axios from "axios";
 import ReactPaginate from "react-paginate";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/pagination.css";
+import {
+  getTokenFromLocalStorage,
+  IsAdminLoggedIn,
+} from "../../../utils/helpers";
+import { useNavigate } from "react-router-dom";
 
 const Applicants = () => {
   const [showRecords, setShowRecords] = useState([]);
   const [currentPage, setCurrentPage] = useState(0);
   const recordsPerPage = 10;
+  const navigate = useNavigate();
 
   const getTournamentRecord = async () => {
     try {
@@ -29,7 +35,21 @@ const Applicants = () => {
     }
   };
 
+  const checkIsUserLoggedIn = async () => {
+    const tokenValidation = await getTokenFromLocalStorage();
+    if (!tokenValidation.token) {
+      localStorage.clear();
+      navigate("/login");
+    }
+
+    const isAdmin = await IsAdminLoggedIn();
+    if (!isAdmin) {
+      navigate("/");
+    }
+  };
+
   useEffect(() => {
+    checkIsUserLoggedIn();
     getTournamentRecord();
   }, []);
 
@@ -68,7 +88,7 @@ const Applicants = () => {
             </thead>
             <tbody>
               {currentRecords.length > 0 ? (
-                currentRecords.map((applicant , index) => (
+                currentRecords.map((applicant, index) => (
                   <tr key={index}>
                     <td>{index + 1}</td>
                     <td>{applicant.name}</td>

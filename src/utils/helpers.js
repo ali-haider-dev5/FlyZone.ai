@@ -1,3 +1,5 @@
+import { tr } from "framer-motion/client";
+
 export const getTokenFromLocalStorage = () => {
   const tokenData = localStorage.getItem("authToken");
   if (!tokenData) {
@@ -19,6 +21,21 @@ export const getTokenFromLocalStorage = () => {
   }
 };
 
+export const IsAdminLoggedIn = () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+  console.log(user);
+
+  if (!user) {
+    return false;
+  }
+
+  if (user?.user_type === "admin") {
+    return true;
+  } else {
+    return false;
+  }
+};
+
 export const getCurrentDate = () => {
   const now = new Date();
 
@@ -32,7 +49,6 @@ export const getCurrentDate = () => {
 
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 };
-
 
 export const convertToFormData = (dataObj) => {
   const formData = new FormData();

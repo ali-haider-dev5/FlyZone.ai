@@ -161,15 +161,13 @@ const TournamentRegistrationsRecords = () => {
                         <th scope="col">Captain Name</th>
                         <th scope="col">Boat Name</th>
                         {!isChubCay && (
-                              <>
-                                <th scope="col">Heaviest 10</th>
-                                <th scope="col">Daily Heaviest Fish</th>
-                                <th scope="col">Daily Aggregate</th>
-                                <th scope="col">Overall Heaviest Fish</th>
-                              </>
-                            )}
-
-                  
+                          <>
+                            <th scope="col">Heaviest 10</th>
+                            <th scope="col">Daily Heaviest Fish</th>
+                            <th scope="col">Daily Aggregate</th>
+                            <th scope="col">Overall Heaviest Fish</th>
+                          </>
+                        )}
                       </tr>
                     </thead>
                     <tbody>
@@ -180,30 +178,30 @@ const TournamentRegistrationsRecords = () => {
                             <td>{record.team_name || "N/A"}</td>
                             <td>{record.captain_name || "N/A"}</td>
                             <td>{record.boat_name || "N/A"}</td>
-                            {!isChubCay &&
-                            <> 
-                            <td>
-                              {record.heaviest_10 && (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td>
-                            <td>
-                              { record.daily_heaviest_fish &&  (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td>
-                            <td>
-                              {record.daily_aggregate &&  (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td>
-                            <td>
-                              { record.overall_heavy_fish &&  (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td> 
-                            </>
-                              }
+                            {!isChubCay && (
+                              <>
+                                <td>
+                                  {record.heaviest_10 && (
+                                    <img src={Tick_Blue_Icon} alt="" />
+                                  )}
+                                </td>
+                                <td>
+                                  {record.daily_heaviest_fish && (
+                                    <img src={Tick_Blue_Icon} alt="" />
+                                  )}
+                                </td>
+                                <td>
+                                  {record.daily_aggregate && (
+                                    <img src={Tick_Blue_Icon} alt="" />
+                                  )}
+                                </td>
+                                <td>
+                                  {record.overall_heavy_fish && (
+                                    <img src={Tick_Blue_Icon} alt="" />
+                                  )}
+                                </td>
+                              </>
+                            )}
                           </tr>
                         ))
                       ) : (
@@ -213,16 +211,16 @@ const TournamentRegistrationsRecords = () => {
                           </td>
                         </tr>
                       )}
-                      {!isChubCay &&
-                       <tr className="total-row">
-                       <th scope="row">Total</th>
-                       <td colSpan="3"></td>
-                       <td>{totalCalcutta.total_heaviest_10}</td>
-                       <td>{totalCalcutta.total_daily_heaviest_fish}</td>
-                       <td>{totalCalcutta.total_daily_aggregate}</td>
-                       <td>{totalCalcutta.total_overall_heavy_fish}</td>
-                     </tr> }
-                     
+                      {!isChubCay && (
+                        <tr className="total-row">
+                          <th scope="row">Total</th>
+                          <td colSpan="3"></td>
+                          <td>{totalCalcutta.total_heaviest_10}</td>
+                          <td>{totalCalcutta.total_daily_heaviest_fish}</td>
+                          <td>{totalCalcutta.total_daily_aggregate}</td>
+                          <td>{totalCalcutta.total_overall_heavy_fish}</td>
+                        </tr>
+                      )}
                     </tbody>
                   </table>
                 </div>
