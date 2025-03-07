@@ -16,9 +16,15 @@ const AddChubCayRecordModal = ({
   onSave,
 }) => {
   const [loading, setLoading] = useState(false);
+  const getMaxDateTime = () => {
+    const now = new Date();
+    now.setHours(17, 0, 0, 0);
+    return now.toISOString().slice(0, 16);
+  };
+
   const [formData, setFormData] = useState({
     fish_type: "",
-    hook_up_time: "",
+    hook_up_time: getMaxDateTime(),
     catch_up_time: "",
   });
 
@@ -101,7 +107,6 @@ const AddChubCayRecordModal = ({
           }, 1000);
         }
       }
-
       setFormData({ fish_type: "", hook_up_time: "", catch_up_time: "" });
     } catch (err) {
       console.log(err);
@@ -140,7 +145,6 @@ const AddChubCayRecordModal = ({
               name="fish_type"
               value={formData.fish_type}
               onChange={handleChange}
-              required
               className="w-full p-2 border border-gray-300 rounded-lg  bg-white text-gray-700"
             >
               <option value="">Select Fish Type</option>
@@ -158,6 +162,7 @@ const AddChubCayRecordModal = ({
               name="hook_up_time"
               value={formData.hook_up_time}
               onChange={handleDateTimeChange}
+              max={getMaxDateTime()}
               className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
             />
           </div>

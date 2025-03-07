@@ -6,8 +6,8 @@ import { useNavigate } from "react-router-dom";
 import "../../assets/css/dashboard.css";
 
 const TournamentRegistration = () => {
-  const [tournament, setTournament] = useState("Wahoo Open");
-  const navigate = useNavigate();
+  const [tournament, setTournament] = useState("Chub Cay");
+  const navigate = useNavigate()
 
   const handleDropdownChange = (e) => {
     setTournament(e.target.value);
@@ -60,8 +60,11 @@ const TournamentRegistration = () => {
             name="tournament"
             value={tournament}
           >
-            <option value="Wahoo Open">Wahoo Open</option>
             <option value="Chub Cay">Chub Cay</option>
+            <option value="Wahoo Open">
+              Wahoo Open
+            </option>
+
           </select>
         </div>
       </div>

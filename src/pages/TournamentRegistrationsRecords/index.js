@@ -3,15 +3,12 @@ import axios from "axios";
 import { Spinner } from "react-bootstrap";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
-import MiniNavbar from "../../components/MiniNavbar";
 import Tick_Blue_Icon from "../../assets/images/tick-blue-icon.png";
 import "../../assets/css/dashboard.css";
 
 const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
-  const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
+  const [tournament, setTournament] = useState("Chub Cay Classic");
   const [showRecords, setShowRecords] = useState([]);
   const [filteredRecords, setFilteredRecords] = useState([]);
 
@@ -126,17 +123,18 @@ const TournamentRegistrationsRecords = () => {
               onChange={handleDropdownChange}
               value={tournament}
             >
+              <option value="Chub Cay Classic">Chub Cay Classic</option>
+              <option value="Chub Cay Open">Chub Cay Open</option>
+              <option value="Chub Cay Invitational">
+                Chub Cay Invitational
+              </option>
               <option value="Blue Marline Cove Wahoo Open">
                 Blue Marline Cove Wahoo Open
               </option>
               <option value="Blue Marline Cove Championship">
                 Blue Marline Cove Championship
               </option>
-              <option value="Chub Cay Classic">Chub Cay Classic</option>
-              <option value="Chub Cay Open">Chub Cay Open</option>
-              <option value="Chub Cay Invitational">
-                Chub Cay Invitational
-              </option>
+
             </select>
           </div>
         </div>

@@ -81,12 +81,12 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     { 
-      Header: "Hook Up", 
+      Header: "Hook Up Time", 
       accessor: "hookup",
       Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
     },
     { 
-      Header: "Releases", 
+      Header: "Catch Up Time", 
       accessor: "release",
       Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
     },

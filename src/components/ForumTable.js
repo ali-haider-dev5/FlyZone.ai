@@ -21,7 +21,7 @@ export default function ForumTable() {
     }, [])
 
     return (
-        <div className="container forum-container mt-4">
+        <div className="container layout-space forum-container ">
 
             {/* Loader while fetching data */}
             {isLoading && (

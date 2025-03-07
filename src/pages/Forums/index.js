@@ -5,6 +5,7 @@ import ForumImage from '../../assets/forumImage.jpg'
 import FlyZoneLogo from '../../assets/images/Fly-Zone-Logo.png'
 import ForumTable from "../../components/ForumTable";
 import UpcomingEvents from "../../components/UpcomingEvents";
+import "../../assets/css/forumTable.css";
 
 export default function Forum() {
     return (
@@ -15,10 +16,10 @@ export default function Forum() {
                         <div className="info-des-container">
                             <h1 className="">
                                 {" "}
-                                <b>Setting New Standards</b> in Sports and Entertainment with AI-Driven Experiences
+                                Join the Conversation and Have your Say!
                             </h1>
                             <p >
-                                Flyzone specializes in delivering IT solutions tailored to the unique needs of the sports and entertainment industry. Our AI-driven solutions enable businesses to improve audience engagement, streamline operations, and strengthen security. By integrating advanced systems and innovative strategies, we help organizations overcome challenges, adapt to change, and achieve growth opportunities in a highly competitive landscape.
+                            Got something on your mind? Connect with a community of curious minds, share your unique viewpoints or start a new topic by creating your thread and keep the buzz alive with all other sparking angulars.
                             </p>
                         </div>
                     </div>
