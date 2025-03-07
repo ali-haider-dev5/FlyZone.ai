@@ -64,7 +64,7 @@ export default function Login() {
   return (
     <>
       <ToastContainer />
-      <div className="login-page d-flex justify-content-center align-items-center">
+      <div className="login-page d-flex justify-content-center align-items-center ">
         <div className="container d-flex gap-5 flex-column flex-lg-row ">
           <div className="login-left">
             <img

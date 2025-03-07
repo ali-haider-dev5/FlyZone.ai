@@ -81,7 +81,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     { 
-      Header: "Hook Up", 
+      Header: "Hook Up Time", 
       accessor: "hookup",
       Cell: ({ value }) =>
         value
@@ -93,7 +93,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
           : "N/A",
     },
     {
-      Header: "Releases",
+      Header: "Catch Up Time",
       accessor: "release",
       Cell: ({ value }) =>
         value

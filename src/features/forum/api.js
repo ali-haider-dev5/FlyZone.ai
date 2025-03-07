@@ -3,7 +3,7 @@ import {DevbaseUrl} from '../../apis/base'
 export const ForumApi = createApi({
   reducerPath: "Forum",
   baseQuery: fetchBaseQuery({
-    baseUrl: DevbaseUrl,
+    baseUrl: 'https://flyzone.ai/flyzone_laravel',
     prepareHeaders: (headers) => {
       const token = localStorage.getItem('authToken');
       if (token) {
@@ -28,6 +28,12 @@ export const ForumApi = createApi({
     GetByIdCategory: builder.mutation({
       query: (id) => ({
         url: `/api/forum-categories/${id}`,
+        method: "GET",
+      }),
+    }),
+    GetByIdThreads: builder.mutation({
+      query: (id) => ({
+        url: `/api/threads/${id}`,
         method: "GET",
       }),
     }),
@@ -58,6 +64,13 @@ export const ForumApi = createApi({
         body: data,
       }),
     }),
+    CreateThread: builder.mutation({
+      query: (data) => ({
+        url: `/api/threads`,
+        method: "POST",
+        body: data,
+      }),
+    }),
     UpdateForum: builder.mutation({
       query: (data) => ({
         url: `/api/forum-categories`,
@@ -83,9 +96,11 @@ export const ForumApi = createApi({
 export const {
   useGetCategoryMutation,
   useGetTypesMutation,
+  useGetByIdThreadsMutation,
   useCreateCategoryMutation,
   useCreateTypesMutation,
   useCreateSubCategoryMutation,
+  useCreateThreadMutation,
   useUpdateForumMutation,
   useDeleteCategoryMutation,
   useDeleteTypesMutation,

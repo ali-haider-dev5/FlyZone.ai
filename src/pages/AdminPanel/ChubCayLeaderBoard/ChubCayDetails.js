@@ -3,8 +3,6 @@ import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import DeleteModal from "./leaderboardDeleteTeam";
-
-import DashboardLayout from "../../../components/DashboardLayout";
 import { useLocation } from "react-router-dom";
 import AddChubCayRecordModal from "./AddChubRecord";
 import Table from "../../../components/admin/table";
@@ -27,7 +25,7 @@ const ChubCayDatails = ({ }) => {
   const [data, setData] = useState(null);
   const [fishes, setFishes] = useState(row?.fish_weights || []);
   const columns = [
-    "No", "Fish Type", "Catch Up Time", "Day Number", "Hook Up Time", "Boat Name", "Edit", "Delete"
+    "No", "Boat Name", "Fish Type", "Catch Up Time", "Hook Up Time", "Day Number", "Edit", "Delete"
   ];
   const addChubCay = async () => {
     setIsChubModalOpen(true);
@@ -76,11 +74,11 @@ const ChubCayDatails = ({ }) => {
   const renderRow = (record, index) => (
     <tr key={index}>
       <th scope="row">{index + 1}</th>
+      <td>{row?.boat_name || "N/A"}</td>
       <td>{record?.fish_type || "N/A"}</td>
       <td>{record?.catch_up_time || "N/A"}</td>
-      <td>{record?.day_number || "N/A"}</td>
       <td>{record?.hook_up_time || "N/A"}</td>
-      <td>{row?.boat_name || "N/A"}</td>
+      <td>{record?.day_number || "N/A"}</td>
       <td className="image-pointer">
         <FaRegEdit onClick={() => handleEditClick(record)} className="fs-3 text-success" />
       </td>
@@ -152,12 +150,12 @@ const ChubCayDatails = ({ }) => {
           setIsChubModalOpen(false);
         }}
       />
-        <DeleteModal
-          show={showConfirmDeleteModal}
-          onClose={handleCloseDeleteModal}
-          data={deletingRecordId}
-          refreshData={handleData}
-        />
+      <DeleteModal
+        show={showConfirmDeleteModal}
+        onClose={handleCloseDeleteModal}
+        data={deletingRecordId}
+        refreshData={handleData}
+      />
       <ToastContainer />
     </>
 

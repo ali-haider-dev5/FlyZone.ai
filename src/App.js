@@ -1,4 +1,4 @@
-import React ,{useState,useEffect} from 'react'
+import React, { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css";
@@ -69,7 +69,7 @@ function App() {
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar = location.pathname.includes('tournaments') || location.pathname.includes('admin-dashboard');
-    const hideFooter  =location.pathname.includes('admin-dashboard')
+    const hideFooter = location.pathname.includes('admin-dashboard')
     return !hideNavbar ? (
       <div className={`${top ? "" : "add-box-shadow"} fixed-navbar`}>
         <MiniNavbar />
@@ -95,9 +95,9 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyles />
-     
+
       <Router>
-       <NavbarWrapper />   
+        <NavbarWrapper />
         <ScrollToTop />
         <ChatBotIcon />
         <Routes>
@@ -108,7 +108,7 @@ function App() {
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/forums" element={<Forum />} />
-          <Route path="/forum/detail" element={<ForumDetail />} />
+          <Route path="/forum/detail/:id" element={<ForumDetail />} />
           <Route path="/forum/category/:id" element={<Category />} />
           <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} />
           <Route path="/leaderboard" element={<LeaderBoard />} />

@@ -30,7 +30,7 @@ export default function Category() {
     return (
         <>
          
-            <div className="container layout-space forum-container">
+            <div className="container layout-space forum-container for-height">
                 {/* Render categories */}
                 <div className="mt-4">
                     <h2 className="text-center">{categories.name} <span>Forums</span></h2>

@@ -1,10 +1,10 @@
 import React from "react";
-import ButtonWrapper  from "./style";
+import ButtonWrapper from "./style";
 
 const Index = (props) => {
   const {
     variant,
-    type,
+    type = "button",
     className,
     text,
     disabled,
@@ -12,8 +12,9 @@ const Index = (props) => {
     marginBottom,
     width,
     startIcon,
-    height
-  } = props
+    height,
+    loading, // Added loading prop
+  } = props;
 
   return (
     <ButtonWrapper
@@ -21,14 +22,21 @@ const Index = (props) => {
       variant={variant}
       type={type}
       className={className}
-      disabled={disabled}
+      disabled={disabled || loading} // Disable button when loading
       width={width}
       height={height}
     >
-    {startIcon &&  startIcon}
-     {text && <span> {text}</span> }
+      {loading ? (
+        <div className="spinner-border spinner-border-sm text-light" role="status"></div>
+      ) : (
+        <>
+          {startIcon && startIcon}
+          {text && <span>{text}</span>}
+        </>
+      )}
+
     </ButtonWrapper>
-  )
+  );
 };
 
 export default Index;

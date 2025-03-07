@@ -2,9 +2,6 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 //component
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
-import MiniNavbar from "../../components/MiniNavbar";
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
