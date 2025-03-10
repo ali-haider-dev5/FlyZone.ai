@@ -1,12 +1,10 @@
 .forum-container {
-  /* min-height: 70vh;  */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 100vh;
 }
-.for-height {
-  height: calc(100vh - 150px);
-}
+
 .forum-container h1 {
   font-weight: bold;
   text-align: center;

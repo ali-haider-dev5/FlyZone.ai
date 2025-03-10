@@ -105,7 +105,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
           : "N/A",
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point" },
+    { Header: "Points", accessor: "point", sortType: "basic", id: "total_weight"},
   ];
 
   const ChubCayOverScore = [
@@ -113,7 +113,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
     { Header: "Day 2", accessor: "day_2_total" },
-    { Header: "Total score", accessor: "total_score" },
+    { Header: "Total score", accessor: "total_score" , sortType: "basic", id: "total_weight"},
   ];
 
   return (
@@ -137,7 +137,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
 
       {/* Day 1 */}
       <div className="table-section">
-        <div className="title">Day no 1 - 13th March 2025</div>
+        <div className="title">Day 1 - 12th April 2025</div>
         <div className="table-row my-2">
           {tournamentData?.day_1.length > 0 ? (
             <Table
@@ -154,7 +154,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
 
       {/* Day 2 */}
       <div className="table-section">
-        <div className="title">Day no 2 - 14th March 2025</div>
+        <div className="title">Day 2 - 13th April 2025</div>
         <div className="table-row my-2">
           {tournamentData?.day_2.length > 0 ? (
             <Table

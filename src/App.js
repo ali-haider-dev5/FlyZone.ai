@@ -96,81 +96,81 @@ function App() {
 
   return (
     <Provider store={store}>
-    <ThemeProvider theme={theme}>
-      <GlobalStyles />
+      <ThemeProvider theme={theme}>
+        <GlobalStyles />
 
-      <Router>
-        <NavbarWrapper />
-        <ScrollToTop />
-        <ChatBotIcon />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/our-solutions" element={<OurSolution />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/registrations" element={<TournamentRegistrationsRecords />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/contact-us" element={<ContactUs />} />
-          <Route path="/forums" element={<Forum />} />
-          <Route path="/forum/detail/:id" element={<ForumDetail />} />
-          <Route path="/forum/category/:id" element={<Category />} />
-          <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} />
-          <Route path="/leaderboard" element={<LeaderBoard />} />
+        <Router>
+          <NavbarWrapper />
+          <ScrollToTop />
+          <ChatBotIcon />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/our-solutions" element={<OurSolution />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/registrations" element={<TournamentRegistrationsRecords />} />
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/forums" element={<Forum />} />
+            <Route path="/forum/detail/:id" element={<ForumDetail />} />
+            <Route path="/forum/category/:id" element={<Category />} />
+            <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} />
+            <Route path="/leaderboard" element={<LeaderBoard />} />
 
-          {/* Wahoo Tournament Routes */}
-          <Route path="/tournaments/wahoo-open" element={<WahooOpen />} />
-          <Route path="/tournaments/wahoo-open/gallery" element={<WahooOpenGallery />} />
-          <Route path="/tournaments/wahoo-open/rules" element={<WahooOpenRules />} />
-          <Route path="/tournaments/wahoo-open/resort-and-marina" element={<WahooOpenResortAndMarina />} />
+            {/* Wahoo Tournament Routes */}
+            <Route path="/tournaments/wahoo-open" element={<WahooOpen />} />
+            <Route path="/tournaments/wahoo-open/gallery" element={<WahooOpenGallery />} />
+            <Route path="/tournaments/wahoo-open/rules" element={<WahooOpenRules />} />
+            <Route path="/tournaments/wahoo-open/resort-and-marina" element={<WahooOpenResortAndMarina />} />
 
-          {/* Championship Tournament Routes */}
-          <Route path="/tournaments/championship" element={<ChampionShip />} />
-          <Route path="/tournaments/championship/resort-and-marina" element={<ChampionShipResortAndMarina />} />
-          <Route path="/tournaments/championship/rules" element={<ChampionShipRules />} />
-          <Route path="/tournaments/championship/gallery" element={<ChampionShipGallery />} />
+            {/* Championship Tournament Routes */}
+            <Route path="/tournaments/championship" element={<ChampionShip />} />
+            <Route path="/tournaments/championship/resort-and-marina" element={<ChampionShipResortAndMarina />} />
+            <Route path="/tournaments/championship/rules" element={<ChampionShipRules />} />
+            <Route path="/tournaments/championship/gallery" element={<ChampionShipGallery />} />
 
-          {/* Chub Cay Tournament Routes */}
-          <Route path="/tournaments/chub-cay-classic" element={<ChubClayClassicInformation />} />
-          <Route path="/tournaments/chub-cay-classic/rules" element={<ChubClayClassicRules />} />
-          <Route path="/tournaments/chub-cay-classic/gallery" element={<ChubClayClassicGallery />} />
-          <Route path="/tournaments/chub-cay-invitational" element={<ChubClayInvitationalInformation />} />
-          <Route path="/tournaments/chub-cay-invitational/rules" element={<ChubClayInvitationalRules />} />
-          <Route path="/tournaments/chub-cay-invitational/gallery" element={<ChubClayInvitationalGallery />} />
-          <Route path="/tournaments/chub-cay-open" element={<ChubClayOpenInformation />} />
-          <Route path="/tournaments/chub-cay-open/rules" element={<ChubClayOpenRules />} />
-          <Route path="/tournaments/chub-cay-open/gallery" element={<ChubClayOpenGallery />} />
+            {/* Chub Cay Tournament Routes */}
+            <Route path="/tournaments/chub-cay-classic" element={<ChubClayClassicInformation />} />
+            <Route path="/tournaments/chub-cay-classic/rules" element={<ChubClayClassicRules />} />
+            <Route path="/tournaments/chub-cay-classic/gallery" element={<ChubClayClassicGallery />} />
+            <Route path="/tournaments/chub-cay-invitational" element={<ChubClayInvitationalInformation />} />
+            <Route path="/tournaments/chub-cay-invitational/rules" element={<ChubClayInvitationalRules />} />
+            <Route path="/tournaments/chub-cay-invitational/gallery" element={<ChubClayInvitationalGallery />} />
+            <Route path="/tournaments/chub-cay-open" element={<ChubClayOpenInformation />} />
+            <Route path="/tournaments/chub-cay-open/rules" element={<ChubClayOpenRules />} />
+            <Route path="/tournaments/chub-cay-open/gallery" element={<ChubClayOpenGallery />} />
 
-          {/* West End Meatfish Tournament Routes */}
-          <Route path="/tournaments/west-end-meatfish-madness" element={<WestEndMeatFishMadnessInfomation />} />
-          <Route path="/tournaments/west-end-meatfish-madness/rules" element={<WestEndMeatFishMadnessRules />} />
-          <Route path="/tournaments/west-end-meatfish-madness/gallery" element={<WestEndMeatFishMadnessGallery />} />
-          <Route path="/tournaments/west-end-meatfish-mania" element={<WestEndMeatFishManiaInformation />} />
-          <Route path="/tournaments/west-end-meatfish-mania/rules" element={<WestEndMeatFishManiaRules />} />
-          <Route path="/tournaments/west-end-meatfish-mania/gallery" element={<WestEndMeatFishManiaGallery />} />
+            {/* West End Meatfish Tournament Routes */}
+            <Route path="/tournaments/west-end-meatfish-madness" element={<WestEndMeatFishMadnessInfomation />} />
+            <Route path="/tournaments/west-end-meatfish-madness/rules" element={<WestEndMeatFishMadnessRules />} />
+            <Route path="/tournaments/west-end-meatfish-madness/gallery" element={<WestEndMeatFishMadnessGallery />} />
+            <Route path="/tournaments/west-end-meatfish-mania" element={<WestEndMeatFishManiaInformation />} />
+            <Route path="/tournaments/west-end-meatfish-mania/rules" element={<WestEndMeatFishManiaRules />} />
+            <Route path="/tournaments/west-end-meatfish-mania/gallery" element={<WestEndMeatFishManiaGallery />} />
 
-          {/* Authentication Routes */}
-          <Route path="/register" element={<RegisterForm />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/profile/detail" element={<Profile />} />
-          <Route path="/verify/otp" element={<VerifyOtp />} />
+            {/* Authentication Routes */}
+            <Route path="/register" element={<RegisterForm />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/profile/detail" element={<Profile />} />
+            <Route path="/verify/otp" element={<VerifyOtp />} />
 
-          {/* Protected Routes */}
-          <Route element={<ProtectedRoute />}>
-            <Route element={<DashboardLayout />}>
-              <Route path="/admin-dashboard/leaderboard" element={<AdminLeaderBoard />} />
-              <Route path="/admin-dashboard/registration" element={<TournamentRegistration />} />
-              <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
-              <Route path="/admin-dashboard/applicants" element={<Applicants />} />
-              <Route path="/admin-dashboard/detail" element={<ChubCayDatails />} />
+            {/* Protected Routes */}
+            <Route element={<ProtectedRoute />}>
+              <Route element={<DashboardLayout />}>
+                <Route path="/admin-dashboard/leaderboard" element={<AdminLeaderBoard />} />
+                <Route path="/admin-dashboard/registration" element={<TournamentRegistration />} />
+                <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
+                <Route path="/admin-dashboard/applicants" element={<Applicants />} />
+                <Route path="/admin-dashboard/detail" element={<ChubCayDatails />} />
+              </Route>
             </Route>
-          </Route>
 
-          {/* 404 Not Found */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <HideFooter />
-      </Router>
-    </ThemeProvider>
+            {/* 404 Not Found */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <HideFooter />
+        </Router>
+      </ThemeProvider>
     </Provider>
   );
 }

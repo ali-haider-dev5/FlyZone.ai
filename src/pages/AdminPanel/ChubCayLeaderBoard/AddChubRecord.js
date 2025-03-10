@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import TimezoneSelect from "react-timezone-select";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Modal from "../../../components/Modal";
@@ -16,19 +17,49 @@ const AddChubCayRecordModal = ({
   onSave,
 }) => {
   const [loading, setLoading] = useState(false);
-  const getMaxDateTime = () => {
+  const [selectedTimezone, setSelectedTimezone] = useState("America/New_York");
+  const [localTime, setLocalTime] = useState("");
+
+  const getCurrentESTDateTime = () => {
     const now = new Date();
-    now.setHours(17, 0, 0, 0);
-    return now.toISOString().slice(0, 16);
+
+    const estTime = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(now);
+
+    const [month, day, year, hour, minute] = estTime.match(/\d+/g);
+
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}T${hour.padStart(2, "0")}:${minute.padStart(2, "0")}`;
   };
 
   const [formData, setFormData] = useState({
     fish_type: "",
-    hook_up_time: getMaxDateTime(),
+    hook_up_time: getCurrentESTDateTime(),
     catch_up_time: "",
   });
+  useEffect(() => {
+    let interval;
 
-  // Populate form when editing
+    if (show) {
+      interval = setInterval(() => {
+        setFormData((prev) => ({
+          ...prev,
+          hook_up_time: getCurrentESTDateTime(),
+        }));
+      }, 10000);
+    }
+
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [show]);
+
   useEffect(() => {
     if (selectedRow) {
       setFormData({
@@ -46,7 +77,6 @@ const AddChubCayRecordModal = ({
     const { name, value } = e.target;
 
     if (value) {
-      // Convert to "YYYY-MM-DD HH:mm:ss" format
       const formattedDateTime = new Date(value).toISOString().slice(0, 19).replace("T", " ");
       setFormData((prev) => ({ ...prev, [name]: formattedDateTime }));
     }
@@ -107,7 +137,7 @@ const AddChubCayRecordModal = ({
           }, 1000);
         }
       }
-      setFormData({ fish_type: "", hook_up_time: "", catch_up_time: "" });
+      setFormData({ fish_type: "", catch_up_time: "" });
     } catch (err) {
       console.log(err);
     } finally {
@@ -162,7 +192,6 @@ const AddChubCayRecordModal = ({
               name="hook_up_time"
               value={formData.hook_up_time}
               onChange={handleDateTimeChange}
-              max={getMaxDateTime()}
               className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
             />
           </div>

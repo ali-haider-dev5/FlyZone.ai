@@ -1,4 +1,3 @@
-import { tr } from "framer-motion/client";
 
 export const getTokenFromLocalStorage = () => {
   const tokenData = localStorage.getItem("authToken");
@@ -23,7 +22,6 @@ export const getTokenFromLocalStorage = () => {
 
 export const IsAdminLoggedIn = () => {
   const user = JSON.parse(localStorage.getItem("user"));
-  console.log(user);
 
   if (!user) {
     return false;
@@ -35,6 +33,8 @@ export const IsAdminLoggedIn = () => {
     return false;
   }
 };
+
+
 
 export const getCurrentDate = () => {
   const now = new Date();
