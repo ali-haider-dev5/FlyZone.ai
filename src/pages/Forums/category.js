@@ -1,13 +1,11 @@
 
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
 import React, { useEffect, useState } from "react";
-import "../../assets/css/forumTable.css";
-import ForumImg from "../../assets/images/forum-img.png";
-import { useGetByIdCategoryMutation } from "../../features/forum/api";
 import { useParams } from "react-router-dom";
 import { Link } from "react-router-dom";
+import { useGetByIdCategoryMutation } from "../../features/forum/api";
+import ForumImg from "../../assets/images/forum-img.png";
+import "../../assets/css/forumTable.css";
+
 
 export default function Category() {
     const [GetCategoryById, { isLoading }] = useGetByIdCategoryMutation();
@@ -29,11 +27,10 @@ export default function Category() {
     }, []);
     return (
         <>
-         
-            <div className="container layout-space forum-container for-height">
+            <div className="container layout-space forum-container">
                 {/* Render categories */}
                 <div className="mt-4">
-                    <h2 className="text-center">{categories.name} <span>Forums</span></h2>
+                    <h2 className="text-center mb-5">{categories.name} <span>Forums</span></h2>
                     <div className="main-forum-table">
                         <div className="forum-table-head">
                             <div className="head"><p>Forum</p></div>

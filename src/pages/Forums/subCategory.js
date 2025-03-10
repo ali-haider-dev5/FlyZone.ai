@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
@@ -14,6 +14,7 @@ import Modal from "../../components/Modal";
 import Line from "../../assets/images/small-line.svg";
 import "../../assets/css/forumTable.css";
 import ForumImg from "../../assets/images/forum-img.png";
+import { convertToFormData, getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
 
 const schema = yup.object().shape({
     name: yup.string().required("Title is required"),
@@ -26,23 +27,50 @@ export default function SubCategoryTable() {
     const [categories, setCategories] = useState([]);
     const [createThread, { isLoading: isFetching }] = useCreateThreadMutation();
     const [GetCategoryById, { isLoading }] = useGetByIdTypesMutation();
+    const [imagePreview, setImagePreview] = useState(null);
+    const [videoPreview, setVideoPreview] = useState(null);
+    const [videoType, setVideoType] = useState(null);
+    const navigate = useNavigate()
 
+    const handleImageChange = (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const fileURL = URL.createObjectURL(file);
+            setImagePreview(fileURL);
+        }
+    };
+
+    const handleVideoChange = (event) => {
+        const file = event.target.files[0];
+        if (file) {
+            const fileURL = URL.createObjectURL(file);
+            setVideoPreview(fileURL);
+            setVideoType(file.type);
+        }
+    };
     const {
         register,
         handleSubmit,
         formState: { errors },
-        reset, 
+        reset,
     } = useForm({
         resolver: yupResolver(schema),
-        defaultValues: { name: "", description: "" },
+        defaultValues: { name: "", description: "", image: "", video: "" },
     });
 
     const onSubmit = async (data) => {
         try {
-            const response = await createThread({
-                ...data,
+            const payload = {
+                name: data.name,
+                description: data.description,
                 forum_sub_category_id: id,
-            }).unwrap();
+                image: "",
+                video: ""
+            };
+
+            const formData = convertToFormData(payload);
+            const response = await createThread(formData).unwrap();
+
             if (response?.success) {
                 toast.success(response?.message);
                 reset();
@@ -56,6 +84,7 @@ export default function SubCategoryTable() {
         }
     };
 
+
     const GetCategoryData = async () => {
         try {
             const response = await GetCategoryById(id);
@@ -67,131 +96,191 @@ export default function SubCategoryTable() {
     useEffect(() => {
         GetCategoryData();
     }, [id, GetCategoryById]);
+
+    const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
+
+    useEffect(() => {
+        const checkLoginStatus = async () => {
+            const tokenValidation = await getTokenFromLocalStorage();
+            setIsUserLoggedIn(!!tokenValidation.token);
+        };
+        checkLoginStatus();
+    }, []);
+
+
+
     return (
-        <div className="container layout-space for-height ">
-            <div className="my-4 d-flex justify-content-end gap-4">
+        <>
+            <div className="container layout-space d-flex justify-content-end">
                 <Button
                     startIcon={<BiPlus />}
                     onClick={() => setAddThread(true)}
                     text="Add Thread"
+                    disabled={!isUserLoggedIn}
                 />
             </div>
-            <div className="forum-container ">
-                {isLoading ? (
-                    <div className="d-flex justify-content-center align-items-center mt-4">
-                        <div className="spinner-border text-primary" role="status"></div>
-                    </div>
-                ) : (
-                    <>
-                        <h2 className="text-center mb-5">
-                            {categories?.name} <span>Forums</span>
-                        </h2>
-                        <div className="main-forum-table ">
-                            <div className="forum-table-head">
-                                <div className="head">
-                                    <p>Threads</p>
-                                </div>
-                                <div className="head">
-                                    <p>Last Post</p>
-                                </div>
-                                <div className="head">
-                                    <p>Comments</p>
-                                </div>
-                            </div>
 
-                            {/* Check if there are threads */}
-                            {categories?.threads?.length === 0 ? (
-                                <p className="text-center mt-4">No subcategories available</p>
-                            ) : (
-                                categories?.threads?.map((forum, index) => (
-                                    <Link
-                                        to={`/forum/detail/${forum.id}`}
-                                        key={forum.id}
-                                        className="text-decoration-none text-black"
-                                    >
-                                        <div
-                                            className={`forum-table-body ${index === categories?.threads?.length - 1
+            <div className="container  forum-acontainer mb-5">
+                <div className="">
+                    {isLoading ? (
+                        <div className="d-flex justify-content-center align-items-center mt-4">
+                            <div className="spinner-border text-primary" role="status"></div>
+                        </div>
+                    ) : (
+                        <>
+                            <h2 className="text-center mb-5">
+                                {categories?.name} <span>Forums</span>
+                            </h2>
+                            <div className="main-forum-table ">
+                                <div className="forum-table-head">
+                                    <div className="head">
+                                        <p>Threads</p>
+                                    </div>
+                                    <div className="head">
+                                        <p>Last Post</p>
+                                    </div>
+                                    <div className="head">
+                                        <p>Comments</p>
+                                    </div>
+                                </div>
+
+                                {/* Check if there are threads */}
+                                {categories?.threads?.length === 0 ? (
+                                    <p className="text-center mt-4">No subcategories available</p>
+                                ) : (
+                                    categories?.threads?.map((forum, index) => (
+                                        <Link
+                                            to={`/forum/detail/${forum.id}`}
+                                            key={forum.id}
+                                            className="text-decoration-none text-black"
+                                        >
+                                            <div
+                                                className={`forum-table-body ${index === categories?.threads?.length - 1
                                                     ? "last-item"
                                                     : ""
-                                                }`}
-                                        >
-                                            <div className="forum-column-1">
-                                                <h2>{forum.name}</h2>
-                                                <p>
-                                                    {forum.description.length > 70
-                                                        ? forum.description.slice(0, 70) + "..."
-                                                        : forum.description}
-                                                </p>
-                                            </div>
-                                            <div className="forum-column-2">
-                                                <h2>New update for the Simrad NSX</h2>
-                                                <div className="forum-column-img">
-                                                    <p>By</p>
-                                                    <div className="forum-img">
-                                                        <img src={ForumImg} alt="forum-image" width={20} />
-                                                    </div>
-                                                    <p>02-12-2025 03:07 PM</p>
+                                                    }`}
+                                            >
+                                                <div className="forum-column-1">
+                                                    <h2>{forum.name}</h2>
+                                                    <p>
+                                                        {forum.description.length > 70
+                                                            ? forum.description.slice(0, 70) + "..."
+                                                            : forum.description}
+                                                    </p>
                                                 </div>
+                                                <div className="forum-column-2">
+                                                    <h2>New update for the Simrad NSX</h2>
+                                                    <div className="forum-column-img">
+                                                        <p>By</p>
+                                                        <div className="forum-img">
+                                                            <img src={ForumImg} alt="forum-image" width={20} />
+                                                        </div>
+                                                        <p>02-12-2025 03:07 PM</p>
+                                                    </div>
+                                                </div>
+                                                <h2>57,266</h2>
                                             </div>
-                                            <h2>57,266</h2>
-                                        </div>
-                                    </Link>
-                                ))
-                            )}
-                        </div>
-                    </>
-                )}
-            </div>
-
-            {addThread && (
-                <Modal show={addThread} handleClose={() => setAddThread(false)}>
-                    <form onSubmit={handleSubmit(onSubmit)}>
-                        <div className="text-center">
-                            <h1>Add Thread</h1>
-                            <img src={Line} alt="no-icon" />
-                        </div>
-                        <div className="modal-inner-content">
-                            <div className="d-flex flex-column gap-3 ">
-                                <label>Title</label>
-                                <input
-                                    type="text"
-                                    placeholder="Title"
-                                    className="w-100"
-                                    {...register("name")}
-                                />
-                                {errors.title && (
-                                    <p className="text-danger">{errors.title.message}</p>
-                                )}
-                                <label>Description</label>
-                                <textarea
-                                    label="Description"
-                                    type="text"
-                                    placeholder="Description"
-                                    className="w-100"
-                                    {...register("description")}
-                                />
-                                {errors.description && (
-                                    <p className="text-danger">{errors.description.message}</p>
+                                        </Link>
+                                    ))
                                 )}
                             </div>
-                        </div>
-                        <div className="d-flex gap-3 justify-content-center">
-                            <Button
-                                width="180px"
-                                text="Close"
-                                onClick={() => setAddThread(false)}
-                            />
-                            <Button
-                                width="180px"
-                                type="submit"
-                                loading={isFetching}
-                                text="Submit"
-                            />
-                        </div>
-                    </form>
-                </Modal>
-            )}
-            <ToastContainer />
-        </div>
+                        </>
+                    )}
+                </div>
+
+                {addThread && (
+                    <Modal show={addThread} handleClose={() => setAddThread(false)}>
+                        <form onSubmit={handleSubmit(onSubmit)}>
+                            <div className="text-center">
+                                <h1>Add Thread</h1>
+                                <img src={Line} alt="no-icon" />
+                            </div>
+                            <div className="modal-inner-content">
+                                <div className="d-flex flex-column gap-3">
+                                    {/* Title Input */}
+                                    <label>Title</label>
+                                    <input
+                                        type="text"
+                                        placeholder="Title"
+                                        className="w-100"
+                                        name="name"
+                                        {...register("name")}
+                                    />
+                                    {errors.name && <p className="text-danger">{errors.name.message}</p>}
+
+                                    {/* Description Input */}
+                                    <label>Description</label>
+                                    <textarea
+                                        placeholder="Description"
+                                        className="w-100"
+                                        name="description"
+                                        {...register("description")}
+                                    />
+                                    {errors.description && <p className="text-danger">{errors.description.message}</p>}
+
+                                    {/* Image Upload Field */}
+                                    <label>Upload Image</label>
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        className="w-100"
+                                        {...register("image", {
+                                            required: "Please upload an image",
+                                            validate: (file) => file[0]?.size < 5 * 1024 * 1024 || "Image must be less than 5MB",
+                                        })}
+                                        onChange={handleImageChange}
+                                    />
+
+                                    {/* Image Preview */}
+                                    {imagePreview && (
+                                        <div className="mt-3 text-center">
+                                            <img src={imagePreview} alt="Image Preview" className="img-fluid" width={100} />
+                                        </div>
+                                    )}
+
+                                    {/* Video Upload Field */}
+                                    <label>Upload Video</label>
+                                    <input
+                                        type="file"
+                                        accept="video/*"
+                                        className="w-100"
+                                        {...register("video", {
+                                            required: "Please upload a video",
+                                            validate: (file) => file[0]?.size < 10 * 1024 * 1024 || "Video must be less than 10MB",
+                                        })}
+                                        onChange={handleVideoChange}
+                                    />
+
+                                    {/* Video Preview */}
+                                    {videoPreview && (
+                                        <div className="mt-3">
+                                            <video controls className="img-fluid">
+                                                <source src={videoPreview} type={videoType} />
+                                            </video>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="d-flex gap-3 justify-content-center">
+                                <Button
+                                    width="180px"
+                                    text="Close"
+                                    onClick={() => setAddThread(false)}
+                                />
+                                <Button
+                                    width="180px"
+                                    type="submit"
+                                    loading={isFetching}
+                                    text="Submit"
+                                />
+                            </div>
+                        </form>
+                    </Modal>
+                )}
+                <ToastContainer />
+            </div>
+        </>
+
     );
 }

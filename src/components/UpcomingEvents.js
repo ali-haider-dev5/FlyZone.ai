@@ -153,7 +153,7 @@ const UpcomingEvents = () => {
   });
 
   return (
-    <div className="mb-4">
+    <div className="mb-4 ">
       <h1 className="upcoming-event-head">
         Upcoming <span>Events</span>
       </h1>

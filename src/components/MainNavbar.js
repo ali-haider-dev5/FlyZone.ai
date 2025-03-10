@@ -146,12 +146,15 @@ const MainNavbar = () => {
                 >
                   About us
                 </Link>
-                <button
-                  className="nav-btn"
-                  onClick={() => navigate("/contact-us")}
+              
+                <Link
+                  className={`nav-anchor ${
+                    location.pathname === "/contact-us" && "active-link"
+                  }`}
+                  to="/contact-us"
                 >
-                  Contact
-                </button>
+                  Contact us
+                </Link>
 
                 {token?.isValid === true ? (
                   <>

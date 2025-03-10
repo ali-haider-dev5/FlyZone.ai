@@ -39,7 +39,7 @@ export default function Forum() {
                 </div>
             </div>
             <ForumTable />
-            <div className="mb-5">
+            <div className=" layout-space">
                 <UpcomingEvents />
             </div>
         </>

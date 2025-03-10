@@ -267,7 +267,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
               )}
             </div>
           </section>
-          <p className="leaderboard_para">
+          <p className="leaderboard_para mt-4">
             All payouts are unofficial. Displayed payouts may change throughout
             the tournament and may not reflect final amounts.
           </p>
@@ -322,7 +322,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
       ) : (
         <>
           {" "}
-          <div className="container mb-5 mt-5">
+          <div className="container mb-5" style={{marginTop : '4rem'}}>
             <div className="text-center mb-3">
               <b>See what’s coming next in FlyZone Fishing world:</b>
             </div>

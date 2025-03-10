@@ -25,14 +25,14 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       day_2: [],
       over_all: [],
     };
-  
+
     chubClayClassic.forEach((item) => {
       let day1Score = 0;
       let day2Score = 0;
-  
+
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-  
+
         // Assign points based on fish type
         let points = 0;
         switch (fish.fish_type) {
@@ -48,7 +48,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           default:
             points = 0;
         }
-  
+
         if (transformedData[dayKey]) {
           transformedData[dayKey].push({
             id: item.id,
@@ -59,7 +59,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             species: fish.fish_type,
             point: points, // Assign calculated points
           });
-  
+
           // Accumulate total score for the day
           if (fish.day_number === 1) {
             day1Score += points;
@@ -68,7 +68,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           }
         }
       });
-  
+
       // Add to overall leaderboard
       transformedData.over_all.push({
         id: item.id,
@@ -79,7 +79,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
         total_score: day1Score + day2Score,
       });
     });
-  
+
     setTournamentData(transformedData);
   };
   const getPaginatedData = (data, page) => {
@@ -98,18 +98,18 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
-    { 
-      Header: "Hook Up Time", 
+    {
+      Header: "Hook Up Time",
       accessor: "hookup",
       Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
     },
-    { 
-      Header: "Catch Up Time", 
+    {
+      Header: "Catch Up Time",
       accessor: "release",
       Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point" },
+    { Header: "Points", accessor: "point", sortType: "basic", id: "total_weight", },
   ];
 
   const ChubCayOverScore = [
@@ -117,7 +117,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
     { Header: "Day 2", accessor: "day_2_total" },
-    { Header: "Total score", accessor: "total_score" },
+    { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight"},
   ];
 
   return (
@@ -162,7 +162,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
       {/* Day 1 */}
       <div className="table-section">
-        <div className="title">Day no 1 - 13th March 2025</div>
+        <div className="title">Day 1 - 13th March 2025</div>
         <div className="table-row my-2">
         {tournamentData?.day_1.length > 0 ? (
             <>
@@ -200,7 +200,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
       {/* Day 2 */}
       <div className="table-section">
-        <div className="title">Day no 2 - 14th March 2025</div>
+        <div className="title">Day 2 - 14th March 2025</div>
         <div className="table-row my-2">
         {tournamentData?.day_2.length > 0 ? (
             <>

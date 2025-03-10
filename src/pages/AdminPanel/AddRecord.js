@@ -20,7 +20,6 @@ const AddRecordModal = ({
     fishWeightId: 0,
     fishWeight: [],
   });
-  console.log(selectedRow);
 
   useEffect(() => {
     if (selectedRow) {

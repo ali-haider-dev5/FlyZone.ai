@@ -21,7 +21,7 @@ export default function ForumTable() {
     }, [])
 
     return (
-        <div className="container layout-space forum-container ">
+        <div className="container layout-space   ">
 
             {/* Loader while fetching data */}
             {isLoading && (
@@ -38,8 +38,8 @@ export default function ForumTable() {
             {/* Render categories */}
             {!isLoading &&
                 types?.map((type) => (
-                    <div key={type.id} className="mt-4">
-                        <h2 className="text-center">{type.name} <span>Forums</span></h2>
+                    <div key={type.id} className="">
+                        <h2 className="text-center mb-5">{type.name} <span>Forums</span></h2>
 
                         <div className="main-forum-table">
                             <div className="forum-table-head">
