@@ -19,13 +19,13 @@ const StyledSelect = styled(Select)`
   }
 `;
 
-const App = ({options=[],onChange,value}) => {
+const App = ({options=[],onChange,value,label}) => {
   const [selectedOption, setSelectedOption] = useState(null);
 
 
   return (
     <>
-    <label className="mb-2">Select</label>
+  {label && <label className="mb-2">{label}</label> }
     <StyledSelect
       classNamePrefix="react-select"
       value={value}

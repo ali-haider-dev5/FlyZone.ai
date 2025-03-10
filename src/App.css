@@ -3043,3 +3043,84 @@ thead.background-row th {
   border-radius: 50px;
 
 }
+.chat-box{
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  margin-top: 100px;
+}
+.chat-header{
+  border-bottom: 1px solid #E5E7EB;
+  padding: 16px;
+}
+.chat-body{
+  padding: 16px;
+  max-height: 391px;
+  overflow: auto;
+}
+.chat-body .time{
+  font-size: 14px;
+  color: #B4BBC6;
+
+
+}
+.chat-message{
+  font-size: 14px;
+  color: #272727;
+  line-height: 30px;
+  margin-top: 16px;
+  text-align: end;
+}
+.chat-input-box{
+  border: 1px solid #B4BBC680;
+  padding: 8px;
+  border-radius: 8px;
+  margin: 8px;
+}
+.chat-input-box .form-control{
+  border:none;
+  resize: none;
+}
+.send-box{
+  background-color: #F8F8F8;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  justify-content: end;
+  margin-top: 20px;
+}
+.select-width{
+  min-width: 212px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 10px;
+}
+
+.pagination .page-item {
+  margin: 0 5px;
+}
+
+.pagination .page-link {
+  padding: 8px 12px;
+  border: 1px solid #007bff;
+  border-radius: 5px;
+  color: #007bff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.pagination .active .page-link {
+  background-color: #007bff;
+  color: white;
+  border: 1px solid #0056b3;
+}

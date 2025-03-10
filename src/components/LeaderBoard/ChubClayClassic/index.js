@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import ReactPaginate from "react-paginate";
 import Table from "../../Table";
 
 const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
@@ -7,6 +8,12 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     day_2: [],
     over_all: [],
   });
+  const [pageNumber, setPageNumber] = useState({
+    day_1: 0,
+    day_2: 0,
+    over_all: 0,
+  });
+  const itemsPerPage = 5; 
 
   useEffect(() => {
     leaderBoardDataHandler();
@@ -75,6 +82,17 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   
     setTournamentData(transformedData);
   };
+  const getPaginatedData = (data, page) => {
+    const startIndex = page * itemsPerPage;
+    return data.slice(startIndex, startIndex + itemsPerPage);
+  };
+
+  const handlePageClick = (selected, key) => {
+    setPageNumber((prev) => ({
+      ...prev,
+      [key]: selected.selected,
+    }));
+  };
   
 
   const ChubCayDays = [
@@ -108,13 +126,34 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Overall Score </div>
         <div className="table-row my-2">
-          {tournamentData?.over_all.length > 0 ? (
-            <Table
-              columns={ChubCayOverScore}
-              data={tournamentData?.over_all}
-              isEditable={false}
-              isDeletable={false}
-            />
+        {tournamentData?.over_all.length > 0 ? (
+            <>
+              <Table
+                columns={ChubCayOverScore}
+                data={getPaginatedData(tournamentData?.over_all, pageNumber.over_all)}
+                isEditable={false}
+                isDeletable={false}
+              />
+              <ReactPaginate
+                previousLabel={"Previous"}
+                nextLabel={"Next"}
+                breakLabel={"..."}
+                pageCount={Math.ceil(tournamentData?.over_all.length / itemsPerPage)}
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                onPageChange={(selected) => handlePageClick(selected, "over_all")}
+                containerClassName={"pagination"}
+                pageClassName={"page-item"}
+                pageLinkClassName={"page-link"}
+                previousClassName={"page-item"}
+                previousLinkClassName={"page-link"}
+                nextClassName={"page-item"}
+                nextLinkClassName={"page-link"}
+                breakClassName={"page-item"}
+                breakLinkClassName={"page-link"}
+                activeClassName={"active"}
+              />
+            </>
           ) : (
             <div className="text-center my-2">No Data Found</div>
           )}
@@ -125,13 +164,34 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Day no 1 - 13th March 2025</div>
         <div className="table-row my-2">
-          {tournamentData?.day_1.length > 0 ? (
-            <Table
-              columns={ChubCayDays}
-              data={tournamentData?.day_1}
-              isEditable={false}
-              isDeletable={false}
-            />
+        {tournamentData?.day_1.length > 0 ? (
+            <>
+              <Table
+                columns={ChubCayDays}
+                data={getPaginatedData(tournamentData?.day_1, pageNumber.day_1)}
+                isEditable={false}
+                isDeletable={false}
+              />
+              <ReactPaginate
+                previousLabel={"Previous"}
+                nextLabel={"Next"}
+                breakLabel={"..."}
+                pageCount={Math.ceil(tournamentData?.day_1.length / itemsPerPage)}
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                onPageChange={(selected) => handlePageClick(selected, "day_1")}
+                containerClassName={"pagination"}
+                pageClassName={"page-item"}
+                pageLinkClassName={"page-link"}
+                previousClassName={"page-item"}
+                previousLinkClassName={"page-link"}
+                nextClassName={"page-item"}
+                nextLinkClassName={"page-link"}
+                breakClassName={"page-item"}
+                breakLinkClassName={"page-link"}
+                activeClassName={"active"}
+              />
+            </>
           ) : (
             <div className="text-center my-2">No Data Found</div>
           )}
@@ -142,13 +202,26 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Day no 2 - 14th March 2025</div>
         <div className="table-row my-2">
-          {tournamentData?.day_2.length > 0 ? (
-            <Table
-              columns={ChubCayDays}
-              data={tournamentData?.day_2}
-              isEditable={false}
-              isDeletable={false}
-            />
+        {tournamentData?.day_2.length > 0 ? (
+            <>
+              <Table
+                columns={ChubCayDays}
+                data={getPaginatedData(tournamentData?.day_2, pageNumber.day_2)}
+                isEditable={false}
+                isDeletable={false}
+              />
+              <ReactPaginate
+                previousLabel={"Previous"}
+                nextLabel={"Next"}
+                breakLabel={"..."}
+                pageCount={Math.ceil(tournamentData?.day_2.length / itemsPerPage)}
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                onPageChange={(selected) => handlePageClick(selected, "day_2")}
+                containerClassName={"pagination"}
+                activeClassName={"active"}
+              />
+            </>
           ) : (
             <div className="text-center my-2">No Data Found</div>
           )}

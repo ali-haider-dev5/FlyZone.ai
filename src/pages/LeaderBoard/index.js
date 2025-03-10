@@ -2,17 +2,24 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 //component
+import Footer from "../../components/Footer";
+import MainNavbar from "../../components/MainNavbar";
+import MiniNavbar from "../../components/MiniNavbar";
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
 import ChubClayOpen from "../../components/LeaderBoard/ChubClayOpen";
 import ChubClayInvitational from "../../components/LeaderBoard/ChubClayInvitational";
+import Select from "../../components/Select";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
 //images
 import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
+import ChatUser from "../../assets/images/chat-user.svg";
 
-const LeaderBoard = ({ footer, show, label }) => {
+const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Chub Cay Classic");
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
@@ -22,6 +29,7 @@ const LeaderBoard = ({ footer, show, label }) => {
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [chatSection, setChatSection] = useState(false);
 
   useEffect(() => {
     getTournamentRecord();
@@ -104,10 +112,13 @@ const LeaderBoard = ({ footer, show, label }) => {
   const TournamentCard = ({ image, date, link, isRegistrationOpen }) => {
     return (
       <div className="col-lg-6 col-md-12">
-        <div className="first-banner" onClick={(e) => {
-          if (!isRegistrationOpen) return; // Prevent navigation if registration is closed
-          navigate(link);
-        }}>
+        <div
+          className="first-banner"
+          onClick={(e) => {
+            if (!isRegistrationOpen) return; // Prevent navigation if registration is closed
+            navigate(link);
+          }}
+        >
           <div>
             <img src={image} alt="Tournament Banner" />
           </div>
@@ -142,80 +153,179 @@ const LeaderBoard = ({ footer, show, label }) => {
       </div>
     );
   };
+  const [chatInfo, setChatInfo] = useState([
+    {
+      img: ChatUser,
+      time: "14 Min",
+      description:
+        "That's a fantastic new app feature. You and your team did an excellent job of incorporating user testing feedback.",
+    },
+  ]);
+
+  const [message, setMessage] = useState("");
+
+  const handleSendMessage = () => {
+    if (message.trim() === "") return;
+
+    const newChat = {
+      img: ChatUser,
+      time: "Just now",
+      description: message,
+    };
+
+    setChatInfo([...chatInfo, newChat]);
+    setMessage("");
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+  const options = [
+    {
+      label: "Chub Cay Classic",
+      value: "Chub Cay Classic",
+    },
+    {
+      label: "Chub Cay Open",
+      value: "Chub Cay Open",
+    },
+    { label: " Chub Cay Invitational", value: " Chub Cay Invitational" },
+    {
+      label: "Blue Marline Cove Wahoo Open",
+      value: "Blue Marline Cove Wahoo Open",
+    },
+    {
+      label: "Blue Marline Cove Championship",
+      value: "Blue Marline Cove Championship",
+    },
+  ];
 
   return (
-    <>
+    <div className="container">
       {label && <p className="leaderboard-p text-center">{tournament}</p>}
-      <section className={`leaderboard-page ${label ? "" : "layout-space"}`}>
-        <div className="container">
-          <div className="row">
-            <div className="my-2 filter-row d-flex justify-content-end align-items-center">
-              <div>
-                <select
-                  id="dropdown"
-                  className="form-select custom-select"
-                  onChange={handleDropdownChange}
-                  name="touranment"
-                  value={tournament}
-                >
-                  <option value="Chub Cay Classic">Chub Cay Classic</option>
-                  <option value="Chub Cay Open">Chub Cay Open</option>
-                  <option value="Chub Cay Invitational">
-                    Chub Cay Invitational
-                  </option>
-                  <option value="Blue Marline Cove Wahoo Open">
-                    Blue Marline Cove Wahoo Open
-                  </option>
-                  <option value="Blue Marline Cove Championship">
-                    Blue Marline Cove Championship
-                  </option>
+      <div className="row ">
+        <div className={chatSection ? "col-lg-8" : "col-lg-12"}>
+          <section
+            className={`leaderboard-page ${label ? "" : "layout-space"}`}
+          >
+            <div>
+                <div className="my-2 filter-row d-flex justify-content-end align-items-center gap-4">
+                  <div>
+                    <select
+                      id="dropdown"
+                      className="form-select custom-select"
+                      onChange={handleDropdownChange}
+                      name="touranment"
+                      value={tournament}
+                    >
+                      <option value="Chub Cay Classic">Chub Cay Classic</option>
+                      <option value="Chub Cay Open">Chub Cay Open</option>
+                      <option value="Chub Cay Invitational">
+                        Chub Cay Invitational
+                      </option>
+                      <option value="Blue Marline Cove Wahoo Open">
+                        Blue Marline Cove Wahoo Open
+                      </option>
+                      <option value="Blue Marline Cove Championship">
+                        Blue Marline Cove Championship
+                      </option>
+                    </select>
+                  </div>
+                  <div>
+                    {chatBox ? <Button text={!chatSection ? "live Chat" : "Hide Chat"} height="38px" onClick={()=>setChatSection(!chatSection)} />  : null}  
+                    </div>
+                </div>
 
-                </select>
+              {loading && (
+                <div className="loader-container">
+                  <div className="loader"></div>
+                </div>
+              )}
+
+              {!loading && tournament == "Blue Marline Cove Wahoo Open" && (
+                <WahooOpenLeaderBoard
+                  blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
+                />
+              )}
+
+              {!loading && tournament == "Blue Marline Cove Championship" && (
+                <ChampionshipLeaderBoard
+                  blueMarlineChampionSip={blueMarlineCoveChampionship}
+                />
+              )}
+
+              {!loading && tournament == "Chub Cay Classic" && (
+                <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
+              )}
+              {!loading && tournament == "Chub Cay Open" && (
+                <ChubClayOpen chubClayClassic={chubClayOpen} />
+              )}
+              {!loading && tournament == "Chub Cay Invitational" && (
+                <ChubClayInvitational chubClayClassic={chubClayInvitational} />
+              )}
+            </div>
+          </section>
+          <p className="leaderboard_para">
+            All payouts are unofficial. Displayed payouts may change throughout
+            the tournament and may not reflect final amounts.
+          </p>
+        </div>
+        {chatSection && (
+          <div className="col-lg-4">
+            <div className="chat-box">
+              <div className="chat-header">
+                <div className="d-flex justify-content-between">
+                  <div className="d-flex flex-column">
+                    <span className="fw-bold">Comments</span>
+                    <span>24 Comments </span>
+                  </div>
+                  <div className="select-width">
+                    <Select options={options} />
+                  </div>
+                </div>
+              </div>
+              <div className="chat-body">
+                {chatInfo.map((chat, index) => {
+                  return (
+                    <div className="d-flex flex-column align-items-end">
+                      <div className="d-flex gap-2 align-items-center justify-content-end">
+                        <img src={chat.img} alt="no-user-image" />
+                        <span className="time">{chat.time}</span>
+                      </div>
+                      <p className="chat-message">{chat.description}</p>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="chat-input-box">
+                <div>
+                  <Input
+                    as="textarea"
+                    placeholder="Add Message Here"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    onKeyDown={handleKeyDown} // Added Enter key event
+                  />
+                </div>
+                <div className="send-box">
+                  <Button text="Send" onClick={handleSendMessage} />
+                </div>
               </div>
             </div>
           </div>
-
-          {loading && (
-            <div className="loader-container">
-              <div className="loader"></div>
-            </div>
-          )}
-
-          {!loading && tournament == "Blue Marline Cove Wahoo Open" && (
-            <WahooOpenLeaderBoard
-              blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
-            />
-          )}
-
-          {!loading && tournament == "Blue Marline Cove Championship" && (
-            <ChampionshipLeaderBoard
-              blueMarlineChampionSip={blueMarlineCoveChampionship}
-            />
-          )}
-
-          {!loading && tournament == "Chub Cay Classic" && (
-            <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
-          )}
-          {!loading && tournament == "Chub Cay Open" && (
-            <ChubClayOpen chubClayClassic={chubClayOpen} />
-          )}
-          {!loading && tournament == "Chub Cay Invitational" && (
-            <ChubClayInvitational chubClayClassic={chubClayInvitational} />
-          )}
-        </div>
-      </section>
-      <p className="leaderboard_para">
-        All payouts are unofficial. Displayed payouts may change throughout the
-        tournament and may not reflect final amounts.
-      </p>
+        )}
+      </div>
       {show ? (
         ""
       ) : (
         <>
           {" "}
-
           <div className="container mb-5 mt-5">
-            <div className="text-center mb-3"><b>See what’s coming next in FlyZone Fishing world:</b></div>
+            <div className="text-center mb-3">
+              <b>See what’s coming next in FlyZone Fishing world:</b>
+            </div>
             <div className="row">
               {tournaments.map((tournament) => (
                 <TournamentCard
@@ -230,7 +340,7 @@ const LeaderBoard = ({ footer, show, label }) => {
           </div>{" "}
         </>
       )}
-    </>
+    </div>
   );
 };
 
