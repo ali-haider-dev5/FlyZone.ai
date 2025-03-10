@@ -66,7 +66,7 @@ const parseStartDate = (dateString) => {
 };
 
 const EventItem = ({ event }) => (
-  <div className="container d-flexflex-column flex-xl-row gap-5 events-inner">
+  <div className="container d-flex flex-column mt-4 flex-xl-row gap-5 events-inner">
     <div className="hero-left p-lg-5 p-3 pb-5">
       <h1 className="champ-h1">{event.title}</h1>
       <p className="hero-p">{event.description}</p>
@@ -127,7 +127,7 @@ const EventItem = ({ event }) => (
       </Link>
           </li>
       </ul>
-      <div className="d-none mb-5 d-lg-flex flex-column align-items-center justify-content-center p-2">
+      <div className="d-none d-lg-flex flex-column align-items-center justify-content-center p-2">
       <motion.img
         className="upcoming-image"
         src={event.image}
