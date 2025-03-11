@@ -71,6 +71,13 @@ export const ForumApi = createApi({
         body: data,
       }),
     }),
+    CreateComment: builder.mutation({
+      query: (data) => ({
+        url: `/api/chat/send`,
+        method: "POST",
+        body: data,
+      }),
+    }),
     UpdateForum: builder.mutation({
       query: (data) => ({
         url: `/api/forum-categories`,
@@ -105,5 +112,6 @@ export const {
   useDeleteCategoryMutation,
   useDeleteTypesMutation,
   useGetByIdCategoryMutation,
-  useGetByIdTypesMutation
+  useGetByIdTypesMutation,
+  useCreateCommentMutation
 } = ForumApi;

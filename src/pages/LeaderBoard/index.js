@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 //component
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
-import MiniNavbar from "../../components/MiniNavbar";
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
@@ -14,7 +11,6 @@ import Select from "../../components/Select";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 //images
-import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 import ChatUser from "../../assets/images/chat-user.svg";
@@ -244,25 +240,25 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
                 </div>
               )}
 
-              {!loading && tournament == "Blue Marline Cove Wahoo Open" && (
+              {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
                 <WahooOpenLeaderBoard
                   blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
                 />
               )}
 
-              {!loading && tournament == "Blue Marline Cove Championship" && (
+              {!loading && tournament === "Blue Marline Cove Championship" && (
                 <ChampionshipLeaderBoard
                   blueMarlineChampionSip={blueMarlineCoveChampionship}
                 />
               )}
 
-              {!loading && tournament == "Chub Cay Classic" && (
+              {!loading && tournament === "Chub Cay Classic" && (
                 <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
               )}
-              {!loading && tournament == "Chub Cay Open" && (
+              {!loading && tournament === "Chub Cay Open" && (
                 <ChubClayOpen chubClayClassic={chubClayOpen} />
               )}
-              {!loading && tournament == "Chub Cay Invitational" && (
+              {!loading && tournament === "Chub Cay Invitational" && (
                 <ChubClayInvitational chubClayClassic={chubClayInvitational} />
               )}
             </div>

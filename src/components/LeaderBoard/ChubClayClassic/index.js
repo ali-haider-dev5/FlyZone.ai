@@ -13,7 +13,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     day_2: 0,
     over_all: 0,
   });
-  const itemsPerPage = 5; 
+  const itemsPerPage = 5;
 
   useEffect(() => {
     leaderBoardDataHandler();
@@ -57,7 +57,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             hookup: fish.hook_up_time,
             release: fish.catch_up_time,
             species: fish.fish_type,
-            point: points, // Assign calculated points
+            point: points,
           });
 
           // Accumulate total score for the day
@@ -69,19 +69,22 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
         }
       });
 
-      // Add to overall leaderboard
-      transformedData.over_all.push({
-        id: item.id,
-        boat_name: item.boat_name,
-        captain_name: item.captain_name,
-        day_1_total: day1Score,
-        day_2_total: day2Score,
-        total_score: day1Score + day2Score,
-      });
+      // Add to overall leaderboard only if there is a score
+      if (day1Score > 0 || day2Score > 0) {
+        transformedData.over_all.push({
+          id: item.id,
+          boat_name: item.boat_name,
+          captain_name: item.captain_name,
+          day_1_total: day1Score,
+          day_2_total: day2Score,
+          total_score: day1Score + day2Score,
+        });
+      }
     });
 
     setTournamentData(transformedData);
   };
+
   const getPaginatedData = (data, page) => {
     const startIndex = page * itemsPerPage;
     return data.slice(startIndex, startIndex + itemsPerPage);
@@ -93,7 +96,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       [key]: selected.selected,
     }));
   };
-  
+
 
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
@@ -117,7 +120,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
     { Header: "Day 2", accessor: "day_2_total" },
-    { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight"},
+    { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight" },
   ];
 
   return (
@@ -126,7 +129,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Overall Score </div>
         <div className="table-row my-2">
-        {tournamentData?.over_all.length > 0 ? (
+          {tournamentData?.over_all.length > 0 ? (
             <>
               <Table
                 columns={ChubCayOverScore}
@@ -164,7 +167,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Day 1 - 13th March 2025</div>
         <div className="table-row my-2">
-        {tournamentData?.day_1.length > 0 ? (
+          {tournamentData?.day_1.length > 0 ? (
             <>
               <Table
                 columns={ChubCayDays}
@@ -202,7 +205,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Day 2 - 14th March 2025</div>
         <div className="table-row my-2">
-        {tournamentData?.day_2.length > 0 ? (
+          {tournamentData?.day_2.length > 0 ? (
             <>
               <Table
                 columns={ChubCayDays}
