@@ -30,6 +30,7 @@ export default function SubCategoryTable() {
     const [imagePreview, setImagePreview] = useState(null);
     const [videoPreview, setVideoPreview] = useState(null);
     const [videoType, setVideoType] = useState(null);
+    const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
     const navigate = useNavigate()
 
     const handleImageChange = (event) => {
@@ -96,8 +97,8 @@ export default function SubCategoryTable() {
     useEffect(() => {
         GetCategoryData();
     }, [id, GetCategoryById]);
+    
 
-    const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
 
     useEffect(() => {
         const checkLoginStatus = async () => {
@@ -120,8 +121,8 @@ export default function SubCategoryTable() {
                 />
             </div>
 
-            <div className="container  forum-acontainer mb-5">
-                <div className="">
+            <div className="container forum-container">
+                <div >
                     {isLoading ? (
                         <div className="d-flex justify-content-center align-items-center mt-4">
                             <div className="spinner-border text-primary" role="status"></div>
@@ -137,9 +138,9 @@ export default function SubCategoryTable() {
                                         <p>Threads</p>
                                     </div>
                                     <div className="head">
-                                        <p>Last Post</p>
+                                        <p>Posted On</p>
                                     </div>
-                                    <div className="head">
+                                    <div className="head text-center">
                                         <p>Comments</p>
                                     </div>
                                 </div>
@@ -169,16 +170,17 @@ export default function SubCategoryTable() {
                                                     </p>
                                                 </div>
                                                 <div className="forum-column-2">
-                                                    <h2>New update for the Simrad NSX</h2>
+                                                <h2>{new Date(forum?.created_at).toLocaleDateString()}</h2>
+
                                                     <div className="forum-column-img">
-                                                        <p>By</p>
+                                                        {/* <p>By</p>
                                                         <div className="forum-img">
                                                             <img src={ForumImg} alt="forum-image" width={20} />
-                                                        </div>
-                                                        <p>02-12-2025 03:07 PM</p>
+                                                        </div> */}
+                                                        {/* <p>{new Date(forum?.created_at).toLocaleDateString()}</p> */}
                                                     </div>
                                                 </div>
-                                                <h2>57,266</h2>
+                                                <h2 className="text-center">57,266</h2>
                                             </div>
                                         </Link>
                                     ))

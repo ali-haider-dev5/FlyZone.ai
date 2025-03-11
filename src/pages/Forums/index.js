@@ -19,7 +19,7 @@ export default function Forum() {
                                 Join the Conversation and Have your Say!
                             </h1>
                             <p >
-                            Got something on your mind? Connect with a community of curious minds, share your unique viewpoints or start a new topic by creating your thread and keep the buzz alive with all other sparking angulars.
+                                Got something on your mind? Connect with a community of curious minds, share your unique viewpoints or start a new topic by creating your thread and keep the buzz alive with all other sparking angulars.
                             </p>
                         </div>
                     </div>
@@ -39,9 +39,7 @@ export default function Forum() {
                 </div>
             </div>
             <ForumTable />
-            <div className=" layout-space">
-                <UpcomingEvents />
-            </div>
+
         </>
     );
 }

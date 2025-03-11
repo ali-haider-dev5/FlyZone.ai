@@ -36,6 +36,7 @@ const EventsNavbar = ({ links }) => {
       { path: "/tournaments/chub-cay", label: "Information" },
       { path: "/tournaments/chub-cay-classic", label: "Chub Cay Classic" },
       { path: "/tournaments/chub-cay-open", label: "Chub Cay Open" },
+      { path: "/tournaments/chub-cay-open", label: "Forum" },
       {
         path: "/tournaments/chub-cay-invitational",
         label: "Chub Cay Invitational",
@@ -46,6 +47,8 @@ const EventsNavbar = ({ links }) => {
       { path: "/tournaments/chub-cay-invitational", label: "Information" },
       ,
       { path: "/tournaments/chub-cay-invitational/rules", label: "Rules" },
+      { path: "/forums", label: "Forum" },
+
       {
         path: "/tournaments/chub-cay-invitational/gallery",
         label: "Gallery",
@@ -54,6 +57,8 @@ const EventsNavbar = ({ links }) => {
     chubClayOpen: [
       { path: "/tournaments/chub-cay-open", label: "Information" },
       { path: "/tournaments/chub-cay-open/rules", label: "Rules" },
+      { path: "/forums", label: "Forum" },
+
       {
         path: "/tournaments/chub-cay-open/gallery",
         label: "Gallery",
@@ -62,6 +67,8 @@ const EventsNavbar = ({ links }) => {
     chubClayClassic: [
       { path: "/tournaments/chub-cay-classic", label: "Information" },
       { path: "/tournaments/chub-cay-classic/rules", label: "Rules" },
+      { path: "/forums", label: "Forum" },
+
       {
         path: "/tournaments/chub-cay-classic/gallery",
         label: "Gallery",
@@ -70,6 +77,8 @@ const EventsNavbar = ({ links }) => {
     westEndMeatFishMadness: [
       { path: "/tournaments/west-end-meatfish-madness", label: "Information" },
       { path: "/tournaments/west-end-meatfish-madness/rules", label: "Rules" },
+      { path: "/forums", label: "Forum" },
+
       {
         path: "/tournaments/west-end-meatfish-madness/gallery",
         label: "Gallery",
@@ -78,6 +87,8 @@ const EventsNavbar = ({ links }) => {
     westEndMeatFishMania: [
       { path: "/tournaments/west-end-meatfish-mania", label: "Information" },
       { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
+      { path: "/forums", label: "Forum" },
+
       {
         path: "/tournaments/west-end-meatfish-mania/gallery",
         label: "Gallery",
@@ -128,7 +139,8 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className={`nav-btn ${location.pathname.includes('west-end-meatfish-madness') ? "disabled-button" : ""}`}
+                    className={`nav-btn ${location.pathname.includes('west-end-meatfish-madness') || 
+                      location.pathname.includes('mania')  ? "disabled-button" : ""}`}
                     href="/register"
                   >
                     Register

@@ -22,8 +22,8 @@ const navLinks = {
         { path: "/tournaments/chub-cay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%", register: true },
     ],
     West: [
-        { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: true },
-        { path: "/tournaments/west-end-meatfish-mania", title: "May 8th to 10th, 2025", image: WestEndMeatfishImage, width: "71%", register: true },
+        { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: false },
+        { path: "/tournaments/west-end-meatfish-mania", title: "May 8th to 10th, 2025", image: WestEndMeatfishImage, width: "71%", register: false },
     ],
 };
 
@@ -45,16 +45,16 @@ export default function EventsModal({ event, onClose }) {
     }, [onClose]);
 
     if (!isModalVisible || !eventData) return null;
-    const handleRegisterForm =()=>{
-      if(eventData[1].path === "/tournaments/chub-clay-open"){
-      navigate('/register')
-      setModalVisible(false)
-      }
+    const handleRegisterForm = () => {
+        if (eventData[1].path === "/tournaments/chub-clay-open") {
+            navigate('/register')
+            setModalVisible(false)
+        }
     }
 
     return (
-      <Modal  show={isModalVisible} centered>
-        {/* <div className="modal-backdrop"> */}
+        <Modal show={isModalVisible} centered>
+            {/* <div className="modal-backdrop"> */}
             <div className="modal-container3" ref={modalRef}>
                 <h4 className="textHeading-1">
                     {eventData.title}
@@ -67,14 +67,14 @@ export default function EventsModal({ event, onClose }) {
                             </div>
                             <p className="card-text">{event.title}</p>
                             <div className="event-model-btn">
-                              {!eventData[1].path.includes('west-end') &&     <a
+                                <a
                                     href='/register'
                                     className={` ${event.register ? "btn-register" : "disabled-new"}`}
-                                    // onClick={handleRegisterForm}
+                                // onClick={handleRegisterForm}
                                 >
                                     Register
-                                </a>}
-                             
+                                </a>
+
 
                                 <a href={event.path} className="btn-learn-more">Learn More</a>
                             </div>
@@ -82,7 +82,7 @@ export default function EventsModal({ event, onClose }) {
                     ))}
                 </div>
             </div>
-        {/* </div> */}
+            {/* </div> */}
         </Modal>
     );
 }

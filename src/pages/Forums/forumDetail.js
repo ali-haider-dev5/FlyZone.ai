@@ -10,6 +10,8 @@ import LikeGradImage from "../../assets/forum-svg/like-gradiant.svg";
 import MessageGradImage from "../../assets/forum-svg/message-gradiant.svg";
 import ShareBlackImage from "../../assets/forum-svg/share-black.svg";
 import ForumImage from "../../assets/forum-svg/forum.png";
+import { getTokenFromLocalStorage } from "../../utils/helpers";
+
 import CommentImage from "../../assets/forum-svg/comment-forum.png";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
@@ -18,26 +20,35 @@ import { useGetByIdThreadsMutation } from "../../features/forum/api";
 export default function ForumDetail() {
     const { id } = useParams();
     const [thread, setThread] = useState([]);
+    const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
     const [showReplyInput, setShowReplyInput] = useState(false);
     const [comment, setComment] = useState("");
     const [comments, setComments] = useState([]);
     const [reply, setReply] = useState("");
     const [replies, setReplies] = useState([]);
 
-    const handleReplyClick = () => {
-        setShowReplyInput(!showReplyInput);
+    const [activeReplyIndex, setActiveReplyIndex] = useState(null);
+
+    const handleReplyClick = (index) => {
+        setActiveReplyIndex(activeReplyIndex === index ? null : index);
     };
 
     const handleCommentSubmit = () => {
         if (comment.trim()) {
-            setComments([...comments, { text: comment, date: new Date().toLocaleString() }]);
+            setComments([
+                ...comments,
+                { text: comment, date: new Date().toLocaleString() },
+            ]);
             setComment("");
             setShowReplyInput(false);
         }
     };
     const handleReplySubmit = () => {
         if (reply.trim()) {
-            setReplies([...replies, { text: reply, date: new Date().toLocaleString() }]);
+            setReplies([
+                ...replies,
+                { text: reply, date: new Date().toLocaleString() },
+            ]);
             setReply("");
             setShowReplyInput(false);
         }
@@ -56,157 +67,177 @@ export default function ForumDetail() {
         GetThreadData();
     }, [id, GetThreadById]);
 
+
+      useEffect(() => {
+            const checkLoginStatus = async () => {
+                const tokenValidation = await getTokenFromLocalStorage();
+                setIsUserLoggedIn(!!tokenValidation.token);
+            };
+            checkLoginStatus();
+        }, []);
+    
+    
+
     return (
         <>
-            <div className="container layout-space">
+            <div className="container layout-space forum-container">
                 <div className="main-forum-detail">
                     <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
                         <div className="detail-head d-flex align-items-center">
-                            <p>What an amazing catch today in the South Pacific!</p>
+                            <p>{thread?.name}</p>
                         </div>
                         <div className="d-flex flex-column flex-lg-row flex-md-row flex-sm-row  gap-lg-5  gap-md-5 gap-sm-5 gap-2">
-                            <div className="detail-head d-flex align-items-center">
+                            {/* <div className="detail-head d-flex align-items-center">
                                 <img src={SeenImage} alt="Seen" />
                                 <p>{thread?.views}</p>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
-                    <div className="forum-post d-flex flex-column justify-content-between  flex-lg-row">
-                        <div className="w-50">
-                            <div className="post-section-0  d-flex flex-column flex-lg-row">
-                                <div className="d-flex justify-content-center post-section-img">
+                    <div className="forum-post d-flex flex-column  justify-content-lg-between   flex-lg-row gap-lg-5">
+                        <div>
+                            <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
+                                {/* <div className="post-section-img ">
                                     <img src={ForumImg} alt="forum" />
-                                </div>
-                                <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                    <h1>{thread?.name}</h1>
-                                    <p>{thread?.created_at}</p>
-                                </div>
-                            </div>
-                            <div className="post-section-01">
-                                <p id="post-section-para">
-                                    {thread?.description}
-                                </p>
-                            </div>
-                            <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row">
-                                <button>
-                                    <img src={LikeBlackImage} />
-                                    Like
-                                </button>
-                                <button>
-                                    <img src={ShareBlackImage} />
-                                    Share
-                                </button>
-                            </div>
-                            <div className=" mt-3">
-                                <div className="post-reply p-3 mt-4" data-label="Quote">
-                                    <input
-                                        type="text"
-                                        className="mt-2 w-100"
-                                        value={comment}
-                                        onChange={(e) => setComment(e.target.value)}
-                                        placeholder="Write a reply..."
-                                    />
-                                    <div className="post-social-media m-0 mt-2 p-0 d-flex flex-column text-center flex-sm-row">
-                                        <button>Upload Media</button>
-                                        <button onClick={handleCommentSubmit}>Reply</button>
-                                    </div>
-                                </div>
-                            </div>
+                                </div> */}
+                                <div className="post-sub-section-0 d-flex flex-column align-self-start">
+                                    <h2>{thread?.name}</h2>
+                                    <p>{new Date(thread?.created_at).toLocaleString()}</p>
+                                    <p>{thread?.description}</p>
+                                    {/* <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row gap-2">
+                                        <button className="d-flex align-items-center justify-content-center">
+                                            <img src={LikeBlackImage} />
+                                            <p className="m-0 text-white">29</p>
+                                        </button>
+                                        <button className="d-flex align-items-center justify-content-center">
+                                            <img src={MessageBlackImage} />
+                                            <p className="m-0 text-white">29</p>
+                                        </button>
+                                        <button className="d-flex align-items-center justify-content-center">
+                                            <img src={ShareBlackImage} />
+                                        </button>
+                                    </div> */}
 
+                                </div>
+                            </div>
                         </div>
-                        <div >
-                            <img src={ForumImage} width='400' />
+                        <div className="">
+                            <img src={ForumImage} width="250" />
+                        </div>
+                    </div>
+                    <div className="mt-lg-0 mt-2 px-3" data-label="Quote">
+                        <div className="input-group">
+                            <input
+                                type="text"
+                                className="form-control"
+                                value={comment}
+                                onChange={(e) => setComment(e.target.value)}
+                                placeholder="Write a reply..."
+                            />
+                            <button
+                                className="btn btn-black"
+                                onClick={handleCommentSubmit}
+                                disabled={!isUserLoggedIn}
+                            >
+                                Reply
+                            </button>
                         </div>
                     </div>
 
                     {/* When we reply then after this show */}
-                    <div className="forum-post first-post-detail-1 mt-3">
+                    <div className="forum-post post-section-0   ">
+                        <h2>Comments</h2>
+                        <hr></hr>
                         {comments.length > 0 &&
                             comments.map((cmt, index) => (
-                                <div key={index} className="">
-                                    <div className="post-right">
-                                        <div className="d-flex post-first-social d-flex  flex-column flex-lg-row justify-content-lg-end justify-content-center end mb-2 align-items-center">
-                                            <div className="d-flex align-items-center justify-content-center post-first-social-btn mt-3">
-                                                <img src={LikeGradImage} width={15} />
-                                                <p>29 likes</p>
-                                            </div>
-                                            <div className="d-flex align-items-center justify-content-center post-first-social-btn mt-3">
-                                                <img src={MessageGradImage} width={15} />
-                                                <p>14 replies</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="post-message card" data-label="Quote">
-                                        <div className="post-section-0 d-flex flex-column flex-lg-row">
-                                            <div className=" mt-3 p-3" >
-                                                <img src={ForumImg} alt="forum" width={30} />
-                                            </div>
-                                            <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                                <h1>New User</h1>
-                                                <p>{cmt.date}</p>
-                                                <p id="post-message-para">{cmt.text}</p>
+                                <div key={index}>
+                                    <div className="forum-post  d-flex  gap-2">
+                                        {/* <div className="post-section-img ">
+                                            <img src={ForumImg} alt="forum" />
+                                        </div> */}
+                                        <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                                            <div className="d-flex gap-2">
+                                                <h1>{thread?.name}</h1>
+                                                <p className="m-0">
+                                                    {new Date(thread?.created_at).toLocaleTimeString()}
+                                                </p>
                                             </div>
 
-                                        </div>
+                                            <p className="m-0">{cmt.text}</p>
 
-                                        <div className="post-social-media d-flex flex-column justify-content-end flex-sm-row flex-md-row flex-lg-row mt-0 mb-4">
-                                            <button>
-                                                <img src={LikeBlackImage} />
-                                                Like
-                                            </button>
-                                            <button onClick={handleReplyClick}>
-                                                <img src={MessageBlackImage} />
-                                                Reply
-                                            </button>
-
-                                        </div>
-                                        {replies.length > 0 &&
-                                            replies.map((cmt, index) => (
-                                                <div key={index} >
-                                                    
-                                                    <div className="post-message card mx-4  mb-4" data-label="Quote">
-                                                        <div className="post-section-0 d-flex flex-column flex-lg-row">
-                                                            <div className=" mt-3 p-3" >
-                                                                <img src={ForumImg} alt="forum" width={30} />
-                                                            </div>
-                                                            <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                                                <h1>New User</h1>
-                                                                <p>{cmt.date}</p>
-                                                                <p id="post-message-para">{cmt.text}</p>
-                                                            </div>
-
-                                                        </div>
-
-
-                                                    </div>
+                                            <div className="d-flex  justify-content-start gap-2">
+                                                {/* <div className="d-flex align-items-center justify-content-center">
+                                                    <img src={LikeBlackImage} />
+                                                    <p className="m-0">29</p>
+                                                </div> */}
+                                                <div
+                                                    className={`d-flex align-items-center justify-content-center ${activeReplyIndex === index ? "active-reply" : ""
+                                                        }`}
+                                                    onClick={() => handleReplyClick(index)}
+                                                >
+                                                    <p
+                                                        className="mt-2 m-0"
+                                                        style={{
+                                                            color:
+                                                                activeReplyIndex === index
+                                                                    ? "#0e8ff6"
+                                                                    : "black",
+                                                            cursor: "pointer",
+                                                        }}
+                                                        onClick={() => handleReplyClick(index)}
+                                                    >
+                                                        Reply
+                                                    </p>
                                                 </div>
-                                            ))}
-                                        {showReplyInput && (
-                                            <div className="forum-post">
-                                                <div data-label="Quote">
+                                            </div>
+
+                                            {/* Show reply input only for the active comment */}
+                                            {activeReplyIndex === index && (
+                                                <div className="mt-2 d-flex align-items-center justify-content-between reply-box">
                                                     <input
                                                         type="text"
-                                                        className="mt-2 w-100"
+                                                        className="reply-input flex-grow-1 p-1"
                                                         value={reply}
                                                         onChange={(e) => setReply(e.target.value)}
                                                         placeholder="Write a reply..."
                                                     />
-                                                    <div className="post-social-media m-0 mt-2 p-0 d-flex flex-column text-center flex-sm-row">
-                                                        <button>Upload Media</button>
-                                                        <button onClick={handleReplySubmit}>Reply</button>
-                                                    </div>
+                                                    <button
+                                                        className="btn btn-black ms-2 w-25 p-1 "
+                                                        onClick={handleReplySubmit}
+                                                    >
+                                                        Reply
+                                                    </button>
                                                 </div>
-                                            </div>
-                                        )}
+                                            )}
+
+                                            {replies.length > 0 &&
+                                                replies.map((cmt, index) => (
+                                                    <div key={index}>
+                                                        <div className=" d-flex  gap-2 mt-3">
+                                                            {/* <div className="post-section-img ">
+                                                                <img src={ForumImg} alt="forum" />
+                                                            </div> */}
+                                                            <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                                                                <div className="d-flex gap-2">
+                                                                    <h1>{thread?.name}</h1>
+                                                                    <p className="m-0">
+                                                                        {new Date(
+                                                                            thread?.created_at
+                                                                        ).toLocaleTimeString()}
+                                                                    </p>
+                                                                </div>
+
+                                                                <p>{cmt?.text}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                        </div>
                                     </div>
                                 </div>
                             ))}
                     </div>
-
-
-
                 </div>
-                <UpcomingEvents />
+                {/* <UpcomingEvents /> */}
             </div>
         </>
     );
