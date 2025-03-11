@@ -7,13 +7,11 @@ import axios from "axios";
 
 const ChatBox = ({ closeChatBox }) => {
   const [messages, setMessages] = useState([
-    { type: "incoming", text: "<p>Hey, how can I help you today?</p>" },
+    { type: "incoming", text: `<div>Hey, how can I help you today?</div>` },
   ]);
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const chatBoxRef = useRef(null);
-
-  console.log("messages : ", messages);
 
   useEffect(() => {
     if (chatBoxRef.current) {
@@ -64,7 +62,7 @@ const ChatBox = ({ closeChatBox }) => {
           .replace(/>\s+</g, "><") 
           .replace(/\*\*(.*?)\*\*/g, "<br><b>$1</b><br>"),
         };
-        
+
         setMessages((prevMessages) => [...prevMessages, botMessage]);
       } else {
         const errorMessage = {
@@ -120,12 +118,12 @@ const ChatBox = ({ closeChatBox }) => {
             )}
             {message.type === "incoming" && message.error && (
               <div className="error">
-                <p>{message.text}</p>
+                <p className="margin-zero">{message.text}</p>
               </div>
             )}
             {message.type === "outgoing" && (
               <div className="message">
-                <p>{message.text}</p>
+                <p className="margin-zero">{message.text}</p>
               </div>
             )}
           </li>
