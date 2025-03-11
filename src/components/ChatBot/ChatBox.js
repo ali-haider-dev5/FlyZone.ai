@@ -59,8 +59,12 @@ const ChatBox = ({ closeChatBox }) => {
 
         const botMessage = {
           type: "incoming",
-          text: response.data.replace(/\s*\n\s*/g, " ").replace(/>\s+</g, "><"),
+          text: response.data
+          .replace(/\s*\n\s*/g, " ")
+          .replace(/>\s+</g, "><") 
+          .replace(/\*\*(.*?)\*\*/g, "<br><b>$1</b><br>"),
         };
+        
         setMessages((prevMessages) => [...prevMessages, botMessage]);
       } else {
         const errorMessage = {
