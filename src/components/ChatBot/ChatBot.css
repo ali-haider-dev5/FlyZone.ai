@@ -149,16 +149,17 @@ header .sub-heading {
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  min-height: 40px;
+  display: flex;
+  flex-direction:column;
+  justify-content: center;
 }
+
 
 .chatbox .incoming .message {
   color: #ffff;
-  background: linear-gradient(
-    180deg,
-    rgba(1, 181, 255, 1) 0%,
-    rgba(0, 43, 203, 1) 100%
-  );
   border-radius: 0 10px 10px 10px;
+  background-color: #01b5ff;
 }
 
 .chatbox .outgoing .message {
@@ -217,6 +218,10 @@ header .sub-heading {
 
 .chat-input textarea:valid ~ span {
   visibility: visible;
+}
+
+.margin-zero {
+  margin: 0px !important;
 }
 
 @media (max-width: 490px) {
