@@ -1,26 +1,81 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-
+import { productionBaseUrl }  from '../apis/base';
+const isAuthenticated = localStorage.getItem("authToken");
 // Simulate an API call for login
-export const loginUser = createAsyncThunk(
-  'auth/loginUser',
-   async (credentials, { rejectWithValue }) => {
+export const getChatThread = createAsyncThunk(
+  'chat',
+   async (value, { rejectWithValue }) => {
     try {
-      const response = await fetch('api/auth/login', {
-        method: 'POST',
+      const response = await fetch(`${productionBaseUrl}/api/forum-subcategories?name=${value}`, {
+        method: 'GET',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(credentials),
+        'Authorization': `Bearer ${isAuthenticated}` 
       });
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.message || 'Failed to fetch chat thread');
+      }
+      const data = await response.json();
+      return data; 
     } catch (error) {
-      return rejectWithValue(error.message);
+      console.error("Error fetching chat thread:", error);
+      return rejectWithValue(error.message || "An unknown error occurred");
     }
   }
 );
+export const getComments = createAsyncThunk(
+  'comments-message',
+   async (id, { rejectWithValue }) => {
+    try {
+      const response = await fetch(`${productionBaseUrl}/api/chat/messages/${id}`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        'Authorization': `Bearer ${isAuthenticated}` 
+      });
+      console.log(response,"dddd")
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.message || 'Failed to fetch chat thread');
+      }
+      const data = await response.json();
+      return data; 
+    } catch (error) {
+      console.error("Error fetching chat thread:", error);
+      return rejectWithValue(error.message || "An unknown error occurred");
+    }
+  }
+);
+export const getThread = createAsyncThunk(
+  'chat',
+   async (formData, { rejectWithValue }) => {
+    try {
+      const response = await fetch(`${productionBaseUrl}/api/chat/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+        'Authorization': `Bearer ${isAuthenticated}` 
+      });
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.message || 'Failed to fetch chat thread');
+      }
+      const data = await response.json();
+      return data; 
+    } catch (error) {
+      console.error("Error fetching chat thread:", error);
+      return rejectWithValue(error.message || "An unknown error occurred");
+    }
+  }
+);
+
 const chatSlice = createSlice({
   name: 'chat',
   initialState: {
     loading: false,
     error: null,
     message: '',
+    data:[],
+    commentData:[],
   },
   reducers: {
     logout: (state) => {
@@ -32,19 +87,31 @@ const chatSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Login actions
-      .addCase(loginUser.pending, (state) => {
+      .addCase(getChatThread.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(loginUser.fulfilled, (state, action) => {
+      .addCase(getChatThread.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload;
         state.message = action.payload.message;
+        state.data=action.payload.data[0]?.threads
       })
-      .addCase(loginUser.rejected, (state, action) => {
+      .addCase(getChatThread.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || 'Login failed';
+      })
+      .addCase(getComments.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getComments.fulfilled, (state, action) => {
+        state.loading = false;
+        state.commentData=action.payload.messages
+      })
+      .addCase(getComments.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload
       })
   },
 });
