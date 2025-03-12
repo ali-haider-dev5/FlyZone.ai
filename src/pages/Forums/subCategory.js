@@ -165,7 +165,7 @@ export default function SubCategoryTable() {
                                                     <h2>{forum.name}</h2>
                                                     <p>
                                                         {forum.description.length > 70
-                                                            ? forum.description.slice(0, 70) + "..."
+                                                            ? forum.description.slice(0, 50) + "..."
                                                             : forum.description}
                                                     </p>
                                                 </div>
@@ -180,7 +180,7 @@ export default function SubCategoryTable() {
                                                         {/* <p>{new Date(forum?.created_at).toLocaleDateString()}</p> */}
                                                     </div>
                                                 </div>
-                                                <h2 className="text-center">57,266</h2>
+                                                <h2 className="text-center">0</h2>
                                             </div>
                                         </Link>
                                     ))
