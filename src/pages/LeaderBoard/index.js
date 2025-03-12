@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import Pusher from "pusher-js";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { convertToFormData } from "../../utils/helpers";
 //component
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
@@ -14,21 +16,28 @@ import Button from "../../components/Button";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 import ChatUser from "../../assets/images/chat-user.svg";
+//Redux 
+import {getChatThread,getThread,getComments} from '../../slices/chatSlice';
+import { useSelector, useDispatch } from 'react-redux'
 
 const LeaderBoard = ({ footer, show, label, chatBox }) => {
+  const dispatch = useDispatch()
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Chub Cay Classic");
+  const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
-    useState([]);
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] = useState([]);
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
   const [chatSection, setChatSection] = useState(false);
+  const {data,loading:loadingThread,commentData}= useSelector(state =>state.chat);
+  
 
   useEffect(() => {
     getTournamentRecord();
+    dispatch(getChatThread(tournament))
   }, [tournament]);
 
   const getTournamentRecord = async () => {
@@ -44,35 +53,35 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
         }
       );
       if (response.data) {
-        const getWahooOpen = response.data.filter(
+        const getWahooOpen = response.data?.filter(
           (record) =>
-            record.tournament_category === "Blue Marline Cove Wahoo Open"
+            record.tournament_category === "Blue Marlin Cove Wahoo Open"
         );
         if (getWahooOpen.length > 0) {
           setBlueMarlineCoveWahooOpen(getWahooOpen);
         }
 
-        const getChampionship = response.data.filter(
+        const getChampionship = response.data?.filter(
           (record) =>
-            record.tournament_category === "Blue Marline Cove Championship"
+            record.tournament_category === "Blue Marlin Cove Championship"
         );
         if (getChampionship.length > 0) {
           setBlueMarlineCoveChampionship(getChampionship);
         }
-        const getChubClayClassic = response.data.filter(
+        const getChubClayClassic = response.data?.filter(
           (record) => record.tournament_category === "Chub Cay Classic"
         );
         if (getChubClayClassic.length > 0) {
           setChubClayClassic(getChubClayClassic);
         }
-        const getChubClayOpen = response.data.filter(
+        const getChubClayOpen = response.data?.filter(
           (record) => record.tournament_category === "Chub Cay Open"
         );
         if (getChubClayClassic.length > 0) {
           setChubClayOpen(getChubClayOpen);
         }
 
-        const getChubClayInvitational = response.data.filter(
+        const getChubClayInvitational = response.data?.filter(
           (record) => record.tournament_category === "Chub Cay Invitational"
         );
         if (getChubClayInvitational.length > 0) {
@@ -89,6 +98,9 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const handleDropdownChange = (e) => {
     const value = e.target.options[e.target.selectedIndex].value;
     setTournament(value);
+    if(chatSection){
+      dispatch(getChatThread(value.trim()))
+    }
   };
   const tournaments = [
     {
@@ -149,6 +161,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
       </div>
     );
   };
+
   const [chatInfo, setChatInfo] = useState([
     {
       img: ChatUser,
@@ -160,43 +173,59 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
 
   const [message, setMessage] = useState("");
 
-  const handleSendMessage = () => {
-    if (message.trim() === "") return;
 
-    const newChat = {
-      img: ChatUser,
-      time: "Just now",
-      description: message,
-    };
-
-    setChatInfo([...chatInfo, newChat]);
-    setMessage("");
-  };
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSendMessage();
     }
   };
-  const options = [
-    {
-      label: "Chub Cay Classic",
-      value: "Chub Cay Classic",
-    },
-    {
-      label: "Chub Cay Open",
-      value: "Chub Cay Open",
-    },
-    { label: " Chub Cay Invitational", value: " Chub Cay Invitational" },
-    {
-      label: "Blue Marline Cove Wahoo Open",
-      value: "Blue Marline Cove Wahoo Open",
-    },
-    {
-      label: "Blue Marline Cove Championship",
-      value: "Blue Marline Cove Championship",
-    },
-  ];
+
+  const OptionsData = data?.map((x => ({
+    label:x.name,
+    value:x.id
+  })))
+
+  const comment = data?.filter(x=> x.name === selectedOption?.value);
+
+
+  const [messages, setMessages] = useState([]);
+
+  useEffect(() => {
+    const pusher = new Pusher("7678393602fcc00cef7b", {
+      cluster: "ap2",
+    });
+
+    const channel = pusher.subscribe("my-channel");
+
+    channel.bind("my-event", (data) => {
+      setMessages((prev) => [...prev, data.message]);
+    });
+
+    return () => {
+      channel.unbind_all();
+      channel.unsubscribe();
+    };
+  }, []);
+
+  const handleSendMessage = () => {
+    if (message?.trim() === "") return;
+
+    const newChat = {
+      img: ChatUser,
+      time: "Just now",
+      description: message,
+    };
+    setChatInfo([...chatInfo, newChat]);
+    setMessage("");
+    const userObject={
+      "thread_id":selectedOption?.value,
+      "message":message,
+    }
+    const formData = convertToFormData(userObject);
+    dispatch(getThread(formData))
+    
+  };
 
   return (
     <div className="container">
@@ -221,12 +250,12 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
                       <option value="Chub Cay Invitational">
                         Chub Cay Invitational
                       </option>
-                      <option value="Blue Marline Cove Wahoo Open">
+                      {/* <option value="Blue Marlin Cove Wahoo Open">
                         Blue Marline Cove Wahoo Open
                       </option>
-                      <option value="Blue Marline Cove Championship">
+                      <option value="Blue Marlin Cove Championship">
                         Blue Marline Cove Championship
-                      </option>
+                      </option> */}
                     </select>
                   </div>
                   <div>
@@ -275,22 +304,25 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
                 <div className="d-flex justify-content-between">
                   <div className="d-flex flex-column">
                     <span className="fw-bold">Comments</span>
-                    <span>24 Comments </span>
+                    <span>{comment[0]?.replies || 0} Comments </span>
                   </div>
                   <div className="select-width">
-                    <Select options={options} />
+                    <Select loading={loadingThread} options={OptionsData} onChange={(selected)=>{
+                      dispatch(getComments(selected?.value))
+                      setSelectedOption(selected)
+                      }} />
                   </div>
                 </div>
               </div>
               <div className="chat-body">
-                {chatInfo.map((chat, index) => {
+                {commentData?.map((chat, index) => {
                   return (
                     <div className="d-flex flex-column align-items-end">
                       <div className="d-flex gap-2 align-items-center justify-content-end">
                         <img src={chat.img} alt="no-user-image" />
-                        <span className="time">{chat.time}</span>
+                        <span className="time">{new Date(chat?.time).toLocaleString()}</span>
                       </div>
-                      <p className="chat-message">{chat.description}</p>
+                      <p className="chat-message">{chat.message}</p>
                     </div>
                   );
                 })}
@@ -317,13 +349,12 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
         ""
       ) : (
         <>
-          {" "}
           <div className="container mb-5" style={{marginTop : '4rem'}}>
             <div className="text-center mb-3">
               <b>See what’s coming next in FlyZone Fishing world:</b>
             </div>
             <div className="row">
-              {tournaments.map((tournament) => (
+              {tournaments?.map((tournament) => (
                 <TournamentCard
                   key={tournament.id}
                   image={tournament.image}

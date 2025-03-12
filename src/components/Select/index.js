@@ -6,12 +6,13 @@ import styled from "styled-components";
 const StyledSelect = styled(Select)`
   .react-select__control {
     min-height: 42px !important; /* Increase the height of the select box */
-    font-size: 16px;
+    font-size: 14px;
     border-radius:6px;
+    max-width:200px
   }
 
   .react-select__menu {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .react-select__option {
@@ -19,7 +20,7 @@ const StyledSelect = styled(Select)`
   }
 `;
 
-const App = ({options=[],onChange,value,label}) => {
+const App = ({options=[],onChange,value,label,loading}) => {
   const [selectedOption, setSelectedOption] = useState(null);
 
 
@@ -31,6 +32,7 @@ const App = ({options=[],onChange,value,label}) => {
       value={value}
       onChange={onChange}
       options={options}
+      isLoading={loading}
     />
     </>
   );
