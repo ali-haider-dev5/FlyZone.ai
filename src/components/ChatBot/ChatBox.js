@@ -3,12 +3,16 @@ import "./ChatBot.css";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 import Send_Text_Image from "../../assets/images/send_icon.png";
 import Close_Chat_Icon from "../../assets/images/chat-close-icon.png";
+import Chat_Suggestion_1 from "../../assets/images/chat-suggetion-1.png";
+import Chat_Suggestion_2 from "../../assets/images/chat-suggetion-2.png";
+import Chat_Suggestion_3 from "../../assets/images/chat-suggetion-3.png";
 import axios from "axios";
 
 const ChatBox = ({ closeChatBox }) => {
-  const [messages, setMessages] = useState([
-    { type: "incoming", text: `<div>Hey, how can I help you today?</div>` },
-  ]);
+  // const [messages, setMessages] = useState([
+  //   { type: "incoming", text: `<div>Hey, how can I help you today?</div>` },
+  // ]);
+  const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const chatBoxRef = useRef(null);
@@ -19,17 +23,21 @@ const ChatBox = ({ closeChatBox }) => {
     }
   }, [messages]);
 
-  const handleSendMessage = async () => {
-    if (inputText.trim() === "") return;
+  const handleSendMessage = async (message = "") => {
+    const safeMessage = typeof message === "string" ? message.trim() : "";
+    const safeInputText = typeof inputText === "string" ? inputText.trim() : "";
+    if (safeMessage === "" && safeInputText === "") return;
 
-    const userMessage = { type: "outgoing", text: inputText };
+    const outgoingMessage = safeMessage || safeInputText;
+    setIsLoading(true);
+
+    const userMessage = { type: "outgoing", text: outgoingMessage };
     setMessages((prevMessages) => [...prevMessages, userMessage]);
     setInputText("");
 
-    setIsLoading(true);
     try {
       const formData = new FormData();
-      formData.append("query", inputText);
+      formData.append("query", outgoingMessage);
 
       const response = await axios.post(
         "https://flyzone.ai/flyzone_laravel/api/chat_form",
@@ -41,26 +49,13 @@ const ChatBox = ({ closeChatBox }) => {
         }
       );
 
-      const cleanedResponse = response;
-
       if (response.status === 200) {
-        // const botMessage = {
-        //   type: "incoming",
-        //   text: response.data
-        //     .replace(/\\n|\\/g, "")
-        //     .replace(/<br\s*\/?>/g, " ")
-        //     .replace(/<\/?em>/g, "")
-        //     .replace(/<\/?strong>/g, "")
-        //     .replace(/\s*\n\s*/g, " ")
-        //     .replace(/>\s+</g, "><"),
-        // };
-
         const botMessage = {
           type: "incoming",
           text: response.data
-          .replace(/\s*\n\s*/g, " ")
-          .replace(/>\s+</g, "><") 
-          .replace(/\*\*(.*?)\*\*/g, "<br><b>$1</b><br>"),
+            .replace(/\s*\n\s*/g, " ")
+            .replace(/>\s+</g, "><")
+            .replace(/\*\*(.*?)\*\*/g, "<br><b>$1</b><br>"),
         };
 
         setMessages((prevMessages) => [...prevMessages, botMessage]);
@@ -103,6 +98,51 @@ const ChatBox = ({ closeChatBox }) => {
         />
       </header>
       <ul className="chatbox" ref={chatBoxRef}>
+        <div className="custom-messages">
+          <p className="title">I can help you with things like:</p>
+          <div
+            className="suggstion-chat"
+            onClick={(e) => {
+              e.preventDefault();
+              handleSendMessage("Details about upcoming tournaments");
+            }}
+          >
+            <div>
+              <img src={Chat_Suggestion_1} />
+            </div>
+            <div>
+              <p>Details about upcoming tournaments</p>
+            </div>
+          </div>
+          <div
+            className="suggstion-chat"
+            onClick={(e) => {
+              e.preventDefault();
+              handleSendMessage("Starting a thread in forums");
+            }}
+          >
+            <div>
+              <img src={Chat_Suggestion_2} />
+            </div>
+            <div>
+              <p>Starting a thread in forums</p>
+            </div>
+          </div>
+          <div
+            className="suggstion-chat"
+            onClick={(e) => {
+              e.preventDefault();
+              handleSendMessage("What FlyZone is offering?");
+            }}
+          >
+            <div>
+              <img src={Chat_Suggestion_3} />
+            </div>
+            <div>
+              <p>What FlyZone is offering?</p>
+            </div>
+          </div>
+        </div>
         {messages.map((message, index) => (
           <li key={index} className={`chat ${message.type}`}>
             {message.type === "incoming" && (
