@@ -227,7 +227,6 @@ const Rules = () => {
           </div>
         </div>
       </section>
-      <Footer />
     </div>
   );
 };

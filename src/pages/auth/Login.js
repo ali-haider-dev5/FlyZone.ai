@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useLoginUserMutation } from "../../features/user/api";
-import { setUser } from "../../features/user/userSlice";
+// import { setUser } from "../../features/user/userSlice";
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
@@ -28,18 +28,20 @@ export default function Login() {
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) });
 
-  const [createUser, { isLoading }] = useLoginUserMutation();
+  const [createUser] = useLoginUserMutation();
+  const [loading , setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
+    setLoading(true)
     try {
       const formData = convertToFormData(data);
       const response = await createUser(formData).unwrap();
       if (response.success) {
-        dispatch(setUser({ user: response?.data }));
+        // dispatch(setUser({ user: response?.data }));
 
         localStorage.setItem("authToken", response?.access_token);
         localStorage.setItem("user", JSON.stringify(response?.data));
@@ -59,6 +61,7 @@ export default function Login() {
     } catch (error) {
       toast.error(error);
     }
+    setLoading(false)
   };
 
   return (
@@ -137,9 +140,9 @@ export default function Login() {
                   <button
                     className="login-btn"
                     type="submit"
-                    disabled={isLoading}
+                    disabled={loading}
                   >
-                    {isLoading ? (
+                    {loading ? (
                       <>
                         <div
                           class="spinner-border text-light"

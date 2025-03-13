@@ -7,6 +7,8 @@ import "react-toastify/dist/ReactToastify.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Tick_Blue_Icon from "../../assets/images/tick-blue-icon.png";
 import "../../assets/css/dashboard.css";
+import { FaAngleLeft , FaAngleRight } from "react-icons/fa6";
+
 
 const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
@@ -205,8 +207,8 @@ const TournamentRegistrationsRecords = () => {
                 </div>
 
                 <ReactPaginate
-                  previousLabel={"Previous"}
-                  nextLabel={"Next"}
+                  previousLabel={<FaAngleLeft/>}
+                  nextLabel={<FaAngleRight/>}
                   breakLabel={"..."}
                   pageCount={pageCount}
                   marginPagesDisplayed={2}
@@ -214,9 +216,6 @@ const TournamentRegistrationsRecords = () => {
                   onPageChange={handlePageClick}
                   containerClassName={"pagination"}
                   activeClassName={"active"}
-                  previousClassName={"prev-btn"}
-                  nextClassName={"next-btn"}
-                  containerClassName={"pagination"}
                   pageClassName={"page-item"}
                   pageLinkClassName={"page-link"}
                   previousClassName={"page-item"}
@@ -225,7 +224,6 @@ const TournamentRegistrationsRecords = () => {
                   nextLinkClassName={"page-link"}
                   breakClassName={"page-item"}
                   breakLinkClassName={"page-link"}
-                  activeClassName={"active"}
                 />
               </div>
             )}

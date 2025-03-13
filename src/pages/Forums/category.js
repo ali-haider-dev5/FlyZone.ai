@@ -5,14 +5,17 @@ import ForumImg from "../../assets/images/forum-img.png";
 import "../../assets/css/forumTable.css";
 
 export default function Category() {
-    const [GetCategoryById, { isLoading }] = useGetByIdCategoryMutation();
+    const [GetCategoryById] = useGetByIdCategoryMutation();
     const [GetThreadById] = useGetByIdTypesMutation();
     const [categories, setCategories] = useState([]);
     const [threadCounts, setThreadCounts] = useState({}); 
+    const [loading, setLoading] = useState(true);
+
     const { id } = useParams();
 
     // Fetch categories
     const GetCategoryData = async () => {
+        setLoading(true)
         try {
             const response = await GetCategoryById(id);
             const categoryData = response?.data?.data || {};
@@ -20,11 +23,12 @@ export default function Category() {
 
             // Fetch thread count for each subcategory
             if (categoryData?.sub_categories?.length > 0) {
-                fetchThreadCounts(categoryData.sub_categories);
+                fetchThreadCounts(categoryData?.sub_categories);
             }
         } catch (error) {
             console.log(error);
         }
+        setLoading(false)
     };
 
     // Fetch thread count for each subcategory
@@ -48,49 +52,49 @@ export default function Category() {
 
     return (
         <>
-            <div className="container layout-space forum-container">
-                <div className="mt-4">
-                    <h2 className="text-center mb-5">{categories.name} <span>Forums</span></h2>
-                    <div className="main-forum-table">
-                        <div className="forum-table-head">
-                            <div className="head"><p>Forum</p></div>
-                            <div className="head"><p>Posted On</p></div>
-                            <div className="text-center"><p>Threads</p></div>
-                        </div>
-
-                        {isLoading ? (
-                            <div className="d-flex justify-content-center align-items-center mt-4">
-                                <div className="spinner-border text-primary" role="status"></div>
-                            </div>
-                        ) : categories?.sub_categories?.length === 0 ? (
-                            <p className="text-center mt-4">No subcategories available</p>
-                        ) : (
-                            categories?.sub_categories?.map((forum, index) => (
-                                <Link to={`/forum/subcategory/${forum.id}`} key={forum.id} className="text-decoration-none text-black">
-                                    <div className={`forum-table-body ${index === categories?.sub_categories?.length - 1 ? 'last-item' : ''}`}>
-                                        <div className="forum-column-1">
-                                            <h2>{forum.name}</h2>
-                                            <p>{forum.description.length > 70 ? forum.description.slice(0, 70) + "..." : forum.description}</p>
-                                        </div>
-                                        <div className="forum-column-2">
-                                        <h2>{new Date(forum?.created_at).toLocaleDateString()}</h2>
-
-                                            <div className="forum-column-img">
-                                                {/* <p>By</p>
-                                                <div className="forum-img">
-                                                    <img src={ForumImg} alt="forum-image" width={20} />
-                                                </div> */}
-                                                {/* <p>{new Date(forum?.created_at).toLocaleDateString()}</p> */}
-                                            </div>
-                                        </div>
-                                        <h2 className="text-center">{threadCounts[forum.id] || 0}</h2>
-                                    </div>
-                                </Link>
-                            ))
-                        )}
-                    </div>
-                </div>
+         <div className="container layout-space forum-container">
+    <div className="mt-4">
+        {/* Show Loader When Loading */}
+        {loading ? (
+            <div className="d-flex justify-content-center align-items-center mt-4">
+                <div className="spinner-border text-primary" role="status"></div>
             </div>
+        ) : (
+            <>
+                <h2 className="text-center mb-5">{categories.name} <span>Forums</span></h2>
+                
+                <div className="main-forum-table">
+                    <div className="forum-table-head">
+                        <div className="head"><p>Forum</p></div>
+                        <div className="head"><p>Posted On</p></div>
+                        <div className="text-center"><p>Threads</p></div>
+                    </div>
+
+                    {/* If No Subcategories Exist */}
+                    {categories?.sub_categories?.length === 0 ? (
+                        <p className="text-center mt-4">No subcategories available</p>
+                    ) : (
+                        categories?.sub_categories?.map((forum, index) => (  // ✅ FIXED: Use `()` instead of `{}` 
+                            <Link to={`/forum/subcategory/${forum.id}`} key={forum.id} className="text-decoration-none text-black">
+                                <div className={`forum-table-body ${index === categories?.sub_categories?.length - 1 ? 'last-item' : ''}`}>
+                                    <div className="forum-column-1">
+                                        <h2>{forum.name}</h2>
+                                        <p>{forum.description.length > 70 ? forum.description.slice(0, 70) + "..." : forum.description}</p>
+                                    </div>
+                                    <div className="forum-column-2">
+                                        <h2>{new Date(forum?.created_at).toLocaleDateString()}</h2>
+                                    </div>
+                                    <h2 className="text-center">{threadCounts[forum.id] || 0}</h2>
+                                </div>
+                            </Link>
+                        )) // ✅ FIXED: Closing `map` correctly
+                    )}
+                </div>
+            </>
+        )}
+    </div>
+</div>
+
         </>
     );
 }

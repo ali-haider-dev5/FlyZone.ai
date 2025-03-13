@@ -13,7 +13,7 @@ import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arro
 import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
-import LeaderBoard from '../../pages/LeaderBoard/index'
+import LeaderBoard from '../LeaderBoard/index'
 export default function Home() {
   const navigate = useNavigate();
 
@@ -123,7 +123,7 @@ export default function Home() {
         </div>
       </div>
 
-   
+
 
       <div className="container text-center mt-5">
         <h1 className="leaderboard-h1">
@@ -131,7 +131,7 @@ export default function Home() {
         </h1>
 
       </div>
-      <LeaderBoard label chatBox />
+      <LeaderBoard label chatBox defaultChatState = {true} />
       <div className="rating-section">
         <div className="container">
           <div className="d-flex justify-content-between text-center flex-column flex-lg-row">
@@ -158,7 +158,7 @@ export default function Home() {
       <div className="my-5">
         <UpcomingEvents />
       </div>
-      
+
       <GetService />
     </div>
   );
