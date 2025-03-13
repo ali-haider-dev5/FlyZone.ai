@@ -19,8 +19,7 @@ import ChatUser from "../../assets/images/chat-user.svg";
 //Redux 
 import { getChatThread } from '../../slices/chatSlice';
 import { useSelector, useDispatch } from 'react-redux'
-import { useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api";
-
+import { useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api";t
 
 const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const dispatch = useDispatch()
@@ -33,6 +32,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
+
   const [chatSection, setChatSection] = useState(true);
   const { data, loading: loadingThread } = useSelector(state => state.chat);
   const [commentnew, setCommentsNew] = useState();
@@ -42,7 +42,6 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
 
 
   const user = JSON.parse(localStorage.getItem("user"));
-
 
   useEffect(() => {
     getTournamentRecord();
@@ -107,7 +106,9 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const handleDropdownChange = (e) => {
     const value = e.target.options[e.target.selectedIndex].value;
     setTournament(value);
+
     if (chatSection) {
+
       dispatch(getChatThread(value.trim()))
     }
   };
@@ -170,6 +171,8 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
       </div>
     );
   };
+
+
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -243,9 +246,6 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
       }
     } catch (error) {
       console.error("Error adding reply:", error);
-    }
-  };
-
 
 
   return (
