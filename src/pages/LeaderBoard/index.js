@@ -19,7 +19,7 @@ import ChatUser from "../../assets/images/chat-user.svg";
 //Redux 
 import { getChatThread } from '../../slices/chatSlice';
 import { useSelector, useDispatch } from 'react-redux'
-import { useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api";t
+import { useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api"; 
 
 const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const dispatch = useDispatch()
@@ -202,31 +202,31 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   useEffect(() => {
     handleGetAllComments()
     if (!selectedOption?.value) return;
-  
+
     const pusher = new Pusher("7678393602fcc00cef7b", {
       cluster: "ap2",
       encrypted: true
     });
-  
+
     const channelName = `thread-chat-1`;
     console.log("Subscribing to channel:", channelName);
-  
+
     // Unsubscribe previous instances
     pusher.unsubscribe(channelName);
-  
+
     const channel = pusher.subscribe(channelName);
-  
+
     channel.bind("App\\Events\\MessageSent", (data) => {
       console.log("Received message from Pusher:", data);
       setCommentsNew((prevComments) => [data.message, ...prevComments]);
     });
-  
+
     return () => {
       channel.unbind_all();
       pusher.unsubscribe(channelName);
     };
   }, [selectedOption?.value]);
-  
+
 
 
 
@@ -247,6 +247,8 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
     } catch (error) {
       console.error("Error adding reply:", error);
 
+    }
+  }
 
   return (
     <div className="container">
