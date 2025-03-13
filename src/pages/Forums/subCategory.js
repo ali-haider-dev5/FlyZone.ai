@@ -263,7 +263,7 @@ const [video, setVideo] = useState(null);
                                         </div>
                                     )}
 
-                                    <label>Upload Video</label>
+                                    {/* <label>Upload Video</label>
                                     <input
                                         type="file"
                                         accept="video/*"
@@ -281,7 +281,7 @@ const [video, setVideo] = useState(null);
                                                 <source src={videoPreview} type={videoType} />
                                             </video>
                                         </div>
-                                    )}
+                                    )} */}
                                 </div>
                             </div>
 

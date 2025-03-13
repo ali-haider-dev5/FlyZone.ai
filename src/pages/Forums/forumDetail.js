@@ -222,7 +222,7 @@ export default function ForumDetail() {
                             </div>
                         </div>
                         <div className="">
-                            <img src={ForumImage} width="250" />
+                            <img src={thread?.image} width="250" />
                         </div>
                     </div>
                     <div>
