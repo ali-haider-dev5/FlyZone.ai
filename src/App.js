@@ -65,6 +65,8 @@ import ProtectedRoute from "./protectedRoute";
 import ChubCayDatails from "./pages/AdminPanel/ChubCayLeaderBoard/ChubCayDetails";
 import SubCategoryTable from "./pages/Forums/subCategory";
 import Category from './pages/Forums/category';
+// import ReactGA from 'react-ga4';
+// const TRACKING_ID = "G-BT8YXR9K8P"; 
 
 function App() {
   const [top, setTop] = useState(true);
@@ -79,12 +81,17 @@ function App() {
       </div>
     ) : null;
   };
+
   const HideFooter = () => {
     const location = useLocation();
     const hideFooter = location.pathname.includes("admin-dashboard");
     return hideFooter ? null : <Footer />;
   };
 
+  // useEffect(() => {
+  //   ReactGA.initialize(TRACKING_ID);
+  //   ReactGA.send("pageview");;
+  // }, [])
 
   useEffect(() => {
     const scrollHandler = () => {
