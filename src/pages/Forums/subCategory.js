@@ -26,21 +26,25 @@ export default function SubCategoryTable() {
     const { id } = useParams();
     const [addThread, setAddThread] = useState(false);
     const [categories, setCategories] = useState([]);
-    const [createThread, { isLoading: isFetching }] = useCreateThreadMutation();
+    const [createThread, ] = useCreateThreadMutation();
     const [GetComments] = useGetOneThreadCommentsMutation();
     const [CommentsCounts, setCommentsCounts] = useState({});
+      const [loading, setLoading] = useState(true);
 
     const [GetCategoryById, { isLoading }] = useGetByIdTypesMutation();
     const [imagePreview, setImagePreview] = useState(null);
     const [videoPreview, setVideoPreview] = useState(null);
     const [videoType, setVideoType] = useState(null);
     const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
+    const [image, setImage] = useState(null);
+const [video, setVideo] = useState(null);
     const navigate = useNavigate()
 
     const handleImageChange = (event) => {
         const file = event.target.files[0];
         if (file) {
             const fileURL = URL.createObjectURL(file);
+            setImage(file);
             setImagePreview(fileURL);
         }
     };
@@ -49,6 +53,7 @@ export default function SubCategoryTable() {
         const file = event.target.files[0];
         if (file) {
             const fileURL = URL.createObjectURL(file);
+            setVideo(file);
             setVideoPreview(fileURL);
             setVideoType(file.type);
         }
@@ -69,8 +74,7 @@ export default function SubCategoryTable() {
                 name: data.name,
                 description: data.description,
                 forum_sub_category_id: id,
-                image: "",
-                video: ""
+                image: image,
             };
 
             const formData = convertToFormData(payload);
@@ -91,16 +95,18 @@ export default function SubCategoryTable() {
 
 
     const GetCategoryData = async () => {
+        setLoading(true)
         try {
             const response = await GetCategoryById(id);
             const categoryData = response?.data?.data || {};
             setCategories(categoryData);
-            if (categories?.threads?.length > 0) {
-                fetchCommentsCounts(categories?.threads);
+            if (categoryData?.threads?.length > 0) {
+                fetchCommentsCounts(categoryData?.threads);
             }
         } catch (error) {
             console.error("Fetch Error:", error);
         }
+        setLoading(false)
     };
     useEffect(() => {
         GetCategoryData();
@@ -111,7 +117,6 @@ export default function SubCategoryTable() {
         for (const thread of subCategories) {
             try {
                 const response = await GetComments(thread.id);
-                console.log(response);
                 threadData[thread.id] = response?.data?.messages?.length || 0;
             } catch (error) {
                 threadData[thread.id] = 0;
@@ -143,7 +148,7 @@ export default function SubCategoryTable() {
 
             <div className="container forum-container">
                 <div >
-                    {isLoading ? (
+                    {loading ? (
                         <div className="d-flex justify-content-center align-items-center mt-4">
                             <div className="spinner-border text-primary" role="status"></div>
                         </div>
@@ -240,7 +245,7 @@ export default function SubCategoryTable() {
                                     />
                                     {errors.description && <p className="text-danger">{errors.description.message}</p>}
 
-                                    {/* <label>Upload Image</label>
+                                    <label>Upload Image</label>
                                     <input
                                         type="file"
                                         accept="image/*"
@@ -276,7 +281,7 @@ export default function SubCategoryTable() {
                                                 <source src={videoPreview} type={videoType} />
                                             </video>
                                         </div>
-                                    )} */}
+                                    )}
                                 </div>
                             </div>
 
@@ -289,7 +294,6 @@ export default function SubCategoryTable() {
                                 <Button
                                     width="180px"
                                     type="submit"
-                                    loading={isFetching}
                                     text="Submit"
                                 />
                             </div>

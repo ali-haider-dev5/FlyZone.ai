@@ -3,22 +3,13 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
-
 import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-
 import { convertToFormData } from "../../utils/helpers";
 import { useRegisterUserMutation } from "../../features/user/api";
-
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
 import { StarImages } from "../../utils/common";
-
-
 import FlyZoneWhiteLogo from "../../assets/images/flyzone-white.svg";
 import { getValidationSchema } from "../../utils/validationSchema";
-
 import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
 
@@ -32,12 +23,15 @@ export default function SignUp() {
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) });
 
-  const [createUser, { isLoading }] = useRegisterUserMutation();
+  const [createUser] = useRegisterUserMutation();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [loading , setLoading] = useState(false)
+  
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
+    setLoading(true)
     try {
       const formData = convertToFormData(data);
       const response = await createUser(formData).unwrap();
@@ -52,6 +46,7 @@ export default function SignUp() {
     } catch (error) {
       toast.error(error?.message || "Something went wrong");
     }
+    setLoading(false)
   };
 
   return (
@@ -73,13 +68,13 @@ export default function SignUp() {
                 <h1 className="mb-4 text-center fw-bold">Sign Up</h1>
 
                 {/* Full Name */}
-                <label>Full Name</label>
+                <label>Full Name <span className="text-danger">*</span></label>
                 <input type="text" className={`login-input ${errors.name ? "input-error" : ""}`} {...register("name")} />
                 {errors.name && <span className="error-text">{errors.name.message}</span>}
 
                 {/* Email */}
                 <div>
-                  <label className="mt-3">Email</label>
+                  <label className="mt-3">Email <span className="text-danger">*</span></label>
                   <input type="email" className={`login-input ${errors.email ? "input-error" : ""}`} {...register("email")} />
                   {errors.email && <span className="error-text">{errors.email.message}</span>}
                 </div>
@@ -87,7 +82,7 @@ export default function SignUp() {
 
                 {/* Password */}
                 <div className="password-container">
-                  <label className="mt-3">Password</label>
+                  <label className="mt-3">Password <span className="text-danger">*</span></label>
                   <input
                     type={showPassword ? "text" : "password"}
                     className={`login-input ${errors.password ? "input-error" : ""}`}
@@ -111,16 +106,15 @@ export default function SignUp() {
                     {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
                   </span>
                 </div>
-                {errors.confirmPassword && <span className="error-text">{errors.confirmPassword.message}</span>}
+                {errors.password_confirmation && <span className="error-text">{errors.password_confirmation.message}</span>}
 
                 {/* Terms & Conditions */}
-                <div className="mt-3 d-flex align-items-center gap-1">
+                {/* <div className="mt-3 d-flex align-items-center gap-1">
                   <input type="checkbox" id="terms" className="checkbox-large" {...register("terms", { required: true })} />
                   <label htmlFor="terms" className="text-muted">By submitting, I agree to the Terms & Conditions</label>
-                </div>
-                {errors.terms && <span className="error-text">You must agree to the terms</span>}
+                </div> */}
+                {/* {errors.terms && <span className="error-text">You must agree to the terms</span>} */}
 
-                <hr />
 
                 {/* Already have an account? */}
                 <div className="text-center form-para text-muted mt-4">
@@ -130,8 +124,8 @@ export default function SignUp() {
 
                 {/* Submit Button */}
                 <div className="text-center mt-4">
-                  <button className="login-btn" type="submit" disabled={isLoading}>
-                    {isLoading ? <>
+                  <button className="login-btn" type="submit" disabled={loading}>
+                    {loading ? <>
                       <div class="spinner-border text-light" role="status">
                       </div>
                     </> : "Sign Up"}

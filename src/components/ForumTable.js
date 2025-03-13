@@ -5,7 +5,8 @@ import { useGetTypesMutation, useGetByIdCategoryMutation } from "../features/for
 import { Link } from "react-router-dom";
 
 export default function ForumTable() {
-    const [GetTypes, { isLoading }] = useGetTypesMutation();
+      const [loading, setLoading] = useState(true);
+    const [GetTypes] = useGetTypesMutation();
     const [GetCategory] = useGetByIdCategoryMutation();
 
     const [types, setTypes] = useState([]);
@@ -13,12 +14,14 @@ export default function ForumTable() {
 
     // Fetch Types (with Categories)
     const GetTypesData = async () => {
+        setLoading(true)
         try {
             const response = await GetTypes();
             setTypes(response?.data?.data || []);
         } catch (error) {
             console.log(error);
         }
+        setLoading(false);
     };
     useEffect(() => {
         GetTypesData();
@@ -50,18 +53,18 @@ export default function ForumTable() {
     }, [types]);
 
     return (
-        <div className="container layout-space">
-            {isLoading && (
+        <div className="container forum-container mt-4">
+            {loading && (
                 <div className="d-flex justify-content-center align-items-center mt-4 p-5">
                     <div className="spinner-border text-primary" role="status"></div>
                 </div>
             )}
 
-            {!isLoading && types?.length === 0 && (
+            {!loading && types?.length === 0 && (
                 <p className="text-center mt-4">No Forum Types found</p>
             )}
 
-            {!isLoading &&
+            {!loading &&
                 types?.map((type) => (
                     <div key={type.id}>
                         <h2 className="text-center mb-5">{type.name} <span>Forums</span></h2>

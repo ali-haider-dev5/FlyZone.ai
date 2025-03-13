@@ -5,7 +5,7 @@ import "./assets/css/home.css";
 import Register from "./pages/Register";
 import { ThemeProvider } from "styled-components";
 import { Provider } from 'react-redux'
-import { store } from './store/store';
+import  store  from './store/store';
 import theme from "./styles/theme-variable";
 import GlobalStyles from "./styles/global-styles";
 import Login from "./pages/auth/Login";

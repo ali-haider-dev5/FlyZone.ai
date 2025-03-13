@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import axios from "axios";
+import { FaAngleLeft , FaAngleRight } from "react-icons/fa6";
+
 import ReactPaginate from "react-paginate";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/pagination.css";
@@ -113,8 +115,8 @@ const Applicants = () => {
         {totalPages > 1 && (
           <div className="pagination-container mt-3 d-flex justify-content-end">
             <ReactPaginate
-              previousLabel={"Previous"}
-              nextLabel={"Next"}
+              previousLabel={<FaAngleLeft/>}
+              nextLabel={<FaAngleRight/>}
               breakLabel={"..."}
               pageCount={totalPages}
               marginPagesDisplayed={2}

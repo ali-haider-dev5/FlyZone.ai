@@ -120,7 +120,6 @@ const Rules = () => {
         </div>
       </section>
 
-      <Footer />
     </div>
   );
 };

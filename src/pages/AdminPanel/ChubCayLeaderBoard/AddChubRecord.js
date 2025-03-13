@@ -17,8 +17,6 @@ const AddChubCayRecordModal = ({
   onSave,
 }) => {
   const [loading, setLoading] = useState(false);
-  const [selectedTimezone, setSelectedTimezone] = useState("America/New_York");
-  const [localTime, setLocalTime] = useState("");
 
   const getCurrentESTDateTime = () => {
     const now = new Date();
@@ -75,12 +73,13 @@ const AddChubCayRecordModal = ({
 
   const handleDateTimeChange = (e) => {
     const { name, value } = e.target;
-
+  
     if (value) {
-      const formattedDateTime = new Date(value).toISOString().slice(0, 19).replace("T", " ");
-      setFormData((prev) => ({ ...prev, [name]: formattedDateTime }));
+      setFormData((prev) => ({ ...prev, [name]: value }));
     }
   };
+  
+  
 
   // Handle input changes
   const handleChange = (e) => {

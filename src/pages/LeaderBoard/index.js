@@ -3,6 +3,7 @@ import axios from "axios";
 import Pusher from "pusher-js";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { convertToFormData } from "../../utils/helpers";
+import { IoSend } from "react-icons/io5";
 //component
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
@@ -16,13 +17,9 @@ import Button from "../../components/Button";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 import ChatUser from "../../assets/images/chat-user.svg";
-//Redux 
-import { getChatThread } from '../../slices/chatSlice';
-import { useSelector, useDispatch } from 'react-redux'
-import { useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api"; 
+import { useCreateCommentMutation, useGetOneThreadCommentsMutation, useGetSubCategoryMutation } from "../../features/forum/api";
 
-const LeaderBoard = ({ footer, show, label, chatBox }) => {
-  const dispatch = useDispatch()
+const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false }) => {
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Chub Cay Classic");
   const [selectedOption, setSelectedOption] = useState(null);
@@ -32,22 +29,15 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
-
-  const [chatSection, setChatSection] = useState(true);
-  const { data, loading: loadingThread } = useSelector(state => state.chat);
+  const [chatSection, setChatSection] = useState(defaultChatState);
   const [commentnew, setCommentsNew] = useState();
   const [GetComments] = useGetOneThreadCommentsMutation();
   const [createComment] = useCreateCommentMutation();
+  const [getThreads] = useGetSubCategoryMutation()
   const [message, setMessage] = useState("");
-
-
+  const [optionsData, setOptionsData] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
-
-  useEffect(() => {
-    getTournamentRecord();
-    dispatch(getChatThread(tournament))
-  }, [tournament]);
-
+  const [isSending, setIsSending] = useState(false);
   const getTournamentRecord = async () => {
     setLoading(true);
 
@@ -102,50 +92,47 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
 
     setLoading(false);
   };
-
+  useEffect(() => {
+    getTournamentRecord();
+  }, [tournament]);
   const handleDropdownChange = (e) => {
     const value = e.target.options[e.target.selectedIndex].value;
     setTournament(value);
-
-    if (chatSection) {
-
-      dispatch(getChatThread(value.trim()))
-    }
   };
   const tournaments = [
     {
       id: "meatfish-mania",
       image: MeatFishMania,
       date: "May 8th to 10th, 2025",
-      isRegistrationOpen: false, // Set to false if registration is closed
+      isRegistrationOpen: false,
     },
     {
       id: "meatfish-madness",
       image: MeatFishMadness,
       date: "April 24th to 26th, 2025",
-      isRegistrationOpen: false, // Registration closed
+      isRegistrationOpen: false,
     },
   ];
 
   const TournamentCard = ({ image, date, link, isRegistrationOpen }) => {
     return (
-      <div className="col-lg-6 col-md-12">
+      <div className="tournament-card">
         <div
-          className="first-banner"
+          className="first-banner d-flex"
           onClick={(e) => {
-            if (!isRegistrationOpen) return; // Prevent navigation if registration is closed
+            if (!isRegistrationOpen) return;
             navigate(link);
           }}
         >
           <div>
             <img src={image} alt="Tournament Banner" />
           </div>
-          <div className="d-flex flex-column info-event align-items-end gap-1">
+          <div className=" info-event align-items-center align-content-lg-end gap-1">
             <h4>Happening From</h4>
             <span>{date}</span>
-            <span className="d-flex gap-2">
+            <span className="d-flex gap-2 flex-lg-row flex-column">
               <button
-                className="btn btn-white mt-2"
+                className="btn btn-white mt-2 p-1"
                 onClick={(e) => {
                   e.stopPropagation(); // Prevent parent div click
                   navigate(link);
@@ -154,7 +141,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
                 Learn More
               </button>
               <button
-                className="btn btn-black mt-2"
+                className="btn btn-black mt-2 p-1"
                 onClick={(e) => {
                   e.stopPropagation(); // Prevent parent div click
                   if (isRegistrationOpen) {
@@ -173,22 +160,63 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   };
 
 
+  useEffect(() => {
+    handleGetAllThreads();
+  }, [tournament]);
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
+
+
+  useEffect(() => {
+    console.log("Pusher useEffect running in this component...");
+
+
+    const pusher = new Pusher("e043156dd8c59ea21bfe", {
+      cluster: "us2",
+      encrypted: true
+    });
+
+    const channel = pusher.subscribe(`thread-chat-${selectedOption?.value}`);
+    console.log("Subscribed to Pusher channel:", `${selectedOption?.value}`);
+
+    channel.bind("App\\Events\\MessageSent", (data) => {
+      console.log("Received Pusher event:", data);
+      const newData = {
+        ...data,
+        created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+      };
+      if (newData) {
+        setCommentsNew((prevComments) => [...prevComments, newData]);
+      }
+    });
+    handleGetAllComments();
+
+    return () => {
+      console.log("Unsubscribing from channel:", `${selectedOption?.value}`);
+      channel.unbind_all();
+      pusher.unsubscribe(`${selectedOption?.value}`);
+    };
+  }, [selectedOption?.value]);
+
+  const handleGetAllThreads = async () => {
+    try {
+      const response = await getThreads(tournament);
+
+      if (response?.data) {
+        const formattedOptions = response?.data?.data[0]?.threads.map((thread) => ({
+          value: thread.id,
+          label: thread.name,
+        }));
+        setOptionsData(formattedOptions);
+        if (formattedOptions.length > 0) {
+          setSelectedOption(formattedOptions[0]);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching threads:", error);
     }
   };
 
-  const OptionsData = data?.map((x => ({
-    label: x.name,
-    value: x.id
-  })))
-
-  const comment = data?.filter(x => x.name === selectedOption?.value);
-
-
-
+  // Fetch all comments for the selected thread
   const handleGetAllComments = async () => {
     try {
       const response = await GetComments(selectedOption?.value);
@@ -199,61 +227,39 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
       console.error("Error fetching comments:", error);
     }
   };
-  useEffect(() => {
-    handleGetAllComments()
-    if (!selectedOption?.value) return;
-
-    const pusher = new Pusher("7678393602fcc00cef7b", {
-      cluster: "ap2",
-      encrypted: true
-    });
-
-    const channelName = `thread-chat-1`;
-    console.log("Subscribing to channel:", channelName);
-
-    // Unsubscribe previous instances
-    pusher.unsubscribe(channelName);
-
-    const channel = pusher.subscribe(channelName);
-
-    channel.bind("App\\Events\\MessageSent", (data) => {
-      console.log("Received message from Pusher:", data);
-      setCommentsNew((prevComments) => [data.message, ...prevComments]);
-    });
-
-    return () => {
-      channel.unbind_all();
-      pusher.unsubscribe(channelName);
-    };
-  }, [selectedOption?.value]);
-
-
 
 
 
   const handleReplySubmit = async () => {
+    if (!selectedOption?.value || !message.trim()) return;
+
+    setIsSending(true); // Show loader
+
     const newReply = {
       message: message,
-      thread_id: selectedOption?.value,
+      thread_id: selectedOption.value,
     };
 
     const formData = convertToFormData(newReply);
+
     try {
       const response = await createComment(formData);
       if (response?.data) {
         await handleGetAllComments();
-        setMessage("");
       }
     } catch (error) {
       console.error("Error adding reply:", error);
-
+    } finally {
+      setIsSending(false);
+      setMessage("");
     }
-  }
+  };
+
 
   return (
     <div className="container">
       {label && <p className="leaderboard-p text-center">{tournament}</p>}
-      <div className="row ">
+      <div className={`row ${chatSection ? "flex-column-reverse flex-lg-row " : ""}`}>
         <div className={chatSection ? "col-lg-8" : "col-lg-12"}>
           <section
             className={`leaderboard-page ${label ? "" : "layout-space"}`}
@@ -315,66 +321,80 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
               )}
             </div>
           </section>
-          <p className="leaderboard_para mt-4">
-            All payouts are unofficial. Displayed payouts may change throughout
-            the tournament and may not reflect final amounts.
-          </p>
         </div>
+
         {chatSection && (
           <div className="col-lg-4">
             <div className="chat-box">
               <div className="chat-header">
-                <div className="d-flex justify-content-between">
+                <div className="d-flex justify-content-between gap-5">
                   <div className="d-flex flex-column">
                     <span className="fw-bold">Comments</span>
-                    <span>{commentnew?.length} Comments</span>
+                    <span style={{ fontSize: '0.7rem' }}>{commentnew?.length} Comments</span>
                   </div>
                   <div className="select-width">
-                    <Select loading={loadingThread} options={OptionsData} onChange={(selected) => {
+                    <Select options={optionsData} value={selectedOption} onChange={(selected) => {
                       setSelectedOption(selected)
                     }} />
                   </div>
                 </div>
               </div>
               <div className="chat-body">
-                {commentnew?.map((chat, index) => {
-                  const isCurrentUser = chat?.user?.id === user?.id;
-                  return (
-                    <div
-                      key={index}
-                      className={`d-flex flex-column ${isCurrentUser ? "align-items-end" : "align-items-start"}`}
-                    >
-                      <div className={`d-flex gap-2 align-items-center ${isCurrentUser ? "justify-content-end" : "justify-content-start"}`}>
-                        {!isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
-                        <span className="time">{new Date(chat?.created_at).toLocaleTimeString()}</span>
-                        {isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
-                      </div>
-                      <p className={`chat-message ${isCurrentUser ? "bg-light text-dark p-1" : "bg-light text-dark p-1"}`}>
-                        {chat?.message}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="chat-input-box">
-                <div>
-                  <Input
-                    as="textarea"
-                    placeholder="Add Message Here"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                  />
-                </div>
-                <div className="send-box">
-                  <Button text="Send" onClick={handleReplySubmit} disabled={!user?.id} />
-                </div>
-              </div>
+                {user ? (
+                  commentnew?.length > 0 ? (
+                    commentnew?.map((chat, index) => {
+                      const isCurrentUser = chat?.user?.id === user?.id;
+                      return (
+                        <div
+                          key={index}
+                          className={`d-flex flex-column ${isCurrentUser ? "align-items-end" : "align-items-start"}`}
+                        >
+                          <div className={`d-flex gap-2 align-items-center ${isCurrentUser ? "justify-content-end" : "justify-content-start"}`}>
+                            {!isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
+                            <span className="time">{new Date(chat?.created_at).toLocaleTimeString()}</span>
+                            {isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
+                          </div>
+                          <p className="chat-message bg-light text-dark p-1">
+                            {chat?.message}
+                          </p>
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <p className="text-center mt-3">No messages yet. Start the conversation!</p>
+                  )
+                ) : (
+                  <div className="text-center mt-4">
+                    <p >You need to log in to view messages.</p>
+                    <button className="btn btn-primary" onClick={() => navigate("/login")}>
+                      Login Now
+                    </button>
+                  </div>
+                )}
 
+              </div>
+              <div className="d-flex align-items-center mt-2">
+                <textarea
+                  placeholder="Add Message Here"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className="form-control me-2"
+                  disabled={isSending}
+                  rows="3" // Controls textarea height
+                  style={{ height: '40px' }} // Prevents resizing
+                ></textarea>
+                <button onClick={handleReplySubmit} className="btn btn-primary" disabled={!user || isSending} >
+                  {isSending ? <span className="spinner-border spinner-border-sm"></span> : <IoSend />}
+                </button>
+              </div>
             </div>
           </div>
         )}
       </div>
+      <p className="leaderboard_para mt-5">
+        All payouts are unofficial. Displayed payouts may change throughout
+        the tournament and may not reflect final amounts.
+      </p>
       {show ? (
         ""
       ) : (
@@ -383,7 +403,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
             <div className="text-center mb-3">
               <b>See what’s coming next in FlyZone Fishing world:</b>
             </div>
-            <div className="row">
+            <div className="d-flex flex-lg-row flex-column gap-4 justify-content-center">
               {tournaments?.map((tournament) => (
                 <TournamentCard
                   key={tournament.id}
