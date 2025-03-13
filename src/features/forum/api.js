@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import {DevbaseUrl} from '../../apis/base'
+import { DevbaseUrl } from '../../apis/base'
 export const ForumApi = createApi({
   reducerPath: "Forum",
   baseQuery: fetchBaseQuery({
@@ -55,6 +55,12 @@ export const ForumApi = createApi({
         url: `/api/forum-categories`,
         method: "POST",
         body: data,
+      }),
+    }),
+    GetOneThreadComments: builder.mutation({
+      query: (id) => ({
+        url: `/api/chat/messages/${id}`,
+        method: "GET",
       }),
     }),
     CreateSubCategory: builder.mutation({
@@ -113,5 +119,6 @@ export const {
   useDeleteTypesMutation,
   useGetByIdCategoryMutation,
   useGetByIdTypesMutation,
-  useCreateCommentMutation
+  useCreateCommentMutation,
+  useGetOneThreadCommentsMutation
 } = ForumApi;

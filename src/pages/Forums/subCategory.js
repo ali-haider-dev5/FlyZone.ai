@@ -8,6 +8,7 @@ import { BiPlus } from "react-icons/bi";
 import {
     useGetByIdTypesMutation,
     useCreateThreadMutation,
+    useGetOneThreadCommentsMutation
 } from "../../features/forum/api";
 import Button from "../../components/Button";
 import Modal from "../../components/Modal";
@@ -26,6 +27,9 @@ export default function SubCategoryTable() {
     const [addThread, setAddThread] = useState(false);
     const [categories, setCategories] = useState([]);
     const [createThread, { isLoading: isFetching }] = useCreateThreadMutation();
+    const [GetComments] = useGetOneThreadCommentsMutation();
+    const [CommentsCounts, setCommentsCounts] = useState({});
+
     const [GetCategoryById, { isLoading }] = useGetByIdTypesMutation();
     const [imagePreview, setImagePreview] = useState(null);
     const [videoPreview, setVideoPreview] = useState(null);
@@ -89,7 +93,11 @@ export default function SubCategoryTable() {
     const GetCategoryData = async () => {
         try {
             const response = await GetCategoryById(id);
-            setCategories(response?.data?.data || []);
+            const categoryData = response?.data?.data || {};
+            setCategories(categoryData);
+            if (categories?.threads?.length > 0) {
+                fetchCommentsCounts(categories?.threads);
+            }
         } catch (error) {
             console.error("Fetch Error:", error);
         }
@@ -97,8 +105,20 @@ export default function SubCategoryTable() {
     useEffect(() => {
         GetCategoryData();
     }, [id, GetCategoryById]);
-    
 
+    const fetchCommentsCounts = async (subCategories) => {
+        let threadData = {};
+        for (const thread of subCategories) {
+            try {
+                const response = await GetComments(thread.id);
+                console.log(response);
+                threadData[thread.id] = response?.data?.messages?.length || 0;
+            } catch (error) {
+                threadData[thread.id] = 0;
+            }
+        }
+        setCommentsCounts(threadData);
+    };
 
     useEffect(() => {
         const checkLoginStatus = async () => {
@@ -165,12 +185,12 @@ export default function SubCategoryTable() {
                                                     <h2>{forum.name}</h2>
                                                     <p>
                                                         {forum.description.length > 70
-                                                            ? forum.description.slice(0, 70) + "..."
+                                                            ? forum.description.slice(0, 50) + "..."
                                                             : forum.description}
                                                     </p>
                                                 </div>
                                                 <div className="forum-column-2">
-                                                <h2>{new Date(forum?.created_at).toLocaleDateString()}</h2>
+                                                    <h2>{new Date(forum?.created_at).toLocaleDateString()}</h2>
 
                                                     <div className="forum-column-img">
                                                         {/* <p>By</p>
@@ -180,7 +200,7 @@ export default function SubCategoryTable() {
                                                         {/* <p>{new Date(forum?.created_at).toLocaleDateString()}</p> */}
                                                     </div>
                                                 </div>
-                                                <h2 className="text-center">57,266</h2>
+                                                <h2 className="text-center">{CommentsCounts[forum.id] || 0}</h2>
                                             </div>
                                         </Link>
                                     ))
@@ -220,8 +240,7 @@ export default function SubCategoryTable() {
                                     />
                                     {errors.description && <p className="text-danger">{errors.description.message}</p>}
 
-                                    {/* Image Upload Field */}
-                                    <label>Upload Image</label>
+                                    {/* <label>Upload Image</label>
                                     <input
                                         type="file"
                                         accept="image/*"
@@ -233,14 +252,12 @@ export default function SubCategoryTable() {
                                         onChange={handleImageChange}
                                     />
 
-                                    {/* Image Preview */}
                                     {imagePreview && (
                                         <div className="mt-3 text-center">
                                             <img src={imagePreview} alt="Image Preview" className="img-fluid" width={100} />
                                         </div>
                                     )}
 
-                                    {/* Video Upload Field */}
                                     <label>Upload Video</label>
                                     <input
                                         type="file"
@@ -253,14 +270,13 @@ export default function SubCategoryTable() {
                                         onChange={handleVideoChange}
                                     />
 
-                                    {/* Video Preview */}
                                     {videoPreview && (
                                         <div className="mt-3">
                                             <video controls className="img-fluid">
                                                 <source src={videoPreview} type={videoType} />
                                             </video>
                                         </div>
-                                    )}
+                                    )} */}
                                 </div>
                             </div>
 

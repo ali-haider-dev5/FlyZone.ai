@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { productionBaseUrl }  from '../apis/base';
+import { DevbaseUrl, productionBaseUrl } from '../apis/base';
 const isAuthenticated = localStorage.getItem("authToken");
+
 // Simulate an API call for login
 export const getChatThread = createAsyncThunk(
   'chat',
@@ -16,7 +17,7 @@ export const getChatThread = createAsyncThunk(
         throw new Error(errorData?.message || 'Failed to fetch chat thread');
       }
       const data = await response.json();
-      return data; 
+      return data;
     } catch (error) {
       console.error("Error fetching chat thread:", error);
       return rejectWithValue(error.message || "An unknown error occurred");
@@ -25,20 +26,22 @@ export const getChatThread = createAsyncThunk(
 );
 export const getComments = createAsyncThunk(
   'comments-message',
-   async (id, { rejectWithValue }) => {
+  async (id, { rejectWithValue }) => {
     try {
-      const response = await fetch(`${productionBaseUrl}/api/chat/messages/${id}`, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        'Authorization': `Bearer ${isAuthenticated}` 
+
+      const response = await fetch(`${DevbaseUrl}/api/chat/messages/${id}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${isAuthenticated}`,
+        },
       });
-      console.log(response,"dddd")
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
         throw new Error(errorData?.message || 'Failed to fetch chat thread');
       }
       const data = await response.json();
-      return data; 
+      return data;
     } catch (error) {
       console.error("Error fetching chat thread:", error);
       return rejectWithValue(error.message || "An unknown error occurred");
@@ -51,16 +54,17 @@ export const getThread = createAsyncThunk(
     try {
       const response = await fetch(`${productionBaseUrl}/api/chat/send`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-        'Authorization': `Bearer ${isAuthenticated}` 
+       headers: {
+          "Authorization": `Bearer ${isAuthenticated}`,
+        },
+         body: formData
       });
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
         throw new Error(errorData?.message || 'Failed to fetch chat thread');
       }
       const data = await response.json();
-      return data; 
+      return data;
     } catch (error) {
       console.error("Error fetching chat thread:", error);
       return rejectWithValue(error.message || "An unknown error occurred");
@@ -74,8 +78,8 @@ const chatSlice = createSlice({
     loading: false,
     error: null,
     message: '',
-    data:[],
-    commentData:[],
+    data: [],
+    commentData: [],
   },
   reducers: {
     logout: (state) => {
@@ -94,8 +98,8 @@ const chatSlice = createSlice({
       .addCase(getChatThread.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload;
-        state.message = action.payload.message;
-        state.data=action.payload.data[0]?.threads
+        state.message = action.payload.message || [];
+        state.data = action?.payload?.data[0]?.threads 
       })
       .addCase(getChatThread.rejected, (state, action) => {
         state.loading = false;
@@ -107,7 +111,7 @@ const chatSlice = createSlice({
       })
       .addCase(getComments.fulfilled, (state, action) => {
         state.loading = false;
-        state.commentData=action.payload.messages
+        state.commentData = action.payload.messages
       })
       .addCase(getComments.rejected, (state, action) => {
         state.loading = false;

@@ -17,8 +17,9 @@ import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 import ChatUser from "../../assets/images/chat-user.svg";
 //Redux 
-import {getChatThread,getThread,getComments} from '../../slices/chatSlice';
+import { getChatThread } from '../../slices/chatSlice';
 import { useSelector, useDispatch } from 'react-redux'
+import { useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api";t
 
 const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const dispatch = useDispatch()
@@ -31,9 +32,16 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [chatSection, setChatSection] = useState(false);
-  const {data,loading:loadingThread,commentData}= useSelector(state =>state.chat);
-  
+
+  const [chatSection, setChatSection] = useState(true);
+  const { data, loading: loadingThread } = useSelector(state => state.chat);
+  const [commentnew, setCommentsNew] = useState();
+  const [GetComments] = useGetOneThreadCommentsMutation();
+  const [createComment] = useCreateCommentMutation();
+  const [message, setMessage] = useState("");
+
+
+  const user = JSON.parse(localStorage.getItem("user"));
 
   useEffect(() => {
     getTournamentRecord();
@@ -98,7 +106,9 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
   const handleDropdownChange = (e) => {
     const value = e.target.options[e.target.selectedIndex].value;
     setTournament(value);
-    if(chatSection){
+
+    if (chatSection) {
+
       dispatch(getChatThread(value.trim()))
     }
   };
@@ -162,70 +172,81 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
     );
   };
 
-  const [chatInfo, setChatInfo] = useState([
-    {
-      img: ChatUser,
-      time: "14 Min",
-      description:
-        "That's a fantastic new app feature. You and your team did an excellent job of incorporating user testing feedback.",
-    },
-  ]);
-
-  const [message, setMessage] = useState("");
 
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      handleSendMessage();
     }
   };
 
   const OptionsData = data?.map((x => ({
-    label:x.name,
-    value:x.id
+    label: x.name,
+    value: x.id
   })))
 
-  const comment = data?.filter(x=> x.name === selectedOption?.value);
+  const comment = data?.filter(x => x.name === selectedOption?.value);
 
 
-  const [messages, setMessages] = useState([]);
 
+  const handleGetAllComments = async () => {
+    try {
+      const response = await GetComments(selectedOption?.value);
+      if (response?.data?.messages) {
+        setCommentsNew(response.data.messages);
+      }
+    } catch (error) {
+      console.error("Error fetching comments:", error);
+    }
+  };
   useEffect(() => {
+    handleGetAllComments()
+    if (!selectedOption?.value) return;
+  
     const pusher = new Pusher("7678393602fcc00cef7b", {
       cluster: "ap2",
+      encrypted: true
     });
-
-    const channel = pusher.subscribe("my-channel");
-
-    channel.bind("my-event", (data) => {
-      setMessages((prev) => [...prev, data.message]);
+  
+    const channelName = `thread-chat-1`;
+    console.log("Subscribing to channel:", channelName);
+  
+    // Unsubscribe previous instances
+    pusher.unsubscribe(channelName);
+  
+    const channel = pusher.subscribe(channelName);
+  
+    channel.bind("App\\Events\\MessageSent", (data) => {
+      console.log("Received message from Pusher:", data);
+      setCommentsNew((prevComments) => [data.message, ...prevComments]);
     });
-
+  
     return () => {
       channel.unbind_all();
-      channel.unsubscribe();
+      pusher.unsubscribe(channelName);
     };
-  }, []);
+  }, [selectedOption?.value]);
+  
 
-  const handleSendMessage = () => {
-    if (message?.trim() === "") return;
 
-    const newChat = {
-      img: ChatUser,
-      time: "Just now",
-      description: message,
+
+
+  const handleReplySubmit = async () => {
+    const newReply = {
+      message: message,
+      thread_id: selectedOption?.value,
     };
-    setChatInfo([...chatInfo, newChat]);
-    setMessage("");
-    const userObject={
-      "thread_id":selectedOption?.value,
-      "message":message,
-    }
-    const formData = convertToFormData(userObject);
-    dispatch(getThread(formData))
-    
-  };
+
+    const formData = convertToFormData(newReply);
+    try {
+      const response = await createComment(formData);
+      if (response?.data) {
+        await handleGetAllComments();
+        setMessage("");
+      }
+    } catch (error) {
+      console.error("Error adding reply:", error);
+
 
   return (
     <div className="container">
@@ -236,32 +257,32 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
             className={`leaderboard-page ${label ? "" : "layout-space"}`}
           >
             <div>
-                <div className="my-2 filter-row d-flex justify-content-end align-items-center gap-4">
-                  <div>
-                    <select
-                      id="dropdown"
-                      className="form-select custom-select"
-                      onChange={handleDropdownChange}
-                      name="touranment"
-                      value={tournament}
-                    >
-                      <option value="Chub Cay Classic">Chub Cay Classic</option>
-                      <option value="Chub Cay Open">Chub Cay Open</option>
-                      <option value="Chub Cay Invitational">
-                        Chub Cay Invitational
-                      </option>
-                      {/* <option value="Blue Marlin Cove Wahoo Open">
+              <div className="my-2 filter-row d-flex justify-content-end align-items-center gap-4">
+                <div>
+                  <select
+                    id="dropdown"
+                    className="form-select custom-select"
+                    onChange={handleDropdownChange}
+                    name="touranment"
+                    value={tournament}
+                  >
+                    <option value="Chub Cay Classic">Chub Cay Classic</option>
+                    <option value="Chub Cay Open">Chub Cay Open</option>
+                    <option value="Chub Cay Invitational">
+                      Chub Cay Invitational
+                    </option>
+                    {/* <option value="Blue Marlin Cove Wahoo Open">
                         Blue Marline Cove Wahoo Open
                       </option>
                       <option value="Blue Marlin Cove Championship">
                         Blue Marline Cove Championship
                       </option> */}
-                    </select>
-                  </div>
-                  <div>
-                    {chatBox ? <Button text={!chatSection ? "live Chat" : "Hide Chat"} height="38px" onClick={()=>setChatSection(!chatSection)} />  : null}  
-                    </div>
+                  </select>
                 </div>
+                <div>
+                  {chatBox ? <Button text={!chatSection ? "live Chat" : "Hide Chat"} height="38px" onClick={() => setChatSection(!chatSection)} /> : null}
+                </div>
+              </div>
 
               {loading && (
                 <div className="loader-container">
@@ -304,25 +325,31 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
                 <div className="d-flex justify-content-between">
                   <div className="d-flex flex-column">
                     <span className="fw-bold">Comments</span>
-                    <span>{comment[0]?.replies || 0} Comments </span>
+                    <span>{commentnew?.length} Comments</span>
                   </div>
                   <div className="select-width">
-                    <Select loading={loadingThread} options={OptionsData} onChange={(selected)=>{
-                      dispatch(getComments(selected?.value))
+                    <Select loading={loadingThread} options={OptionsData} onChange={(selected) => {
                       setSelectedOption(selected)
-                      }} />
+                    }} />
                   </div>
                 </div>
               </div>
               <div className="chat-body">
-                {commentData?.map((chat, index) => {
+                {commentnew?.map((chat, index) => {
+                  const isCurrentUser = chat?.user?.id === user?.id;
                   return (
-                    <div className="d-flex flex-column align-items-end">
-                      <div className="d-flex gap-2 align-items-center justify-content-end">
-                        <img src={chat.img} alt="no-user-image" />
-                        <span className="time">{new Date(chat?.time).toLocaleString()}</span>
+                    <div
+                      key={index}
+                      className={`d-flex flex-column ${isCurrentUser ? "align-items-end" : "align-items-start"}`}
+                    >
+                      <div className={`d-flex gap-2 align-items-center ${isCurrentUser ? "justify-content-end" : "justify-content-start"}`}>
+                        {!isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
+                        <span className="time">{new Date(chat?.created_at).toLocaleTimeString()}</span>
+                        {isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
                       </div>
-                      <p className="chat-message">{chat.message}</p>
+                      <p className={`chat-message ${isCurrentUser ? "bg-light text-dark p-1" : "bg-light text-dark p-1"}`}>
+                        {chat?.message}
+                      </p>
                     </div>
                   );
                 })}
@@ -334,13 +361,14 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
                     placeholder="Add Message Here"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    onKeyDown={handleKeyDown} // Added Enter key event
+                    onKeyDown={handleKeyDown}
                   />
                 </div>
                 <div className="send-box">
-                  <Button text="Send" onClick={handleSendMessage} />
+                  <Button text="Send" onClick={handleReplySubmit} disabled={!user?.id} />
                 </div>
               </div>
+
             </div>
           </div>
         )}
@@ -349,7 +377,7 @@ const LeaderBoard = ({ footer, show, label, chatBox }) => {
         ""
       ) : (
         <>
-          <div className="container mb-5" style={{marginTop : '4rem'}}>
+          <div className="container mb-5" style={{ marginTop: '4rem' }}>
             <div className="text-center mb-3">
               <b>See what’s coming next in FlyZone Fishing world:</b>
             </div>

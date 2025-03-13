@@ -5,6 +5,12 @@
   height: 100vh;
 }
 
+.main-forum-table {
+  max-height: 500px; /* Adjust height as needed */
+  overflow-y: auto;
+  display: block;
+}
+
 .forum-container h1 {
   font-weight: bold;
   text-align: center;

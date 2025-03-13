@@ -10,15 +10,17 @@ import LikeGradImage from "../../assets/forum-svg/like-gradiant.svg";
 import MessageGradImage from "../../assets/forum-svg/message-gradiant.svg";
 import ShareBlackImage from "../../assets/forum-svg/share-black.svg";
 import ForumImage from "../../assets/forum-svg/forum.png";
-import { getTokenFromLocalStorage } from "../../utils/helpers";
-
+import { getTokenFromLocalStorage, convertToFormData } from "../../utils/helpers";
 import CommentImage from "../../assets/forum-svg/comment-forum.png";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
 import UpcomingEvents from "../../components/UpcomingEvents";
-import { useGetByIdThreadsMutation } from "../../features/forum/api";
+import { useGetByIdThreadsMutation, useCreateCommentMutation, useGetOneThreadCommentsMutation } from "../../features/forum/api";
+import Pusher from "pusher-js";
+
 export default function ForumDetail() {
     const { id } = useParams();
+
     const [thread, setThread] = useState([]);
     const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
     const [showReplyInput, setShowReplyInput] = useState(false);
@@ -26,34 +28,104 @@ export default function ForumDetail() {
     const [comments, setComments] = useState([]);
     const [reply, setReply] = useState("");
     const [replies, setReplies] = useState([]);
+    const [GetThreadById, { isLoading }] = useGetByIdThreadsMutation();
+    const [GetComments] = useGetOneThreadCommentsMutation();
 
+    const [createComment] = useCreateCommentMutation();
     const [activeReplyIndex, setActiveReplyIndex] = useState(null);
 
     const handleReplyClick = (index) => {
+        console.log(index);
         setActiveReplyIndex(activeReplyIndex === index ? null : index);
     };
 
-    const handleCommentSubmit = () => {
+    const handleCommentSubmit = async () => {
         if (comment.trim()) {
-            setComments([
-                ...comments,
-                { text: comment, date: new Date().toLocaleString() },
-            ]);
+            const newComment = { message: comment, thread_id: id };
             setComment("");
             setShowReplyInput(false);
+
+            const formData = convertToFormData(newComment);
+
+            try {
+                const response = await createComment(formData);
+                if (response?.data) {
+                    await handleGetAllComments();
+                }
+            } catch (error) {
+                console.error("Error adding comment:", error);
+            }
         }
     };
-    const handleReplySubmit = () => {
+
+    const handleGetAllComments = async () => {
+        try {
+            const response = await GetComments(id);
+            if (response?.data?.messages) {
+                setComments(response.data.messages.reverse());
+            }
+        } catch (error) {
+            console.error("Error fetching comments:", error);
+        }
+    };
+    useEffect(() => {
+        handleGetAllComments();
+
+        const pusher = new Pusher("7678393602fcc00cef7b", {
+            cluster: "ap2",
+            encrypted: true
+        });
+
+        const channel = pusher.subscribe(`thread-chat-${id}`);
+
+        channel.bind("App\\Events\\MessageSent", (data) => {
+            console.log("Received Pusher event:", data);
+            const reply = parseInt(data?.reply_of)
+            if (reply) {
+                setComments((prevComments) =>
+                    prevComments.map((comment) =>
+                        comment.id === reply
+                            ? { ...comment, replies: [...(comment.replies || []), data] }
+                            : comment
+                    )
+                );
+            } else {
+                setComments((prevComments) => [data, ...prevComments]);
+            }
+        });
+
+        return () => {
+            channel.unbind_all();
+            pusher.unsubscribe(`thread-chat-${id}`);
+        };
+    }, [id]);
+
+
+
+
+    const handleReplySubmit = async () => {
         if (reply.trim()) {
-            setReplies([
-                ...replies,
-                { text: reply, date: new Date().toLocaleString() },
-            ]);
+            const newReply = {
+                message: reply,
+                thread_id: id,
+                message_id: activeReplyIndex
+            };
             setReply("");
             setShowReplyInput(false);
+
+            const formData = convertToFormData(newReply);
+
+            try {
+                const response = await createComment(formData);
+                if (response?.data) {
+                    await handleGetAllComments();
+                }
+            } catch (error) {
+                console.error("Error adding reply:", error);
+            }
         }
     };
-    const [GetThreadById, { isLoading }] = useGetByIdThreadsMutation();
+
     const GetThreadData = async () => {
         try {
             const response = await GetThreadById(id);
@@ -68,15 +140,15 @@ export default function ForumDetail() {
     }, [id, GetThreadById]);
 
 
-      useEffect(() => {
-            const checkLoginStatus = async () => {
-                const tokenValidation = await getTokenFromLocalStorage();
-                setIsUserLoggedIn(!!tokenValidation.token);
-            };
-            checkLoginStatus();
-        }, []);
-    
-    
+    useEffect(() => {
+        const checkLoginStatus = async () => {
+            const tokenValidation = await getTokenFromLocalStorage();
+            setIsUserLoggedIn(!!tokenValidation.token);
+        };
+        checkLoginStatus();
+    }, []);
+
+
 
     return (
         <>
@@ -156,13 +228,13 @@ export default function ForumDetail() {
                                         </div> */}
                                         <div className="post-sub-section-0 d-flex flex-column align-self-center">
                                             <div className="d-flex gap-2">
-                                                <h1>{thread?.name}</h1>
+                                                <h1>{cmt?.user?.name}</h1>
                                                 <p className="m-0">
-                                                    {new Date(thread?.created_at).toLocaleTimeString()}
+                                                    {new Date(cmt?.created_at).toLocaleTimeString()}
                                                 </p>
                                             </div>
 
-                                            <p className="m-0">{cmt.text}</p>
+                                            <p className="m-0">{cmt?.message}</p>
 
                                             <div className="d-flex  justify-content-start gap-2">
                                                 {/* <div className="d-flex align-items-center justify-content-center">
@@ -170,20 +242,20 @@ export default function ForumDetail() {
                                                     <p className="m-0">29</p>
                                                 </div> */}
                                                 <div
-                                                    className={`d-flex align-items-center justify-content-center ${activeReplyIndex === index ? "active-reply" : ""
+                                                    className={`d-flex align-items-center justify-content-center ${activeReplyIndex === cmt?.id ? "active-reply" : ""
                                                         }`}
-                                                    onClick={() => handleReplyClick(index)}
+                                                    onClick={() => handleReplyClick(cmt?.id)}
                                                 >
                                                     <p
                                                         className="mt-2 m-0"
                                                         style={{
                                                             color:
-                                                                activeReplyIndex === index
+                                                                activeReplyIndex === cmt?.id
                                                                     ? "#0e8ff6"
                                                                     : "black",
                                                             cursor: "pointer",
                                                         }}
-                                                        onClick={() => handleReplyClick(index)}
+                                                        onClick={() => handleReplyClick(cmt?.id)}
                                                     >
                                                         Reply
                                                     </p>
@@ -191,7 +263,7 @@ export default function ForumDetail() {
                                             </div>
 
                                             {/* Show reply input only for the active comment */}
-                                            {activeReplyIndex === index && (
+                                            {activeReplyIndex === cmt?.id && (
                                                 <div className="mt-2 d-flex align-items-center justify-content-between reply-box">
                                                     <input
                                                         type="text"
@@ -209,28 +281,26 @@ export default function ForumDetail() {
                                                 </div>
                                             )}
 
-                                            {replies.length > 0 &&
-                                                replies.map((cmt, index) => (
-                                                    <div key={index}>
-                                                        <div className=" d-flex  gap-2 mt-3">
-                                                            {/* <div className="post-section-img ">
-                                                                <img src={ForumImg} alt="forum" />
-                                                            </div> */}
+                                            {cmt?.replies && cmt?.replies?.length > 0 && (
+                                                <div className="mt-3">
+                                                    {cmt.replies.map((reply, replyIndex) => (
+                                                        <div key={replyIndex} className="d-flex gap-2 mt-2 reply-comment p-3 pt-0 pb-0">
                                                             <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                                                                {/* Reply Author and Timestamp */}
                                                                 <div className="d-flex gap-2">
-                                                                    <h1>{thread?.name}</h1>
+                                                                    <h1>{reply.user?.name}</h1>
                                                                     <p className="m-0">
-                                                                        {new Date(
-                                                                            thread?.created_at
-                                                                        ).toLocaleTimeString()}
+                                                                        {new Date(reply.created_at).toLocaleTimeString()}
                                                                     </p>
                                                                 </div>
 
-                                                                <p>{cmt?.text}</p>
+                                                                {/* Reply Message */}
+                                                                <p>{reply.message}</p>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                ))}
+                                                    ))}
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>

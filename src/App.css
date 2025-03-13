@@ -3069,7 +3069,7 @@ thead.background-row th {
   font-size: 14px;
   color: #272727;
   line-height: 30px;
-  margin-top: 16px;
+  /* margin-top: 16px; */
   text-align: end;
 }
 .chat-input-box{
@@ -3083,12 +3083,12 @@ thead.background-row th {
   resize: none;
 }
 .send-box{
-  background-color: #F8F8F8;
+  /* background-color: #F8F8F8; */
   border-radius: 8px;
-  padding: 8px;
+  /* padding: 8px; */
   display: flex;
   justify-content: end;
-  margin-top: 20px;
+  /* margin-top: 20px; */
 }
 .select-width{
   min-width: 212px;

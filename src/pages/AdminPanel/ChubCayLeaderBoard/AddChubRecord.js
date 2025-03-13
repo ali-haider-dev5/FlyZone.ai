@@ -39,7 +39,7 @@ const AddChubCayRecordModal = ({
   };
 
   const [formData, setFormData] = useState({
-    fish_type: "",
+    fish_type: "N/A",
     hook_up_time: getCurrentESTDateTime(),
     catch_up_time: "",
   });
@@ -137,7 +137,7 @@ const AddChubCayRecordModal = ({
           }, 1000);
         }
       }
-      setFormData({ fish_type: "", catch_up_time: "" });
+      // setFormData({ fish_type: "", catch_up_time: "" });
     } catch (err) {
       console.log(err);
     } finally {
@@ -177,7 +177,7 @@ const AddChubCayRecordModal = ({
               onChange={handleChange}
               className="w-full p-2 border border-gray-300 rounded-lg  bg-white text-gray-700"
             >
-              <option value="">Select Fish Type</option>
+              <option value="N/A">Select Fish Type</option>
               <option value="Blue Marlin">Blue Marlin</option>
               <option value="White Marlin">White Marlin</option>
               <option value="Sail Fish">Sail Fish</option>
