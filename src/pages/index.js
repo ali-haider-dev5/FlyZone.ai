@@ -6,7 +6,7 @@ export { default as AboutUs } from "./AboutUs";
 export { default as ContactUs } from "./ContactUs";
 export { default as LeaderBoard } from "./LeaderBoard";
 
-// Waho Open 
+// Waho Open
 export { default as WahooOpen } from "./Events/WahoOpen/WahooOpen";
 export { default as WahooOpenRules } from "./Events/WahoOpen/Rules";
 export { default as WahooOpenResortAndMarina } from "./Events/WahoOpen/ResortAndMarina";
@@ -33,6 +33,7 @@ export { default as ChubClayInvitationalGallery } from "./Events/ChubClayInvitat
 export { default as WestEndMeatFishMadnessInfomation } from "./Events/WestEndMeatfishMadness/Information";
 export { default as WestEndMeatFishMadnessRules } from "./Events/WestEndMeatfishMadness/Rules";
 export { default as WestEndMeatFishMadnessGallery } from "./Events/WestEndMeatfishMadness/Gallery";
+export { default as WestEndMeatFishMadnessRegistration } from "./Events/WestEndMeatfishMadness/Registeration";
 export { default as WestEndMeatFishManiaInformation } from "./Events/WestEndMeatfishMania/Information";
 export { default as WestEndMeatFishManiaRules } from "./Events/WestEndMeatfishMania/Rules";
 export { default as WestEndMeatFishManiaGallery } from "./Events/WestEndMeatfishMania/Gallery";
