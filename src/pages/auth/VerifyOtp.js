@@ -2,25 +2,20 @@ import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
-
-import { useVerifyOtpMutation } from "../../features/user/api";
+import { useVerifyOtpMutation, useResendOtpMutation } from "../../features/user/api";
 import { convertToFormData } from "../../utils/helpers";
-
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
 import { StarImages } from "../../utils/common";
-
-
 
 import "../../assets/css/login.css";
 import "react-toastify/dist/ReactToastify.css";
-
 
 export default function VerifyOtp() {
   const [otp, setOtp] = useState(["", "", "", ""]);
   const inputRefs = [useRef(), useRef(), useRef(), useRef()];
   const [verifyOtp, { isLoading }] = useVerifyOtpMutation();
+  const [resendOtp, { isLoading: isResending }] = useResendOtpMutation();
+  const [resendDisabled, setResendDisabled] = useState(false);
+
   const location = useLocation();
   const navigate = useNavigate();
   const user_id = location.state?.userId;
@@ -48,7 +43,7 @@ export default function VerifyOtp() {
     }
   };
 
-  // Handle form submit
+  // Handle form submit (OTP verification)
   const onSubmit = async (e) => {
     e.preventDefault();
     const finalOtp = otp.join("");
@@ -75,9 +70,29 @@ export default function VerifyOtp() {
     }
   };
 
+  // Handle OTP Resend
+  const handleResendOtp = async () => {
+    if (resendDisabled) return; // Prevent multiple clicks
+
+    try {
+      setResendDisabled(true); // Disable button temporarily
+      const formData = convertToFormData({ user_id });
+      const response = await resendOtp(formData).unwrap();
+
+      if (response.success) {
+        toast.success(response?.messages[0] || "OTP resent successfully!");
+      } else {
+        toast.error(response?.messages[0] || "Failed to resend OTP.");
+      }
+    } catch (error) {
+      toast.error(error?.message || "Something went wrong.");
+    } finally {
+      setTimeout(() => setResendDisabled(false), 30 * 1000); // Enable after 30 seconds
+    }
+  };
+
   return (
     <>
-
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="login-right w-25">
@@ -101,12 +116,37 @@ export default function VerifyOtp() {
                 ))}
               </div>
 
-              <div className="text-center mt-4">
-                <button className="login-btn" type="submit" disabled={isLoading}>
-                  {isLoading ? <>
-                    <div class="spinner-border text-light" role="status">
-                    </div>
-                  </> : "Verify"}
+              {/* Resend OTP */}
+              <div>
+
+
+                <div className="text-center mt-4">
+                  <button className="login-btn" type="submit" disabled={isLoading}>
+                    {isLoading ? (
+                      <div className="spinner-border text-light" role="status"></div>
+                    ) : (
+                      "Verify"
+                    )}
+                  </button>
+                </div>
+              </div>
+              <div className="text-center form-para text-muted mt-4">
+                <p>If your OTP has expired, click below to resend it.</p>
+                <button
+                  type="button"
+                  className="btn btn-link p-0"
+                  onClick={handleResendOtp}
+                  disabled={resendDisabled || isResending}
+                  style={{
+                    textDecoration: "underline",
+                    color: "#007bff",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    fontSize: "inherit",
+                  }}
+                >
+                  {isResending ? "Resending..." : "Resend OTP"}
                 </button>
               </div>
             </form>

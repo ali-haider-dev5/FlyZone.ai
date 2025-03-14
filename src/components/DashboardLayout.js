@@ -8,7 +8,9 @@ const DashboardLayout = () => {
   const location = useLocation();
 
   const logoutHandler = () => {
-    localStorage.clear();
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("user");
+    sessionStorage.clear();
     navigate("/login");
   };
 
