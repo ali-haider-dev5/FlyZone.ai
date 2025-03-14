@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
@@ -8,14 +8,11 @@ import ProfileImg from "../assets/images/forum-img.png";
 import NotifyImg from "../assets/images/notify.png";
 import { getTokenFromLocalStorage } from "../utils/helpers";
 import "../assets/css/navbar.css";
+import { UserAvatar } from "./userAvater";
 const MainNavbar = () => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
   const [eventName, setEventName] = useState("");
-  const handleLogout = () => {
-    localStorage.removeItem("authToken");
-  };
-
   const handleOpenModal = (name) => {
     setEventName(name);
     setShowModal(true);
@@ -25,10 +22,18 @@ const MainNavbar = () => {
   };
 
   const logoutHandler = () => {
-    localStorage.clear();
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("user");
+    sessionStorage.clear();
     navigate("/login");
   };
+  const [user, setUser] = useState(null);
 
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    setUser(storedUser);
+
+  }, []);
   const token = getTokenFromLocalStorage();
   const location = useLocation();
   return (
@@ -63,17 +68,15 @@ const MainNavbar = () => {
             <ul className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
               <div className="nav-links">
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/" && "active-link"
+                    }`}
                   to="/"
                 >
                   Home
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/our-solutions" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/our-solutions" && "active-link"
+                    }`}
                   to="/our-solutions"
                 >
                   Our Solutions
@@ -115,42 +118,37 @@ const MainNavbar = () => {
                   </ul>
                 </li>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/forums" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/forums" && "active-link"
+                    }`}
                   to="/forums"
                 >
                   Forums
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/leaderboard" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
+                    }`}
                   to="/leaderboard"
                 >
                   Leaderboard
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/registrations" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/registrations" && "active-link"
+                    }`}
                   to="/registrations"
                 >
                   Registrations
                 </Link>
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/about-us" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/about-us" && "active-link"
+                    }`}
                   to="/about-us"
                 >
                   About us
                 </Link>
-              
+
                 <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/contact-us" && "active-link"
-                  }`}
+                  className={`nav-anchor ${location.pathname === "/contact-us" && "active-link"
+                    }`}
                   to="/contact-us"
                 >
                   Contact us
@@ -158,7 +156,7 @@ const MainNavbar = () => {
 
                 {token?.isValid === true ? (
                   <>
-                    {/* <div className="d-flex gap-2 flex-column flex-lg-row ">
+                    <div className="d-flex gap-2 flex-column flex-lg-row ">
                       <li class="dropdown align-self-center">
                         <a
                           class="nav-anchor "
@@ -230,11 +228,7 @@ const MainNavbar = () => {
                             <a className="nav-anchor dropdown-item" href="#">
                               <div className="d-flex align-items-center justify-content-between gap-4">
                                 <div className="d-flex align-items-center justify-content-between gap-2">
-                                  <img
-                                    src={ProfileImg}
-                                    alt="profile"
-                                    width={40}
-                                  />
+                                  <UserAvatar name={user?.name} size={50} />
                                   <div className="mt-3">
                                     <p className="mb-0 navbar-para">
                                       7 Things to Do be
@@ -262,7 +256,7 @@ const MainNavbar = () => {
                           id="navbarDropdown"
                           data-bs-toggle="dropdown"
                         >
-                          <img src={ProfileImg} alt="profile" width={50} />
+                            <UserAvatar name={user?.name} size={42} />
                         </a>
                         <ul
                           class="dropdown-menu dropdown-menu-end"
@@ -275,18 +269,19 @@ const MainNavbar = () => {
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
                                 <p className="mb-0">My Profile</p>
-                                <img
+                                <UserAvatar name={user?.name} size={20} />
+                                {/* <img
                                   src={ProfileImg}
                                   alt="profile"
                                   width={30}
-                                />
+                                /> */}
                               </div>
                             </a>
                           </li>
                           <li>
                             <a
                               className="nav-anchor dropdown-item pt-2"
-                              href="/"
+                              href="/profile/edit"
                             >
                               Settings
                             </a>
@@ -295,32 +290,21 @@ const MainNavbar = () => {
                             <a
                               className="nav-anchor dropdown-item pt-2"
                               href="/"
-                              onClick={handleLogout}
+                              onClick={logoutHandler}
                             >
                               Log out
                             </a>
                           </li>
                         </ul>
                       </li>
-                    </div> */}
-                    <button className="nav-btn">
-                      <div
-                        className={`nav-anchor  text-white ${
-                          location.pathname === "/sign-in" && "active-link"
-                        }`}
-                        onClick={() => logoutHandler()}
-                      >
-                        Logout
-                      </div>
-                    </button>
+                    </div>
                   </>
                 ) : (
                   <>
                     <button className="nav-btn">
                       <Link
-                        className={`nav-anchor  text-white ${
-                          location.pathname === "/sign-in" && "active-link"
-                        }`}
+                        className={`nav-anchor  text-white ${location.pathname === "/sign-in" && "active-link"
+                          }`}
                         to="/login"
                       >
                         Sign In

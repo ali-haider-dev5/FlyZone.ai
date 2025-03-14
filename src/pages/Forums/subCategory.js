@@ -10,12 +10,11 @@ import {
     useCreateThreadMutation,
     useGetOneThreadCommentsMutation
 } from "../../features/forum/api";
+import { convertToFormData, getTokenFromLocalStorage } from "../../utils/helpers";
 import Button from "../../components/Button";
 import Modal from "../../components/Modal";
 import Line from "../../assets/images/small-line.svg";
 import "../../assets/css/forumTable.css";
-import ForumImg from "../../assets/images/forum-img.png";
-import { convertToFormData, getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
 
 const schema = yup.object().shape({
     name: yup.string().required("Title is required"),
@@ -26,18 +25,17 @@ export default function SubCategoryTable() {
     const { id } = useParams();
     const [addThread, setAddThread] = useState(false);
     const [categories, setCategories] = useState([]);
-    const [createThread, ] = useCreateThreadMutation();
+    const [createThread, { isLoading: isCreating }] = useCreateThreadMutation();
     const [GetComments] = useGetOneThreadCommentsMutation();
     const [CommentsCounts, setCommentsCounts] = useState({});
-      const [loading, setLoading] = useState(true);
-
+    const [loading, setLoading] = useState(true);
     const [GetCategoryById, { isLoading }] = useGetByIdTypesMutation();
     const [imagePreview, setImagePreview] = useState(null);
     const [videoPreview, setVideoPreview] = useState(null);
     const [videoType, setVideoType] = useState(null);
     const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
     const [image, setImage] = useState(null);
-const [video, setVideo] = useState(null);
+    const [video, setVideo] = useState(null);
     const navigate = useNavigate()
 
     const handleImageChange = (event) => {
@@ -294,7 +292,11 @@ const [video, setVideo] = useState(null);
                                 <Button
                                     width="180px"
                                     type="submit"
-                                    text="Submit"
+                                    text={isCreating ? (
+                                        <>
+                                            <span className="spinner-border spinner-border-sm me-2"></span> Submitting...
+                                        </>
+                                    ) : "Submit"}
                                 />
                             </div>
                         </form>

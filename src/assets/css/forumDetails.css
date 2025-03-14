@@ -159,7 +159,6 @@
 
 
 
-
 @media (max-width: 990px) {
 
   
@@ -209,4 +208,18 @@
 
 
 
+}
+.cus-btn {
+    background: linear-gradient(to bottom, #0771EF 0%, #15AAFC 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    padding: 10px 20px;
+}
+.cus-btn:hover{
+    background : transparent;
+    background-color: white;
+    border: 1px solid #0771EF;
+    color: #0771EF;
+      
 }

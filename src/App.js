@@ -10,7 +10,6 @@ import theme from "./styles/theme-variable";
 import GlobalStyles from "./styles/global-styles";
 import Login from "./pages/auth/Login";
 import SignUp from "./pages/auth/SignUp";
-
 import DashboardLayout from "./components/DashboardLayout";
 import TournamentRegistration from "./pages/AdminPanel/AllRegistration";
 import Registration from "./pages/AdminPanel/Registration";
@@ -65,6 +64,7 @@ import ProtectedRoute from "./protectedRoute";
 import ChubCayDatails from "./pages/AdminPanel/ChubCayLeaderBoard/ChubCayDetails";
 import SubCategoryTable from "./pages/Forums/subCategory";
 import Category from './pages/Forums/category';
+import ProfileEdit from './pages/profileEdit';
 // import ReactGA from 'react-ga4';
 // const TRACKING_ID = "G-BT8YXR9K8P"; 
 
@@ -158,8 +158,10 @@ function App() {
             <Route path="/register" element={<RegisterForm />} />
             <Route path="/signup" element={<SignUp />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/profile/detail" element={<Profile />} />
             <Route path="/verify/otp" element={<VerifyOtp />} />
+            <Route path="/profile/detail" element={<Profile />} />
+            <Route path="/profile/edit" element={<ProfileEdit />} />
+
 
             {/* Protected Routes */}
             <Route element={<ProtectedRoute />}>
