@@ -18,6 +18,7 @@ import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 import ChatUser from "../../assets/images/chat-user.svg";
 import { useCreateCommentMutation, useGetOneThreadCommentsMutation, useGetSubCategoryMutation } from "../../features/forum/api";
+import { UserAvatar } from "../../components/userAvater";
 
 const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false }) => {
   const navigate = useNavigate();
@@ -350,10 +351,26 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                           className={`d-flex flex-column ${isCurrentUser ? "align-items-end" : "align-items-start"}`}
                         >
                           <div className={`d-flex gap-2 align-items-center ${isCurrentUser ? "justify-content-end" : "justify-content-start"}`}>
-                            {!isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
-                            <span className="time">{new Date(chat?.created_at).toLocaleTimeString()}</span>
-                            {isCurrentUser && <h4 className="chat-message m-0">{chat?.user?.name}</h4>}
+                            {!isCurrentUser && (
+                              <>
+                                <UserAvatar name={chat?.user?.name} size={30}/>
+
+                                <h4 className="chat-message m-0">{chat?.user?.name}</h4>
+                              </>
+                            )}
+
+                            <span className="time">{new Date(chat?.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+
+                            {isCurrentUser && (
+                              <>
+                                <h4 className="chat-message m-0">{chat?.user?.name}</h4>
+                                <UserAvatar name={chat?.user?.name} size={30} />
+
+
+                              </>
+                            )}
                           </div>
+
                           <p className="chat-message bg-light text-dark p-1">
                             {chat?.message}
                           </p>
