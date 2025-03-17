@@ -9,9 +9,6 @@ import Chat_Suggestion_3 from "../../assets/images/chat-suggetion-3.png";
 import axios from "axios";
 
 const ChatBox = ({ closeChatBox }) => {
-  // const [messages, setMessages] = useState([
-  //   { type: "incoming", text: `<div>Hey, how can I help you today?</div>` },
-  // ]);
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -103,6 +100,7 @@ const ChatBox = ({ closeChatBox }) => {
           <div
             className="suggstion-chat"
             onClick={(e) => {
+              if (isLoading) return;
               e.preventDefault();
               handleSendMessage("Details about upcoming tournaments");
             }}
@@ -117,6 +115,7 @@ const ChatBox = ({ closeChatBox }) => {
           <div
             className="suggstion-chat"
             onClick={(e) => {
+              if (isLoading) return;
               e.preventDefault();
               handleSendMessage("Starting a thread in forums");
             }}
@@ -131,6 +130,7 @@ const ChatBox = ({ closeChatBox }) => {
           <div
             className="suggstion-chat"
             onClick={(e) => {
+              if (isLoading) return;
               e.preventDefault();
               handleSendMessage("What FlyZone is offering?");
             }}
@@ -150,16 +150,17 @@ const ChatBox = ({ closeChatBox }) => {
                 <img src={ChatBot_Image} alt="Chatbot Icon" />
               </span>
             )}
-            {message.type === "incoming" && (
+            {message.type === "incoming" && !message.error && (
               <div
                 className="message"
                 dangerouslySetInnerHTML={{ __html: message.text }}
               />
             )}
             {message.type === "incoming" && message.error && (
-              <div className="error">
-                <p className="margin-zero">{message.text}</p>
-              </div>
+              <div
+                className="message error"
+                dangerouslySetInnerHTML={{ __html: message.text }}
+              />
             )}
             {message.type === "outgoing" && (
               <div className="message">
@@ -188,6 +189,7 @@ const ChatBox = ({ closeChatBox }) => {
           onChange={(e) => setInputText(e.target.value)}
           onKeyPress={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
+              if (isLoading) return;
               e.preventDefault();
               handleSendMessage();
             }

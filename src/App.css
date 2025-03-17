@@ -3267,3 +3267,34 @@ thead.background-row th {
     rgba(12, 61, 242, 1) 100%
   );
 }
+
+.event-payment-card .card {
+  border: none;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+.event-payment-card h2 {
+  color: #6c6c6c !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.event-payment-card form label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #c1c1c1 !important;
+}
+
+.event-payment-card form button {
+  background: rgb(1, 181, 255);
+  background: linear-gradient(
+    -90deg,
+    rgba(1, 181, 255, 1) 0%,
+    rgba(12, 61, 242, 1) 100%
+  );
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  border: none;
+}

@@ -8,6 +8,8 @@ function PaymentForm() {
   const elements = useElements();
   const [amount, setAmount] = useState(10);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(null);
+  const [error, setError] = useState(null);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -15,53 +17,104 @@ function PaymentForm() {
       return;
     }
     const cardElement = await elements.getElement(CardElement);
+    console.log("cardElement : ", cardElement);
     const { error, token } = await stripe.createToken(cardElement);
 
     if (error) {
       // show toast message
-      return;
-    }
-
-    setLoading(true);
-    try {
-      // const response = await axios.post(
-      //   "https://flyzone.ai/flyzone_laravel/api/tournament/add",
-      //   formData,
-      //   {
-      //     headers: {
-      //       "Content-Type": "application/json",
-      //     },
-      //   }
-      // );
-      // if (response.status === 200) {
-      //   toast.success("Registration Successful!", { autoClose: 3000 });
-      //   setTimeout(() => navigate("/"), 2000); // Delay navigation
-      // } else {
-      //   toast.error(response?.data?.message?.[0] || "Something went wrong.", {
-      //     autoClose: 3000,
-      //   });
-      // }
-    } catch (err) {
-      console.error("API Error:", err);
-      toast.error("API Error: Unable to register.", { autoClose: 3000 });
-    } finally {
-      setLoading(false);
+      setError(error.message);
+    } else {
+      setLoading(true);
+      try {
+        // const response = await axios.post(
+        //   "https://flyzone.ai/flyzone_laravel/api/tournament/add",
+        //   formData,
+        //   {
+        //     headers: {
+        //       "Content-Type": "application/json",
+        //     },
+        //   }
+        // );
+        // if (response.status === 200) {
+        //   toast.success("Registration Successful!", { autoClose: 3000 });
+        //   setTimeout(() => navigate("/"), 2000); // Delay navigation
+        // } else {
+        //   toast.error(response?.data?.message?.[0] || "Something went wrong.", {
+        //     autoClose: 3000,
+        //   });
+        // }
+      } catch (err) {
+        console.error("API Error:", err);
+        toast.error("API Error: Unable to register.", { autoClose: 3000 });
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="number"
-        value={amount}
-        onChange={(e) => setAmount(e.target.value)}
-        placeholder="Amount"
-      />
-      <CardElement />
-      <button type="submit" disabled={!stripe}>
-        Pay
-      </button>
-    </form>
+    <div className="container mt-3 event-payment-card">
+      <div className="row justify-content-center">
+        <div className="col-md-6">
+          <div className="card">
+            <div className="card-body">
+              <h2 className="card-title text-center mb-4">Payment Details</h2>
+              <form onSubmit={handleSubmit}>
+                {/* Amount Field */}
+                <div className="mb-3">
+                  <label htmlFor="amount" className="form-label">
+                    Amount
+                  </label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    id="amount"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    placeholder="Amount"
+                    required
+                  />
+                </div>
+
+                {/* Stripe CardElement for Card Details */}
+                <div className="mb-3">
+                  <label className="form-label">Card Details</label>
+                  <div className="form-control" style={{ padding: "10px" }}>
+                    <CardElement
+                      options={{
+                        style: {
+                          base: {
+                            fontSize: "16px",
+                            color: "#424770",
+                            "::placeholder": {
+                              color: "#aab7c4",
+                            },
+                          },
+                          invalid: {
+                            color: "#9e2146",
+                          },
+                        },
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Error and Success Messages */}
+                {error && <div className="alert alert-danger">{error}</div>}
+                {success && (
+                  <div className="alert alert-success">{success}</div>
+                )}
+
+                {/* Submit Button */}
+                <button type="submit" className="btn w-100" disabled={!stripe}>
+                  Pay
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

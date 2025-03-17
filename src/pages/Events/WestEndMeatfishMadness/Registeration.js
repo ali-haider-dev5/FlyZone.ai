@@ -26,7 +26,7 @@ const Registeration = () => {
   } = useForm();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-  const [formStep, setFormStep] = useState(1);
+  const [formStep, setFormStep] = useState(2);
 
   const onSubmit = async (data) => {
     setLoading(true);
