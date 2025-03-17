@@ -44,8 +44,6 @@ const AddModal = ({ show, onClose, refreshData }) => {
   if (!show) return null;
   return (
     <Modal centered show>
-
-      {/* <div className="modal-backdrop"> */}
         <div className="p-5" >
           <button className="modal-close" onClick={onClose}>
             &times;
@@ -116,7 +114,6 @@ const AddModal = ({ show, onClose, refreshData }) => {
             </button>
           </form>
         </div>
-      {/* </div> */}
     </Modal>
 
   );

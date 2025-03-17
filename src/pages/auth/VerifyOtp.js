@@ -22,7 +22,7 @@ export default function VerifyOtp() {
 
   if (!user_id) {
     toast.error("User ID is missing. Please register again.");
-    navigate("/register");
+    navigate("/signup");
   }
 
   // Handle input change
@@ -72,30 +72,28 @@ export default function VerifyOtp() {
 
   // Handle OTP Resend
   const handleResendOtp = async () => {
-    if (resendDisabled) return; // Prevent multiple clicks
-
+    if (resendDisabled) return; 
     try {
-      setResendDisabled(true); // Disable button temporarily
+      setResendDisabled(true); 
       const formData = convertToFormData({ user_id });
       const response = await resendOtp(formData).unwrap();
 
       if (response.success) {
         toast.success(response?.messages[0] || "OTP resent successfully!");
+        setResendDisabled(false); 
       } else {
         toast.error(response?.messages[0] || "Failed to resend OTP.");
       }
     } catch (error) {
       toast.error(error?.message || "Something went wrong.");
-    } finally {
-      setTimeout(() => setResendDisabled(false), 30 * 1000); // Enable after 30 seconds
-    }
+    } 
   };
 
   return (
     <>
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
-        <div className="login-right w-25">
+        <div className="otp-right">
           <div className="login-wrapper">
             <form onSubmit={onSubmit}>
               <h1 className="mb-4 text-center fw-bold">Verify OTP</h1>
