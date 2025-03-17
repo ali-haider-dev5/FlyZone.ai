@@ -63,6 +63,7 @@ import VerifyOtp from "./pages/auth/VerifyOtp";
 import Profile from "./pages/profile";
 import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
 import Applicants from "./pages/AdminPanel/Applicants/applicants";
+import EventsUpload from './pages/AdminPanel/EventUploads/index'
 import Footer from "./components/Footer";
 import MainNavbar from "./components/MainNavbar";
 import MiniNavbar from "./components/MiniNavbar";
@@ -81,6 +82,7 @@ function App() {
     const hideNavbar =
       location.pathname.includes("tournaments") ||
       location.pathname.includes("admin-dashboard");
+      
     const hideFooter = location.pathname.includes("admin-dashboard");
     return !hideNavbar ? (
       <div className={`${top ? "" : "add-box-shadow"} fixed-navbar`}>
@@ -113,7 +115,6 @@ function App() {
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <GlobalStyles />
-
         <Router>
           <NavbarWrapper />
           <ScrollToTop />
@@ -265,6 +266,10 @@ function App() {
                 <Route
                   path="/admin-dashboard/applicants"
                   element={<Applicants />}
+                />
+                <Route
+                  path="/admin-dashboard/events"
+                  element={<EventsUpload />}
                 />
                 <Route
                   path="/admin-dashboard/detail"

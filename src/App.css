@@ -634,7 +634,6 @@
   .title {
     font-size: 30px;
     font-weight: bold;
-    margin-bottom: 20px;
   }
 
   .des {
@@ -801,13 +800,8 @@
 /*Main Hero Section */
 .main-h1,
 .about-h1 {
-  font-size: 48px;
-
+  font-size: clamp(1.2rem , 10vw , 3rem);
   font-weight: 600;
-}
-
-.about-h1 {
-  font-size: 30px;
 }
 
 .main-h1 span {
@@ -1111,8 +1105,7 @@
 }
 
 .form-container {
-  padding-inline: 5rem;
-  padding-block: 2rem;
+  padding: clamp(0.5rem , 10vw , 2rem);
 
   input {
     background-color: #cce7f2;
@@ -3065,17 +3058,19 @@ thead.background-row th {
 .add-top-space {
   margin-top: 32px;
 }
+
 .carousel-control-prev,
 .carousel-control-next {
+  width: clamp(10% , 10vw , 18%) !important;
   opacity: 1 !important;
   filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.5));
 }
-@media (max-width: 992px) {
+/* @media (max-width: 992px) {
   .carousel-control-prev,
   .carousel-control-next {
     display: none !important;
   }
-}
+} */
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
   background-color: #007bff;

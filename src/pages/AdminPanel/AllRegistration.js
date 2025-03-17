@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import WahooOpenRegistration from "./BlueMarlineCove/WahooOpenRegistration";
 import ChubCayRegistration from "./ChubClay/ChubCayRegistration";
+import WestEndMeatRegistration from "./WestEndMeat/WestEndMeatRegistration";
 import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
 import { useNavigate } from "react-router-dom";
 import "../../assets/css/dashboard.css";
@@ -40,6 +41,8 @@ const TournamentRegistration = () => {
         return <WahooOpenRegistration />;
       case "Chub Cay":
         return <ChubCayRegistration />;
+      case "West End Meat":
+        return <WestEndMeatRegistration />;
       default:
         return null;
     }
@@ -63,6 +66,9 @@ const TournamentRegistration = () => {
             <option value="Chub Cay">Chub Cay</option>
             <option value="Wahoo Open">
               Wahoo Open
+            </option>
+            <option value="West End Meat">
+              West End Meat
             </option>
 
           </select>

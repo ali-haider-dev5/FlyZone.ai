@@ -135,15 +135,7 @@ const EventItem = ({ event }) => (
       </ul>
       <div className="d-none d-lg-flex flex-column">
         <img src={event.image} width={event.width} className="upcoming-image"/>
-      {/* <motion.img
-        className="upcoming-image"
-        src={event.image}
-        alt={event.title}
-        initial={{ x: "100%" }}
-        animate={{ x: "0%" }}
-        transition={{ type: "spring", stiffness: 50, damping: 20, duration: 2 }}
-      /> */}
-    </div>
+       </div>
     </span>
     </div>
           
@@ -194,11 +186,9 @@ const UpcomingEvents = () => {
           {/* Left and Right Navigation Arrows */}
           <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
             <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span className="visually-hidden">Previous</span>
           </button>
           <button className="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
             <span className="carousel-control-next-icon" aria-hidden="true"></span>
-            <span className="visually-hidden">Next</span>
           </button>
         </div>
 
