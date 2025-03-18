@@ -149,7 +149,7 @@ const EventsNavbar = ({ links }) => {
                     }`}
                     href={
                       location.pathname.includes("west-end-meatfish-madness")
-                        ? "/tournaments/west-end-meatfish-madness/register"
+                        ? "/west-end-meat/register"
                         : "/register"
                     }
                   >

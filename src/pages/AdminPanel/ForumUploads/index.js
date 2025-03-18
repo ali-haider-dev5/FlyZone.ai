@@ -397,12 +397,13 @@ const Index = () => {
                     }}
                   >
                     {item.name}
-                    <button
+                    {/* <button
                       onClick={() => removeItem(item.id)}
                       className="btn trash-button"
+                      disabled
                     >
                       <BiSolidTrash />
-                    </button>
+                    </button> */}
                   </li>
                 ))}
               </ul>
@@ -471,12 +472,13 @@ const Index = () => {
                     }}
                   >
                     {item.name}
-                    <button
+                    {/* <button
                       onClick={() => removeTypes(item.id)}
                       className="btn trash-button"
+                      disabled
                     >
                       <BiSolidTrash />
-                    </button>
+                    </button> */}
                   </li>
                 ))}
               </ul>

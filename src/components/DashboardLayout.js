@@ -62,7 +62,7 @@ const DashboardLayout = () => {
                   Forums Uploads
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link
                   to="/admin-dashboard/events"
                   className={
@@ -74,7 +74,7 @@ const DashboardLayout = () => {
                   Events Uploads
                 </Link>
               </li>
-             
+              */}
               <li>
                 <Link
                   to="/admin-dashboard/applicants"
