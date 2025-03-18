@@ -21,8 +21,8 @@
 }
 
 .chatbot {
-  position: fixed;
-  right: 30px;
+  position: absolute;
+  right: 0px;
   bottom: 80px;
   width: 360px;
   background: #fff;
@@ -46,11 +46,7 @@
   position: relative;
   text-align: left;
   color: #fff;
-  background: linear-gradient(
-    180deg,
-    rgba(1, 181, 255, 1) 0%,
-    rgba(0, 43, 203, 1) 100%
-  );
+  background:#0B5ED7;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
@@ -59,10 +55,11 @@
 
 .chatbot header .header_close_img {
   position: absolute;
-  right: 10px;
+  right: 20px;
   top: 33%;
   width: 20px;
   height: 20px;
+  cursor: pointer;
 }
 
 header .header-container {
@@ -82,7 +79,7 @@ header .header-detail {
 }
 header .heading {
   color: #fff;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.24px;
   margin-bottom: 5px;
@@ -96,7 +93,7 @@ header .sub-heading {
 .chatbot .chatbox {
   overflow-y: auto;
   height: 350px;
-  padding: 30px 20px 50px;
+  padding: 20px;
 }
 
 .chatbot :where(.chatbox, textarea)::-webkit-scrollbar {
@@ -117,39 +114,40 @@ header .sub-heading {
   display: flex;
   list-style: none;
 }
+.chatbot-toggler img{
+  width: 30px;
+  height: 30px;
+}
 .chatbox .outgoing {
-  margin: 5px 0;
+  margin: 10px 0;
   justify-content: flex-end;
 }
-.chatbox .incoming span {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: default;
-  background: linear-gradient(
-    180deg,
-    rgba(1, 181, 255, 1) 0%,
-    rgba(0, 43, 203, 1) 100%
-  );
-  margin: 0 10px 7px 0;
+.chatbox .incoming {
+  margin: 10px 0;
 }
 
 .chatbox .incoming span img {
   width: 25px;
   height: 25px;
 }
+.chat-box-icon{
+  width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default;
+    background: linear-gradient(180deg, rgba(1, 181, 255, 1) 0%, rgba(0, 43, 203, 1) 100%);
+    margin: 0 10px 7px 0;
+}
 
 .chatbox .chat .message {
   padding: 5px 10px;
   white-space: pre-wrap;
   max-width: 75%;
-  font-size: 11.301px;
-  font-style: normal;
+  font-size: 12px;
   font-weight: 400;
-  line-height: normal;
   min-height: 40px;
   display: flex;
   flex-direction:column;
@@ -158,15 +156,15 @@ header .sub-heading {
 
 
 .chatbox .incoming .message {
-  color: #ffff;
-  border-radius: 0 10px 10px 10px;
-  background-color: #01b5ff;
+  color: #E3F2FD;
+  border-radius:12px;
+  background-color: #017bff;
 }
 
 .chatbox .outgoing .message {
-  border: 1px solid #01b5ff;
-  color: #000;
-  border-radius: 10px 10px 0 10px;
+  border: 1px solid #017bff;
+  color: #1A1A1A;
+  border-radius: 12px;
 }
 
 .chatbox .chat .error {
@@ -176,8 +174,6 @@ header .sub-heading {
 
 .chatbot .chat-input {
   display: flex;
-  position: absolute;
-  bottom: 0;
   width: 100%;
   background: #fff;
   padding: 3px 10px;
@@ -192,14 +188,14 @@ header .sub-heading {
   outline: none;
   resize: none;
   max-height: 180px;
-  padding: 15px 15px 10px 0;
-  font-size: 0.95rem;
+  padding: 12px 12px 10px 6px;
+  font-size: 12px;
 }
 
 .chat-input span {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -209,13 +205,16 @@ header .sub-heading {
     rgba(1, 181, 255, 1) 0%,
     rgba(0, 43, 203, 1) 100%
   );
-  margin-left: 5px;
+}
+.chat-input span.disabled-btn{
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+.message ul{
+  padding-left: 16px;
 }
 
-.chat-input span img {
-  width: 20px;
-  height: auto;
-}
 
 .chat-input textarea:valid ~ span {
   visibility: visible;
@@ -332,7 +331,6 @@ header .sub-heading {
 .custom-messages {
   display: flex;
   flex-direction: column;
-  margin-top: -20px;
 }
 
 .custom-messages .title {
@@ -347,7 +345,7 @@ header .sub-heading {
   justify-content: start;
   align-items: center;
   border-radius: 6px;
-  border: 0.5px solid #02B4FE;
+  border:0.5px solid #017bff;
   margin-bottom: 10px;
   padding: 5px;
   cursor: pointer;

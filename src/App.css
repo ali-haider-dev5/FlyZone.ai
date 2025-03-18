@@ -2285,10 +2285,10 @@
 .leaderboard-page .title {
   background-color: #007bff;
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   text-align: center;
-  border-radius: 50px;
+  border-radius: 8px;
   padding: 10px;
   margin-top: 20px;
 }
@@ -2301,7 +2301,7 @@
 }
 
 .leaderboard-page .table td {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   color: #000000;
 }

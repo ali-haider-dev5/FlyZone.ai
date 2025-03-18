@@ -8,6 +8,7 @@ import ForumReducer from '../features/forum/forumSlice';
 import { userApi } from '../features/user/api';
 import { TournamentApi } from '../features/tournaments/api';
 import { ForumApi } from '../features/forum/api';
+import {EventUploadApi} from '../features/EventUploads/api'
 
 
 const rootReducer = combineReducers({
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   [userApi.reducerPath]: userApi.reducer,
   [TournamentApi.reducerPath]: TournamentApi.reducer,
   [ForumApi.reducerPath]: ForumApi.reducer,
+  [EventUploadApi.reducerPath]: EventUploadApi.reducer,
 });
 
 const persistConfig = {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./ChatBot.css";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
-import Send_Text_Image from "../../assets/images/send_icon.png";
+import Send_Text_Image from "../../assets/icons/send-icon.svg";
 import Close_Chat_Icon from "../../assets/images/chat-close-icon.png";
 import Chat_Suggestion_1 from "../../assets/images/chat-suggetion-1.png";
 import Chat_Suggestion_2 from "../../assets/images/chat-suggetion-2.png";
@@ -87,16 +87,10 @@ const ChatBox = ({ closeChatBox }) => {
             <div className="sub-heading">24/7 support bot</div>
           </div>
         </div>
-        <img
-          className="header_close_img"
-          src={Close_Chat_Icon}
-          alt=""
-          onClick={closeChatBox}
-        />
       </header>
       <ul className="chatbox" ref={chatBoxRef}>
+        {messages.length === 0 && 
         <div className="custom-messages">
-          <p className="title">I can help you with things like:</p>
           <div
             className="suggstion-chat"
             onClick={(e) => {
@@ -142,11 +136,11 @@ const ChatBox = ({ closeChatBox }) => {
               <p>What FlyZone is offering?</p>
             </div>
           </div>
-        </div>
+        </div> }
         {messages.map((message, index) => (
           <li key={index} className={`chat ${message.type}`}>
             {message.type === "incoming" && (
-              <span>
+              <span className="chat-box-icon">
                 <img src={ChatBot_Image} alt="Chatbot Icon" />
               </span>
             )}
@@ -170,6 +164,10 @@ const ChatBox = ({ closeChatBox }) => {
           </li>
         ))}
         {isLoading && (
+          <span className="d-flex align-items-center gap-1">
+          <span className="chat-box-icon">
+            <img src={ChatBot_Image} alt="Chatbot Icon" />
+          </span>
           <div className="loading">
             <div className="dot"></div>
             <div className="dot"></div>
@@ -177,12 +175,13 @@ const ChatBox = ({ closeChatBox }) => {
             <div className="dot"></div>
             <div className="dot"></div>
           </div>
+          </span>
         )}
       </ul>
 
       <div className="chat-input">
         <textarea
-          placeholder="Send Message..."
+          placeholder="Type a Message..."
           spellCheck="false"
           required
           value={inputText}
@@ -191,11 +190,11 @@ const ChatBox = ({ closeChatBox }) => {
             if (e.key === "Enter" && !e.shiftKey) {
               if (isLoading) return;
               e.preventDefault();
-              handleSendMessage();
+              if (!isLoading) handleSendMessage();
             }
           }}
         ></textarea>
-        <span id="send-btn" onClick={handleSendMessage} disabled={isLoading}>
+        <span className={isLoading ? "disabled-btn" : ""} id="send-btn" onClick={handleSendMessage} disabled={isLoading}>
           <img src={Send_Text_Image} alt="Send Icon" />
         </span>
       </div>
