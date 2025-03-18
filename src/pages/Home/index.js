@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <div>
       {/* Main Section */}
-      <div className="main-hero-section layout-space">
+      <div className="main-hero-section layout-space ">
         <div className="container ">
           <div className="row">
             <div className="col-lg-6 col-md-12">
@@ -122,10 +122,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-
-
-
-      <div className="container text-center mt-5">
+      <div className="container text-center mt-5 pt-5">
         <h1 className="leaderboard-h1">
           Events<span> Leaderboard</span>
         </h1>

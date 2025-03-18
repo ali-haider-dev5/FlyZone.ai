@@ -1,10 +1,7 @@
 import React from "react";
 import EventsNavbar from "../../../components/EventsNavbar";
-import Footer from "../../../components/Footer";
 import WestEndMeatfishImage from "../../../assets/images/West-End-Meatfish-Mania_large.png";
-import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
-import Table from "../../../components/Table";
 
 const Information = () => {
   const totalWeightRecordTableColumn = [

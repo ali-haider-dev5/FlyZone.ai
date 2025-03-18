@@ -289,7 +289,7 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                   </select>
                 </div>
                 <div>
-                  {chatBox ? <Button text={!chatSection ? "live Chat" : "Hide Chat"} height="38px" onClick={() => setChatSection(!chatSection)} /> : null}
+                  {chatBox ? <Button text={!chatSection ? "Live Chat" : "Hide Chat"} height="38px" onClick={() => setChatSection(!chatSection)} /> : null}
                 </div>
               </div>
 
@@ -353,7 +353,7 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                           <div className={`d-flex gap-2 align-items-center ${isCurrentUser ? "justify-content-end" : "justify-content-start"}`}>
                             {!isCurrentUser && (
                               <>
-                                <UserAvatar name={chat?.user?.name} size={30}/>
+                                <UserAvatar name={chat?.user?.name} size={30} />
 
                                 <h4 className="chat-message m-0">{chat?.user?.name}</h4>
                               </>
@@ -370,10 +370,12 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                               </>
                             )}
                           </div>
-
-                          <p className="chat-message bg-light text-dark p-1">
+                          <p
+                            className={`chat-message p-2 rounded w-auto mt-2 bg-light text-dark ${isCurrentUser ? " text-end" : " text-start"}`}
+                          >
                             {chat?.message}
                           </p>
+
                         </div>
                       );
                     })
@@ -395,23 +397,35 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                   placeholder="Add Message Here"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault(); // Prevents newline
+                      handleReplySubmit();
+                    }
+                  }}
                   className="form-control me-2"
                   disabled={isSending}
-                  rows="3" // Controls textarea height
-                  style={{ height: '40px' }} // Prevents resizing
+                  rows="3"
+                  style={{ height: '40px', resize: 'none' }} // Prevents resizing
                 ></textarea>
-                <button onClick={handleReplySubmit} className="btn btn-primary" disabled={!user || isSending} >
+
+                <button
+                  onClick={handleReplySubmit}
+                  className="btn btn-primary"
+                  disabled={!user || isSending}
+                >
                   {isSending ? <span className="spinner-border spinner-border-sm"></span> : <IoSend />}
                 </button>
               </div>
+
             </div>
           </div>
         )}
       </div>
-      <p className="leaderboard_para mt-5">
+      {/* <p className="leaderboard_para mt-5">
         All payouts are unofficial. Displayed payouts may change throughout
         the tournament and may not reflect final amounts.
-      </p>
+      </p> */}
       {show ? (
         ""
       ) : (

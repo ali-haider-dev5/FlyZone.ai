@@ -59,16 +59,23 @@ const AddChubCayRecordModal = ({
   }, [show]);
 
   useEffect(() => {
-    if (selectedRow) {
+    if (isEditMode && selectedRow) {
       setFormData({
         tournament_id: tournament_id,
-        fishWeightId: isEditMode ? selectedRow.fish_weights_id : 0,
-        fish_type: selectedRow.fish_type || "",
-        hook_up_time: selectedRow.hook_up_time || "",
+        fishWeightId: selectedRow.fish_weights_id || 0,
+        fish_type: selectedRow.fish_type || "N/A",
+        hook_up_time: selectedRow.hook_up_time || getCurrentESTDateTime(),
         catch_up_time: selectedRow.catch_up_time || "",
       });
+    } else {
+      setFormData({
+        fish_type: "N/A",
+        hook_up_time: getCurrentESTDateTime(),
+        catch_up_time: "",
+      });
     }
-  }, [selectedRow, isEditMode]);
+  }, [selectedRow, isEditMode, show]); 
+  
 
 
   const handleDateTimeChange = (e) => {

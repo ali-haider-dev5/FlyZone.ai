@@ -53,9 +53,7 @@ export default function ForumDetail() {
       const newComment = { message: comment, thread_id: id };
       setComment("");
       setShowReplyInput(false);
-
       const formData = convertToFormData(newComment);
-
       try {
         const response = await createComment(formData);
         if (response?.data) {
@@ -64,6 +62,7 @@ export default function ForumDetail() {
       } catch (error) {
         console.error("Error adding comment:", error);
       }
+
     }
   };
 
@@ -126,7 +125,6 @@ export default function ForumDetail() {
       };
       setReply("");
       setShowReplyInput(false);
-
       const formData = convertToFormData(newReply);
 
       try {
@@ -137,6 +135,7 @@ export default function ForumDetail() {
       } catch (error) {
         console.error("Error adding reply:", error);
       }
+
     }
   };
 
@@ -191,12 +190,12 @@ export default function ForumDetail() {
                       <p>
                         {thread?.created_at
                           ? new Date(thread.created_at).toLocaleString([], {
-                              year: "numeric",
-                              month: "2-digit",
-                              day: "2-digit",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })
                           : "Loading..."}
                       </p>
                       <p>{thread?.description}</p>
@@ -243,6 +242,14 @@ export default function ForumDetail() {
                     className="form-control"
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        if (comment.trim()) {
+                          handleCommentSubmit();
+                        }
+                      }
+                    }}
                     placeholder="Write a reply..."
                   />
                   <button
@@ -250,10 +257,12 @@ export default function ForumDetail() {
                     onClick={handleCommentSubmit}
                     disabled={!isUserLoggedIn || !comment.trim()}
                   >
+
                     <IoSend />
                   </button>
                 </div>
               </div>
+
             )}
           </div>
 
@@ -277,11 +286,10 @@ export default function ForumDetail() {
                           <p className="m-0">{cmt?.message}</p>
                           <div className="d-flex justify-content-start gap-2">
                             <div
-                              className={`d-flex align-items-center justify-content-center ${
-                                activeReplyIndex === cmt?.id
-                                  ? "active-reply"
-                                  : ""
-                              }`}
+                              className={`d-flex align-items-center justify-content-center ${activeReplyIndex === cmt?.id
+                                ? "active-reply"
+                                : ""
+                                }`}
                               onClick={() => handleReplyClick(cmt?.id)}
                             >
                               <p
@@ -318,12 +326,20 @@ export default function ForumDetail() {
                                 className="reply-input flex-grow-1 p-1"
                                 value={reply}
                                 onChange={(e) => setReply(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter" && !e.shiftKey) {
+                                    e.preventDefault();
+                                    if (reply.trim()) {
+                                      handleReplySubmit();
+                                    }
+                                  }
+                                }}
                                 placeholder="Write a reply..."
                               />
                               <button
                                 className="btn btn-black ms-2 w-25 p-1"
                                 onClick={handleReplySubmit}
-                                disabled={!reply.trim()}
+                                disabled={!isUserLoggedIn || !reply.trim()}
                               >
                                 <IoSend />
                               </button>
