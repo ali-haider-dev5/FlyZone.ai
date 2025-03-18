@@ -156,7 +156,17 @@ const MainNavbar = () => {
 
                 {token?.isValid === true ? (
                   <>
-                    <div className="d-flex gap-2 flex-column flex-lg-row ">
+                    <button className="nav-btn">
+                      <Link
+                        className={`nav-anchor  text-white ${location.pathname === "/logout" && "active-link"
+                          }`}
+                        to="/"
+                        onClick={logoutHandler}
+                      >
+                        Logout
+                      </Link>
+                    </button>
+                    {/* <div className="d-flex gap-2 flex-column flex-lg-row ">
                       <li class="dropdown align-self-center">
                         <a
                           class="nav-anchor "
@@ -270,11 +280,7 @@ const MainNavbar = () => {
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
                                 <p className="mb-0">My Profile</p>
                                 <UserAvatar name={user?.name} size={20} />
-                                {/* <img
-                                  src={ProfileImg}
-                                  alt="profile"
-                                  width={30}
-                                /> */}
+                               
                               </div>
                             </a>
                           </li>
@@ -297,7 +303,7 @@ const MainNavbar = () => {
                           </li>
                         </ul>
                       </li>
-                    </div>
+                    </div> */}
                   </>
                 ) : (
                   <>

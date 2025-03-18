@@ -89,8 +89,8 @@ const ChubCayDatails = ({ }) => {
   );
   const tournamentDays = {
     "Chub Cay Classic": [
-      { value: "1", label: "Day 1 - 13th March 2025" },
-      { value: "2", label: "Day 2 - 14th March 2025" },
+      { value: "1", label: "Day 1 - 14th March 2025" },
+      { value: "2", label: "Day 2 - 15th March 2025" },
     ],
     "Chub Cay Open": [
       { value: "1", label: "Day 1 - 28th March 2025" },

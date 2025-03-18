@@ -77,7 +77,10 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           boat_name: item.boat_name,
           captain_name: item.captain_name,
           day_1_total: day1Score,
+          // day_1_catch_up_time: '',
           day_2_total: day2Score,
+          // day_2_catch_up_time: '',
+
           total_score: day1Score + day2Score,
         });
       }
@@ -120,7 +123,9 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
+    // { Header: "Day 1 CatchUp Time", accessor: "day_1_catch_up_time" },
     { Header: "Day 2", accessor: "day_2_total" },
+    // { Header: "Day 2 CatchUpTime", accessor: "day_2_catch_up_time" },
     { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight" },
   ];
 
@@ -168,7 +173,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
       {/* Day 1 */}
       <div className="table-section">
-        <div className="title">Day 1 - 13th March 2025</div>
+        <div className="title">Day 1 - 14th March 2025</div>
         <div className="table-row my-2">
           <Table
             columns={ChubCayDays}
@@ -206,7 +211,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
       {/* Day 2 */}
       <div className="table-section">
-        <div className="title">Day 2 - 14th March 2025</div>
+        <div className="title">Day 2 - 15th March 2025</div>
         <div className="table-row my-2">
         <Table
                 columns={ChubCayDays}

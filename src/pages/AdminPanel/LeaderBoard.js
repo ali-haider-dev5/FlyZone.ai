@@ -9,10 +9,6 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BiDetail } from "react-icons/bi";
 import AddRecordModal from "./AddRecord";
-// import EditRecordModal from "./editModel";
-import CustomDeleteModal from "./deleteModel";
-import { backOut } from "framer-motion";
-import { caption, rect, tr } from "framer-motion/client";
 
 const LeaderBoard = () => {
   const [day, setDay] = useState(1);
@@ -22,8 +18,6 @@ const LeaderBoard = () => {
   const [allwahooOpenData, setAllWahooOpenData] = useState([]);
   const [dayWahooOpenData, setDayWahooOpenData] = useState(null);
   const [dayChampionshipData, setChampionshipData] = useState(null);
-
-
   const [dayChubCay, setDayChubCay] = useState(null);
   const [dayChubCayOpen, setDayChubCayOpen] = useState(null);
   const [dayChubCayInvitational, setDayChubCayInvitational] = useState(null);
@@ -71,7 +65,6 @@ const LeaderBoard = () => {
         const wahooOpen = { day_1: [], day_2: [] };
         const Championship = { day_1: [], day_2: [] };
 
-
         // Create an object to store Chub Cay tournament data dynamically
         const chubCayData = {
           "Chub Cay Classic": [],
@@ -88,7 +81,7 @@ const LeaderBoard = () => {
               boat_name: record.boat_name,
               captain_name: record.captain_name,
               fish_weights_id: null,
-              fish_weights: []
+              fish_weights: [],
             };
 
             // Create copies for Day 1 and Day 2
@@ -121,7 +114,7 @@ const LeaderBoard = () => {
               boat_name: record.boat_name,
               captain_name: record.captain_name,
               fish_weights_id: null,
-              fish_weights: []
+              fish_weights: [],
             };
 
             // Create copies for Day 1 and Day 2
@@ -145,8 +138,6 @@ const LeaderBoard = () => {
             Championship.day_1.push(d1);
             Championship.day_2.push(d2);
           }
-
-
 
           // Handle Chub Cay tournaments dynamically
           else if (chubCayData.hasOwnProperty(record.tournament_category)) {
@@ -185,16 +176,6 @@ const LeaderBoard = () => {
     setIsModalOpen(true);
   };
 
-  const addChubCay = async (row) => {
-    navigate("/admin-dashboard/detail", { state: { row } });
-  };
-
-  const editChubCay = async (row) => {
-    setSelectedRow(row);
-    setIsChubModalOpen(true);
-    setIsEditMode(true);
-  };
-
   const editTournamentScoreHanlder = (row) => {
     setSelectedRow(row);
     setIsEditMode(true);
@@ -212,14 +193,12 @@ const LeaderBoard = () => {
       }
       if (tournament === "Blue Marline Cove Championship") {
         setChampionshipData(coveChampionshipData[`day_${value}`]);
-
       }
     }
     if (name === "touranment") {
       setTournament(value);
     }
   };
-
 
   const tournamentDays = {
     "Blue Marline Cove Wahoo Open": [
@@ -245,7 +224,8 @@ const LeaderBoard = () => {
         {/* Body */}
         <div className="content-section">
           <div className="d-flex justify-content-end filter-row w-100 gap-1">
-            {tournament === "Blue Marline Cove Wahoo Open" || tournament === "Blue Marline Cove Championship" ? (
+            {tournament === "Blue Marline Cove Wahoo Open" ||
+            tournament === "Blue Marline Cove Championship" ? (
               <div className="col-md-auto">
                 <select
                   id="dropdown"
@@ -263,7 +243,6 @@ const LeaderBoard = () => {
               </div>
             ) : null}
 
-
             <div className="col-md-auto ms-1">
               <select
                 id="dropdown"
@@ -272,13 +251,8 @@ const LeaderBoard = () => {
                 name="touranment"
                 value={tournament}
               >
-
-                <option value="Chub Cay Classic">
-                  Chub Cay Classic
-                </option>
-                <option value="Chub Cay Open">
-                  Chub Cay Open
-                </option>
+                <option value="Chub Cay Classic">Chub Cay Classic</option>
+                <option value="Chub Cay Open">Chub Cay Open</option>
                 <option value="Chub Cay Invitational">
                   Chub Cay Invitational
                 </option>
@@ -335,18 +309,17 @@ const LeaderBoard = () => {
                 ) : (
                   <>
                     {/* Determine the selected tournament's data */}
-                    {(
-                      tournament === "Blue Marline Cove Wahoo Open"
-                        ? dayWahooOpenData
-                        : tournament === "Blue Marline Cove Championship"
-                          ? dayChampionshipData
-                          : tournament === "Chub Cay Classic"
-                            ? dayChubCay
-                            : tournament === "Chub Cay Open"
-                              ? dayChubCayOpen
-                              : tournament === "Chub Cay Invitational"
-                                ? dayChubCayInvitational
-                                : []
+                    {(tournament === "Blue Marline Cove Wahoo Open"
+                      ? dayWahooOpenData
+                      : tournament === "Blue Marline Cove Championship"
+                      ? dayChampionshipData
+                      : tournament === "Chub Cay Classic"
+                      ? dayChubCay
+                      : tournament === "Chub Cay Open"
+                      ? dayChubCayOpen
+                      : tournament === "Chub Cay Invitational"
+                      ? dayChubCayInvitational
+                      : []
                     ).length === 0 ? (
                       <tr>
                         <td colSpan="9" className="text-center  p-4">
@@ -387,7 +360,6 @@ const LeaderBoard = () => {
                             </tr>
                           ))}
 
-
                         {tournament === "Blue Marline Cove Championship" &&
                           dayChampionshipData?.map((record, index) => (
                             <tr key={index}>
@@ -402,12 +374,16 @@ const LeaderBoard = () => {
                               <td className="image-pointer">
                                 {record.fish_weights.length > 0 ? (
                                   <FaRegEdit
-                                    onClick={() => editTournamentScoreHanlder(record)}
+                                    onClick={() =>
+                                      editTournamentScoreHanlder(record)
+                                    }
                                     className="fs-3 text-success"
                                   />
                                 ) : (
                                   <IoIosAddCircleOutline
-                                    onClick={() => addTournamentScoreHanlder(record)}
+                                    onClick={() =>
+                                      addTournamentScoreHanlder(record)
+                                    }
                                     className="fs-3 text-success"
                                   />
                                 )}
@@ -415,7 +391,6 @@ const LeaderBoard = () => {
                             </tr>
                           ))}
 
-
                         {tournament === "Blue Marline Cove Championship" &&
                           dayChampionshipData?.map((record, index) => (
                             <tr key={index}>
@@ -430,12 +405,16 @@ const LeaderBoard = () => {
                               <td className="image-pointer">
                                 {record.fish_weights.length > 0 ? (
                                   <FaRegEdit
-                                    onClick={() => editTournamentScoreHanlder(record)}
+                                    onClick={() =>
+                                      editTournamentScoreHanlder(record)
+                                    }
                                     className="fs-3 text-success"
                                   />
                                 ) : (
                                   <IoIosAddCircleOutline
-                                    onClick={() => addTournamentScoreHanlder(record)}
+                                    onClick={() =>
+                                      addTournamentScoreHanlder(record)
+                                    }
                                     className="fs-3 text-success"
                                   />
                                 )}

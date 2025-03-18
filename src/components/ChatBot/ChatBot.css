@@ -21,7 +21,7 @@
 }
 
 .chatbot {
-  position: absolute;
+  position: fixed;
   right: 0px;
   bottom: 80px;
   width: 360px;
