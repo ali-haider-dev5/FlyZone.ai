@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import Table from '../../../components/admin/table';
 import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import { FaRegEdit } from "react-icons/fa";
@@ -83,101 +84,69 @@ const WahooOpenRegistration = () => {
     setShowConfirmDeleteModal(false);
     setDeletingRecordId(null);
   };
-
+  const columns=['No',"Team Name","Email","Captain Name","Boat Name","Angler Name","No. Team Members","Heaviest 10","Daily Heaviest Fish","Daily Aggregate","Overall Heaviest Fish","Actions"]
+    const renderRow=(record,index)=>{
+      return(
+      <tr key={index}>
+      <th scope="row">{index + 1}</th>
+      <td>{record.team_name || "N/A"}</td>
+      <td>{record.email || "N/A"}</td>
+      <td>{record.captain_name || "N/A"}</td>
+      <td>{record.boat_name || "N/A"}</td>
+      <td>{record.angler_name || "N/A"}</td>
+      <td>{record.number_of_team_members || "N/A"}</td>
+      <td>
+        <input
+          type="checkbox"
+          checked={record.heaviest_10 || false}
+          className="custom-checkbox"
+        />
+      </td>
+      <td>
+        <input
+          type="checkbox"
+          checked={record.daily_heaviest_fish || false}
+          className="custom-checkbox"
+        />
+      </td>
+      <td>
+        <input
+          type="checkbox"
+          checked={record.daily_aggregate || false}
+          className="custom-checkbox"
+        />
+      </td>
+      <td>
+        <input
+          type="checkbox"
+          checked={record.overall_heavy_fish || false}
+          className="custom-checkbox"
+        />
+      </td>
+      <td className="image-pointer">
+        <div className="d-flex gap-2"> 
+        <FaRegEdit
+          onClick={() => handleEditClick(record)}
+          className="fs-3 text-success"
+        />
+           <RiDeleteBin6Line
+          onClick={() => showDeleteModalHandler(record.id)}
+          className="fs-3 text-danger"
+        />
+        </div>
+      </td>
+    </tr>
+    )}
   return (
     <>
       <ToastContainer />
       <div>
-        <div className="d-flex justify-content-end">
+        {/* <div className="d-flex justify-content-end">
           <button onClick={() => onAddClick()} className="add-btn" disabled>
             Add
           </button>
-        </div>
-
-        <div className="leader_board_table_container">
-          <table className="table m-0">
-            <thead>
-              <tr>
-                <th scope="col">No</th>
-                <th scope="col">Team Name</th>
-                <th scope="col">Email</th>
-                <th scope="col">Captain Name</th>
-                <th scope="col">Boat Name</th>
-                <th scope="col">Angler Name</th>
-                <th scope="col">No. Team Members</th>
-                <th scope="col">Heaviest 10</th>
-                <th scope="col">Daily Heaviest Fish</th>
-                <th scope="col">Daily Aggregate</th>
-                <th scope="col">Overall Heaviest Fish</th>
-                <th scope="col">Edit</th>
-                <th scope="col">Delete</th>
-              </tr>
-            </thead>
-            <tbody>
-              {showRecords.length > 0 ? (
-                showRecords.map((record, index) => (
-                  <tr key={index}>
-                    <th scope="row">{index + 1}</th>
-                    <td>{record.team_name || "N/A"}</td>
-                    <td>{record.email || "N/A"}</td>
-                    <td>{record.captain_name || "N/A"}</td>
-                    <td>{record.boat_name || "N/A"}</td>
-                    <td>{record.angler_name || "N/A"}</td>
-                    <td>{record.number_of_team_members || "N/A"}</td>
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={record.heaviest_10 || false}
-                        className="custom-checkbox"
-                      />
-                    </td>
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={record.daily_heaviest_fish || false}
-                        className="custom-checkbox"
-                      />
-                    </td>
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={record.daily_aggregate || false}
-                        className="custom-checkbox"
-                      />
-                    </td>
-                    <td>
-                      <input
-                        type="checkbox"
-                        checked={record.overall_heavy_fish || false}
-                        className="custom-checkbox"
-                      />
-                    </td>
-                    <td className="image-pointer">
-                      <FaRegEdit
-                        onClick={() => handleEditClick(record)}
-                        className="fs-3 text-success"
-                      />
-                    </td>
-                    <td className="image-pointer">
-                      <RiDeleteBin6Line
-                        onClick={() => showDeleteModalHandler(record.id)}
-                        className="fs-3 text-danger"
-                      />
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="13" className="text-center  p-4">
-                    <div className="spinner-border text-primary" role="status">
-                      <span className="visually-hidden">Loading...</span>
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+        </div> */}
+      <Table columns={columns} isLoading={loading} data={showRecords} renderRow={renderRow} />
       </div>
       <AddOrEditTeamModal
         show={isEditModalOpen}

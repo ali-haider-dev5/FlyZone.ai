@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 import Table from "../../../components/admin/table";
+import Button from '../../../components/Button';
 import DeleteModal from "./DeleteTeam";
 import AddModal from "./AddModel";
 import EditModal from "./EditModel";
 import { useGetTournamentMutation } from "../../../features/tournaments/api";
 import { ToastContainer, toast } from "react-toastify";
-import { FaRegEdit } from "react-icons/fa";
-import { RiDeleteBin6Line } from "react-icons/ri";
+import { BiSolidEdit } from "react-icons/bi";
+import { BiSolidTrash } from "react-icons/bi";
+import { BsClipboard2Plus } from "react-icons/bs";
 import "../../../assets/css/dashboard.css";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -50,7 +52,6 @@ const ChubCayRegistration = () => {
   // Close add modal and refresh data
   const handleCloseModal = () => {
     setShowModal(false);
-    getTournamentRecord();
   };
 
   // Open edit modal
@@ -62,7 +63,6 @@ const ChubCayRegistration = () => {
   // Close edit modal and refresh data
   const handleCloseEditModal = () => {
     setShowEditModal(false);
-    getTournamentRecord();
   };
 
   // Open delete confirmation modal
@@ -78,7 +78,7 @@ const ChubCayRegistration = () => {
   };
 
   const columns = [
-    "No", "Team Name", "Email", "Captain Name", "Boat Name", "Angler Name", "No. Team Members", "Edit", "Delete"
+    "No", "Team Name", "Email", "Captain Name", "Boat Name", "Angler Name", "Members", "Actions"
   ];
 
   const renderRow = (record, index) => (
@@ -91,10 +91,10 @@ const ChubCayRegistration = () => {
       <td>{record.angler_name || "N/A"}</td>
       <td>{record.number_of_team_members || "N/A"}</td>
       <td className="image-pointer">
-        <FaRegEdit onClick={() => handleEditClick(record)} className="fs-3 text-success" />
-      </td>
-      <td className="image-pointer">
-        <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
+        <div className="d-flex gap-2">
+        <BiSolidEdit onClick={() => handleEditClick(record)} className="fs-4 text-success" />
+        <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger" />
+          </div>
       </td>
     </tr>
   );
@@ -103,8 +103,9 @@ const ChubCayRegistration = () => {
     <>
       <ToastContainer />
       <div className="d-flex justify-content-end">
-        <button onClick={handleCreateRegister} className="add-btn">Add</button>
+      <Button startIcon={<BsClipboard2Plus />} text="Add Tournament" className="d-flex gap-2 align-items-center" onClick={handleCreateRegister} />
       </div>
+      
 
       <div className="mt-4">
         <Table columns={columns} data={showRecords} renderRow={renderRow} loading={isFetching} />

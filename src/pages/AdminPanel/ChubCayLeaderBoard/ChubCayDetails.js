@@ -16,6 +16,7 @@ const ChubCayDatails = ({ }) => {
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
   const [deletingRecordId, setDeletingRecordId] = useState(null);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [loading, setLoading] = useState(false);
   const location = useLocation();
   const row = location.state?.record;
   const [touranmentData, setTournamentData] = useState(row)
@@ -51,6 +52,7 @@ const ChubCayDatails = ({ }) => {
 
 
   const handleData = async () => {
+    setLoading(true)
     try {
       const response = await axios.get(`https://flyzone.ai/flyzone_laravel/api/tournaments/${selectedRow}`);
       if (response?.data.length > 0) {
@@ -58,6 +60,7 @@ const ChubCayDatails = ({ }) => {
           (fish) => fish.day_number === selectedDay
         );
         setFishes(filteredFishWeights);
+        setLoading(false)
       }
 
     } catch (error) {
@@ -132,7 +135,7 @@ const ChubCayDatails = ({ }) => {
           <button onClick={() => addChubCay()} className="add-btn">Add Fish Type</button>
         </div>
         <div className="mt-4">
-          <Table columns={columns} data={fishes} renderRow={renderRow} />
+          <Table columns={columns} data={fishes} renderRow={renderRow} isLoading={loading} />
         </div>
       </div>
 

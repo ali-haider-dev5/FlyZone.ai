@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
+import { getTokenFromLocalStorage, IsAdminLoggedIn } from "./utils/helpers";
 import {
   BrowserRouter as Router,
   Route,
   Routes,
   useLocation,
+  useNavigate
 } from "react-router-dom";
 import "./App.css";
 import "./assets/css/home.css";
@@ -111,11 +113,36 @@ function App() {
     return () => window.removeEventListener("scroll", scrollHandler);
   }, [top]);
 
+  const AppWrapper = () => {
+    const [top, setTop] = useState(true);
+    const navigate = useNavigate(); // Now safe to use
+    const location = useLocation(); // Used for Navbar visibility
+  
+    useEffect(() => {
+      checkIsUserLoggedIn(navigate);
+    }, []);
+  
+    const checkIsUserLoggedIn = async (navigate) => {
+      const tokenValidation = await getTokenFromLocalStorage();
+      if (!tokenValidation?.token) {
+        localStorage.clear();
+        navigate("/login");
+        return;
+      }
+  
+      const isAdmin = await IsAdminLoggedIn();
+      if (!isAdmin) {
+        navigate("/");
+      }
+    };
+  }
+
   return (
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <GlobalStyles />
         <Router>
+          <AppWrapper />
           <NavbarWrapper />
           <ScrollToTop />
           <ChatBotIcon />

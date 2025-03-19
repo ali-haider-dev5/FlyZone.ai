@@ -8,8 +8,8 @@ const ButtonWrapper = Styled(Button)`
     padding:6px 12px;
     border-radius:6px;
     &.btn-primary{
-      background-color:${({ theme }) => theme.colors.primaryColor};
- 
+      background:${({ theme }) => theme.colors.primaryColor};
+
     }
     &.outlined{
       border:1px solid ${({ theme }) => theme.colors.primaryColor};

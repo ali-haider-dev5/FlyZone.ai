@@ -24,6 +24,7 @@ const DashboardLayout = () => {
             <a href="/" className="logo-link">
               <img src={Logo} alt="Logo" className="logo" />
             </a>
+            <span className="sidebar-content">
             <ul>
               <li>
                 <Link
@@ -87,16 +88,15 @@ const DashboardLayout = () => {
                   Applicants
                 </Link>
               </li>
-              <li>
+            </ul>
                 <button
                   onClick={logoutHandler}
-                  className="btn"
-                  style={{ backgroundColor: "#007BFF", color: "white" }}
+                  className="btn w-100 logout-button"
                 >
                   Logout
                 </button>
-              </li>
-            </ul>
+                </span>
+  
           </div>
         </div>
         {/* Renders the nested routes */}

@@ -19,7 +19,6 @@ function PaymentForm() {
     const cardElement = await elements.getElement(CardElement);
     console.log("cardElement : ", cardElement);
     const { error, token } = await stripe.createToken(cardElement);
-
     if (error) {
       // show toast message
       setError(error.message);
