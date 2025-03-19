@@ -1,13 +1,14 @@
 import React from "react";
+import TableWrapper from './style'
 
 const Table = ({ columns, data, renderRow, loading }) => {
     return (
-        <div className="table-responsive">
+        <TableWrapper>
             <table className="table m-0">
                 <thead>
                     <tr>
                         {columns.map((header, index) => (
-                            <th key={index} scope="col">{header}</th>
+                            <th key={index}>{header}</th>
                         ))}
                     </tr>
                 </thead>
@@ -23,16 +24,17 @@ const Table = ({ columns, data, renderRow, loading }) => {
                     ) : data?.length > 0 ? (
                         data.map((record, index) => renderRow(record, index))
                     ) : (
-                        <tr>
-                            
-                            <td colSpan={columns.length} className="text-center p-4">
+                        <tr >
+                          <td colSpan={columns.length}>
+                            <div className="text-center">
                             <strong>No Data Found</strong>
+                            </div>
                             </td>
                         </tr>
                     )}
                 </tbody>
             </table>
-        </div>
+        </TableWrapper>
     );
 };
 

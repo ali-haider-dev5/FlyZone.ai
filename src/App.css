@@ -3293,3 +3293,24 @@ thead.background-row th {
   outline: none;
   border: none;
 }
+.admin-table{
+  max-height: 300px; /* Set height to make it scrollable */
+  overflow-y: auto;  /* Enable vertical scrolling */
+  border: 1px solid #ccc;
+}
+.admin-table table{
+  width: 100%;
+  border-collapse: collapse;
+}
+.admin-table thead th {
+  position: sticky;
+  top: 0;
+  background: #fff; /* Ensure header visibility */
+  z-index: 2; /* Keep it above the table body */
+  padding: 10px;
+  border-bottom: 2px solid #ddd;
+}
+.admin-table tbody td{
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}

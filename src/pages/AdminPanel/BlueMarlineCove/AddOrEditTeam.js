@@ -368,7 +368,7 @@ const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
                 name="noOfTeamMembers"
                 value={formData.noOfTeamMembers}
                 onChange={handleChange}
-                placeholder="4"
+                placeholder="Enter Number"
               />
             </div>
           </div>
