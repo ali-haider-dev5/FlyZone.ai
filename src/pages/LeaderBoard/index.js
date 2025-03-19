@@ -201,17 +201,21 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
   const handleGetAllThreads = async () => {
     try {
       const response = await getThreads(tournament);
-
-      if (response?.data) {
+      if (response?.data?.data.length > 0 && response?.data?.data[0]?.threads?.length > 0) {
         const formattedOptions = response?.data?.data[0]?.threads.map((thread) => ({
           value: thread.id,
           label: thread.name,
         }));
+      
         setOptionsData(formattedOptions);
         if (formattedOptions.length > 0) {
           setSelectedOption(formattedOptions[0]);
         }
+      } else {
+        setOptionsData([]);
+        setSelectedOption(null); 
       }
+      
     } catch (error) {
       console.error("Error fetching threads:", error);
     }

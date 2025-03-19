@@ -13,7 +13,6 @@ import { getValidationSchema } from "../../utils/validationSchema";
 import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
 
-
 export default function SignUp() {
   const schema = getValidationSchema("register");
 
@@ -26,12 +25,12 @@ export default function SignUp() {
   const [createUser] = useRegisterUserMutation();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-    const [loading , setLoading] = useState(false)
-  
+  const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
-    setLoading(true)
+    setLoading(true);
     try {
       const formData = convertToFormData(data);
       const response = await createUser(formData).unwrap();
@@ -46,12 +45,11 @@ export default function SignUp() {
     } catch (error) {
       toast.error(error?.message || "Something went wrong");
     }
-    setLoading(false)
+    setLoading(false);
   };
 
   return (
     <>
-
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="container d-flex gap-5 flex-column flex-lg-row">
@@ -67,55 +65,113 @@ export default function SignUp() {
               <form onSubmit={handleSubmit(onSubmit)}>
                 <h1 className="mb-4 text-center fw-bold">Sign Up</h1>
 
-                {/* Full Name */}
-                <label>Full Name <span className="text-danger">*</span></label>
-                <input type="text" className={`login-input ${errors.name ? "input-error" : ""}`} {...register("name")} />
-                {errors.name && <span className="error-text">{errors.name.message}</span>}
+                <div className="row">
+                  {/* Full Name */}
+                  <div className="col-md-6">
+                    <label>First Name <span className="text-danger">*</span></label>
+                    <input type="text" className={`login-input ${errors.name ? "input-error" : ""}`} {...register("name")} />
+                    {errors.name && <span className="error-text">{errors.name.message}</span>}
+                  </div>
 
-                {/* Email */}
-                <div>
-                  <label className="mt-3">Email <span className="text-danger">*</span></label>
-                  <input type="email" className={`login-input ${errors.email ? "input-error" : ""}`} {...register("email")} />
-                  {errors.email && <span className="error-text">{errors.email.message}</span>}
+                  {/* Last Name */}
+                  <div className="col-md-6">
+                    <label>Last Name <span className="text-danger">*</span></label>
+                    <input type="text" className={`login-input ${errors.last_name ? "input-error" : ""}`} {...register("last_name")} />
+                    {errors.last_name && <span className="error-text">{errors.last_name.message}</span>}
+                  </div>
                 </div>
 
-
-                {/* Password */}
-                <div className="password-container">
-                  <label className="mt-3">Password <span className="text-danger">*</span></label>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    className={`login-input ${errors.password ? "input-error" : ""}`}
-                    {...register("password")}
-                  />
-                  <span className="eye-icon" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? <FaEyeSlash /> : <FaEye />}
-                  </span>
+                <div className="row mt-3">
+                  {/* Email */}
+                  <div className="col-md-12">
+                    <label>Email <span className="text-danger">*</span></label>
+                    <input type="email" className={`login-input ${errors.email ? "input-error" : ""}`} {...register("email")} />
+                    {errors.email && <span className="error-text">{errors.email.message}</span>}
+                  </div>
                 </div>
-                {errors.password && <span className="error-text">{errors.password.message}</span>}
+                <div className="row mt-3">
+                  {/* Password */}
+                  <div className="col-md-6">
+                    <div className="password-container">
+                      <label>Password <span className="text-danger">*</span></label>
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        className={`login-input ${errors.password ? "input-error" : ""}`}
+                        {...register("password")}
+                      />
+                      <span className="eye-icon" onClick={() => setShowPassword(!showPassword)} style={{ top: '66%' }}>
+                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                      </span>
+                    </div>
+                    {errors.password && <span className="error-text">{errors.password.message}</span>}
+                  </div>
 
-                {/* Confirm Password */}
-                <div className="password-container">
-                  <label className="mt-3">Confirm Password</label>
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    className={`login-input ${errors.confirmPassword ? "input-error" : ""}`}
-                    {...register("password_confirmation")}
-                  />
-                  <span className="eye-icon" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
-                    {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-                  </span>
+                  {/* Confirm Password */}
+                  <div className="col-md-6">
+                    <div className="password-container">
+                      <label>Confirm Password</label>
+                      <input
+                        type={showConfirmPassword ? "text" : "password"}
+                        className={`login-input ${errors.password_confirmation ? "input-error" : ""}`}
+                        {...register("password_confirmation")}
+                      />
+                      <span className="eye-icon" onClick={() => setShowConfirmPassword(!showConfirmPassword)} style={{ top: '66%' }}>
+                        {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                      </span>
+                    </div>
+                    {errors.password_confirmation && <span className="error-text">{errors.password_confirmation.message}</span>}
+                  </div>
                 </div>
-                {errors.password_confirmation && <span className="error-text">{errors.password_confirmation.message}</span>}
+                <div className="row mt-3">
+                  {/* Boat Name */}
+                  <div className="col-md-6">
+                    <label>Boat Name</label>
+                    <input type="text" className={`login-input ${errors.boat_name ? "input-error" : ""}`} {...register("boat_name")} />
+                    {errors.boat_name && <span className="error-text">{errors.boat_name.message}</span>}
+                  </div>
 
-                {/* Terms & Conditions */}
-                {/* <div className="mt-3 d-flex align-items-center gap-1">
-                  <input type="checkbox" id="terms" className="checkbox-large" {...register("terms", { required: true })} />
-                  <label htmlFor="terms" className="text-muted">By submitting, I agree to the Terms & Conditions</label>
-                </div> */}
-                {/* {errors.terms && <span className="error-text">You must agree to the terms</span>} */}
+                  {/* Phone */}
+                  <div className="col-md-6">
+                    <label>Phone <span className="text-danger">*</span></label>
+                    <input type="text" className={`login-input ${errors.phone ? "input-error" : ""}`} {...register("phone")} />
+                    {errors.phone && <span className="error-text">{errors.phone.message}</span>}
+                  </div>
 
+                </div>
+                <div className="row mt-3">
+                  {/* Address */}
+                  <div className="col-md-12">
+                    <label>Address</label>
+                    <input type="text" className={`login-input ${errors.address ? "input-error" : ""}`} {...register("address")} />
+                    {errors.address && <span className="error-text">{errors.address.message}</span>}
+                  </div>
 
+                </div>
+                <div className="row mt-3">
+                  <div className="col-md-12">
+                    <label>City</label>
+                    <input type="text" className={`login-input ${errors.city ? "input-error" : ""}`} {...register("city")} />
+                    {errors.city && <span className="error-text">{errors.city.message}</span>}
+                  </div>
+                </div>
+            
+
+                <div className="row mt-3">
+                  {/* City */}
+
+                  {/* State */}
+                  <div className="col-md-6">
+                    <label>State</label>
+                    <input type="text" className={`login-input ${errors.state ? "input-error" : ""}`} {...register("state")} />
+                    {errors.state && <span className="error-text">{errors.state.message}</span>}
+                  </div>
+                  <div className="col-md-6">
+                    <label>Zip Code</label>
+                    <input type="text" className={`login-input ${errors.zip ? "input-error" : ""}`} {...register("zip")} />
+                    {errors.zip && <span className="error-text">{errors.zip.message}</span>}
+                  </div>
+                </div>
+             
                 {/* Already have an account? */}
                 <div className="text-center form-para text-muted mt-4">
                   Already have an account?
@@ -125,27 +181,13 @@ export default function SignUp() {
                 {/* Submit Button */}
                 <div className="text-center mt-4">
                   <button className="login-btn" type="submit" disabled={loading}>
-                    {loading ? <>
-                      <div class="spinner-border text-light" role="status">
-                      </div>
-                    </> : "Sign Up"}
+                    {loading ? <div className="spinner-border text-light" role="status"></div> : "Sign Up"}
                   </button>
                 </div>
               </form>
             </div>
-
-            {/* Star Motion Animation */}
-            {StarImages.map((image, index) => (
-              <motion.img
-                key={index}
-                src={image.src}
-                alt="Get Started Button Arrow"
-                className={image.className}
-                animate={{ x: ["0px", "10px", "0px"] }}
-                transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
-              />
-            ))}
           </div>
+
         </div>
       </div>
     </>

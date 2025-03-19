@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
 import Table from "../../Table";
-import { FaAngleLeft , FaAngleRight } from "react-icons/fa6";
+import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 
 const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   const [tournamentData, setTournamentData] = useState({
@@ -26,14 +26,17 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       day_2: [],
       over_all: [],
     };
-
+  
     chubClayClassic.forEach((item) => {
       let day1Score = 0;
       let day2Score = 0;
-
+      let earliestCatchOverall = null;
+      let earliestCatchDay1 = null;
+      let earliestCatchDay2 = null;
+  
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-
+  
         // Assign points based on fish type
         let points = 0;
         switch (fish.fish_type) {
@@ -49,9 +52,10 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           default:
             points = 0;
         }
-
+  
         if (transformedData[dayKey]) {
-          transformedData[dayKey].push({
+          // Prepend new data to ensure latest entries appear at the top
+          transformedData[dayKey].unshift({
             id: item.id,
             boat_name: item.boat_name,
             captain_name: item.captain_name,
@@ -60,34 +64,61 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             species: fish.fish_type,
             point: points,
           });
-
-          // Accumulate total score for the day
+  
+          // Update total score for each day
+          const fishCatchTime = new Date(fish.catch_up_time);
           if (fish.day_number === 1) {
             day1Score += points;
+            if (!earliestCatchDay1 || fishCatchTime < earliestCatchDay1) {
+              earliestCatchDay1 = fishCatchTime;
+            }
           } else if (fish.day_number === 2) {
             day2Score += points;
+            if (!earliestCatchDay2 || fishCatchTime < earliestCatchDay2) {
+              earliestCatchDay2 = fishCatchTime;
+            }
+          }
+  
+          // Determine the earliest catch time across both days
+          if (!earliestCatchOverall || fishCatchTime < earliestCatchOverall) {
+            earliestCatchOverall = fishCatchTime;
           }
         }
       });
-
-      // Add to overall leaderboard only if there is a score
+  
+      // Add to overall leaderboard
       if (day1Score > 0 || day2Score > 0) {
         transformedData.over_all.push({
           id: item.id,
           boat_name: item.boat_name,
           captain_name: item.captain_name,
           day_1_total: day1Score,
-          // day_1_catch_up_time: '',
           day_2_total: day2Score,
-          // day_2_catch_up_time: '',
-
           total_score: day1Score + day2Score,
+          earliest_catch_overall: earliestCatchOverall ? earliestCatchOverall.getTime() : Infinity,
+          earliest_catch_day_1: earliestCatchDay1 ? earliestCatchDay1.getTime() : Infinity,
+          earliest_catch_day_2: earliestCatchDay2 ? earliestCatchDay2.getTime() : Infinity,
         });
       }
     });
-
+  
+    transformedData.over_all.sort((a, b) => {
+      if (b.total_score !== a.total_score) {
+        return b.total_score - a.total_score;
+      }
+      if (a.earliest_catch_overall !== b.earliest_catch_overall) {
+        return a.earliest_catch_overall - b.earliest_catch_overall;
+      }
+      if (a.earliest_catch_day_1 !== b.earliest_catch_day_1) {
+        return a.earliest_catch_day_1 - b.earliest_catch_day_1;
+      }
+      return a.earliest_catch_day_2 - b.earliest_catch_day_2;
+    });
+  
     setTournamentData(transformedData);
   };
+  
+  
 
   const getPaginatedData = (data, page) => {
     const startIndex = page * itemsPerPage;
@@ -116,17 +147,15 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point", sortType: "basic", id: "total_weight", },
+    { Header: "Points", accessor: "point", },
   ];
 
   const ChubCayOverScore = [
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
-    // { Header: "Day 1 CatchUp Time", accessor: "day_1_catch_up_time" },
     { Header: "Day 2", accessor: "day_2_total" },
-    // { Header: "Day 2 CatchUpTime", accessor: "day_2_catch_up_time" },
-    { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight" },
+    { Header: "Total score", accessor: "total_score" },
   ];
 
   return (
@@ -135,19 +164,17 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Overall Score </div>
         <div className="table-row my-2">
-        <Table
-                columns={ChubCayOverScore}
-                data={getPaginatedData(tournamentData?.over_all, pageNumber.over_all)}
-                isEditable={false}
-                isDeletable={false}
-              />
+          <Table
+            columns={ChubCayOverScore}
+            data={getPaginatedData(tournamentData?.over_all, pageNumber.over_all)}
+            isEditable={false}
+            isDeletable={false}
+          />
           {tournamentData?.over_all.length > 0 ? (
-            
             <>
-             
               <ReactPaginate
-              previousLabel={<FaAngleLeft/>}
-              nextLabel={<FaAngleRight/>}
+                previousLabel={<FaAngleLeft />}
+                nextLabel={<FaAngleRight />}
                 breakLabel={"..."}
                 pageCount={Math.ceil(tournamentData?.over_all.length / itemsPerPage)}
                 marginPagesDisplayed={2}
@@ -184,8 +211,8 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           {tournamentData?.day_1.length > 0 ? (
             <>
               <ReactPaginate
-                previousLabel={<FaAngleLeft/>}
-                nextLabel={<FaAngleRight/>}
+                previousLabel={<FaAngleLeft />}
+                nextLabel={<FaAngleRight />}
                 breakLabel={"..."}
                 pageCount={Math.ceil(tournamentData?.day_1.length / itemsPerPage)}
                 marginPagesDisplayed={2}
@@ -213,18 +240,18 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       <div className="table-section">
         <div className="title">Day 2 - 15th March 2025</div>
         <div className="table-row my-2">
-        <Table
-                columns={ChubCayDays}
-                data={getPaginatedData(tournamentData?.day_2, pageNumber.day_2)}
-                isEditable={false}
-                isDeletable={false}
-              />
+          <Table
+            columns={ChubCayDays}
+            data={getPaginatedData(tournamentData?.day_2, pageNumber.day_2)}
+            isEditable={false}
+            isDeletable={false}
+          />
           {tournamentData?.day_2.length > 0 ? (
             <>
-              
+
               <ReactPaginate
-                 previousLabel={<FaAngleLeft/>}
-                 nextLabel={<FaAngleRight/>}
+                previousLabel={<FaAngleLeft />}
+                nextLabel={<FaAngleRight />}
                 breakLabel={"..."}
                 pageCount={Math.ceil(tournamentData?.day_2.length / itemsPerPage)}
                 marginPagesDisplayed={2}

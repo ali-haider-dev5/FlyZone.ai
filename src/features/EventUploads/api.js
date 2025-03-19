@@ -24,6 +24,12 @@ export const EventUploadApi = createApi({
         body: data,
       }),
     }),
+    GetEventDetails: builder.mutation({
+      query: (data) => ({
+        url: `/api/event-details?title=${data}`,
+        method: "GET",
+      }),
+    }),
     DeleteEvent: builder.mutation({
       query: (data) => ({
         url: `/api/events/${data}`,
@@ -38,4 +44,5 @@ export const {
   useCreateEventsTypesMutation,
   useCreateEventMutation,
   useDeleteEventMutation,
+  useGetEventDetailsMutation
 } = EventUploadApi;
