@@ -6,10 +6,6 @@ import Close from "../assets/images/close.png";
 
 const EventsNavbar = ({ links }) => {
   const location = useLocation();
-  console.log(
-    location.pathname.includes("west-end-meatfish-madness"),
-    "location.pathname"
-  );
   const navLinks = {
     wahoo: [
       { path: "/tournaments/wahoo-open", label: "Information" },
@@ -70,7 +66,6 @@ const EventsNavbar = ({ links }) => {
       { path: "/tournaments/chub-cay-classic", label: "Information" },
       { path: "/tournaments/chub-cay-classic/rules", label: "Rules" },
       { path: "/forums", label: "Forum" },
-
       {
         path: "/tournaments/chub-cay-classic/gallery",
         label: "Gallery",
@@ -80,7 +75,7 @@ const EventsNavbar = ({ links }) => {
       { path: "/tournaments/west-end-meatfish-madness", label: "Information" },
       { path: "/tournaments/west-end-meatfish-madness/rules", label: "Rules" },
       { path: "/forums", label: "Forum" },
-
+      { path: "/tournaments/west-end-meatfish-madness/optional", label: "Optional" },
       {
         path: "/tournaments/west-end-meatfish-madness/gallery",
         label: "Gallery",
@@ -89,8 +84,7 @@ const EventsNavbar = ({ links }) => {
     westEndMeatFishMania: [
       { path: "/tournaments/west-end-meatfish-mania", label: "Information" },
       { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
-      { path: "/forums", label: "Forum" },
-
+      { path: "/tournaments/west-end-meatfish-mania/optional", label: "Forum" },
       {
         path: "/tournaments/west-end-meatfish-mania/gallery",
         label: "Gallery",
@@ -132,9 +126,8 @@ const EventsNavbar = ({ links }) => {
                 {selectedLinks.map((link) => (
                   <Link
                     key={link.path}
-                    className={`nav-anchor mx-2 ${
-                      location.pathname === link.path ? "active-link" : ""
-                    }`}
+                    className={`nav-anchor mx-2 ${location.pathname === link.path ? "active-link" : ""
+                      }`}
                     to={link.path}
                   >
                     {link.label}
@@ -142,11 +135,10 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className={`nav-btn ${
-                      location.pathname.includes("mania")
+                    className={`nav-btn ${location.pathname.includes("mania")
                         ? "disabled-button"
                         : ""
-                    }`}
+                      }`}
                     href={
                       location.pathname.includes("west-end-meatfish-madness")
                         ? "/west-end-meat/register"

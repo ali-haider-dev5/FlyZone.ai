@@ -10,7 +10,6 @@ export default function Profile() {
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
     setUser(storedUser);
-
   }, []);
 
   const navLinks = {
@@ -36,14 +35,16 @@ export default function Profile() {
 
   return (
     <div className="container layout-space ">
-      <div className="main-forum-detail p-5 ">
+      <div className="main-forum-detail">
         {/* Profile Section */}
         <div className="d-flex flex-column justify-content-center text-center">
-          <div className="w-full d-flex justify-content-center">
-            <UserAvatar name={user?.name} size={90} />
+          <div className="w-full d-flex justify-content-center" >
+            <UserAvatar name={user?.name} size={100} />
           </div>
           <h5 className="mt-2">{user?.name || "Guest User"}</h5>
           <p>{user?.email || "No Email Found"}</p>
+          <p>{user?.phone || "No Phone Number Available"}</p>
+          <p>{user?.address || "No Address Available"}</p>
         </div>
 
         <hr />
@@ -57,13 +58,9 @@ export default function Profile() {
             <div className="event-list p-3">
               {navLinks['West'].map((event, index) => (
                 <div key={index} className="event-card">
-                  <img src={event.image} width={event.width} />
+                  <img src={event.image} width={event.width} alt={event.mainTitle} />
                   <p>{event.title}</p>
-                  <button
-                    className="btn-register"
-                  >
-                    Register & Pay
-                  </button>
+                  <button className="btn-register">Register & Pay</button>
                 </div>
               ))}
             </div>

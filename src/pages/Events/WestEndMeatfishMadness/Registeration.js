@@ -1,11 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import Line from "../../../assets/images/line.png";
-import Footer from "../../../components/Footer";
-import MainNavbar from "../../../components/MainNavbar";
-import MiniNavbar from "../../../components/MiniNavbar";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import Detail_Form_Icon from "../../../assets/images/detail-form.png";
@@ -13,7 +10,9 @@ import Payment_Form_Icon from "../../../assets/images/payment_form.png";
 import PaymentForm from "../../../components/PaymentForm";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-
+import { useRegisterTournamentMutation } from '../../../features/registerMeatFish/api'
+import { useGetEventDetailsMutation } from "../../../features/EventUploads/api";
+import { convertToFormData } from "../../../utils/helpers";
 const stripePromise = loadStripe(
   "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
 );
@@ -24,51 +23,68 @@ const Registeration = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [formStep, setFormStep] = useState(2);
 
-  const onSubmit = async (data) => {
-    setLoading(true);
-    const formData = {
-      ...data,
+  const [loading, setLoading] = useState(false);
+  const [eventId, setEventId] = useState(null);
+  const [user, setUser] = useState(null);
+  const [formStep, setFormStep] = useState(1);
+  const [createTournament] = useRegisterTournamentMutation();
+  const [getEventDetail] = useGetEventDetailsMutation();
+
+  useEffect(() => {
+    const handleEventDetail = async () => {
+      try {
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+        if (storedUser) setUser(storedUser);
+
+        const res = await getEventDetail("West End MeatFish Madness");
+        if (res?.data?.data?.length > 0) {
+          setEventId(res.data.data[0].id);
+        }
+      } catch (error) {
+        console.error("Error fetching event details:", error);
+      }
     };
 
+    handleEventDetail();
+  }, [getEventDetail]); // Added as a dependency
+
+  const onSubmit = async () => {
+    if (!eventId || !user) {
+      console.error("Missing required data: eventId or user");
+      return;
+    }
+
+    setLoading(true);
     try {
-      setFormStep(2);
-      // const response = await axios.post(
-      //   "https://flyzone.ai/flyzone_laravel/api/tournament/add",
-      //   formData,
-      //   {
-      //     headers: {
-      //       "Content-Type": "application/json",
-      //     },
-      //   }
-      // );
-      // if (response.status === 200) {
-      //   toast.success("Registration Successful!", { autoClose: 3000 });
-      //   setTimeout(() => navigate("/"), 2000); // Delay navigation
-      // } else {
-      //   toast.error(response?.data?.message?.[0] || "Something went wrong.", {
-      //     autoClose: 3000,
-      //   });
-      // }
+      const convertdata =  convertToFormData({
+        event_id: eventId,
+        name: user?.name,
+        last_name: "Doe",
+        email: user?.email,
+        phone: "+1234567890",
+        address: "123 Main Street",
+        city: "New York",
+        state: "NY",
+        zip: "10001",
+      });
+
+
+      const res = await createTournament(convertdata);
+      console.log("Tournament Registration Response:", res);
+
+      if (res) {
+        setFormStep(2);
+      }
     } catch (err) {
-      toast.error("API Error: Unable to register.", { autoClose: 3000 });
       console.error("API Error:", err);
     } finally {
-      setLoading(false); // Stop loading
+      setLoading(false);
     }
   };
-
   return (
     <div>
       <ToastContainer />
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
-
       <section className="register-section layout-space">
         <div className="content-center">
           <h1>Registration Form</h1>
@@ -278,7 +294,6 @@ const Registeration = () => {
         </section>
       </section>
 
-      <Footer />
     </div>
   );
 };

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
 import { UserAvatar } from "../../components/userAvater";
 import "../../assets/css/profile.css";
+import Line from "../../assets/images/line.png";
 
 export default function ProfileEdit() {
   const [user, setUser] = useState({
@@ -13,37 +15,30 @@ export default function ProfileEdit() {
     updated_at: "",
   });
 
+  const [loading, setLoading] = useState(false);
+
   // Load user data from localStorage
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
     if (storedUser) {
       setUser({
         ...storedUser,
-        oldPassword: "", 
-        newPassword: "",  
+        oldPassword: "",
+        newPassword: "",
       });
     }
   }, []);
 
-  // Handle input changes
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setUser((prevUser) => ({
-      ...prevUser,
-      [name]: value,
-    }));
-  };
+  const { register, handleSubmit, formState: { errors } } = useForm();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (user.newPassword && !user.oldPassword) {
+  const onSubmit = (data) => {
+    if (data.newPassword && !data.oldPassword) {
       alert("Please enter your old password to update the password.");
       return;
     }
 
-    const updatedUser = { ...user };
-    delete updatedUser.oldPassword; 
+    const updatedUser = { ...user, ...data };
+    delete updatedUser.oldPassword;
     localStorage.setItem("user", JSON.stringify(updatedUser));
 
     alert("Profile updated successfully!");
@@ -51,58 +46,102 @@ export default function ProfileEdit() {
 
   return (
     <div className="container layout-space">
-      <div className="main-forum-detail p-5">
-        <div className="d-flex flex-column justify-content-center text-center">
-          <div className="w-full d-flex justify-content-center">
-            <UserAvatar name={user.name} size={90} />
-          </div>
-          <h5 className="mt-2">{user.name || "Guest User"}</h5>
-          <p>{user.email || "No Email Found"}</p>
+      <section className="register-section ">
+        <h1 className="text-center leaderboard-h1">Profile <span>Update</span></h1>
+        <div className="text-center">
+        <img className="responsive-line" src={Line} alt="line" />
+
         </div>
-        <hr />
+        <section className="form-section">
+          <div className="form-container bg-white">
+          <div className="w-full d-flex justify-content-center" style={{marginTop : '-70px'}}>
+                <UserAvatar name={user.name} size={100}  />
+              </div>
+              
+            <form className="form-c mt-5" onSubmit={handleSubmit(onSubmit)}>
+              <div className="row">
+                {/* Name Field */}
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">First Name*</label>
+                    <input type="text" className="form-control" {...register("firstName", { required: "First name is required" })} />
+                    {errors.firstName && <span className="text-danger font-12">{errors.firstName.message}</span>}
+                  </div>
+                </div>
 
-        {/* Profile Edit Form */}
-        <form onSubmit={handleSubmit} className="profile-edit-form">
-          <div className="row">
-            <div className="col-md-6 form-group">
-              <label className="mt-3">Name:</label>
-              <input type="text" name="name" value={user.name} onChange={handleChange} className="form-control" />
-            </div>
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">Last Name*</label>
+                    <input type="text" className="form-control" {...register("lastName", { required: "Last name is required" })} />
+                    {errors.lastName && <span className="text-danger font-12">{errors.lastName.message}</span>}
+                  </div>
+                </div>
 
-            <div className="col-md-6 form-group">
-              <label className="mt-3">Email:</label>
-              <input type="email" name="email" value={user.email} onChange={handleChange} className="form-control" />
-            </div>
+                {/* Email Field */}
+                <div className="col-md-12">
+                  <div className="mb-3">
+                    <label className="form-label">Email*</label>
+                    <input type="email" className="form-control" {...register("email", { required: "Email is required" })} />
+                    {errors.email && <span className="text-danger font-12">{errors.email.message}</span>}
+                  </div>
+                </div>
+
+                {/* Address */}
+                <div className="col-md-12">
+                  <div className="mb-3">
+                    <label className="form-label">Address</label>
+                    <input type="text" className="form-control" {...register("address")} />
+                  </div>
+                </div>
+
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">City</label>
+                    <input type="text" className="form-control" {...register("city")} />
+                  </div>
+                </div>
+
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">State</label>
+                    <input type="text" className="form-control" {...register("state")} />
+                  </div>
+                </div>
+
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">Zip</label>
+                    <input type="text" className="form-control" {...register("zip")} />
+                  </div>
+                </div>
+
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">Phone</label>
+                    <input type="number" className="form-control" {...register("phone")} />
+                  </div>
+                </div>
+
+                <div className="col-md-6 col-sm-12">
+                  <div className="mb-3">
+                    <label className="form-label">Boat Name</label>
+                    <input type="text" className="form-control" {...register("boatName")} />
+                  </div>
+                </div>
+
+                {/* Submit Button */}
+                <div className="container">
+                  <div className="get-service space-remove">
+                    <button className="service-btn" type="submit" disabled={loading}>
+                      {loading ? "Loading...." : "Update Profile"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
           </div>
-
-          <div className="row">
-            <div className="col-md-6 form-group">
-              <label className="mt-3">Old Password:</label>
-              <input type="password" name="oldPassword" value={user.oldPassword} onChange={handleChange} className="form-control" />
-            </div>
-
-            <div className="col-md-6 form-group">
-              <label className="mt-3">New Password:</label>
-              <input type="password" name="newPassword" value={user.newPassword} onChange={handleChange} className="form-control" />
-            </div>
-          </div>
-
-          <div className="row">
-            <div className="col-md-6 form-group">
-              <label className="mt-3">Account Created At:</label>
-              <input type="text" name="created_at" value={user.created_at} disabled className="form-control" />
-            </div>
-
-            <div className="col-md-6 form-group">
-              <label className="mt-3">Last Updated At:</label>
-              <input type="text" name="updated_at" value={user.updated_at} disabled className="form-control" />
-            </div>
-          </div>
-
-          <button type="submit" className="btn bg-black mt-3 text-white">Save Changes</button>
-        </form>
-
-      </div>
+        </section>
+      </section>
     </div>
   );
 }

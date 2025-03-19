@@ -21,6 +21,9 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
     chubClayClassic.forEach((item) => {
       let day1Score = 0;
       let day2Score = 0;
+      let earliestCatchOverall = null;
+      let earliestCatchDay1 = null;
+      let earliestCatchDay2 = null;
 
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
@@ -42,7 +45,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
         }
 
         if (transformedData[dayKey]) {
-          transformedData[dayKey].push({
+          transformedData[dayKey].unshift({
             id: item.id,
             boat_name: item.boat_name,
             captain_name: item.captain_name,
@@ -52,10 +55,21 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
             point: points,
           });
 
+          const fishCatchTime = new Date(fish.catch_up_time);
           if (fish.day_number === 1) {
             day1Score += points;
+            if (!earliestCatchDay1 || fishCatchTime < earliestCatchDay1) {
+              earliestCatchDay1 = fishCatchTime;
+            }
           } else if (fish.day_number === 2) {
             day2Score += points;
+            if (!earliestCatchDay2 || fishCatchTime < earliestCatchDay2) {
+              earliestCatchDay2 = fishCatchTime;
+            }
+          }
+
+          if (!earliestCatchOverall || fishCatchTime < earliestCatchOverall) {
+            earliestCatchOverall = fishCatchTime;
           }
         }
       });
@@ -68,8 +82,30 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
           day_1_total: day1Score,
           day_2_total: day2Score,
           total_score: day1Score + day2Score,
+          earliest_catch_overall: earliestCatchOverall
+            ? earliestCatchOverall.getTime()
+            : Infinity,
+          earliest_catch_day_1: earliestCatchDay1
+            ? earliestCatchDay1.getTime()
+            : Infinity,
+          earliest_catch_day_2: earliestCatchDay2
+            ? earliestCatchDay2.getTime()
+            : Infinity,
         });
       }
+    });
+
+    transformedData.over_all.sort((a, b) => {
+      if (b.total_score !== a.total_score) {
+        return b.total_score - a.total_score;
+      }
+      if (a.earliest_catch_overall !== b.earliest_catch_overall) {
+        return a.earliest_catch_overall - b.earliest_catch_overall;
+      }
+      if (a.earliest_catch_day_1 !== b.earliest_catch_day_1) {
+        return a.earliest_catch_day_1 - b.earliest_catch_day_1;
+      }
+      return a.earliest_catch_day_2 - b.earliest_catch_day_2;
     });
 
     setTournamentData(transformedData);

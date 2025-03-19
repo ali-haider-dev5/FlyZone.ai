@@ -74,6 +74,8 @@ import ChubCayDatails from "./pages/AdminPanel/ChubCayLeaderBoard/ChubCayDetails
 import SubCategoryTable from "./pages/Forums/subCategory";
 import Category from './pages/Forums/category';
 import ProfileEdit from './pages/profileEdit';
+import OptionalMadness from "./pages/Events/WestEndMeatfishMadness/Optional";
+import OptionalMania from "./pages/Events/WestEndMeatfishMania/Optional";
 // import ReactGA from 'react-ga4';
 // const TRACKING_ID = "G-BT8YXR9K8P";
 
@@ -142,7 +144,7 @@ function App() {
       <ThemeProvider theme={theme}>
         <GlobalStyles />
         <Router>
-          <AppWrapper />
+          {/* <AppWrapper /> */}
           <NavbarWrapper />
           <ScrollToTop />
           <ChatBotIcon />
@@ -245,6 +247,10 @@ function App() {
               path="/tournaments/west-end-meatfish-madness/rules"
               element={<WestEndMeatFishMadnessRules />}
             />
+             <Route
+              path="/tournaments/west-end-meatfish-madness/optional"
+              element={<OptionalMadness />}
+            />
             <Route
               path="/tournaments/west-end-meatfish-madness/gallery"
               element={<WestEndMeatFishMadnessGallery />}
@@ -261,6 +267,10 @@ function App() {
               path="/tournaments/west-end-meatfish-mania/rules"
               element={<WestEndMeatFishManiaRules />}
             />
+              <Route
+              path="/tournaments/west-end-meatfish-mania/optional"
+              element={<OptionalMania />}
+            />
             <Route
               path="/tournaments/west-end-meatfish-mania/gallery"
               element={<WestEndMeatFishManiaGallery />}
@@ -272,7 +282,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/verify/otp" element={<VerifyOtp />} />
             <Route path="/profile/detail" element={<Profile />} />
-            <Route path="/profile/edit" element={<ProfileEdit />} />
+            <Route path="/profile/update" element={<ProfileEdit />} />
 
 
             {/* Protected Routes */}

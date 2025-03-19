@@ -11,21 +11,23 @@ const ChubClayOpen = ({ chubClayClassic }) => {
   useEffect(() => {
     leaderBoardDataHandler();
   }, [chubClayClassic]);
-
   const leaderBoardDataHandler = () => {
     const transformedData = {
       day_1: [],
       day_2: [],
       over_all: [],
     };
-
+  
     chubClayClassic.forEach((item) => {
       let day1Score = 0;
       let day2Score = 0;
-
+      let earliestCatchOverall = null;
+      let earliestCatchDay1 = null;
+      let earliestCatchDay2 = null;
+  
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-
+  
         // Assign points based on fish type
         let points = 0;
         switch (fish.fish_type) {
@@ -41,9 +43,10 @@ const ChubClayOpen = ({ chubClayClassic }) => {
           default:
             points = 0;
         }
-
+  
         if (transformedData[dayKey]) {
-          transformedData[dayKey].push({
+          // Prepend the latest data so it appears at the top
+          transformedData[dayKey].unshift({
             id: item.id,
             boat_name: item.boat_name,
             captain_name: item.captain_name,
@@ -52,15 +55,29 @@ const ChubClayOpen = ({ chubClayClassic }) => {
             species: fish.fish_type,
             point: points,
           });
-
+  
+          // Update total score for each day
+          const fishCatchTime = new Date(fish.catch_up_time);
           if (fish.day_number === 1) {
             day1Score += points;
+            if (!earliestCatchDay1 || fishCatchTime < earliestCatchDay1) {
+              earliestCatchDay1 = fishCatchTime;
+            }
           } else if (fish.day_number === 2) {
             day2Score += points;
+            if (!earliestCatchDay2 || fishCatchTime < earliestCatchDay2) {
+              earliestCatchDay2 = fishCatchTime;
+            }
+          }
+  
+          // Determine the earliest catch time across both days
+          if (!earliestCatchOverall || fishCatchTime < earliestCatchOverall) {
+            earliestCatchOverall = fishCatchTime;
           }
         }
       });
-
+  
+      // Add to overall leaderboard
       if (day1Score > 0 || day2Score > 0) {
         transformedData.over_all.push({
           id: item.id,
@@ -69,12 +86,30 @@ const ChubClayOpen = ({ chubClayClassic }) => {
           day_1_total: day1Score,
           day_2_total: day2Score,
           total_score: day1Score + day2Score,
+          earliest_catch_overall: earliestCatchOverall ? earliestCatchOverall.getTime() : Infinity,
+          earliest_catch_day_1: earliestCatchDay1 ? earliestCatchDay1.getTime() : Infinity,
+          earliest_catch_day_2: earliestCatchDay2 ? earliestCatchDay2.getTime() : Infinity,
         });
       }
     });
-
+  
+    // Sorting overall leaderboard
+    transformedData.over_all.sort((a, b) => {
+      if (b.total_score !== a.total_score) {
+        return b.total_score - a.total_score; // Higher score wins
+      }
+      if (a.earliest_catch_overall !== b.earliest_catch_overall) {
+        return a.earliest_catch_overall - b.earliest_catch_overall; // Earlier catch time wins
+      }
+      if (a.earliest_catch_day_1 !== b.earliest_catch_day_1) {
+        return a.earliest_catch_day_1 - b.earliest_catch_day_1; // Earliest catch on Day 1
+      }
+      return a.earliest_catch_day_2 - b.earliest_catch_day_2; // Earliest catch on Day 2
+    });
+  
     setTournamentData(transformedData);
   };
+  
 
 
   const ChubCayDays = [
@@ -105,7 +140,7 @@ const ChubClayOpen = ({ chubClayClassic }) => {
           : "N/A",
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point", sortType: "basic", id: "total_weight" },
+    { Header: "Points", accessor: "point"},
   ];
 
   const ChubCayOverScore = [
@@ -113,7 +148,7 @@ const ChubClayOpen = ({ chubClayClassic }) => {
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
     { Header: "Day 2", accessor: "day_2_total" },
-    { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight" },
+    { Header: "Total score", accessor: "total_score"},
   ];
 
   return (
