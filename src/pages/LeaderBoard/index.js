@@ -289,7 +289,7 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                   </select>
                 </div>
                 <div>
-                  {chatBox ? <Button text={!chatSection ? "live Chat" : "Hide Chat"} height="38px" onClick={() => setChatSection(!chatSection)} /> : null}
+                  {chatBox ? <Button text={!chatSection ? "Live Chat" : "Hide Chat"} height="38px" onClick={() => setChatSection(!chatSection)} /> : null}
                 </div>
               </div>
 
@@ -422,10 +422,10 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
           </div>
         )}
       </div>
-      <p className="leaderboard_para mt-5">
+      {/* <p className="leaderboard_para mt-5">
         All payouts are unofficial. Displayed payouts may change throughout
         the tournament and may not reflect final amounts.
-      </p>
+      </p> */}
       {show ? (
         ""
       ) : (

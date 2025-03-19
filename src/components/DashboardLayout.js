@@ -78,6 +78,19 @@ const DashboardLayout = () => {
               */}
               <li>
                 <Link
+                  to="/admin-dashboard/events"
+                  className={
+                    isActive("/admin-dashboard/events")
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Events Uploads
+                </Link>
+              </li>
+             
+              <li>
+                <Link
                   to="/admin-dashboard/applicants"
                   className={
                     isActive("/admin-dashboard/applicants")
