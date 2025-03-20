@@ -438,7 +438,7 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
             </div>
             <div className="row">
               {tournaments?.map((tournament) => (
-              <div className="col-md-6">
+              <div className="col-lg-6 col-md-12">
                 <TournamentCard
                   key={tournament.id}
                   image={tournament.image}

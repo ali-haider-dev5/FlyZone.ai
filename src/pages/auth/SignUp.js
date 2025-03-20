@@ -52,7 +52,7 @@ export default function SignUp() {
     <>
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
-        <div className="container d-flex gap-5 flex-column flex-lg-row">
+        <div className="container d-flex gap-5 flex-column flex-lg-row align-items-center">
           <div className="login-left">
             <img src={FlyZoneWhiteLogo} alt="fly zone logo" className="flyzone-login-img" />
             <h1 className="mt-3">Setting New Standards in Sports and Entertainment with AI-Driven Experiences</h1>
