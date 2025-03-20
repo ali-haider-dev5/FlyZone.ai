@@ -2,10 +2,18 @@ import React, { useState, useEffect } from "react";
 import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_large.png";
 import { UserAvatar } from "../../components/userAvater";
+import addressImg from "../../assets/images/profile/address.png";
+import phoneImg from "../../assets/images/profile/phone.png";
+import InboxImg from "../../assets/images/profile/inbox.png";
+
+
+import { useSelector } from "react-redux";
 import "../../assets/css/profile.css";
 
 export default function Profile() {
-  const [user, setUser] = useState(null);
+  const userData = useSelector((state) => state.user?.user);
+  const [user, setUser] = useState(userData);
+
 
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
@@ -43,10 +51,16 @@ export default function Profile() {
           </div>
           <h5 className="mt-2">{user?.name || "Guest User"}</h5>
           <p>{user?.email || "No Email Found"}</p>
-          <p>{user?.phone || "No Phone Number Available"}</p>
-          <p>{user?.address || "No Address Available"}</p>
         </div>
-
+        <div>
+          <h2>Contact Info</h2>
+          <div className="d-flex">
+            <div>
+              <img src={phoneImg}/>
+              <p>{user?.phone}</p>
+            </div>
+          </div>
+        </div>
         <hr />
 
         {/* Events Section */}

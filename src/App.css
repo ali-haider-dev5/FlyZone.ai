@@ -415,15 +415,13 @@
 
     .title {
       color: #191a15;
-      font-size: 48px;
-
+      font-size: 2.5rem;
       font-weight: 600;
     }
 
     .sub-title {
       color: #191a15;
-      font-size: 48px;
-
+      font-size: 2.4rem;
       font-weight: 400;
     }
 
@@ -800,7 +798,7 @@
 /*Main Hero Section */
 .main-h1,
 .about-h1 {
-  font-size: clamp(1.2rem , 10vw , 3rem);
+  font-size: 2.5rem;
   font-weight: 600;
 }
 
@@ -1271,11 +1269,12 @@
 .our-solutions-page .main-title {
   color: #252525;
   text-align: center;
-  font-size: 46.24px;
+  font-size: 40px;
   font-weight: 600;
   text-transform: uppercase;
   max-width: 1000px;
   margin: 12px auto;
+  padding: 1.5rem;
 }
 @media (max-width: 991px) {
   .our-solutions-page .main-title {
