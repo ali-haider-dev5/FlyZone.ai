@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useLoginUserMutation } from "../../features/user/api";
-// import { setUser } from "../../features/user/userSlice";
+import { setUser } from "../../features/user/userSlice";
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
@@ -41,7 +41,7 @@ export default function Login() {
       const formData = convertToFormData(data);
       const response = await createUser(formData).unwrap();
       if (response.success) {
-        // dispatch(setUser({ user: response?.data }));
+        dispatch(setUser({ user: response?.data }));
 
         localStorage.setItem("authToken", response?.access_token);
         localStorage.setItem("user", JSON.stringify(response?.data));

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import axios from "axios";
 import { toast } from "react-toastify";
@@ -6,6 +7,7 @@ import { toast } from "react-toastify";
 function PaymentForm() {
   const stripe = useStripe();
   const elements = useElements();
+  const navigate= useNavigate();
   const [amount, setAmount] = useState(10);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(null);
@@ -17,31 +19,36 @@ function PaymentForm() {
       return;
     }
     const cardElement = await elements.getElement(CardElement);
-    console.log("cardElement : ", cardElement);
     const { error, token } = await stripe.createToken(cardElement);
+    const authToken = localStorage.getItem("authToken");
+    const formData ={
+      amount:amount,
+      stripe_token:token.id,
+      purpose:"Subscription Payment"
+    }
     if (error) {
-      // show toast message
       setError(error.message);
     } else {
       setLoading(true);
       try {
-        // const response = await axios.post(
-        //   "https://flyzone.ai/flyzone_laravel/api/tournament/add",
-        //   formData,
-        //   {
-        //     headers: {
-        //       "Content-Type": "application/json",
-        //     },
-        //   }
-        // );
-        // if (response.status === 200) {
-        //   toast.success("Registration Successful!", { autoClose: 3000 });
-        //   setTimeout(() => navigate("/"), 2000); // Delay navigation
-        // } else {
-        //   toast.error(response?.data?.message?.[0] || "Something went wrong.", {
-        //     autoClose: 3000,
-        //   });
-        // }
+        const response = await axios.post(
+          "https://flyzone.ai/flyzone_laravel/api/payments/process",
+          formData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${authToken}`,
+            },
+          }
+        );
+        if (response.status === 200) {
+          toast.success("Registration Successful!", { autoClose: 3000 });
+          setTimeout(() => navigate("/"), 2000); 
+        } else {
+          toast.error(response?.data?.message?.[0] || "Something went wrong.", {
+            autoClose: 3000,
+          });
+        }
       } catch (err) {
         console.error("API Error:", err);
         toast.error("API Error: Unable to register.", { autoClose: 3000 });
