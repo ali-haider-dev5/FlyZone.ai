@@ -50,7 +50,7 @@ export default function Profile() {
         <hr />
 
         {/* Events Section */}
-        <div>
+        <div className="d-flex flex-column justify-content-center align-items-center">
           <h3 className="event-title">Available Events to Join</h3>
           {navLinks['West'].length === 0 ? (
             <p className="text-center">You have registered for all events!</p>
@@ -69,7 +69,7 @@ export default function Profile() {
 
         {/* Registered Events Section */}
         <hr />
-        <div>
+        <div className="d-flex justify-content-center align-items-center flex-column">
           <h3 className="event-title">Your Registered Events</h3>
           <p className="text-center">
             You haven't registered for any events yet.

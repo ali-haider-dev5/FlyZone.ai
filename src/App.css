@@ -2972,8 +2972,8 @@ thead.background-row th {
 .btn-white,
 .btn-black {
   padding: 8px 12px;
-  font-size: 12px; /* Adjust button size for small screens */
-  white-space: nowrap; /* Prevents breaking text within buttons */
+  font-size: 12px;
+  white-space: nowrap; 
 }
 
 /* Responsive Styling */
@@ -3008,14 +3008,14 @@ thead.background-row th {
   color: #000 !important;
   border-radius: 4px !important;
   font-weight: 600 !important;
-  text-transform: uppercase;
+  font-size:14px !important;
 }
 .btn-black {
   background-color: #000 !important;
   color: #fff !important;
   border-radius: 4px !important;
   font-weight: 600 !important;
-  text-transform: uppercase;
+  font-size:14px !important;
 }
 .Toastify {
   position: absolute;
@@ -3183,9 +3183,15 @@ thead.background-row th {
 }
 
 .multi-step-register #progressbar .active {
+
   color: rgba(12, 61, 242, 1);
 }
 
+
+.multi-step-register #progressbar li img{
+  filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(198deg) brightness(108%) contrast(106%);
+
+}
 /* .multi-step-register #progressbar li {
   list-style-type: none;
   font-size: 15px;
