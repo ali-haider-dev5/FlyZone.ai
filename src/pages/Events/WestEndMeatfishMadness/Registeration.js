@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { Stepper, Step } from "react-form-stepper"; 
+import { useSelector,useDispatch } from "react-redux";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import Line from "../../../assets/images/line.png";
@@ -10,78 +12,54 @@ import Payment_Form_Icon from "../../../assets/images/payment_form.png";
 import PaymentForm from "../../../components/PaymentForm";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import { useRegisterTournamentMutation } from '../../../features/registerMeatFish/api'
+import { setUser } from "../../../features/user/userSlice";
+import { useUpdateRegisterUserMutation } from '../../../features/registerMeatFish/api'
 import { useGetEventDetailsMutation } from "../../../features/EventUploads/api";
 import { convertToFormData } from "../../../utils/helpers";
+
 const stripePromise = loadStripe(
   "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
 );
 
-const Registeration = () => {
+const Registration = () => {
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
-
+  const userInfo = useSelector((state) => state.user?.user); 
   const [loading, setLoading] = useState(false);
   const [eventId, setEventId] = useState(null);
-  const [user, setUser] = useState(null);
-  const [formStep, setFormStep] = useState(1);
-  const [createTournament] = useRegisterTournamentMutation();
-  const [getEventDetail] = useGetEventDetailsMutation();
+  const dispatch =useDispatch();
+  const [formStep, setFormStep] = useState(0);
+  const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
 
-  useEffect(() => {
-    const handleEventDetail = async () => {
-      try {
-        const storedUser = JSON.parse(localStorage.getItem("user"));
-        if (storedUser) setUser(storedUser);
-
-        const res = await getEventDetail("West End MeatFish Madness");
-        if (res?.data?.data?.length > 0) {
-          setEventId(res.data.data[0].id);
-        }
-      } catch (error) {
-        console.error("Error fetching event details:", error);
-      }
-    };
-
-    handleEventDetail();
-  }, [getEventDetail]); // Added as a dependency
-
-  const onSubmit = async () => {
-    if (!eventId || !user) {
-      console.error("Missing required data: eventId or user");
+  const onSubmit = async (data) => {
+    setLoading(true);
+    const formData = convertToFormData(data);
+  
+    if (!data) {
+      console.error("Missing required data");
+      setLoading(false);
       return;
     }
 
-    setLoading(true);
     try {
-      const convertdata =  convertToFormData({
-        event_id: eventId,
-        name: user?.name,
-        last_name: "Doe",
-        email: user?.email,
-        phone: "+1234567890",
-        address: "123 Main Street",
-        city: "New York",
-        state: "NY",
-        zip: "10001",
-      });
-
-
-      const res = await createTournament(convertdata);
-      console.log("Tournament Registration Response:", res);
-
-      if (res) {
-        setFormStep(2);
+     
+      const res = await UpdateRegisterUser(formData);
+      if (res.data) {
+        setLoading(false);
+        toast.success(res.data.messages[0]);
+        localStorage.setItem("user", JSON.stringify(res.data?.data));
+        dispatch(setUser({ user: res?.data?.data }));
+        setFormStep(1);
+      
       }
     } catch (err) {
       console.error("API Error:", err);
-    } finally {
-      setLoading(false);
     }
   };
+  
   return (
     <div>
       <ToastContainer />
@@ -93,35 +71,37 @@ const Registeration = () => {
 
         <section className="form-section">
           <div className="form-container">
-            <div className="multi-step-register">
-              <ul id="progressbar">
-                <li className={`${formStep === 1 && "active"}`} id="details">
-                  <img src={Detail_Form_Icon} alt="" className="li_icon" />
-                  <strong>Details</strong>
-                </li>
-                <li className={`${formStep === 2 && "active"}`} id="payment">
-                  <img src={Payment_Form_Icon} alt="" className="li_icon" />
-                  <strong>Payment</strong>
-                </li>
-              </ul>
-            </div>
-            {formStep === 1 && (
+          <Stepper activeStep={formStep} styleConfig={{
+                activeBgColor: "#007bff",  // Active step background color
+                completedBgColor: "rgb(6 54 107 / 46%)",  // Completed step background color
+                inactiveBgColor: " #004086",  // Inactive step background color
+                activeTextColor: "#ffffff",  // Active step text color
+                completedTextColor: "#ffffff",  // Completed step text color
+                inactiveTextColor: "#fff",
+                fontWeight:600  // Inactive step text color
+              }}>
+              <Step completedBgColor="#00000" inactiveBgColor label="User Details" />
+              <Step completedBgColor="#00000" label="Add Payment" />
+            </Stepper>
+            {formStep === 0 && (
               <form className="form-c" onSubmit={handleSubmit(onSubmit)}>
                 <div className="row">
                   {/* Name Field */}
                   <div className="col-md-6 col-sm-12">
                     <div className="mb-3">
-                      <label className="form-label">First Name*</label>
+                      <label className="form-label">Name</label>
                       <input
                         type="text"
                         className="form-control"
-                        {...register("firstName", {
+                        {...register("name", {
                           required: "First name is required",
                         })}
+                        value={userInfo?.name}
+                        disabled={userInfo?.name}
                       />
-                      {errors.firstName && (
+                      {errors.name && (
                         <span className="text-danger font-12">
-                          {errors.firstName.message}
+                          {errors.name.message}
                         </span>
                       )}
                     </div>
@@ -133,13 +113,15 @@ const Registeration = () => {
                       <input
                         type="text"
                         className="form-control"
-                        {...register("lastName", {
+                        {...register("last_name", {
                           required: "Last name is required",
                         })}
+                        value={userInfo.last_name}
+                        disabled={userInfo.last_name}
                       />
-                      {errors.lastName && (
+                      {errors.last_name && (
                         <span className="text-danger font-12">
-                          {errors.lastName.message}
+                          {errors.last_name.message}
                         </span>
                       )}
                     </div>
@@ -155,6 +137,8 @@ const Registeration = () => {
                         {...register("email", {
                           required: "Email is required",
                         })}
+                        value={userInfo.email}
+                        disabled={userInfo.email}
                       />
                       {errors.email && (
                         <span className="text-danger font-12">
@@ -173,6 +157,8 @@ const Registeration = () => {
                         {...register("address", {
                           required: "Address is required",
                         })}
+                        value={userInfo.address}
+                        disabled={userInfo.address}
                       />
                       {errors.address && (
                         <span className="text-danger font-12">
@@ -189,6 +175,8 @@ const Registeration = () => {
                         type="text"
                         className="form-control"
                         {...register("city", { required: "City is required" })}
+                        value={userInfo.city}
+                        disabled={userInfo.city}
                       />
                       {errors.city && (
                         <span className="text-danger font-12">
@@ -207,6 +195,8 @@ const Registeration = () => {
                         {...register("state", {
                           required: "State is required",
                         })}
+                        value={userInfo.state}
+                        disabled={userInfo.state}
                       />
                       {errors.state && (
                         <span className="text-danger font-12">
@@ -223,6 +213,8 @@ const Registeration = () => {
                         type="text"
                         className="form-control"
                         {...register("zip", { required: "Zip is required" })}
+                        value={userInfo.zip}
+                        disabled={userInfo.zip}
                       />
                       {errors.zip && (
                         <span className="text-danger font-12">
@@ -241,6 +233,8 @@ const Registeration = () => {
                         {...register("phone", {
                           required: "Phone is required",
                         })}
+                        value={userInfo.phone}
+                        disabled={userInfo.phone}
                       />
                       {errors.phone && (
                         <span className="text-danger font-12">
@@ -250,19 +244,21 @@ const Registeration = () => {
                     </div>
                   </div>
 
-                  <div className="col-md-6 col-sm-12">
+                  <div className="col-md-12 col-sm-12">
                     <div className="mb-3">
                       <label className="form-label">Boat Name</label>
                       <input
                         type="text"
                         className="form-control"
-                        {...register("boatName", {
+                        {...register("boat_name", {
                           required: "Boat name is required",
                         })}
+                        value={userInfo.boat_name}
+                        disabled={userInfo.boat_name}
                       />
-                      {errors.boatName && (
+                      {errors.boat_name && (
                         <span className="text-danger font-12">
-                          {errors.boatName.message}
+                          {errors.boat_name.message}
                         </span>
                       )}
                     </div>
@@ -274,16 +270,16 @@ const Registeration = () => {
                       <button
                         className="service-btn"
                         type="submit"
-                        disabled={loading}
                       >
                         {loading ? "Loading...." : "Register Now"}
                       </button>
+
                     </div>
                   </div>
                 </div>
               </form>
             )}
-            {formStep === 2 && (
+            {formStep === 1 && (
               <div className="row">
                 <Elements stripe={stripePromise}>
                   <PaymentForm />
@@ -298,4 +294,4 @@ const Registeration = () => {
   );
 };
 
-export default Registeration;
+export default Registration;

@@ -23,7 +23,7 @@ const TournamentRegistration = () => {
   }, []);
 
   const pageInitialization = async () => {
-    await checkIsUserLoggedIn();
+    await checkIsUserLoggedIn(navigate);
   };
   const tournamentComponents = {
     wahoo_open: WahooOpenRegistration,

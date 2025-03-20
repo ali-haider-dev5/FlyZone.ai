@@ -1,27 +1,28 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import {baseQuery} from '../../utils/common'
 export const RegisterMeatFishApi = createApi({
   reducerPath: "TournamentData",
-  baseQuery: fetchBaseQuery({
-    baseUrl: 'https://flyzone.ai/flyzone_laravel',
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem('authToken');
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery,
   endpoints: (builder) => ({
     RegisterTournament: builder.mutation({
-      query: () => ({
+      query: (data) => ({
         url: `/api/tournament/add`,
         method: "POST",
+        body: data,
       }),
     }),
+    UpdateRegisterUser: builder.mutation({
+      query: (data) => ({
+        url: `/api/update-profile`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    
     
   }),
 });
 
 export const {
-  useRegisterTournamentMutation
+  useRegisterTournamentMutation,useUpdateRegisterUserMutation
 } = RegisterMeatFishApi;

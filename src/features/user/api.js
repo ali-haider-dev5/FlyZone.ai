@@ -12,6 +12,13 @@ export const userApi = createApi({
         body: data,
       }),
     }),
+    UpdateUser: builder.mutation({
+      query: (data) => ({
+        url: `/api/auth/login`,
+        method: "POST",
+        body: data,
+      }),
+    }),
     RegisterUser: builder.mutation({
       query: (data) => ({
         url: `/api/auth/user/register`,
@@ -33,7 +40,8 @@ export const userApi = createApi({
         body: data,
       }),
     }),
+   
   }),
 });
 
-export const { useLoginUserMutation, useRegisterUserMutation , useVerifyOtpMutation , useResendOtpMutation } = userApi;
+export const { useLoginUserMutation, useRegisterUserMutation, useVerifyOtpMutation, useResendOtpMutation } = userApi;

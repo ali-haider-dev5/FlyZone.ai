@@ -36,7 +36,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(userApi.middleware).concat(TournamentApi.middleware).concat(ForumApi.middleware),
+    getDefaultMiddleware({ serializableCheck: false }).concat(userApi.middleware).concat(TournamentApi.middleware).concat(ForumApi.middleware).concat(RegisterMeatFishApi.middleware),
   devTools: true,
 });
 

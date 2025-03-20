@@ -156,7 +156,7 @@ const MainNavbar = () => {
 
                 {token?.isValid === true ? (
                   <>
-                    <button className="nav-btn">
+                    {/* <button className="nav-btn">
                       <Link
                         className={`nav-anchor  text-white ${location.pathname === "/logout" && "active-link"
                           }`}
@@ -165,9 +165,9 @@ const MainNavbar = () => {
                       >
                         Logout
                       </Link>
-                    </button>
-                    {/* <div className="d-flex gap-2 flex-column flex-lg-row ">
-                      <li class="dropdown align-self-center">
+                    </button> */}
+                    <div className="d-flex gap-2 flex-column flex-lg-row ">
+                      {/* <li class="dropdown align-self-center">
                         <a
                           class="nav-anchor "
                           href="#"
@@ -258,7 +258,7 @@ const MainNavbar = () => {
                             </a>
                           </li>
                         </ul>
-                      </li>
+                      </li> */}
                       <li class="dropdown">
                         <a
                           class="nav-anchor "
@@ -266,7 +266,7 @@ const MainNavbar = () => {
                           id="navbarDropdown"
                           data-bs-toggle="dropdown"
                         >
-                            <UserAvatar name={user?.name} size={42} />
+                          <UserAvatar name={user?.name} size={42} />
                         </a>
                         <ul
                           class="dropdown-menu dropdown-menu-end"
@@ -280,14 +280,14 @@ const MainNavbar = () => {
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
                                 <p className="mb-0">My Profile</p>
                                 <UserAvatar name={user?.name} size={20} />
-                               
+
                               </div>
                             </a>
                           </li>
                           <li>
                             <a
                               className="nav-anchor dropdown-item pt-2"
-                              href="/profile/edit"
+                              href="/profile/update"
                             >
                               Settings
                             </a>
@@ -303,7 +303,7 @@ const MainNavbar = () => {
                           </li>
                         </ul>
                       </li>
-                    </div> */}
+                    </div>
                   </>
                 ) : (
                   <>

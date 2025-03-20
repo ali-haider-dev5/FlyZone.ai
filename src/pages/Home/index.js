@@ -29,7 +29,7 @@ export default function Home() {
                   <Typewriter text="Setting New Standards" className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-                  in Sports and Entertainment with AI-Driven Experiences
+                  in Sports and Entertainment <br></br> with AI-Driven Experiences
                 </h2>
                 <p className="des">
                   Flyzone specializes in delivering IT solutions tailored to the
