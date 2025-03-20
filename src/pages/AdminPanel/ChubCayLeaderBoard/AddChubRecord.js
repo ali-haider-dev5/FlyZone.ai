@@ -43,8 +43,8 @@ const AddChubCayRecordModal = ({
   });
   useEffect(() => {
     let interval;
-
-    if (show) {
+  
+    if (show && !isEditMode) { 
       interval = setInterval(() => {
         setFormData((prev) => ({
           ...prev,
@@ -52,11 +52,12 @@ const AddChubCayRecordModal = ({
         }));
       }, 10000);
     }
-
+  
     return () => {
       if (interval) clearInterval(interval);
     };
-  }, [show]);
+  }, [show, isEditMode]);  
+  
 
   useEffect(() => {
     if (isEditMode && selectedRow) {
@@ -64,7 +65,7 @@ const AddChubCayRecordModal = ({
         tournament_id: tournament_id,
         fishWeightId: selectedRow.fish_weights_id || 0,
         fish_type: selectedRow.fish_type || "N/A",
-        hook_up_time: selectedRow.hook_up_time || getCurrentESTDateTime(),
+        hook_up_time: selectedRow.hook_up_time,
         catch_up_time: selectedRow.catch_up_time || "",
       });
     } else {

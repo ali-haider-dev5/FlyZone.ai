@@ -162,7 +162,7 @@ export default function ForumDetail() {
   return (
     <>
       <div className="container layout-space ">
-        <div className="main-forum-detail">
+        <div className="main-forum-detail ">
           <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
             <div className="detail-head d-flex align-items-center">
               <p>{thread?.name}</p>

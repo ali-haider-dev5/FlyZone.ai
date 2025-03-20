@@ -14,7 +14,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     day_2: 0,
     over_all: 0,
   });
-  const itemsPerPage = 20;
+  const itemsPerPage = 15;
 
   useEffect(() => {
     leaderBoardDataHandler();
@@ -26,17 +26,17 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       day_2: [],
       over_all: [],
     };
-  
+
     chubClayClassic.forEach((item) => {
       let day1Score = 0;
       let day2Score = 0;
       let earliestCatchOverall = null;
       let earliestCatchDay1 = null;
       let earliestCatchDay2 = null;
-  
+
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-  
+
         // Assign points based on fish type
         let points = 0;
         switch (fish.fish_type) {
@@ -52,7 +52,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           default:
             points = 0;
         }
-  
+
         if (transformedData[dayKey]) {
           // Prepend new data to ensure latest entries appear at the top
           transformedData[dayKey].unshift({
@@ -64,7 +64,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             species: fish.fish_type,
             point: points,
           });
-  
+
           // Update total score for each day
           const fishCatchTime = new Date(fish.catch_up_time);
           if (fish.day_number === 1) {
@@ -78,14 +78,14 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
               earliestCatchDay2 = fishCatchTime;
             }
           }
-  
+
           // Determine the earliest catch time across both days
           if (!earliestCatchOverall || fishCatchTime < earliestCatchOverall) {
             earliestCatchOverall = fishCatchTime;
           }
         }
       });
-  
+
       // Add to overall leaderboard
       if (day1Score > 0 || day2Score > 0) {
         transformedData.over_all.push({
@@ -101,7 +101,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
         });
       }
     });
-  
+
     transformedData.over_all.sort((a, b) => {
       if (b.total_score !== a.total_score) {
         return b.total_score - a.total_score;
@@ -114,11 +114,11 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
       }
       return a.earliest_catch_day_2 - b.earliest_catch_day_2;
     });
-  
+
     setTournamentData(transformedData);
   };
-  
-  
+
+
 
   const getPaginatedData = (data, page) => {
     const startIndex = page * itemsPerPage;
@@ -170,7 +170,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             isEditable={false}
             isDeletable={false}
           />
-          {tournamentData?.over_all.length > 0 ? (
+          {tournamentData?.over_all.length > 15 ? (
             <>
               <ReactPaginate
                 previousLabel={<FaAngleLeft />}
@@ -193,7 +193,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
               />
             </>
           ) : (
-            <div className="text-center my-2">No Data Found</div>
+            <></>
           )}
         </div>
       </div>
@@ -208,7 +208,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             isEditable={false}
             isDeletable={false}
           />
-          {tournamentData?.day_1.length > 0 ? (
+          {tournamentData?.day_1.length > 15 ? (
             <>
               <ReactPaginate
                 previousLabel={<FaAngleLeft />}
@@ -231,7 +231,8 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
               />
             </>
           ) : (
-            <div className="text-center my-2">No Data Found</div>
+            <>
+            </>
           )}
         </div>
       </div>
@@ -246,7 +247,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             isEditable={false}
             isDeletable={false}
           />
-          {tournamentData?.day_2.length > 0 ? (
+          {tournamentData?.day_2.length > 15 ? (
             <>
 
               <ReactPaginate
@@ -270,7 +271,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
               />
             </>
           ) : (
-            <div className="text-center my-2">No Data Found</div>
+            <></>
           )}
         </div>
       </div>

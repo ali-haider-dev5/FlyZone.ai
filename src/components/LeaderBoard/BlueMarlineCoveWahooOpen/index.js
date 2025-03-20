@@ -14,7 +14,7 @@ const WahooOpenLeaderBoard = ({ blueMarlineCovewahooOpen }) => {
     total_daily_aggregate: 0,
     total_overall_heavy_fish: 0,
   });
-
+console.log(blueMarlineCovewahooOpen);
   useEffect(() => {
     leaderBoardDataHandler();
   }, []);
@@ -218,6 +218,8 @@ const WahooOpenLeaderBoard = ({ blueMarlineCovewahooOpen }) => {
       sortType: "basic",
     },
   ];
+
+  console.log('waho open' , wahooOpenData);
 
   return (
     <>

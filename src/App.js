@@ -260,7 +260,7 @@ function App() {
               element={<WestEndMeatFishMadnessGallery />}
             />
             <Route
-              path="/west-end-meat/register"
+              path="/west-end-meat/register/:event_id"
               element={<WestEndMeatFishMadnessRegistration />}
             />
             <Route

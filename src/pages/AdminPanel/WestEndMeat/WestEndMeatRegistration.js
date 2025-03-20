@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Table from "../../../components/admin/table";
 import DeleteModal from "./DeleteTeam";
-import { useGetTournamentMutation } from "../../../features/tournaments/api";
+import { useGetTournamentEventIdMutation } from "../../../features/registerMeatFish/api";
 import { ToastContainer, toast } from "react-toastify";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { FaRegEdit } from "react-icons/fa";
@@ -12,26 +12,28 @@ const WestEndMeatRegistration = () => {
   const [deletingRecordId, setDeletingRecordId] = useState(null);
   const [showRecords, setShowRecords] = useState([]);
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
-  const [GetTournament, { isLoading: isFetching }] = useGetTournamentMutation();
+  const [GetTournament, { isLoading: isFetching }] = useGetTournamentEventIdMutation();
 
 
   // Fetch tournament records
   const getTournamentRecord = async () => {
     try {
-      const response = await GetTournament();
-      if (response?.data) {
-        const filteredData = response.data.filter(
-          (tournament) =>
-            tournament.tournament_category === "Chub Cay Classic" ||
-            tournament.tournament_category === "Chub Cay Open" ||
-            tournament.tournament_category === "Chub Cay Invitational"
-        );
-        setShowRecords(filteredData);
-      }
+      const [response1, response2] = await Promise.all([
+        GetTournament(2),
+        GetTournament(3),
+      ]);
+
+      const tournaments1 = response1?.data?.data?.tournaments || [];
+      const tournaments2 = response2?.data?.data?.tournaments || [];
+
+      const combinedTournaments = [...tournaments1, ...tournaments2];
+
+      setShowRecords(combinedTournaments);
     } catch (err) {
-      toast.error("Something went wrong while fetching data.");
+      console.log(err);
     }
   };
+
 
   useEffect(() => {
     getTournamentRecord();
@@ -48,20 +50,24 @@ const WestEndMeatRegistration = () => {
   };
 
   const columns = [
-    "No", "Email", "Boat Name", "Event Name", "Payment","Action"
+    "No", "Boat Name", "Captain Name", "Email", "Event Name", "Phone", "City", "State", "Address", "Action"
   ];
 
   const renderRow = (record, index) => (
     <tr key={index}>
       <th scope="row">{index + 1}</th>
-      <td>{record.email || "N/A"}</td>
-      <td>{record.boat_name || "N/A"}</td>
-      <td>{record.event_name || "N/A"}</td>
-      <td>{record.payment || "N/A"}</td>
+      <td>{record.user.boat_name || "N/A"}</td>
+      <td>{record.user.name || "N/A"}</td>
+      <td>{record.user.email || "N/A"}</td>
+      <td>{record.event_detail.title || "N/A"}</td>
+      <td>{record.user.phone || "N/A"}</td>
+      <td>{record.user.city || "N/A"}</td>
+      <td>{record.user.state || "N/A"}</td>
+      <td>{record.user.address || "N/A"}</td>
       <td className="image-pointer">
         <div className="d-flex gap-3">
-        <FaRegEdit  className="fs-3 text-success" />
-        <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
+          <FaRegEdit className="fs-3 text-success" />
+          <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
         </div>
       </td>
     </tr>
