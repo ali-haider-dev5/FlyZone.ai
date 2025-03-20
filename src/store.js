@@ -13,8 +13,10 @@ const rootReducer = combineReducers({
   [TournamentApi.reducerPath]: TournamentApi.reducer,
 });
 
+// heere
 const persistConfig = {
   key: 'root',
+
   storage,
 };
 
