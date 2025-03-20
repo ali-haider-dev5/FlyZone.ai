@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { Stepper, Step } from "react-form-stepper"; 
-import { useSelector,useDispatch } from "react-redux";
+import { Stepper, Step } from "react-form-stepper";
+import { useSelector, useDispatch } from "react-redux";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import Line from "../../../assets/images/line.png";
@@ -14,11 +14,13 @@ import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { setUser } from "../../../features/user/userSlice";
 import { useUpdateRegisterUserMutation } from '../../../features/registerMeatFish/api'
+import { useEventforPaymentTournamentMutation } from '../../../features/tournaments/api'
+import { useParams } from "react-router-dom";
 import { useGetEventDetailsMutation } from "../../../features/EventUploads/api";
 import { convertToFormData } from "../../../utils/helpers";
 
 const stripePromise = loadStripe(
-  "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
+  "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
 );
 
 const Registration = () => {
@@ -27,39 +29,54 @@ const Registration = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const userInfo = useSelector((state) => state.user?.user); 
+  const userInfo = useSelector((state) => state.user?.user);
   const [loading, setLoading] = useState(false);
-  const [eventId, setEventId] = useState(null);
-  const dispatch =useDispatch();
+  const params = useParams()
+  const dispatch = useDispatch();
   const [formStep, setFormStep] = useState(0);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
+  const [userRegisterForEvent] = useEventforPaymentTournamentMutation();
 
   const onSubmit = async (data) => {
-    setLoading(true);
-    const formData = convertToFormData(data);
-  
     if (!data) {
       console.error("Missing required data");
-      setLoading(false);
+      toast.error("Form submission failed. Required data is missing.");
       return;
     }
 
+    setLoading(true);
+
     try {
-     
+      const formData = convertToFormData(data);
+      const dataNew = {
+        event_id: params?.event_id || 2,
+        email: userInfo?.email || "",
+        name: userInfo?.name || ""
+      };
+
+      const formData1 = convertToFormData(dataNew);
+
+      // Make API requests
       const res = await UpdateRegisterUser(formData);
-      if (res.data) {
-        setLoading(false);
-        toast.success(res.data.messages[0]);
-        localStorage.setItem("user", JSON.stringify(res.data?.data));
-        dispatch(setUser({ user: res?.data?.data }));
+      const response = await userRegisterForEvent(formData1);
+
+      if (response?.data) {
+        toast.success(response.data.messages[0]);
+        if (res?.data?.data) {
+          localStorage.setItem("user", JSON.stringify(res.data.data));
+          dispatch(setUser({ user: res.data.data }));
+        }
         setFormStep(1);
-      
       }
     } catch (err) {
       console.error("API Error:", err);
+      toast.error("An error occurred while registering. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
-  
+
+
   return (
     <div>
       <ToastContainer />
@@ -71,15 +88,15 @@ const Registration = () => {
 
         <section className="form-section">
           <div className="form-container">
-          <Stepper activeStep={formStep} styleConfig={{
-                activeBgColor: "#007bff",  // Active step background color
-                completedBgColor: "rgb(6 54 107 / 46%)",  // Completed step background color
-                inactiveBgColor: " #004086",  // Inactive step background color
-                activeTextColor: "#ffffff",  // Active step text color
-                completedTextColor: "#ffffff",  // Completed step text color
-                inactiveTextColor: "#fff",
-                fontWeight:600  // Inactive step text color
-              }}>
+            <Stepper activeStep={formStep} styleConfig={{
+              activeBgColor: "#007bff",  // Active step background color
+              completedBgColor: "rgb(6 54 107 / 46%)",  // Completed step background color
+              inactiveBgColor: " #004086",  // Inactive step background color
+              activeTextColor: "#ffffff",  // Active step text color
+              completedTextColor: "#ffffff",  // Completed step text color
+              inactiveTextColor: "#fff",
+              fontWeight: 600  // Inactive step text color
+            }}>
               <Step completedBgColor="#00000" inactiveBgColor label="User Details" />
               <Step completedBgColor="#00000" label="Add Payment" />
             </Stepper>

@@ -141,7 +141,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
           : "N/A",
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point", sortType: "basic", id: "total_weight" },
+    { Header: "Points", accessor: "point", },
   ];
 
   const ChubCayOverScore = [
@@ -149,7 +149,7 @@ const ChubClayInvitational = ({ chubClayClassic }) => {
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
     { Header: "Day 2", accessor: "day_2_total" },
-    { Header: "Total score", accessor: "total_score", sortType: "basic", id: "total_weight" },
+    { Header: "Total score", accessor: "total_score", },
   ];
 
   return (

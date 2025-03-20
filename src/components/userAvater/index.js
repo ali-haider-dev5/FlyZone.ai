@@ -11,7 +11,7 @@ const getColorFromName = (name) => {
   return colors[Math.abs(hash) % colors.length]; 
 };
 
-export const UserAvatar = ({ name, size }) => { // Default size = 50px
+export const UserAvatar = ({ name, size , topMargin  }) => { // Default size = 50px
   const firstLetter = name ? name.charAt(0).toUpperCase() : "?";
   const bgColor = getColorFromName(name);
 
@@ -28,6 +28,7 @@ export const UserAvatar = ({ name, size }) => { // Default size = 50px
         color: "white",
         fontWeight: "bold",
         fontSize: `${size / 2.5}px`, // Font scales with size
+        marginTop:`${topMargin}px`
       }}
     >
       {firstLetter}

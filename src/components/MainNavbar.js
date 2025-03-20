@@ -289,7 +289,7 @@ const MainNavbar = () => {
                               className="nav-anchor dropdown-item pt-2"
                               href="/profile/update"
                             >
-                              Settings
+                             Edit Profile
                             </a>
                           </li>
                           <li>
@@ -307,15 +307,17 @@ const MainNavbar = () => {
                   </>
                 ) : (
                   <>
-                    <button className="nav-btn">
-                      <Link
+                  <Link
                         className={`nav-anchor  text-white ${location.pathname === "/sign-in" && "active-link"
                           }`}
                         to="/login"
                       >
+                    <button className="nav-btn">
+                      
                         Sign In
-                      </Link>
+                     
                     </button>
+                    </Link>
                   </>
                 )}
               </div>

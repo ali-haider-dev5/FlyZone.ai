@@ -20,6 +20,7 @@ export const TournamentApi = createApi({
         method: "GET",
       }),
     }),
+  
     CreateTournament: builder.mutation({
       
       query: (data) => ({
@@ -41,6 +42,13 @@ export const TournamentApi = createApi({
         method: "DELETE",
       }),
     }),
+    EventforPaymentTournament: builder.mutation({
+      query: (data) => ({
+        url: `api/tournament/add`,
+        method: "POST",
+        body: data,
+      }),
+    }),
   }),
 });
 
@@ -49,4 +57,5 @@ export const {
   useCreateTournamentMutation,
   useUpdateTournamentMutation,
   useDeleteTournamentMutation,
+  useEventforPaymentTournamentMutation
 } = TournamentApi;
