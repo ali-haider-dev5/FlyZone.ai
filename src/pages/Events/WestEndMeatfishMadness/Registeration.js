@@ -35,7 +35,6 @@ const Registration = () => {
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
 
   const onSubmit = async (data) => {
-    console.log(data,"data")
     setLoading(true);
     const formData = convertToFormData(data);
   
@@ -49,7 +48,6 @@ const Registration = () => {
      
       const res = await UpdateRegisterUser(formData);
       if (res.data) {
-        console.log(res.data?.data,"mjj")
         setLoading(false);
         toast.success(res.data.messages[0]);
         localStorage.setItem("user", JSON.stringify(res.data?.data));

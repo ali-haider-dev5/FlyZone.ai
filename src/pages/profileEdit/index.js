@@ -1,87 +1,94 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { UserAvatar } from "../../components/userAvater";
-import "../../assets/css/profile.css";
 import Line from "../../assets/images/line.png";
+import { useSelector, useDispatch } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import { setUser } from "../../features/user/userSlice";
+import { useUpdateRegisterUserMutation } from '../../features/registerMeatFish/api'
+import { convertToFormData } from "../../utils/helpers";
+import "../../assets/css/profile.css";
+
 
 export default function ProfileEdit() {
-  const [user, setUser] = useState({
-    name: "",
-    email: "",
-    oldPassword: "",
-    newPassword: "",
-    user_type: "",
-    created_at: "",
-    updated_at: "",
-  });
-
+  const userData = useSelector((state) => state.user?.user);
+   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
+  const { register, handleSubmit, reset, formState: { errors } } = useForm();
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
 
-  // Load user data from localStorage
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-    if (storedUser) {
-      setUser({
-        ...storedUser,
-        oldPassword: "",
-        newPassword: "",
+    if (userData) {
+      reset({
+        name: userData?.name || "",
+        last_name: userData?.last_name || "",
+        email: userData?.email || "",
+        address: userData?.address || "",
+        city: userData?.city || "",
+        state: userData?.state || "",
+        zip: userData?.zip || "",
+        phone: userData?.phone || "",
+        boat_name: userData?.boat_name || "",
       });
     }
-  }, []);
+  }, [userData, reset]);
 
-  const { register, handleSubmit, formState: { errors } } = useForm();
-
-  const onSubmit = (data) => {
-    if (data.newPassword && !data.oldPassword) {
-      alert("Please enter your old password to update the password.");
-      return;
+  const onSubmit = async (data) => {
+    const formData = convertToFormData(data);
+    try {   
+      setLoading(true)
+       const response = await UpdateRegisterUser(formData);
+      if (response.data.success) {
+        localStorage.setItem("user", JSON.stringify(response?.data?.data));
+        dispatch(setUser({ user: response?.data?.data }));
+        toast.success("Profile updated successfully!");
+        setLoading(false)
+      }
+    } catch (error) {
+      console.error("Error updating profile:", error);
     }
-
-    const updatedUser = { ...user, ...data };
-    delete updatedUser.oldPassword;
-    localStorage.setItem("user", JSON.stringify(updatedUser));
-
-    alert("Profile updated successfully!");
   };
 
   return (
     <div className="container layout-space">
-      <section className="register-section ">
-        <h1 className="text-center leaderboard-h1">Profile <span>Update</span></h1>
+      <section className="register-section">
+        <h1 className="text-center leaderboard-h1">
+          Profile <span>Update</span>
+        </h1>
         <div className="text-center">
-        <img className="responsive-line" src={Line} alt="line" />
-
+          <img className="responsive-line" src={Line} alt="line" />
         </div>
         <section className="form-section">
           <div className="form-container bg-white">
-          <div className="w-full d-flex justify-content-center" style={{marginTop : '-70px'}}>
-                <UserAvatar name={user.name} size={100}  />
-              </div>
-              
+            <div className="w-full d-flex justify-content-center" style={{ marginTop: '-70px' }}>
+              <UserAvatar name={userData?.name} size={100} />
+            </div>
+
             <form className="form-c mt-5" onSubmit={handleSubmit(onSubmit)}>
               <div className="row">
-                {/* Name Field */}
+                {/* First Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">First Name*</label>
-                    <input type="text" className="form-control" {...register("firstName", { required: "First name is required" })} />
-                    {errors.firstName && <span className="text-danger font-12">{errors.firstName.message}</span>}
+                    <input type="text" className="form-control" {...register("name", { required: "First name is required" })} />
+                    {errors.name && <span className="text-danger font-12">{errors.name.message}</span>}
                   </div>
                 </div>
 
+                {/* Last Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Last Name*</label>
-                    <input type="text" className="form-control" {...register("lastName", { required: "Last name is required" })} />
-                    {errors.lastName && <span className="text-danger font-12">{errors.lastName.message}</span>}
+                    <input type="text" className="form-control" {...register("last_name", { required: "Last name is required" })} />
+                    {errors.last_name && <span className="text-danger font-12">{errors.last_name.message}</span>}
                   </div>
                 </div>
 
-                {/* Email Field */}
+                {/* Email */}
                 <div className="col-md-12">
                   <div className="mb-3">
                     <label className="form-label">Email*</label>
-                    <input type="email" className="form-control" {...register("email", { required: "Email is required" })} />
+                    <input type="email" className="form-control" {...register("email", { required: "Email is required" })} disabled />
                     {errors.email && <span className="text-danger font-12">{errors.email.message}</span>}
                   </div>
                 </div>
@@ -94,6 +101,7 @@ export default function ProfileEdit() {
                   </div>
                 </div>
 
+                {/* City */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">City</label>
@@ -101,6 +109,7 @@ export default function ProfileEdit() {
                   </div>
                 </div>
 
+                {/* State */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">State</label>
@@ -108,6 +117,7 @@ export default function ProfileEdit() {
                   </div>
                 </div>
 
+                {/* Zip Code */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Zip</label>
@@ -115,6 +125,7 @@ export default function ProfileEdit() {
                   </div>
                 </div>
 
+                {/* Phone */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Phone</label>
@@ -122,10 +133,11 @@ export default function ProfileEdit() {
                   </div>
                 </div>
 
+                {/* Boat Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Boat Name</label>
-                    <input type="text" className="form-control" {...register("boatName")} />
+                    <input type="text" className="form-control" {...register("boat_name")} />
                   </div>
                 </div>
 
@@ -142,6 +154,7 @@ export default function ProfileEdit() {
           </div>
         </section>
       </section>
+      <ToastContainer />
     </div>
   );
 }
