@@ -2298,6 +2298,7 @@
   font-size: 14px;
   font-weight: 400;
   color: #000000;
+  padding: 12px 0;
 }
 
 .leaderboard-page .table-row {
@@ -2928,7 +2929,6 @@ thead.background-row th {
 }
 .first-banner {
   display: flex;
-  flex-wrap: wrap; /* Allows items to wrap on smaller screens */
   align-items: center;
   justify-content: space-between;
   background-image: url("./assets/images/banner-background.svg");

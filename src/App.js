@@ -80,14 +80,18 @@ import OptionalMania from "./pages/Events/WestEndMeatfishMania/Optional";
 // const TRACKING_ID = "G-BT8YXR9K8P";
 
 function App() {
+
   const [top, setTop] = useState(true);
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar =
       location.pathname.includes("tournaments") ||
-      location.pathname.includes("admin-dashboard");
+      location.pathname.includes("admin-dashboard") ||
+      location.pathname === "/login" || 
+      location.pathname === "/signup"; 
       
     const hideFooter = location.pathname.includes("admin-dashboard");
+
     return !hideNavbar ? (
       <div className={`${top ? "" : "add-box-shadow"} fixed-navbar`}>
         <MiniNavbar />
@@ -98,7 +102,7 @@ function App() {
 
   const HideFooter = () => {
     const location = useLocation();
-    const hideFooter = location.pathname.includes("admin-dashboard");
+    const hideFooter = location.pathname.includes("admin-dashboard") ||  location.pathname === "/login" || location.pathname === "/signup"; 
     return hideFooter ? null : <Footer />;
   };
 
