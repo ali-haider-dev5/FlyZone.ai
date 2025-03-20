@@ -81,7 +81,6 @@ const ChubInformation = () => {
         </div>
       </section>
       <Dockage />
-      <Footer />
     </div>
   );
 };

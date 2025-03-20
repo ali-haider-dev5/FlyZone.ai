@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import Modal from '../components/Modal';
 
 import "../assets/css/eventModel.css";
 import BlueMarlin from "../assets/images/blue-marlin.png";
@@ -12,17 +13,17 @@ import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large
 
 const navLinks = {
     Wahoo: [
-        { path: "/tournaments/wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%", register: false },
+        { path: "/tournaments/wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%", register: false,name:"Wahoo Events" },
         { path: "/tournaments/championship", title: "February 13th to 15th 2025", image: Camp, width: "53%", register: false },
     ],
     Chub: [
-        { path: "/tournaments/chub-clay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%", register: true },
-        { path: "/tournaments/chub-clay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%", register: true },
-        { path: "/tournaments/chub-clay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%", register: true },
+        { path: "/tournaments/chub-cay-classic", title: "March 13th to 15th, 2025", image: ClubClayClassicImage, width: "70%", register: true,name:"Chub Cay Events" },
+        { path: "/tournaments/chub-cay-open", title: "March 27th to 29th, 2025", image: ChubClayOpenImage, width: "53%", register: true },
+        { path: "/tournaments/chub-cay-invitational", title: "April 11th to 13th, 2025", image: ChubClayInvitationsImage, width: "70%", register: true },
     ],
     West: [
-        { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: true },
-        { path: "/tournaments/west-end-meatfish-mania", title: "May 8th to 10th, 2025", image: WestEndMeatfishImage, width: "71%", register: true },
+        { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: false,name:"West And MeatFish Events" },
+        { path: "/tournaments/west-end-meatfish-mania", title: "May 8th to 10th, 2025", image: WestEndMeatfishImage, width: "71%", register: false, name:"West And MeatFish"},
     ],
 };
 
@@ -31,7 +32,7 @@ export default function EventsModal({ event, onClose }) {
     const [isModalVisible, setModalVisible] = useState(true);
     const modalRef = useRef(null);
     const eventData = navLinks[event];
-
+console.log(eventData)
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (modalRef.current && !modalRef.current.contains(e.target)) {
@@ -44,20 +45,21 @@ export default function EventsModal({ event, onClose }) {
     }, [onClose]);
 
     if (!isModalVisible || !eventData) return null;
-    const handleRegisterForm =()=>{
-      if(eventData[1].path === "/tournaments/chub-clay-open"){
-      navigate('/register')
-      setModalVisible(false)
-      }
+    const handleRegisterForm = () => {
+        if (eventData[1].path === "/tournaments/chub-clay-open") {
+            navigate('/register')
+            setModalVisible(false)
+        }
     }
 
     return (
-        <div className="modal-backdrop">
+        <Modal show={isModalVisible} centered>
+            {/* <div className="modal-backdrop"> */}
             <div className="modal-container3" ref={modalRef}>
                 <h4 className="textHeading-1">
-                    {eventData.title}
+                    {eventData[0].name}
                 </h4>
-                <div className="modal-body event-model-container">
+                <div className="event-model-container">
                     {eventData.map((event, index) => (
                         <div key={index} className="event-model-card">
                             <div className="modal-img">
@@ -65,14 +67,14 @@ export default function EventsModal({ event, onClose }) {
                             </div>
                             <p className="card-text">{event.title}</p>
                             <div className="event-model-btn">
-                              {!eventData[1].path.includes('west-end') &&     <a
-                                    // href={event.path}
-                                    className={` ${event.register ? "btn-register" : "disabled"}`}
-                                    onClick={handleRegisterForm}
+                                <a
+                                    href='/register'
+                                    className={` ${event.register ? "btn-register" : "disabled-new"}`}
+                                // onClick={handleRegisterForm}
                                 >
                                     Register
-                                </a>}
-                             
+                                </a>
+
 
                                 <a href={event.path} className="btn-learn-more">Learn More</a>
                             </div>
@@ -80,6 +82,7 @@ export default function EventsModal({ event, onClose }) {
                     ))}
                 </div>
             </div>
-        </div>
+            {/* </div> */}
+        </Modal>
     );
 }

@@ -9,10 +9,6 @@ import Solution1 from "../../assets/images/solution.png";
 export default function OurSolution() {
   return (
     <div>
-         <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       {/* Our Solution */}
       <div className="our-solutions-page">
         <div className="text-center">
@@ -69,7 +65,6 @@ export default function OurSolution() {
         </div>
       </div>
       <GetService />
-      <Footer />
     </div>
   );
 }

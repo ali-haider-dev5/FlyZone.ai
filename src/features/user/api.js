@@ -1,5 +1,4 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { productionBaseUrl , DevbaseUrl } from "../../apis/base";
 export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
@@ -7,6 +6,13 @@ export const userApi = createApi({
   }),
   endpoints: (builder) => ({
     LoginUser: builder.mutation({
+      query: (data) => ({
+        url: `/api/auth/login`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    UpdateUser: builder.mutation({
       query: (data) => ({
         url: `/api/auth/login`,
         method: "POST",
@@ -27,7 +33,15 @@ export const userApi = createApi({
         body: data,
       }),
     }),
+    ResendOtp: builder.mutation({
+      query: (data) => ({
+        url: `/api/auth/send-otp`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+   
   }),
 });
 
-export const { useLoginUserMutation, useRegisterUserMutation , useVerifyOtpMutation } = userApi;
+export const { useLoginUserMutation, useRegisterUserMutation, useVerifyOtpMutation, useResendOtpMutation } = userApi;
