@@ -11,15 +11,15 @@ const getColorFromName = (name) => {
   return colors[Math.abs(hash) % colors.length]; 
 };
 
-export const UserAvatar = ({ name, size }) => { // Default size = 50px
+export const UserAvatar = ({ name, size,topMargin }) => { // Default size = 50px
   const firstLetter = name ? name.charAt(0).toUpperCase() : "?";
   const bgColor = getColorFromName(name);
 
   return (
     <div
       style={{
-        width: `${size}px`,  // Adjusted width dynamically
-        height: `${size}px`, // Adjusted height dynamically
+        width: `${size}px`,  
+        height: `${size}px`, 
         borderRadius: "50%",
         backgroundColor: bgColor,
         display: "flex",
@@ -27,7 +27,8 @@ export const UserAvatar = ({ name, size }) => { // Default size = 50px
         justifyContent: "center",
         color: "white",
         fontWeight: "bold",
-        fontSize: `${size / 2.5}px`, // Font scales with size
+        fontSize: `${size / 2.5}px`, 
+        marginTop:`${topMargin}px`
       }}
     >
       {firstLetter}
