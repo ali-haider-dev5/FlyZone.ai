@@ -125,15 +125,13 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
             navigate(link);
           }}
         >
-          <div>
             <img src={image} alt="Tournament Banner" />
-          </div>
-          <div className=" info-event align-items-center align-content-lg-end gap-1">
+          <div className=" info-event  align-content-lg-end gap-1">
             <h4>Happening From</h4>
             <span>{date}</span>
-            <span className="d-flex gap-2 flex-lg-row flex-column">
+            <div className="d-flex gap-2 flex-lg-row flex-column mt-2">
               <button
-                className="btn btn-white mt-2 p-1"
+                className="btn btn-white"
                 onClick={(e) => {
                   e.stopPropagation(); // Prevent parent div click
                   navigate(link);
@@ -142,18 +140,18 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                 Learn More
               </button>
               <button
-                className="btn btn-black mt-2 p-1"
+                className="btn btn-black"
                 onClick={(e) => {
                   e.stopPropagation(); // Prevent parent div click
                   if (isRegistrationOpen) {
                     navigate(link);
                   }
                 }}
-                disabled={!isRegistrationOpen}
+                // disabled={!isRegistrationOpen}
               >
                 {isRegistrationOpen ? "Register Now" : "Registration "}
               </button>
-            </span>
+            </div>
           </div>
         </div>
       </div>
@@ -438,8 +436,9 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
             <div className="text-center mb-3">
               <b>See what’s coming next in FlyZone Fishing world:</b>
             </div>
-            <div className="d-flex flex-lg-row flex-column gap-4 justify-content-center">
+            <div className="row">
               {tournaments?.map((tournament) => (
+              <div className="col-md-6">
                 <TournamentCard
                   key={tournament.id}
                   image={tournament.image}
@@ -447,9 +446,10 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                   link={`/tournaments/west-end-${tournament.id}`}
                   isRegistrationOpen={tournament.isRegistrationOpen}
                 />
+                </div>
               ))}
             </div>
-          </div>{" "}
+          </div>
         </>
       )}
     </div>

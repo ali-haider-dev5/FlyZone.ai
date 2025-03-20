@@ -944,11 +944,6 @@
     box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.2);
   }
 
-  .service-btn:focus {
-    outline: 3px solid #ffffff;
-    outline-offset: 3px;
-    background-color: #8e04d8;
-  }
 
   .service-btn:active {
     transform: translateY(3px);
@@ -2942,10 +2937,8 @@ thead.background-row th {
   background-position: center bottom;
   background-size: cover;
   border-radius: 16px;
-  padding: 10px 20px;
+  padding: 10px 32px;
   margin-bottom: 24px;
-  max-width: 100%;
-  overflow: hidden; /* Prevents overflow */
 }
 
 .info-event {
@@ -3000,7 +2993,12 @@ thead.background-row th {
 }
 
 .tournament-card img {
-  max-width: 80%;
+  max-width: 100%;
+}
+.info-event span{
+  font-size: 18px;
+  letter-spacing: 2px;
+  word-spacing: 4px;
 }
 
 .btn-white {
@@ -3009,6 +3007,7 @@ thead.background-row th {
   border-radius: 4px !important;
   font-weight: 600 !important;
   text-transform: uppercase;
+  padding: 8px 24px !important;
 }
 .btn-black {
   background-color: #000 !important;
@@ -3016,6 +3015,7 @@ thead.background-row th {
   border-radius: 4px !important;
   font-weight: 600 !important;
   text-transform: uppercase;
+  padding: 8px 24px !important;
 }
 .Toastify {
   position: absolute;

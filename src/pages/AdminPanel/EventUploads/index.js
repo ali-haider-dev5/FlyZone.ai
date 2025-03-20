@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import { ToastContainer, toast } from "react-toastify";
@@ -63,7 +64,6 @@ const Index = () => {
 
   const pageInitialization = async () => {
     GetCategoryData();
-    await checkIsUserLoggedIn();
   };
 
   const onSubmit = async (data) => {
