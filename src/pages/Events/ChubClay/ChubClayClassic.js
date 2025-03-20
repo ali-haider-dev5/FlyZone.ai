@@ -372,6 +372,7 @@ const ChubClayClassic = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

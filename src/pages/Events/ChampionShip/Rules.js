@@ -355,6 +355,7 @@ const Rules = () => {
           </ul>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

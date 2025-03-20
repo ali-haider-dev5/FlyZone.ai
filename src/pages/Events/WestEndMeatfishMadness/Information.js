@@ -392,6 +392,7 @@ const Information = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

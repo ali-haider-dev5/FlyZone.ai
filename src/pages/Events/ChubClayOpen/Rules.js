@@ -11,7 +11,7 @@ const Rules = () => {
         <img className="rules-bg" src={EventInformationBg} alt="fish" />
         <EventsNavbar basePath="/events" links="chubClayOpen" />
         <div className="container mt-3 events-para">
-          <h1 className="title"> Chub Cay Open Rules</h1>
+          <h1 className="title">Tournament Rules</h1>
           <div className="d-flex justify-content-center my-3">
             <img src={Line} alt="line" className="responsive-line" />
           </div>
@@ -227,6 +227,7 @@ const Rules = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

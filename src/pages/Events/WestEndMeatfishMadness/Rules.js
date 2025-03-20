@@ -10,118 +10,225 @@ const Rules = () => {
       <section className="rules-section">
         <img className="rules-bg" src={EventInformationBg} alt="fish" />
         <EventsNavbar basePath="/events" links="westEndMeatFishMadness" />
-        <div className="container mt-5 events-para">
-          <h1 className="title"> West End Meatfish Madness Rules</h1>
+        <div className="container mt-3 events-para">
+          <h1 className="title">Tournament Rules</h1>
           <div className="d-flex justify-content-center my-3">
             <img src={Line} alt="line" className="responsive-line" />
           </div>
           <div className="rules-s-container">
             <div className="rule-description">
               <p className="rule-title">
-                Official Tournament Rules of the West End Meatfish Tournaments
+                Reservation must be made to secure slip for tournament
+                participation. Please contact rlaing@chubcay.com to reserve your
+                slip. Due to limited availability, each tournament boat is
+                currently permitted to rent 1 accommodation, whether it be 1
+                Villa, 1 Beach Cabana or 1 Hotel Room. Once all participants are
+                offered accommodations, we will release the remaining units on a
+                first paid first serve basis.
+              </p>
+              <p>1. All teams must possess a Bahamas Fishing Permit.</p>
+            </div>
+            <div className="rule-description">
+              <p>
+                2. An unlimited number of teasers and lines are allowed.
+                “J-hooks” are allowed with lures only. Off-set circle hooks are
+                restricted from the tournament.
               </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>1. Registration:</strong> The basic entry registration fee is $1500 per boat. A maximum of 8 anglers is allowed per boat.</p>
+              <p>3. Chumming is prohibited.</p>
             </div>
-
             <div className="rule-description">
-              <p><strong>2. Fishing Tournament Hours:</strong> </p>
-              <ul>
-                <li>Lines in: <strong>7:00 AM</strong></li>
-                <li>Lines out: <strong>4:00 PM</strong></li>
-                <li>All boats must be checked in or visible to the tournament officials by 6:00 PM.</li>
-              </ul>
+              <p>
+                4. The Tournament will begin with the call of "lines in" at
+                8:00AM until 3:00PM on March 10th and 11th and April 14th and
+                15th. No baits or teasers in the water before starting time. All
+                boats must be inside the marina before 5:00PM each evening. Any
+                gamefish requiring a weigh-in must available at the scales prior
+                to 5:30PM. There are no lay days or weather days, unless
+                determined by the Committee. Fish at your own risk.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>3. Permit Requirements:</strong> All teams must possess a Bahamas Fishing Permit.</p>
+              <p>
+                5. There is a 60-mile boundary rule - radius from the marina.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>4. Boundaries:</strong> There are no boundaries within Bahamian waters.</p>
+              <p>
+                6. Blue Marlin, White Marlin, and Sailfish are eligible for
+                catch and release only. Tuna (Yellowfin or Blackfin only),
+                Wahoo, and Dolphin (Mahi-Mahi) are eligible for weigh-in, with a
+                10 lb. minimum weight requirement.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>5. Tackle Requirements:</strong></p>
-              <ul>
-                <li>All fish must be caught on a fishing rod and manually reeled in.</li>
-                <li>Permitted methods: Trolling, chunking, jigging, casting, and kite fishing.</li>
-                <li>No limits on lines, lures, or teasers.</li>
-                <li>Prohibited gear: Greensticks, darts, and harpoons.</li>
-                <li>Electric reels may be used for hookless purposes (e.g., dredges, teasers, planers).</li>
-                <li>Live bait is permitted.</li>
-              </ul>
+              <p>
+                7. A billfish hook-up must be called in to the "Committee Boat"
+                within the first minute on VHF channel 71. The "Committee Boat"
+                will validate your hook-up by announcement. A billfish release
+                must be called in to the "Committee Boat" with the following
+                information: species released and boat name. The "Committee
+                Boat" will then verify your information by announcement and give
+                you a release time, which must be recorded on your daily sheet.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>6. Eligible Species:</strong> Tuna, Dolphin, and Wahoo (Minimum weight: 20 lbs).</p>
+              <p>
+                8. Teams may weigh in one of each species per day. Scale hours
+                are 3:00p.m. – 5:00p.m. each fishing day. The minimum weight of
+                each species is 10 pounds. Any fish eligible for weigh-in must
+                be brought to the scales by a team representative, preferably
+                the actual angler.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>7. Fish Limit:</strong> A maximum of 5 fish may be weighed per boat per day. Each fish must weigh a minimum of 20 pounds. Fish below this weight will not count.</p>
+              <p>
+                9. All billfish must be released to qualify. A billfish is
+                considered released when an angler brings the leader close
+                enough to the boat for the mate or captain to grasp the leader
+                or leader passes through tip.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>8. Passing a Fish to Another Vessel:</strong> Strictly prohibited.</p>
+              <p style={{ fontWeight: "500" }}>
+                Billfish trophies will be awarded for first, second and third
+                place based on the total points achieved per the scoring below.
+                Name of first place boat will be added to Club Perpetual Trophy.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>9. Fish Weigh-Ins:</strong></p>
-              <ul>
-                <li>If a lineup occurs outside the marina, boats must confirm with tournament officials before the designated times.</li>
-                <li>Tournament officials have final discretion on which fish may be weighed.</li>
-                <li>No mutilated fish will be weighed—determined by the tournament weighmaster.</li>
-                <li>All fish are subject to examination by tournament officials or designated representatives.</li>
-              </ul>
+              <p>
+                <span className="rule-title">
+                  CATCH & RELEASE POINTS: <br></br>Sailfish 100 points
+                  (including unidentified billfish and Spearfish*) White Marlin
+                  200 points <br></br>
+                  Blue Marlin 500 points
+                </span>
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>10. Scoring:</strong></p>
-              <ul>
-                <li>Each fish meeting the weight requirement earns 1 point per pound.</li>
-                <li>The highest overall score wins the tournament.</li>
-                <li>Mutilated fish are disqualified.</li>
-                <li>The decision of the weighmaster is final.</li>
-              </ul>
+              <p>
+                10. The Chub Cay Club has a rich heritage for being a gentleman
+                and lady’s tournament that is conducted and scored based on the
+                honor system, however, in case of a protest, forms are available
+                and must be filled out on the same day of infraction of the
+                rules observed, plus a non-refundable $1000 protest fee. The
+                decision of the Fishing Committee regarding the protest and the
+                interpretation of the rules shall be final.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>11. Tie-Breaker:</strong> In the event of a tie, the purse will be split between the tied winners at the level where the tie occurs.</p>
+              <p>
+                11. In the event of a tie in total points between two or more
+                boats for the same award, the winner shall be the first boat to
+                reach the score.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>12. Protests and Winnings:</strong></p>
-              <ul>
-                <li>Protests require a $1000 non-refundable protest fee.</li>
-                <li>Tournament officials reserve the right to request a polygraph test for any or all winning teams at their discretion.</li>
-                <li>Winnings will be paid within 30 days after receiving a completed W-9 form.</li>
-              </ul>
+              <p>
+                12. Any angler who has worked as a professional crew member,
+                Captain, mate or commercial fisherman in the previous 3 years
+                will not be allowed to participate as an angler. Hook and hand
+                is permitted with one pass as soon as possible, then IGFA rules
+                apply.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>13. Responsible Seamanship:</strong> Boat captains, crews, and anglers participate at their own risk. Captains must determine whether to fish based on weather conditions, boat seaworthiness, and their seamanship skills.</p>
+              <p>
+                13. Participants of this tournament enter at their own risk.
+                Officials, committee members, sponsors and ALL persons connected
+                directly or indirectly with the operations of the Chub Cay Club
+                Members & Guest Fishing Tournament shall be exempt from any
+                liability for loss, damage or negligence, harm or injury
+                suffered by any participant, entrant, sportfishing vessel,
+                captain, crew members, vessels and equipment which may occur
+                during this tournament.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>14. Disclaimer:</strong></p>
-              <ul>
-                <li>Participants enter at their own risk and agree to hold the tournament and its affiliates harmless from liability.</li>
-                <li>The tournament officials reserve the right to refuse entry to any boat, team, or person.</li>
-                <li>Participants consent to the use of their photos or audio recordings for promotional purposes without compensation.</li>
-              </ul>
+              <p>
+                14. By signing the entry you adhere to all tournament rules.
+              </p>
             </div>
-
             <div className="rule-description">
-              <p><strong>15. Credit Card Transaction Fee:</strong> A 4% transaction fee applies to all credit card payments.</p>
+              <p>
+                15. Chub Cay Resort & Marina has right to move tournament dates
+                in case of severe weather and can refuse entry/participation to
+                anyone for any reason at any time.
+              </p>
+            </div>
+            <div className="rule-description">
+              <p>
+                <span className="rule-title">CATCH & RELEASE VERIFICATION</span>
+              </p>
+            </div>
+            <div className="rule-description">
+              <p>
+                <span style={{ fontWeight: "600", color: "black" }}>
+                  IDENTIFICATION MARKERS:
+                </span>
+                <br></br>
+                Each team will obtain a marker prior to the day’s fishing. This
+                marker must be displayed during the fight and recorded. Failure
+                to show the marker in your video proof will disqualify your
+                catch, even if it is time-stamped.
+              </p>
+            </div>{" "}
+            <div className="rule-description">
+              <p>
+                <span style={{ fontWeight: "600", color: "black" }}>
+                  RELEASE VERIFICATION RECORDINGS:
+                </span>
+                <br></br>
+                Each team is required to show video evidence of billfish catch
+                and release. This recording shall be time and date stamped in
+                accordance with the “official time” as stated by the “Committee
+                Boat” prior to each day’s fishing. Your video proof shall
+                include: 1) registered angler fighting the fish, 2) proper
+                identification marker, 3) sufficient footage of the fish in
+                order to accurately determine the species, and 4) proper release
+                evidence . All recordings submitted must be easily viewed by the
+                committee. It is the team’s responsibility to have these items
+                and the video cued up for immediate viewing. Failure to do so
+                will delay the verification process. We highly recommend you
+                have at least two recordings on different cameras, and
+                underwater shots are the best way to accurately identify the
+                species.
+              </p>
+            </div>{" "}
+            <div className="rule-description">
+              <p>
+                <span style={{ fontWeight: "600", color: "black" }}>
+                  RELEASE AFFIDAVIT:
+                </span>
+                <br></br>
+                Each billfish release is required to be noted on the day’s
+                affidavit and submitted with your video to the committee each
+                fishing day. Failure to turn in your affidavit will disqualify
+                that day’s catch(es). Affidavits are supplied with your
+                registration package. If you do not have one for each day,
+                please see the committee for a replacement.
+              </p>
+            </div>{" "}
+            <div className="rule-description">
+              <p>
+                <span style={{ fontWeight: "600", color: "black" }}>
+                  SUBMISSION OF RECORDINGS:
+                </span>
+                <br></br>
+                Verification recordings must be submitted to the Committee by
+                5PM each day of fishing. All recordings, images, sounds, etc.
+                may become property of Chub Cay Resort & Marina Club and/or Fly
+                Zone Fishing and may be used at any time. Recordings and/or
+                images will be downloaded from the team’s device(s), if needed
+              </p>
             </div>
           </div>
-
-
         </div>
       </section>
 
+      <Footer />
     </div>
   );
 };

@@ -24,13 +24,12 @@
 
 .forum-post {
     padding: 1rem;
-
-
 }
 
 .post-sub-section-0 h1 {
     font-size: 1rem;
     font-weight: bold;
+    margin-top: 2rem;
 }
 
 .post-sub-section-0 p {
@@ -46,12 +45,21 @@
     color: #474747;
 }
 
+.post-section-img {
+    display: flex;
+    padding-block: 1rem;
+}
 
 .post-section-img img {
-    height: 3vh;
+    width: 80%;
 
 }
 
+.post-social-media {
+    gap: 10px;
+    margin-top: 3rem;
+    padding-inline: 1rem;
+}
 
 .post-social-media button {
     background-color: black;
@@ -81,12 +89,14 @@
 }
 
 
+.post-first-social {
+    gap: 20px;
 
+}
 
 .commentImage {
     width: 100%;
 }
-
 
 .post-first-social-btn {
     border: 1px solid #0584FA;
@@ -155,13 +165,13 @@
     border: none;
 }
 
-
-
-
-
 @media (max-width: 990px) {
 
-  
+    .post-section-img img,
+    #post-message-para {
+        width: 100%;
+
+    }
 
     .commentImage {
         padding: 1rem;
@@ -171,6 +181,10 @@
         text-align: center;
     }
 
+    .forum-post {
+        padding: 0rem;
+        gap: 20px;
+    }
 
     .post-social-media {
         margin-top: 0rem;
@@ -182,9 +196,16 @@
         text-align: center;
     }
 
+    .post-section-0 {
+        text-align: center;
 
+    }
 
-    
+    .post-section-img img,
+    .post-message-img img {
+        width: 30%;
+        margin-top: 1rem;
+    }
 
     .post-sub-section-0 h1 {
         margin-top: 0px;
@@ -208,18 +229,4 @@
 
 
 
-}
-.cus-btn {
-    background: linear-gradient(to bottom, #0771EF 0%, #15AAFC 100%);
-    color: white;
-    border-radius: 25px;
-    font-weight: bold;
-    padding: 10px 20px;
-}
-.cus-btn:hover{
-    background : transparent;
-    background-color: white;
-    border: 1px solid #0771EF;
-    color: #0771EF;
-      
 }

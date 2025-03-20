@@ -1,8 +1,7 @@
 export const getTokenFromLocalStorage = () => {
   const tokenData = localStorage.getItem("authToken");
-
   if (!tokenData) {
-    return { token: null, isValid: false, user: null };
+    return { token: null, isValid: false };
   }
 
   try {
@@ -10,32 +9,15 @@ export const getTokenFromLocalStorage = () => {
     const currentTimestamp = Math.floor(Date.now() / 1000);
 
     if (payload.exp && currentTimestamp < payload.exp) {
-      return { token: tokenData, isValid: true, user: payload.user || null };
+      return { token: tokenData, isValid: true };
     } else {
-      return { token: null, isValid: false, user: null };
+      return { token: null, isValid: false };
     }
   } catch (error) {
     console.error("Error parsing token from localStorage:", error);
-    return { token: null, isValid: false, user: null };
+    return { token: null, isValid: false };
   }
 };
-
-
-export const IsAdminLoggedIn = () => {
-  const user = JSON.parse(localStorage.getItem("user"));
-
-  if (!user) {
-    return false;
-  }
-
-  if (user?.user_type === "admin") {
-    return true;
-  } else {
-    return false;
-  }
-};
-
-
 
 export const getCurrentDate = () => {
   const now = new Date();
@@ -50,6 +32,7 @@ export const getCurrentDate = () => {
 
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 };
+
 
 export const convertToFormData = (dataObj) => {
   const formData = new FormData();

@@ -26,6 +26,10 @@ export default function ContactUs() {
   ];
   return (
     <div>
+      <div className="fixed-navbar">
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
       {/* Our Contact */}
       <div className="container layout-space">
         <div className="text-center">
@@ -42,12 +46,13 @@ export default function ContactUs() {
             {/* Form */}
             <form className="form-container">
               <div className="row">
-                <div className="col-12 col-lg-6 col-md-6 text-start">
+                <div className="col text-start">
                   <label className="mb-2">Name</label>
                   <input type="text" className="form-control" />
                 </div>
-                <div className="col-12 col-lg-6 col-md-6 text-start">
+                <div className="col text-start">
                   <label className="mb-2">Email</label>
+
                   <input type="email" className="form-control" />
                 </div>
                 <div className="col-12 mt-4">
@@ -102,6 +107,7 @@ export default function ContactUs() {
         </div>
         <GetService />
       </div>
+      <Footer />
     </div>
   );
 }

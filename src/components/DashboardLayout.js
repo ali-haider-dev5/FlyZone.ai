@@ -1,16 +1,14 @@
 import React from "react";
 import "../assets/css/dashboard.css";
 import Logo from "../assets/images/logo.png";
-import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
-const DashboardLayout = () => {
+const DashboardLayout = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
   const logoutHandler = () => {
-    localStorage.removeItem("authToken");
-    localStorage.removeItem("user");
-    sessionStorage.clear();
+    localStorage.clear();
     navigate("/login");
   };
 
@@ -24,7 +22,6 @@ const DashboardLayout = () => {
             <a href="/" className="logo-link">
               <img src={Logo} alt="Logo" className="logo" />
             </a>
-            <span className="sidebar-content">
             <ul>
               <li>
                 <Link
@@ -43,67 +40,43 @@ const DashboardLayout = () => {
                 <Link
                   to="/admin-dashboard/registration"
                   className={
-                    isActive("/admin-dashboard/registration")
+                    isActive(
+                      "/admin-dashboard/registration"
+                    )
                       ? "active-link"
                       : ""
                   }
                 >
-                  Registration
+                 Registration
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/admin-dashboard/forum-uploads"
-                  className={
-                    isActive("/admin-dashboard/forum-uploads")
-                      ? "active-link"
-                      : ""
-                  }
-                >
-                  Forums Uploads
-                </Link>
-              </li>
-           
-              {/* <li>
-                <Link
-                  to="/admin-dashboard/events"
-                  className={
-                    isActive("/admin-dashboard/events")
-                      ? "active-link"
-                      : ""
-                  }
-                >
-                  Events Uploads
-                </Link>
-              </li> */}
-             
               <li>
                 <Link
                   to="/admin-dashboard/applicants"
                   className={
-                    isActive("/admin-dashboard/applicants")
+                    isActive(
+                      "/admin-dashboard/applicants"
+                    )
                       ? "active-link"
                       : ""
                   }
                 >
-                  Applicants
+                 Applicants
                 </Link>
               </li>
-            </ul>
+              <li>
                 <button
                   onClick={logoutHandler}
-                  className="btn w-100 logout-button"
+                  className="btn"
+                  style={{ backgroundColor: "#007BFF", color: "white" }}
                 >
                   Logout
                 </button>
-                </span>
-  
+              </li>
+            </ul>
           </div>
         </div>
-        {/* Renders the nested routes */}
-        <div className="main-content">
-          <Outlet />
-        </div>
+        {children}
       </div>
     </div>
   );

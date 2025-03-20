@@ -667,6 +667,8 @@ const WahooOpen = () => {
           )} */}
         {/* </div>
       </section> */}
+
+      <Footer />
     </div>
   );
 };

@@ -362,6 +362,7 @@ const ChubClayOpen = () => {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

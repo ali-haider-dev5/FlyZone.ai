@@ -636,6 +636,7 @@ const ChampionShip = () => {
           )}
         </div>
       </section> */}
+      <Footer />
     </div>
   );
 };
