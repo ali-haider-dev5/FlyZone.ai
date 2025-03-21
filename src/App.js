@@ -6,8 +6,10 @@ import {
   Route,
   Routes,
   useLocation,
-  useNavigate
+  useNavigate,
 } from "react-router-dom";
+import PrivateRoute from "./Routes/Private Route/privateRoutes";
+import PublicRoute from "./Routes/Public Route/publicRoute";
 import "./App.css";
 import "./assets/css/home.css";
 import Register from "./pages/Register";
@@ -66,31 +68,30 @@ import VerifyOtp from "./pages/auth/VerifyOtp";
 import Profile from "./pages/profile";
 import ChatBotIcon from "./components/ChatBot/ChatBotIcon";
 import Applicants from "./pages/AdminPanel/Applicants/applicants";
-import EventsUpload from './pages/AdminPanel/EventUploads/index'
+import EventsUpload from "./pages/AdminPanel/EventUploads/index";
 import Footer from "./components/Footer";
 import MainNavbar from "./components/MainNavbar";
 import MiniNavbar from "./components/MiniNavbar";
 import ProtectedRoute from "./protectedRoute";
 import ChubCayDatails from "./pages/AdminPanel/ChubCayLeaderBoard/ChubCayDetails";
 import SubCategoryTable from "./pages/Forums/subCategory";
-import Category from './pages/Forums/category';
-import ProfileEdit from './pages/profileEdit';
+import Category from "./pages/Forums/category";
+import ProfileEdit from "./pages/profileEdit";
 import OptionalMadness from "./pages/Events/WestEndMeatfishMadness/Optional";
 import OptionalMania from "./pages/Events/WestEndMeatfishMania/Optional";
 // import ReactGA from 'react-ga4';
 // const TRACKING_ID = "G-BT8YXR9K8P";
 
 function App() {
-
   const [top, setTop] = useState(true);
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar =
       location.pathname.includes("tournaments") ||
       location.pathname.includes("admin-dashboard") ||
-      location.pathname === "/login" || 
-      location.pathname === "/signup"; 
-      
+      location.pathname === "/login" ||
+      location.pathname === "/signup";
+
     const hideFooter = location.pathname.includes("admin-dashboard");
 
     return !hideNavbar ? (
@@ -103,7 +104,10 @@ function App() {
 
   const HideFooter = () => {
     const location = useLocation();
-    const hideFooter = location.pathname.includes("admin-dashboard") ||  location.pathname === "/login" || location.pathname === "/signup"; 
+    const hideFooter =
+      location.pathname.includes("admin-dashboard") ||
+      location.pathname === "/login" ||
+      location.pathname === "/signup";
     return hideFooter ? null : <Footer />;
   };
 
@@ -124,11 +128,11 @@ function App() {
     const [top, setTop] = useState(true);
     const navigate = useNavigate(); // Now safe to use
     const location = useLocation(); // Used for Navbar visibility
-  
+
     useEffect(() => {
       checkIsUserLoggedIn(navigate);
     }, []);
-  
+
     const checkIsUserLoggedIn = async (navigate) => {
       const tokenValidation = await getTokenFromLocalStorage();
       if (!tokenValidation?.token) {
@@ -136,25 +140,24 @@ function App() {
         navigate("/login");
         return;
       }
-  
+
       const isAdmin = await IsAdminLoggedIn();
       if (!isAdmin) {
         navigate("/");
       }
     };
-  }
-
-
-  const PrivateRoute = () => {
-    const token = getTokenFromLocalStorage()?.token;
-    console.log(token,"token")
-    return token ? <Outlet /> : <Navigate to="/login" />;
   };
-  
-  const PublicRoute = () => {
-    const token = getTokenFromLocalStorage()?.token;
-    return token ? <Navigate to="/" /> : <Outlet />;
-  };
+
+  // const PrivateRoute = () => {
+  //   const token = getTokenFromLocalStorage()?.token;
+  //   console.log(token,"token")
+  //   return token ? <Outlet /> : <Navigate to="/login" />;
+  // };
+
+  // const PublicRoute = () => {
+  //   const token = getTokenFromLocalStorage()?.token;
+  //   return token ? <Navigate to="/" /> : <Outlet />;
+  // };
 
   return (
     <Provider store={store}>
@@ -264,7 +267,7 @@ function App() {
               path="/tournaments/west-end-meatfish-madness/rules"
               element={<WestEndMeatFishMadnessRules />}
             />
-             <Route
+            <Route
               path="/tournaments/west-end-meatfish-madness/optional"
               element={<OptionalMadness />}
             />
@@ -284,7 +287,7 @@ function App() {
               path="/tournaments/west-end-meatfish-mania/rules"
               element={<WestEndMeatFishManiaRules />}
             />
-              <Route
+            <Route
               path="/tournaments/west-end-meatfish-mania/optional"
               element={<OptionalMania />}
             />
@@ -298,17 +301,14 @@ function App() {
             <Route path="/signup" element={<SignUp />} />
             <Route path="/login" element={<Login />} />
             <Route path="/verify/otp" element={<VerifyOtp />} />
-            <Route path="/profile/detail" element={<Profile />} />
-            <Route path="/profile/update" element={<ProfileEdit />} />
             <Route element={<PrivateRoute />}>
-            <Route
+              <Route path="/profile/detail" element={<Profile />} />
+              <Route path="/profile/update" element={<ProfileEdit />} />
+              <Route
                 path="/west-end-meat/register/:event_id"
-               element={<WestEndMeatFishMadnessRegistration />}
-                  />
-                {/* Any other protected user routes can go here */}
-            </Route>
-
-            <Route element={<ProtectedRoute />}>
+                element={<WestEndMeatFishMadnessRegistration />}
+              />
+              {/* Any other protected user routes can go here */}
               <Route element={<DashboardLayout />}>
                 <Route
                   path="/admin-dashboard/leaderboard"
@@ -336,6 +336,8 @@ function App() {
                 />
               </Route>
             </Route>
+
+            <Route element={<ProtectedRoute />}></Route>
 
             {/* 404 Not Found */}
             <Route path="*" element={<NotFound />} />
