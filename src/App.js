@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Navigate, Outlet } from "react-router-dom";
 import { getTokenFromLocalStorage, IsAdminLoggedIn } from "./utils/helpers";
 import {
   BrowserRouter as Router,
@@ -143,6 +144,18 @@ function App() {
     };
   }
 
+
+  const PrivateRoute = () => {
+    const token = getTokenFromLocalStorage()?.token;
+    console.log(token,"token")
+    return token ? <Outlet /> : <Navigate to="/login" />;
+  };
+  
+  const PublicRoute = () => {
+    const token = getTokenFromLocalStorage()?.token;
+    return token ? <Navigate to="/" /> : <Outlet />;
+  };
+
   return (
     <Provider store={store}>
       <ThemeProvider theme={theme}>
@@ -259,10 +272,10 @@ function App() {
               path="/tournaments/west-end-meatfish-madness/gallery"
               element={<WestEndMeatFishMadnessGallery />}
             />
-            <Route
+            {/* <Route
               path="/west-end-meat/register/:event_id"
               element={<WestEndMeatFishMadnessRegistration />}
-            />
+            /> */}
             <Route
               path="/tournaments/west-end-meatfish-mania"
               element={<WestEndMeatFishManiaInformation />}
@@ -287,9 +300,14 @@ function App() {
             <Route path="/verify/otp" element={<VerifyOtp />} />
             <Route path="/profile/detail" element={<Profile />} />
             <Route path="/profile/update" element={<ProfileEdit />} />
+            <Route element={<PrivateRoute />}>
+            <Route
+                path="/west-end-meat/register/:event_id"
+               element={<WestEndMeatFishMadnessRegistration />}
+                  />
+                {/* Any other protected user routes can go here */}
+            </Route>
 
-
-            {/* Protected Routes */}
             <Route element={<ProtectedRoute />}>
               <Route element={<DashboardLayout />}>
                 <Route
