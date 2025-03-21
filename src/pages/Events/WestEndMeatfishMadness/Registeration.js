@@ -31,12 +31,15 @@ const Registration = () => {
   } = useForm();
   const userInfo = useSelector((state) => state.user?.user);
   const [loading, setLoading] = useState(false);
-  const params = useParams()
+  const params = useParams();
+  const [stepNumber, setStepNumber] = useState(0);
   const dispatch = useDispatch();
-  const [formStep, setFormStep] = useState(0);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
   const [userRegisterForEvent] = useEventforPaymentTournamentMutation();
-
+  useEffect(() => {
+    const savedStep = parseInt(localStorage.getItem("step")) || 0;
+    setStepNumber(savedStep);
+  }, []);
   const onSubmit = async (data) => {
     if (!data) {
       console.error("Missing required data");
@@ -56,17 +59,21 @@ const Registration = () => {
 
       const formData1 = convertToFormData(dataNew);
 
-      // Make API requests
       const res = await UpdateRegisterUser(formData);
       const response = await userRegisterForEvent(formData1);
 
       if (response?.data) {
         toast.success(response.data.messages[0]);
+        localStorage.setItem("step", "1");
+        setStepNumber(1);
+
+
         if (res?.data?.data) {
           localStorage.setItem("user", JSON.stringify(res.data.data));
           dispatch(setUser({ user: res.data.data }));
+         
         }
-        setFormStep(1);
+       
       }
     } catch (err) {
       console.error("API Error:", err);
@@ -76,7 +83,8 @@ const Registration = () => {
     }
   };
 
-
+  
+  console.log(stepNumber,"stepNumber")
   return (
     <div>
       <ToastContainer />
@@ -88,7 +96,7 @@ const Registration = () => {
 
         <section className="form-section">
           <div className="form-container">
-            <Stepper activeStep={formStep} styleConfig={{
+            <Stepper activeStep={stepNumber} styleConfig={{
               activeBgColor: "#007bff",  // Active step background color
               completedBgColor: "rgb(6 54 107 / 46%)",  // Completed step background color
               inactiveBgColor: " #004086",  // Inactive step background color
@@ -100,7 +108,7 @@ const Registration = () => {
               <Step completedBgColor="#00000" inactiveBgColor label="User Details" />
               <Step completedBgColor="#00000" label="Add Payment" />
             </Stepper>
-            {formStep === 0 && (
+            {parseInt(stepNumber) === 0 ?  (
               <form className="form-c" onSubmit={handleSubmit(onSubmit)}>
                 <div className="row">
                   {/* Name Field */}
@@ -295,14 +303,11 @@ const Registration = () => {
                   </div>
                 </div>
               </form>
-            )}
-            {formStep === 1 && (
-              <div className="row">
-                <Elements stripe={stripePromise}>
-                  <PaymentForm />
-                </Elements>
-              </div>
-            )}
+            ) : <div className="row">
+            <Elements stripe={stripePromise}>
+              <PaymentForm />
+            </Elements>
+          </div> }
           </div>
         </section>
       </section>
