@@ -70,8 +70,7 @@
 }
 
 .forum-table-body:hover {
-  background: linear-gradient(to bottom, #0c3df2 0%, #01b5ff 100%);
-  color: white;
+  background: #ECF5FC;
   cursor: pointer;
   border-radius: 10px;
 }

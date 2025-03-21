@@ -165,33 +165,6 @@ const Gallery = () => {
           </div>
         </div>
       </div>
-
-      {/* Modal */}
-      {/* {modalImage && (
-        <div
-          className=" d-flex align-items-center justify-content-center  position-absolute top-0"
-          style={{
-            display: "flex",
-            backgroundColor: "rgba(255, 255, 255, 0.8)",
-            zIndex: 1050, 
-            width:'auto',
-            height:'100vh'
-          }}          
-          onClick={closeModal}
-        >
-          <div
-            className="modal-dialog"
-            // style={{ maxWidth: "90%", maxHeight: "80%" }}
-          >
-            <img
-              src={modalImage}
-              alt="Modal Content"
-              className="img-fluid"
-              style={{ borderRadius: "4px" }}
-            />
-          </div>
-        </div>
-      )} */}
       {modalImage && (
         <Modal
           show={showModel}
