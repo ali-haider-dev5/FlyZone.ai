@@ -2,18 +2,21 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Spinner } from "react-bootstrap";
 import { ToastContainer, toast } from "react-toastify";
+import ReactPaginate from "react-paginate";
 import "react-toastify/dist/ReactToastify.css";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
-import MiniNavbar from "../../components/MiniNavbar";
+import "bootstrap/dist/css/bootstrap.min.css";
 import Tick_Blue_Icon from "../../assets/images/tick-blue-icon.png";
 import "../../assets/css/dashboard.css";
+import { FaAngleLeft , FaAngleRight } from "react-icons/fa6";
+
 
 const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
-  const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
+  const [tournament, setTournament] = useState("Chub Cay Classic");
   const [showRecords, setShowRecords] = useState([]);
   const [filteredRecords, setFilteredRecords] = useState([]);
+  const [currentPage, setCurrentPage] = useState(0);
+  const recordsPerPage = 10;
 
   const [totalCalcutta, setTotalCalcutta] = useState({
     total_heaviest_10: 0,
@@ -48,7 +51,6 @@ const TournamentRegistrationsRecords = () => {
   }, []);
 
   useEffect(() => {
-    // Filter records based on selected tournament category
     const filtered = showRecords.filter(
       (record) => record.tournament_category === tournament
     );
@@ -72,19 +74,28 @@ const TournamentRegistrationsRecords = () => {
       total_daily_aggregate,
       total_overall_heavy_fish,
     });
-  }, [showRecords, tournament]); // Runs when showRecords or tournament changes
+
+    setCurrentPage(0)
+  }, [showRecords, tournament]);
 
   const handleDropdownChange = (e) => {
     setTournament(e.target.value);
+    setCurrentPage(0); 
   };
 
   const isChubCay = tournament.includes("Chub Cay");
+
+  // Pagination logic
+  const offset = currentPage * recordsPerPage;
+  const paginatedRecords = filteredRecords.slice(offset, offset + recordsPerPage);
+  const pageCount = Math.ceil(filteredRecords.length / recordsPerPage);
+
+  const handlePageClick = ({ selected }) => {
+    setCurrentPage(selected);
+  };
+
   return (
     <>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       <ToastContainer />
       <div className="w-100">
         <div className="header layout-space">
@@ -130,12 +141,6 @@ const TournamentRegistrationsRecords = () => {
               onChange={handleDropdownChange}
               value={tournament}
             >
-              <option value="Blue Marline Cove Wahoo Open">
-                Blue Marline Cove Wahoo Open
-              </option>
-              <option value="Blue Marline Cove Championship">
-                Blue Marline Cove Championship
-              </option>
               <option value="Chub Cay Classic">Chub Cay Classic</option>
               <option value="Chub Cay Open">Chub Cay Open</option>
               <option value="Chub Cay Invitational">
@@ -160,81 +165,70 @@ const TournamentRegistrationsRecords = () => {
                   <table className="table m-0">
                     <thead>
                       <tr>
-                        <th scope="col">No</th>
-                        <th scope="col">Team Name</th>
-                        <th scope="col">Captain Name</th>
-                        <th scope="col">Boat Name</th>
+                        <th>No</th>
+                        <th>Team Name</th>
+                        <th>Captain Name</th>
+                        <th>Boat Name</th>
                         {!isChubCay && (
-                              <>
-                                <th scope="col">Heaviest 10</th>
-                                <th scope="col">Daily Heaviest Fish</th>
-                                <th scope="col">Daily Aggregate</th>
-                                <th scope="col">Overall Heaviest Fish</th>
-                              </>
-                            )}
-
-                  
+                          <>
+                            <th>Heaviest 10</th>
+                            <th>Daily Heaviest Fish</th>
+                            <th>Daily Aggregate</th>
+                            <th>Overall Heaviest Fish</th>
+                          </>
+                        )}
                       </tr>
                     </thead>
                     <tbody>
-                      {filteredRecords.length > 0 ? (
-                        filteredRecords.map((record, index) => (
+                      {paginatedRecords.length > 0 ? (
+                        paginatedRecords.map((record, index) => (
                           <tr key={index}>
-                            <th scope="row">{index + 1}</th>
+                            <th>{offset + index + 1}</th>
                             <td>{record.team_name || "N/A"}</td>
                             <td>{record.captain_name || "N/A"}</td>
                             <td>{record.boat_name || "N/A"}</td>
-                            {!isChubCay &&
-                            <> 
-                            <td>
-                              {record.heaviest_10 && (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td>
-                            <td>
-                              { record.daily_heaviest_fish &&  (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td>
-                            <td>
-                              {record.daily_aggregate &&  (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td>
-                            <td>
-                              { record.overall_heavy_fish &&  (
-                                <img src={Tick_Blue_Icon} alt="" />
-                              )}
-                            </td> 
-                            </>
-                              }
+                            {!isChubCay && (
+                              <>
+                                <td>{record.heaviest_10 && <img src={Tick_Blue_Icon} alt="" />}</td>
+                                <td>{record.daily_heaviest_fish && <img src={Tick_Blue_Icon} alt="" />}</td>
+                                <td>{record.daily_aggregate && <img src={Tick_Blue_Icon} alt="" />}</td>
+                                <td>{record.overall_heavy_fish && <img src={Tick_Blue_Icon} alt="" />}</td>
+                              </>
+                            )}
                           </tr>
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="8" className="text-center">
-                            No records found.
-                          </td>
+                          <td colSpan="8" className="text-center">No records found.</td>
                         </tr>
                       )}
-                      {!isChubCay &&
-                       <tr className="total-row">
-                       <th scope="row">Total</th>
-                       <td colSpan="3"></td>
-                       <td>{totalCalcutta.total_heaviest_10}</td>
-                       <td>{totalCalcutta.total_daily_heaviest_fish}</td>
-                       <td>{totalCalcutta.total_daily_aggregate}</td>
-                       <td>{totalCalcutta.total_overall_heavy_fish}</td>
-                     </tr> }
-                     
                     </tbody>
                   </table>
                 </div>
+
+                <ReactPaginate
+                  previousLabel={<FaAngleLeft/>}
+                  nextLabel={<FaAngleRight/>}
+                  breakLabel={"..."}
+                  pageCount={pageCount}
+                  marginPagesDisplayed={2}
+                  pageRangeDisplayed={3}
+                  onPageChange={handlePageClick}
+                  containerClassName={"pagination"}
+                  activeClassName={"active"}
+                  pageClassName={"page-item"}
+                  pageLinkClassName={"page-link"}
+                  previousClassName={"page-item"}
+                  previousLinkClassName={"page-link"}
+                  nextClassName={"page-item"}
+                  nextLinkClassName={"page-link"}
+                  breakClassName={"page-item"}
+                  breakLinkClassName={"page-link"}
+                />
               </div>
             )}
           </div>
         </div>
-        <Footer />
       </div>
     </>
   );

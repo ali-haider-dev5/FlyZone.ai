@@ -1,6 +1,7 @@
 /* Main Login */
 .login-page {
-  padding-block: 5rem;
+  /* padding: clamp(1rem , 10vw , 5rem); */
+  padding-top: 3rem;
   min-height: 100vh;
   background: linear-gradient(to top, rgba(1, 181, 255, 1) 20%,
       rgba(12, 61, 242, 1) 100%);
@@ -34,6 +35,12 @@
 /* Login Right Side */
 .login-right {
   width: 70%;
+  position: relative;
+  align-self: center;
+}
+
+.otp-right {
+  width: 30%;
   position: relative;
   align-self: center;
 }
@@ -141,8 +148,20 @@
 }
 
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
+ 
+  .otp-right {
+    width: 80%;
+  }
+}
+
+
+@media (max-width: 955px) {
   .login-right {
     width: 100%;
+    margin-bottom: 4rem;
+  }
+  .otp-right {
+    width: 90%;
   }
 }

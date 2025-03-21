@@ -1,31 +1,40 @@
 import React from "react";
+import TableWrapper from './style'
 
-const Table = ({ columns, data, renderRow }) => {
+const Table = ({ columns, data, renderRow, loading }) => {
     return (
-        <div className="table-responsive">
+        <TableWrapper>
             <table className="table m-0">
                 <thead>
                     <tr>
                         {columns.map((header, index) => (
-                            <th key={index} scope="col">{header}</th>
+                            <th key={index}>{header}</th>
                         ))}
                     </tr>
                 </thead>
                 <tbody>
-                    {data?.length > 0 ? (
-                        data?.map((record, index) => renderRow(record, index))
-                    ) : (
+                    {loading ? (
                         <tr>
                             <td colSpan={columns.length} className="text-center p-4">
-                                <h1> No Data Found</h1>
-                                {/* <div class="spinner-border " role="status">
-                                </div> */}
+                                <div className="spinner-border text-primary" role="status">
+                                    <span className="visually-hidden">Loading...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    ) : data?.length > 0 ? (
+                        data.map((record, index) => renderRow(record, index))
+                    ) : (
+                        <tr >
+                          <td colSpan={columns.length}>
+                            <div className="text-center">
+                            <strong>No Data Found</strong>
+                            </div>
                             </td>
                         </tr>
                     )}
                 </tbody>
             </table>
-        </div>
+        </TableWrapper>
     );
 };
 
