@@ -1,7 +1,7 @@
 import React from "react";
 import { Route } from "react-router-dom";
 import { Navigate, Outlet } from "react-router-dom";
-import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../../utils/helpers";
+import { getTokenFromLocalStorage } from "../../../utils/helpers";
 import ProfileRoutes from "./profileRoutes";
 import AdminRoutes from "./adminRoutes";
 import DashboardLayout from "../../../components/DashboardLayout";

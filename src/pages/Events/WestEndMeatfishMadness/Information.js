@@ -1,9 +1,9 @@
 import React from "react";
 import EventsNavbar from "../../../components/EventsNavbar";
-import Footer from "../../../components/Footer";
 import WestEndMadnessImage from "../../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
+import DaySchedule from "../../../components/DaySchedule";
 
 const Information = () => {
   return (
@@ -52,343 +52,44 @@ const Information = () => {
               and make memories that will last a lifetime. Let's make this{" "}
               <b>West End Madness a Invitational adventure!</b>
             </p>
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="text-left mb-4">
-                <p className="schedule-header">
-                  Schedule Of <br />
-                  Events
-                </p>
-              </div>
-              <div className="section">
-                <ul className="list-unstyled text-start d-flex flex-column gap-4">
-                  <li className="d-flex me-2">
-                    <div className="checkmark-circle me-2">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-bold">
-                      April 24th to April 26th, 2025
-                    </span>
-                  </li>
-                  <li className="d-flex me-2">
-                    <div className="checkmark-circle me-2">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-bold">
-                      Registration and Bag Pick up <br /> 4:00PM – 6:00PM
-                    </span>
-                  </li>
-                  <li className="d-flex me-2">
-                    <div className="checkmark-circle me-2">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-bold">Captain’s Meeting 6:00PM</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="section-card">
-                <h4 className="fw-bold">Day 1 Fishing</h4>
-                <p>Friday, April 25th 2025</p>
-                <ul className="list-unstyled text-start p-2 section-card-inner">
-                  <li className="d-flex align-items-center mb-3">
-                    <div className="checkmark-circle me-3">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-semibold">
-                      6:00 AM Boats may leave Blue Marlin Cove Marina
-                    </span>
-                  </li>
-                  <li className="d-flex align-items-center mb-3">
-                    <div className="checkmark-circle me-3">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-semibold">
-                      4:00 PM Boats must be checked into the Marina
-                    </span>
-                  </li>
-                  <li className="d-flex align-items-center">
-                    <div className="checkmark-circle me-3">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-semibold">
-                      3:00 PM Weigh Station Open
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="col-lg-4 col-md-6 col-sm-12">
-              <div className="section-card">
-                <h4 className="fw-bold">Day 2 Fishing</h4>
-                <p>Saturday, April 26th 2025</p>
-                <ul className="list-unstyled text-start p-2 section-card-inner">
-                  <li className="d-flex align-items-center mb-3">
-                    <div className="checkmark-circle me-3">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-semibold">
-                      6:00 AM Boats may leave Blue Marlin Cove Marina
-                    </span>
-                  </li>
-                  <li className="d-flex align-items-center mb-3">
-                    <div className="checkmark-circle me-3">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-semibold">
-                      4:00 PM Boats must be checked into the Marina
-                    </span>
-                  </li>
-                  <li className="d-flex align-items-center">
-                    <div className="checkmark-circle me-3">
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 32 32"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
-                          d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32ZM15.6318 19.8961L21.8379 13.4961L20.4021 12.1039L14.8858 17.7926L11.5695 14.6357L10.1905 16.0843L14.2245 19.9243L14.9421 20.6074L15.6318 19.8961Z"
-                          fill="url(#paint0_linear_47_3299)"
-                        />
-                        <defs>
-                          <linearGradient
-                            id="paint0_linear_47_3299"
-                            x1="15.9999"
-                            y1="31.0538"
-                            x2="15.9999"
-                            y2="1.48336e-09"
-                            gradientUnits="userSpaceOnUse"
-                          >
-                            <stop stop-color="#00B7FE" />
-                            <stop offset="1" stop-color="#5823FF" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
-                    <span className="fw-semibold">
-                      3:00 PM Weigh Station Open
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <DaySchedule
+              title="Schedule Of Events"
+              date="April 24th to April 26th, 2025"
+              events={[
+                {
+                  time: "4:00PM – 6:00PM",
+                  text: "Registration and Bag Pick up",
+                },
+                { time: "6:00PM", text: "Captain’s Meeting" },
+              ]}
+            />
+            <DaySchedule
+              title="Day 1 Fishing"
+              date="Friday, April 25th 2025"
+              events={[
+                { time: "7:00AM", text: "Call for 'Lines In'" },
+                { time: "4:00PM", text: "Lines OUT" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
+              ]}
+            />
+            <DaySchedule
+              title="Day 2 Fishing"
+              date="Saturday, April 26th 2025"
+              events={[
+                { time: "7:00AM", text: "Call for 'Lines In'" },
+                { time: "4:00PM", text: "Lines OUT" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
+              ]}
+            />
           </div>
           <div className="text-center mt-5">
-            <p className="award-text">Award Dinner 6:00PM</p>
+            <p className="award-text">Awards ceremony 6:00PM</p>
           </div>
         </div>
       </section>

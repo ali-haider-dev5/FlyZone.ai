@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { BiPlus, BiListPlus, BiSolidTrash } from "react-icons/bi";
+import { BiPlus, BiListPlus} from "react-icons/bi";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
   useCreateCategoryMutation,

@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import Start1 from "../assets/images/start-heo-img-1.png";
 import Start2 from "../assets/images/start-heo-img-2.png";
 import { getTokenFromLocalStorage, IsAdminLoggedIn } from "./helpers.js";

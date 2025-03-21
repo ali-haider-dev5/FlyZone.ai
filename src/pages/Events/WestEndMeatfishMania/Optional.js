@@ -7,7 +7,7 @@ const WestEndMeatfishManiaOptional = () => {
   return (
     <section className="rules-section">
       <img className="rules-bg" src={EventInformationBg} alt="fish" />
-      <EventsNavbar basePath="/events" links="westEndMeatFishMadness" />
+      <EventsNavbar basePath="/events" links="westEndMeatFishMania" />
       <div className="container mt-5 events-para">
         <h1 className="title">West End Meatfish Mania Optional</h1>
         <div className="d-flex justify-content-center my-3">

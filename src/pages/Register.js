@@ -75,9 +75,9 @@ const Register = () => {
     // setShowModal(false);
   }, []);
 
-  const closeModal = () => {
-    setShowModal(false);
-  };
+  // const closeModal = () => {
+  //   setShowModal(false);
+  // };
 
   const onSubmit = async (data) => {
     setShowLoaderModal(true);

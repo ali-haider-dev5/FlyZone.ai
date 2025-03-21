@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Pusher from "pusher-js";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+<<<<<<< Updated upstream
+import {useNavigate } from "react-router-dom";
+=======
+import { useNavigate } from "react-router-dom";
+>>>>>>> Stashed changes
 import { convertToFormData } from "../../utils/helpers";
 import { IoSend } from "react-icons/io5";
 //component
@@ -11,21 +15,38 @@ import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayCla
 import ChubClayOpen from "../../components/LeaderBoard/ChubClayOpen";
 import ChubClayInvitational from "../../components/LeaderBoard/ChubClayInvitational";
 import Select from "../../components/Select";
-import Input from "../../components/Input";
 import Button from "../../components/Button";
 //images
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
-import ChatUser from "../../assets/images/chat-user.svg";
-import { useCreateCommentMutation, useGetOneThreadCommentsMutation, useGetSubCategoryMutation } from "../../features/forum/api";
+import {
+  useCreateCommentMutation,
+  useGetOneThreadCommentsMutation,
+  useGetSubCategoryMutation,
+} from "../../features/forum/api";
 import { UserAvatar } from "../../components/userAvater";
 
-const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false }) => {
+<<<<<<< Updated upstream
+const LeaderBoard = ({
+  footer,
+  show,
+  label,
+  chatBox,
+  defaultChatState = false,
+}) => {
+=======
+const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
+>>>>>>> Stashed changes
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Chub Cay Classic");
   const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] = useState([]);
+<<<<<<< Updated upstream
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =useState([]);
+=======
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
+    useState([]);
+>>>>>>> Stashed changes
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
@@ -34,14 +55,14 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
   const [commentnew, setCommentsNew] = useState();
   const [GetComments] = useGetOneThreadCommentsMutation();
   const [createComment] = useCreateCommentMutation();
-  const [getThreads] = useGetSubCategoryMutation()
+  const [getThreads] = useGetSubCategoryMutation();
   const [message, setMessage] = useState("");
   const [optionsData, setOptionsData] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
   const [isSending, setIsSending] = useState(false);
+
   const getTournamentRecord = async () => {
     setLoading(true);
-
     try {
       const response = await axios.get(
         "https://flyzone.ai/flyzone_laravel/api/tournaments",
@@ -107,16 +128,21 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
       date: "May 8th to 10th, 2025",
       isRegistrationOpen: true,
     },
-    {
-      id: "meatfish-madness",
-      image: MeatFishMadness,
-      date: "April 24th to 26th, 2025",
-      isRegistrationOpen: true,
-    },
+    // {
+    //   id: "meatfish-madness",
+    //   image: MeatFishMadness,
+    //   date: "April 24th to 26th, 2025",
+    //   isRegistrationOpen: true,
+    // },
   ];
 
-  const TournamentCard = ({ image, date, link, isRegistrationOpen, tournamentType }) => {
-
+  const TournamentCard = ({
+    image,
+    date,
+    link,
+    isRegistrationOpen,
+    tournamentType,
+  }) => {
     const getEventId = () => {
       if (tournamentType === "meatfish-mania") return 3;
       if (tournamentType === "meatfish-madness") return 2;
@@ -128,17 +154,17 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
     return (
       <div className="tournament-card">
         <div
-          className="first-banner d-flex"
+          className="d-flex first-banner"
           onClick={(e) => {
             if (!isRegistrationOpen) return;
             navigate(`${link}/${eventId}`);
           }}
         >
           <img src={image} alt="Tournament Banner" />
-          <div className="info-event align-content-lg-end gap-1">
+          <div className="align-content-lg-end gap-1 info-event">
             <h4>Happening From</h4>
             <span>{date}</span>
-            <div className="d-flex gap-2 flex-lg-row flex-column mt-2">
+            <div className="d-flex flex-column flex-lg-row gap-2 mt-2">
               <button
                 className="btn btn-white"
                 onClick={(e) => {
@@ -166,21 +192,16 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
     );
   };
 
-
-
   useEffect(() => {
     handleGetAllThreads();
   }, [tournament]);
 
-
-
   useEffect(() => {
     console.log("Pusher useEffect running in this component...");
 
-
     const pusher = new Pusher("e043156dd8c59ea21bfe", {
       cluster: "us2",
-      encrypted: true
+      encrypted: true,
     });
 
     const channel = pusher.subscribe(`thread-chat-${selectedOption?.value}`);
@@ -208,11 +229,16 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
   const handleGetAllThreads = async () => {
     try {
       const response = await getThreads(tournament);
-      if (response?.data?.data.length > 0 && response?.data?.data[0]?.threads?.length > 0) {
-        const formattedOptions = response?.data?.data[0]?.threads.map((thread) => ({
-          value: thread.id,
-          label: thread.name,
-        }));
+      if (
+        response?.data?.data.length > 0 &&
+        response?.data?.data[0]?.threads?.length > 0
+      ) {
+        const formattedOptions = response?.data?.data[0]?.threads.map(
+          (thread) => ({
+            value: thread.id,
+            label: thread.name,
+          })
+        );
 
         setOptionsData(formattedOptions);
         if (formattedOptions.length > 0) {
@@ -222,7 +248,6 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
         setOptionsData([]);
         setSelectedOption(null);
       }
-
     } catch (error) {
       console.error("Error fetching threads:", error);
     }
@@ -240,20 +265,14 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
     }
   };
 
-
-
   const handleReplySubmit = async () => {
     if (!selectedOption?.value || !message.trim()) return;
-
-    setIsSending(true); // Show loader
-
+    setIsSending(true); 
     const newReply = {
       message: message,
       thread_id: selectedOption.value,
     };
-
     const formData = convertToFormData(newReply);
-
     try {
       const response = await createComment(formData);
       if (response?.data) {
@@ -267,17 +286,24 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
     }
   };
 
-
   return (
     <div className="container">
+<<<<<<< Updated upstream
       {label && <p className="leaderboard-p text-center">{tournament}</p>}
-      <div className={`row ${chatSection ? "flex-column-reverse flex-lg-row " : ""}`}>
+=======
+      {label && <p className="text-center leaderboard-p">{tournament}</p>}
+>>>>>>> Stashed changes
+      <div
+        className={`row ${
+          chatSection ? "flex-column-reverse flex-lg-row " : ""
+        }`}
+      >
         <div className={chatSection ? "col-lg-8" : "col-lg-12"}>
           <section
             className={`leaderboard-page ${label ? "" : "layout-space"}`}
           >
             <div>
-              <div className="my-2 filter-row d-flex justify-content-end align-items-center gap-4">
+              <div className="d-flex align-items-center justify-content-end filter-row gap-4 my-2">
                 <div>
                   <select
                     id="dropdown"
@@ -300,7 +326,13 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                   </select>
                 </div>
                 <div>
-                  {chatBox ? <Button text={!chatSection ? "Live Chat" : "Hide Chat"} height="38px" onClick={() => setChatSection(!chatSection)} /> : null}
+                  {chatBox ? (
+                    <Button
+                      text={!chatSection ? "Live Chat" : "Hide Chat"}
+                      height="38px"
+                      onClick={() => setChatSection(!chatSection)}
+                    />
+                  ) : null}
                 </div>
               </div>
 
@@ -309,19 +341,16 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                   <div className="loader"></div>
                 </div>
               )}
-
               {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
                 <WahooOpenLeaderBoard
                   blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
                 />
               )}
-
               {!loading && tournament === "Blue Marline Cove Championship" && (
                 <ChampionshipLeaderBoard
                   blueMarlineChampionSip={blueMarlineCoveChampionship}
                 />
               )}
-
               {!loading && tournament === "Chub Cay Classic" && (
                 <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
               )}
@@ -342,12 +371,18 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                 <div className="d-flex justify-content-between gap-5">
                   <div className="d-flex flex-column">
                     <span className="fw-bold">Comments</span>
-                    <span style={{ fontSize: '0.7rem' }}>{commentnew?.length} Comments</span>
+                    <span style={{ fontSize: "0.7rem" }}>
+                      {commentnew?.length} Comments
+                    </span>
                   </div>
                   <div className="select-width">
-                    <Select options={optionsData} value={selectedOption} onChange={(selected) => {
-                      setSelectedOption(selected)
-                    }} />
+                    <Select
+                      options={optionsData}
+                      value={selectedOption}
+                      onChange={(selected) => {
+                        setSelectedOption(selected);
+                      }}
+                    />
                   </div>
                 </div>
               </div>
@@ -360,80 +395,125 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                         return (
                           <div
                             key={index}
-                            className={`d-flex flex-column ${isCurrentUser ? "align-items-end" : "align-items-start"}`}
+                            className={`d-flex flex-column ${
+                              isCurrentUser
+                                ? "align-items-end"
+                                : "align-items-start"
+                            }`}
                           >
-                            <div className={`d-flex gap-2 align-items-center ${isCurrentUser ? "justify-content-end" : "justify-content-start"}`}>
+                            <div
+                              className={`d-flex gap-2 align-items-center ${
+                                isCurrentUser
+                                  ? "justify-content-end"
+                                  : "justify-content-start"
+                              }`}
+                            >
                               {!isCurrentUser && (
                                 <>
-                                  <UserAvatar name={chat?.user?.name} size={30} />
+                                  <UserAvatar
+                                    name={chat?.user?.name}
+                                    size={30}
+                                  />
 
-                                  <h4 className="chat-message m-0">{chat?.user?.name}</h4>
+<<<<<<< Updated upstream
+                                  <h4 className="chat-message m-0">
+=======
+                                  <h4 className="m-0 chat-message">
+>>>>>>> Stashed changes
+                                    {chat?.user?.name}
+                                  </h4>
                                 </>
                               )}
 
-                              <span className="time">{new Date(chat?.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                              <span className="time">
+                                {new Date(chat?.created_at).toLocaleTimeString(
+                                  [],
+                                  { hour: "2-digit", minute: "2-digit" }
+                                )}
+                              </span>
 
                               {isCurrentUser && (
                                 <>
-                                  <h4 className="chat-message m-0">{chat?.user?.name}</h4>
-                                  <UserAvatar name={chat?.user?.name} size={30} />
-
-
+<<<<<<< Updated upstream
+                                  <h4 className="chat-message m-0">
+=======
+                                  <h4 className="m-0 chat-message">
+>>>>>>> Stashed changes
+                                    {chat?.user?.name}
+                                  </h4>
+                                  <UserAvatar
+                                    name={chat?.user?.name}
+                                    size={30}
+                                  />
                                 </>
                               )}
                             </div>
                             <p
-                              className={`chat-message p-2 rounded w-auto mt-2 bg-light text-dark ${isCurrentUser ? " text-end" : " text-start"}`}
+                              className={`chat-message p-2 rounded w-auto mt-2 bg-light text-dark ${
+                                isCurrentUser ? " text-end" : " text-start"
+                              }`}
                             >
                               {chat?.message}
                             </p>
-
                           </div>
                         );
                       })
                     ) : (
-                      <p className="text-center mt-3">No messages yet. Start the conversation!</p>
+                      <p className="text-center mt-3">
+                        No messages yet. Start the conversation!
+                      </p>
                     )}
-                  
                   </>
                 ) : (
                   <div className="text-center mt-4">
-                    <p >You need to log in to view messages.</p>
-                    <button className="btn btn-primary" onClick={() => navigate("/login")}>
+                    <p>You need to log in to view messages.</p>
+                    <button
+                      className="btn btn-primary"
+                      onClick={() => navigate("/login")}
+                    >
                       Login Now
                     </button>
                   </div>
                 )}
-              
-
-
-            </div>
-            <div className="d-flex align-items-center mt-2">
-                      <textarea
-                        placeholder="Add Message Here"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !e.shiftKey) {
-                            e.preventDefault(); // Prevents newline
-                            handleReplySubmit();
-                          }
-                        }}
-                        className="form-control me-2"
-                        disabled={isSending}
-                        rows="3"
-                        style={{ height: '40px', resize: 'none' }} // Prevents resizing
-                      ></textarea>
-
-                      <button
-                        onClick={handleReplySubmit}
-                        className="btn btn-primary"
-                        disabled={!user || isSending}
-                      >
-                        {isSending ? <span className="spinner-border spinner-border-sm"></span> : <IoSend />}
-                      </button>
-                    </div>
               </div>
+              <div className="d-flex align-items-center mt-2">
+                <textarea
+                  placeholder="Add Message Here"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+<<<<<<< Updated upstream
+                      e.preventDefault();
+=======
+                      e.preventDefault(); // Prevents newline
+>>>>>>> Stashed changes
+                      handleReplySubmit();
+                    }
+                  }}
+                  className="form-control me-2"
+                  disabled={isSending}
+                  rows="3"
+<<<<<<< Updated upstream
+                  style={{ height: "40px", resize: "none" }}
+=======
+                  style={{ height: "40px", resize: "none" }} // Prevents resizing
+>>>>>>> Stashed changes
+                ></textarea>
+
+                <button
+                  onClick={handleReplySubmit}
+                  className="btn btn-primary"
+                  disabled={!user || isSending}
+                >
+                  {isSending ? (
+                    <span className="spinner-border spinner-border-sm"></span>
+                  ) : (
+                    <IoSend />
+                  )}
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>
@@ -445,22 +525,21 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
         ""
       ) : (
         <>
-          <div className="container mb-5" style={{ marginTop: '4rem' }}>
+          <div className="container mb-5" style={{ marginTop: "4rem" }}>
             <div className="text-center mb-3">
               <b>See what’s coming next in FlyZone Fishing world:</b>
             </div>
-            <div className="row">
+            <div className="row d-flex justify-content-center">
               {tournaments?.map((tournament) => (
-                <div className="col-md-6">
+                <div className="col-md-6 ">
                   <TournamentCard
                     key={tournament.id}
                     image={tournament.image}
                     date={tournament.date}
                     link={`/tournaments/west-end-${tournament.id}`}
                     isRegistrationOpen={tournament.isRegistrationOpen}
-                    tournamentType={tournament.id} // Pass "westEndMeatFishMania" or "westEndMeatFishMadness"
+                    tournamentType={tournament.id}
                   />
-
                 </div>
               ))}
             </div>

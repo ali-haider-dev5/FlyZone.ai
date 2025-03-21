@@ -2,10 +2,12 @@ import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useVerifyOtpMutation, useResendOtpMutation } from "../../features/user/api";
+import {
+  useVerifyOtpMutation,
+  useResendOtpMutation,
+} from "../../features/user/api";
 import { convertToFormData } from "../../utils/helpers";
 import { StarImages } from "../../utils/common";
-
 import "../../assets/css/login.css";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -72,21 +74,21 @@ export default function VerifyOtp() {
 
   // Handle OTP Resend
   const handleResendOtp = async () => {
-    if (resendDisabled) return; 
+    if (resendDisabled) return;
     try {
-      setResendDisabled(true); 
+      setResendDisabled(true);
       const formData = convertToFormData({ user_id });
       const response = await resendOtp(formData).unwrap();
 
       if (response.success) {
         toast.success(response?.messages[0] || "OTP resent successfully!");
-        setResendDisabled(false); 
+        setResendDisabled(false);
       } else {
         toast.error(response?.messages[0] || "Failed to resend OTP.");
       }
     } catch (error) {
       toast.error(error?.message || "Something went wrong.");
-    } 
+    }
   };
 
   return (
@@ -116,12 +118,17 @@ export default function VerifyOtp() {
 
               {/* Resend OTP */}
               <div>
-
-
                 <div className="text-center mt-4">
-                  <button className="login-btn" type="submit" disabled={isLoading}>
+                  <button
+                    className="login-btn"
+                    type="submit"
+                    disabled={isLoading}
+                  >
                     {isLoading ? (
-                      <div className="spinner-border text-light" role="status"></div>
+                      <div
+                        className="spinner-border text-light"
+                        role="status"
+                      ></div>
                     ) : (
                       "Verify"
                     )}
@@ -149,7 +156,6 @@ export default function VerifyOtp() {
               </div>
             </form>
           </div>
-
           {/* Star Motion Animation */}
           {StarImages.map((image, index) => (
             <motion.img
@@ -158,7 +164,12 @@ export default function VerifyOtp() {
               alt="Get Started Button Arrow"
               className={image.className}
               animate={{ x: ["0px", "10px", "0px"] }}
-              transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
+              transition={{
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 2,
+                ease: "easeInOut",
+              }}
             />
           ))}
         </div>
