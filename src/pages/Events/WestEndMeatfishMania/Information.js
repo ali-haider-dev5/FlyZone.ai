@@ -8,8 +8,6 @@ import DaySchedule from "../../../components/DaySchedule";
 
 
 const Information = () => {
-<<<<<<< Updated upstream
-=======
   // const totalWeightRecordTableColumn = [
   //   {
   //     Header: "Boat Name",
@@ -34,7 +32,6 @@ const Information = () => {
   //     sortType: "basic",
   //   },
   // ];
->>>>>>> Stashed changes
 
   return (
     <div>
