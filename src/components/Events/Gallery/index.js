@@ -1,8 +1,5 @@
 import React, { useState } from "react";
 import { Modal } from "react-bootstrap";
-import EventsNavbar from "../../../components/EventsNavbar";
-import Footer from "../../../components/Footer";
-import Line from "../../../assets/images/line.png";
 import Gallery01 from "../../../assets/images/new/gallery-01.png";
 import Gallery02 from "../../../assets/images/new/gallery-02.png";
 import Gallery03 from "../../../assets/images/new/gallery-03.png";
@@ -20,37 +17,31 @@ import Image14 from "../../../assets/images/new/14.png";
 import Image16 from "../../../assets/images/new/16.png";
 import Image17 from "../../../assets/images/new/17.png";
 import Image18 from "../../../assets/images/new/18.png";
+import EventsNavbar from "../../EventsNavbar";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
+import Line from "../../../assets/images/line.png";
 
-const Gallery = () => {
+const GalleryComponent = ({ basePath, links }) => {
   const [modalImage, setModalImage] = useState(null);
   const [showModel, setShowModel] = useState(false);
-
-  // Function to open modal
   const openModal = (src) => {
     setModalImage(src);
     setShowModel(true);
   };
-
-  // Function to close modal
-  const closeModal = () => {
-    setModalImage(null);
-  };
-
   return (
     <div>
       <section className="gallery-section">
-        <img className="gallery-bg" src={EventInformationBg} alt="fish" />
-        <EventsNavbar basePath="/events" links="wahoo" />
-
-        <div className="container 3">
+        <img className="gallery-bg" src={EventInformationBg} alt="Background" />
+        {basePath && links && (
+          <EventsNavbar basePath={basePath} links={links} />
+        )}
+        <div className="container">
           <h1 className="title mt-3">Photo Gallery</h1>
           <div className="d-flex justify-content-center my-3">
             <img className="img-line" src={Line} alt="line" />
           </div>
         </div>
       </section>
-
       <div class="container d-flex justify-content-center ">
         <div class="left-body">
           <div class="gallery-container">
@@ -165,33 +156,6 @@ const Gallery = () => {
           </div>
         </div>
       </div>
-
-      {/* Modal */}
-      {/* {modalImage && (
-        <div
-          className=" d-flex align-items-center justify-content-center  position-absolute top-0"
-          style={{
-            display: "flex",
-            backgroundColor: "rgba(255, 255, 255, 0.8)",
-            zIndex: 1050, 
-            width:'auto',
-            height:'100vh'
-          }}          
-          onClick={closeModal}
-        >
-          <div
-            className="modal-dialog"
-            // style={{ maxWidth: "90%", maxHeight: "80%" }}
-          >
-            <img
-              src={modalImage}
-              alt="Modal Content"
-              className="img-fluid"
-              style={{ borderRadius: "4px" }}
-            />
-          </div>
-        </div>
-      )} */}
       {modalImage && (
         <Modal
           show={showModel}
@@ -213,9 +177,8 @@ const Gallery = () => {
           </Modal.Body>
         </Modal>
       )}
-      <Footer />
     </div>
   );
 };
 
-export default Gallery;
+export default GalleryComponent;
