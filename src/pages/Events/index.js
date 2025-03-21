@@ -1,10 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import MiniNavbar from "../../components/MiniNavbar";
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
 import GetService from "../../components/GetService";
-// Images
 import Blue from "../../assets/images/blue-marlin.png";
 import Classic from "../../assets/images/Chub Cay Classic - TOURNAMENT LOGO (2) 1.svg";
 import Open from "../../assets/images/Chub Cay Open LOGO 1.png";
@@ -16,9 +12,6 @@ import Camp from "../../assets/images/camp.png";
 export default function Events() {
   return (
     <div>
-      <MiniNavbar />
-      <MainNavbar />
-      {/* Our About */}
       <div className="container mt-5">
         <div className="container d-flex mt-5 flex-column flex-lg-row gap-5">
           <div className="hero-left">
@@ -1000,10 +993,8 @@ export default function Events() {
             />
           </div>
         </div>
-        {/* Get Service */}
         <GetService />
       </div>
-      <Footer />
     </div>
   );
 }

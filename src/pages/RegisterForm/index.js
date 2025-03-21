@@ -1,13 +1,10 @@
 import React, { useState } from "react";
-import { useForm } from "react-hook-form";
 import axios from "axios";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import Line from "../../assets/images/line.png";
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
-import MiniNavbar from "../../components/MiniNavbar";
 import "react-toastify/dist/ReactToastify.css";
-import { useNavigate } from "react-router-dom";
 
 const Register = () => {
   const {
@@ -71,17 +68,11 @@ const Register = () => {
   return (
     <div>
       <ToastContainer />
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
-
       <section className="register-section layout-space">
         <div className="content-center">
           <h1>Registration Form</h1>
           <img className="responsive-line" src={Line} alt="line" />
         </div>
-
         <section className="form-section">
           <div className="form-container">
             <form className="form-c" onSubmit={handleSubmit(onSubmit)}>
@@ -168,8 +159,6 @@ const Register = () => {
           </div>
         </section>
       </section>
-
-      <Footer />
     </div>
   );
 };
