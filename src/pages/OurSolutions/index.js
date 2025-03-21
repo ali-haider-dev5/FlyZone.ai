@@ -1,8 +1,5 @@
 import { motion } from "framer-motion";
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
 import GetService from "../../components/GetService";
-import MiniNavbar from "../../components/MiniNavbar";
 // Images
 import Solution1 from "../../assets/images/solution.png";
 

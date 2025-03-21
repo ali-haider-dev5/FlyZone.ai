@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import Pusher from "pusher-js";
+<<<<<<< Updated upstream
 import {useNavigate } from "react-router-dom";
+=======
+import { useNavigate } from "react-router-dom";
+>>>>>>> Stashed changes
 import { convertToFormData } from "../../utils/helpers";
 import { IoSend } from "react-icons/io5";
 //component
@@ -22,6 +26,7 @@ import {
 } from "../../features/forum/api";
 import { UserAvatar } from "../../components/userAvater";
 
+<<<<<<< Updated upstream
 const LeaderBoard = ({
   footer,
   show,
@@ -29,11 +34,19 @@ const LeaderBoard = ({
   chatBox,
   defaultChatState = false,
 }) => {
+=======
+const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
+>>>>>>> Stashed changes
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Chub Cay Classic");
   const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
+<<<<<<< Updated upstream
   const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =useState([]);
+=======
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
+    useState([]);
+>>>>>>> Stashed changes
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
@@ -141,17 +154,17 @@ const LeaderBoard = ({
     return (
       <div className="tournament-card">
         <div
-          className="first-banner d-flex"
+          className="d-flex first-banner"
           onClick={(e) => {
             if (!isRegistrationOpen) return;
             navigate(`${link}/${eventId}`);
           }}
         >
           <img src={image} alt="Tournament Banner" />
-          <div className="info-event align-content-lg-end gap-1">
+          <div className="align-content-lg-end gap-1 info-event">
             <h4>Happening From</h4>
             <span>{date}</span>
-            <div className="d-flex gap-2 flex-lg-row flex-column mt-2">
+            <div className="d-flex flex-column flex-lg-row gap-2 mt-2">
               <button
                 className="btn btn-white"
                 onClick={(e) => {
@@ -275,7 +288,11 @@ const LeaderBoard = ({
 
   return (
     <div className="container">
+<<<<<<< Updated upstream
       {label && <p className="leaderboard-p text-center">{tournament}</p>}
+=======
+      {label && <p className="text-center leaderboard-p">{tournament}</p>}
+>>>>>>> Stashed changes
       <div
         className={`row ${
           chatSection ? "flex-column-reverse flex-lg-row " : ""
@@ -286,7 +303,7 @@ const LeaderBoard = ({
             className={`leaderboard-page ${label ? "" : "layout-space"}`}
           >
             <div>
-              <div className="my-2 filter-row d-flex justify-content-end align-items-center gap-4">
+              <div className="d-flex align-items-center justify-content-end filter-row gap-4 my-2">
                 <div>
                   <select
                     id="dropdown"
@@ -398,7 +415,11 @@ const LeaderBoard = ({
                                     size={30}
                                   />
 
+<<<<<<< Updated upstream
                                   <h4 className="chat-message m-0">
+=======
+                                  <h4 className="m-0 chat-message">
+>>>>>>> Stashed changes
                                     {chat?.user?.name}
                                   </h4>
                                 </>
@@ -413,7 +434,11 @@ const LeaderBoard = ({
 
                               {isCurrentUser && (
                                 <>
+<<<<<<< Updated upstream
                                   <h4 className="chat-message m-0">
+=======
+                                  <h4 className="m-0 chat-message">
+>>>>>>> Stashed changes
                                     {chat?.user?.name}
                                   </h4>
                                   <UserAvatar
@@ -458,14 +483,22 @@ const LeaderBoard = ({
                   onChange={(e) => setMessage(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) {
+<<<<<<< Updated upstream
                       e.preventDefault();
+=======
+                      e.preventDefault(); // Prevents newline
+>>>>>>> Stashed changes
                       handleReplySubmit();
                     }
                   }}
                   className="form-control me-2"
                   disabled={isSending}
                   rows="3"
+<<<<<<< Updated upstream
                   style={{ height: "40px", resize: "none" }}
+=======
+                  style={{ height: "40px", resize: "none" }} // Prevents resizing
+>>>>>>> Stashed changes
                 ></textarea>
 
                 <button
