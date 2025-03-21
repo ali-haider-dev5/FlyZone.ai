@@ -4,7 +4,6 @@ import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_la
 import { UserAvatar } from "../../components/userAvater";
 import addressImg from "../../assets/images/profile/address.svg";
 import phoneImg from "../../assets/images/profile/phone.svg";
-import InboxImg from "../../assets/images/profile/inbox.png";
 import BoatImg from "../../assets/images/profile/boat-icon.svg";
 
 import { useSelector } from "react-redux";
@@ -27,7 +26,6 @@ import Image14 from "../../assets/images/new/14.png";
 import Image16 from "../../assets/images/new/16.png";
 import Image17 from "../../assets/images/new/17.png";
 import Image18 from "../../assets/images/new/18.png";
-import EventInformationBg from "../../assets/images/event-informat-bg.png";
 export default function Profile() {
   const userData = useSelector((state) => state.user?.user);
   const [user, setUser] = useState(userData);
@@ -40,14 +38,10 @@ export default function Profile() {
     setShowModel(true);
   };
 
-  // Function to close modal
-  const closeModal = () => {
-    setModalImage(null);
-  };
+
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
     setUser(storedUser);
-    console.log(user);
   }, []);
 
   const navLinks = {

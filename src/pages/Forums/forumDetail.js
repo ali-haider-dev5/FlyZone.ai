@@ -211,7 +211,7 @@ export default function ForumDetail() {
                                             <img src={MessageBlackImage} />
                                             <p className="m-0 text-white">29</p>
                                         </button>
-                                        <button className="d-flex align-items-center justify-content-center">
+                                        <button className="d-flex align-items-center justify-content-center">R
                                             <img src={ShareBlackImage} />
                                         </button>
                                     </div> */}
@@ -219,7 +219,7 @@ export default function ForumDetail() {
               </div>
             </div>
             <div className="">
-              <img src={thread?.image} width="250" />
+              <img src={thread?.image} width="250" alt="thread image" />
             </div>
           </div>
           <div>

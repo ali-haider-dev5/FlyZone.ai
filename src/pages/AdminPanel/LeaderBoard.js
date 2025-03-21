@@ -5,7 +5,7 @@ import { IoIosAddCircleOutline } from "react-icons/io";
 import { FaRegEdit } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BiDetail } from "react-icons/bi";
 import AddRecordModal from "./AddRecord";
@@ -23,7 +23,6 @@ const LeaderBoard = () => {
   const [dayChubCayInvitational, setDayChubCayInvitational] = useState(null);
   const [selectedRow, setSelectedRow] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isChubModalOpen, setIsChubModalOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
@@ -251,8 +250,8 @@ const LeaderBoard = () => {
                 name="touranment"
                 value={tournament}
               >
-                <option value="Chub Cay Classic">Chub Cay Classic</option>
                 <option value="Chub Cay Open">Chub Cay Open</option>
+                <option value="Chub Cay Classic">Chub Cay Classic</option>
                 <option value="Chub Cay Invitational">
                   Chub Cay Invitational
                 </option>

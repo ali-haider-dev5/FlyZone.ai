@@ -6,6 +6,33 @@ import DaySchedule from "../../../components/DaySchedule";
 
 
 const Information = () => {
+<<<<<<< Updated upstream
+=======
+  // const totalWeightRecordTableColumn = [
+  //   {
+  //     Header: "Boat Name",
+  //     accessor: "boat_name",
+  //   },
+  //   {
+  //     Header: "Captain Name",
+  //     accessor: "captain_name",
+  //   },
+  //   {
+  //     Header: "Day 1",
+  //     accessor: (row) => row.day_1_total || "---",
+  //   },
+  //   {
+  //     Header: "Day 2",
+  //     accessor: (row) => row.day_2_total || "---",
+  //   },
+  //   {
+  //     Header: "Total Weight (lbs)",
+  //     accessor: (row) => row.total_weight || "---",
+  //     id: "total_weight",
+  //     sortType: "basic",
+  //   },
+  // ];
+>>>>>>> Stashed changes
 
   return (
     <div>

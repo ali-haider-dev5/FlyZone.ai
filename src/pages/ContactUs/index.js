@@ -1,7 +1,4 @@
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
 import GetService from "../../components/GetService";
-import MiniNavbar from "../../components/MiniNavbar";
 import Phone from "../../assets/images/phone.png";
 import IconMessage from "../../assets/icons/icon-message.svg";
 import Map from "../../assets/images/map.png";
