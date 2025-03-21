@@ -33,7 +33,7 @@ const Applicants = () => {
       );
 
       if (response?.data?.data) {
-        setShowRecords(response.data.data);
+        setShowRecords(response.data.data.tournaments);
         setLoading(false)
       }
     } catch (err) {
@@ -47,7 +47,7 @@ const Applicants = () => {
 
   // Pagination Logic
   const offset = currentPage * recordsPerPage;
-  const currentRecords = showRecords.slice(offset, offset + recordsPerPage);
+  const currentRecords = showRecords?.slice(offset, offset + recordsPerPage);
   const totalPages = Math.ceil(showRecords.length / recordsPerPage);
 
   const handlePageClick = ({ selected }) => {

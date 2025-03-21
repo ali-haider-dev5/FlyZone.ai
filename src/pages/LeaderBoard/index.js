@@ -394,7 +394,21 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                     ) : (
                       <p className="text-center mt-3">No messages yet. Start the conversation!</p>
                     )}
-                    <div className="d-flex align-items-center mt-2">
+                  
+                  </>
+                ) : (
+                  <div className="text-center mt-4">
+                    <p >You need to log in to view messages.</p>
+                    <button className="btn btn-primary" onClick={() => navigate("/login")}>
+                      Login Now
+                    </button>
+                  </div>
+                )}
+              
+
+
+            </div>
+            <div className="d-flex align-items-center mt-2">
                       <textarea
                         placeholder="Add Message Here"
                         value={message}
@@ -419,20 +433,7 @@ const LeaderBoard = ({ footer, show, label, chatBox, defaultChatState = false })
                         {isSending ? <span className="spinner-border spinner-border-sm"></span> : <IoSend />}
                       </button>
                     </div>
-                  </>
-                ) : (
-                  <div className="text-center mt-4">
-                    <p >You need to log in to view messages.</p>
-                    <button className="btn btn-primary" onClick={() => navigate("/login")}>
-                      Login Now
-                    </button>
-                  </div>
-                )}
-
               </div>
-
-
-            </div>
           </div>
         )}
       </div>
