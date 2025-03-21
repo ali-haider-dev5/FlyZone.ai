@@ -9,7 +9,7 @@ const StyledSelect = styled(Select)`
     font-size: 14px;
     border-radius:6px;
     max-width:200px;
-    min-width:200px
+    min-width:100px
   }
 
   .react-select__menu {

@@ -1,5 +1,7 @@
 import React, { lazy } from "react";
 import { Route } from "react-router-dom";
+import { ChubClayInvitationalGallery, ChubClayInvitationalInformation, ChubClayInvitationalRules, ChubClayOpenGallery, ChubClayOpenInformation, ChubClayOpenRules, WestEndMeatFishManiaGallery, WestEndMeatFishManiaInformation, WestEndMeatFishManiaRules } from "../../pages";
+import WestEndMeatfishManiaOptional from "../../pages/Events/WestEndMeatfishMania/Optional";
 
 // Lazy load tournament components
 const WahooOpen = lazy(() =>
@@ -59,10 +61,21 @@ const TournamentRoutes = () => (
     <Route path="/tournaments/chub-cay-classic/rules" element={<ChubClayClassicRules />} />
     <Route path="/tournaments/chub-cay-classic/gallery" element={<ChubClayClassicGallery />} />
 
+    <Route path="/tournaments/chub-cay-open" element={<ChubClayOpenInformation />} />
+    <Route path="/tournaments/chub-cay-open/rules" element={<ChubClayOpenRules />} />
+    <Route path="/tournaments/chub-cay-open/gallery" element={<ChubClayOpenGallery />} />
+
+    
+    <Route path="/tournaments/chub-cay-invitational" element={<ChubClayInvitationalInformation />} />
+    <Route path="/tournaments/chub-cay-invitational/rules" element={<ChubClayInvitationalRules />} />
+    <Route path="/tournaments/chub-cay-invitational/gallery" element={<ChubClayInvitationalGallery />} />
+
     {/* West End Madness */}
-    <Route path="/tournaments/west-end-meatfish-madness" element={<WestEndMeatFishMadnessInfomation />} />
-    <Route path="/tournaments/west-end-meatfish-madness/rules" element={<WestEndMeatFishMadnessRules />} />
-    <Route path="/tournaments/west-end-meatfish-madness/gallery" element={<WestEndMeatFishMadnessGallery />} />
+    <Route path="/tournaments/west-end-meatfish-mania" element={<WestEndMeatFishManiaInformation/>} />
+    <Route path="/tournaments/west-end-meatfish-mania/rules" element={<WestEndMeatFishManiaRules />} />
+    <Route path="/tournaments/west-end-meatfish-mania/gallery" element={<WestEndMeatFishManiaGallery />} />
+    <Route path="/tournaments/west-end-meatfish-mania/optional" element={<WestEndMeatfishManiaOptional />} />
+
   </>
 );
 
