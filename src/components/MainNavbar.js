@@ -22,8 +22,7 @@ const MainNavbar = () => {
   };
 
   const logoutHandler = () => {
-    localStorage.removeItem("authToken");
-    localStorage.removeItem("user");
+    localStorage.clear();
     sessionStorage.clear();
     navigate("/login");
   };

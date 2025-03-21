@@ -8,7 +8,7 @@ function PaymentForm() {
   const stripe = useStripe();
   const elements = useElements();
   const navigate= useNavigate();
-  const [amount, setAmount] = useState(10);
+  const [amount, setAmount] = useState(1500);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(null);
   const [error, setError] = useState(null);
@@ -76,6 +76,7 @@ function PaymentForm() {
                     className="form-control"
                     id="amount"
                     value={amount}
+                    disabled={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="Amount"
                     required
