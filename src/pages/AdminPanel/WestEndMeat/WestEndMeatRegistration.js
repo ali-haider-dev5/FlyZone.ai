@@ -50,7 +50,7 @@ const WestEndMeatRegistration = () => {
   };
 
   const columns = [
-    "No", "Boat Name", "Captain Name", "Email", "Event Name", "Phone", "City", "State", "Address", "Action"
+    "No", "Boat Name", "Captain Name", "Email", "Event Name", "Phone", "City", "State", "Address"
   ];
 
   const renderRow = (record, index) => (
@@ -64,12 +64,6 @@ const WestEndMeatRegistration = () => {
       <td>{record.user.city || "N/A"}</td>
       <td>{record.user.state || "N/A"}</td>
       <td>{record.user.address || "N/A"}</td>
-      <td className="image-pointer">
-        <div className="d-flex gap-3">
-          <FaRegEdit className="fs-3 text-success" />
-          <RiDeleteBin6Line onClick={() => showDeleteModalHandler(record.id)} className="fs-3 text-danger" />
-        </div>
-      </td>
     </tr>
   );
 
