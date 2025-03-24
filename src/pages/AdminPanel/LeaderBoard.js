@@ -13,7 +13,7 @@ import AddRecordModal from "./AddRecord";
 const LeaderBoard = () => {
   const [day, setDay] = useState(1);
   const [loading, setLoading] = useState(true);
-  const [tournament, setTournament] = useState("Chub Cay Classic");
+  const [tournament, setTournament] = useState("Chub Cay Open");
   const [coveChampionshipData, setCoveChampionshiData] = useState(null);
   const [allwahooOpenData, setAllWahooOpenData] = useState([]);
   const [dayWahooOpenData, setDayWahooOpenData] = useState(null);

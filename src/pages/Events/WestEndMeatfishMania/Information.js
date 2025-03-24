@@ -4,32 +4,7 @@ import WestEndMeatfishImage from "../../../assets/images/West-End-Meatfish-Mania
 import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
 
-
 const Information = () => {
-  // const totalWeightRecordTableColumn = [
-  //   {
-  //     Header: "Boat Name",
-  //     accessor: "boat_name",
-  //   },
-  //   {
-  //     Header: "Captain Name",
-  //     accessor: "captain_name",
-  //   },
-  //   {
-  //     Header: "Day 1",
-  //     accessor: (row) => row.day_1_total || "---",
-  //   },
-  //   {
-  //     Header: "Day 2",
-  //     accessor: (row) => row.day_2_total || "---",
-  //   },
-  //   {
-  //     Header: "Total Weight (lbs)",
-  //     accessor: (row) => row.total_weight || "---",
-  //     id: "total_weight",
-  //     sortType: "basic",
-  //   },
-  // ];
 
   return (
     <div>
@@ -79,7 +54,10 @@ const Information = () => {
               title="Schedule Of Events"
               date="May 8th to May 10th, 2025"
               events={[
-                { time: "4:00PM – 6:00PM", text: "Registration and Bag Pick up" },
+                {
+                  time: "4:00PM – 6:00PM",
+                  text: "Registration and Bag Pick up",
+                },
                 { time: "6:00PM", text: "Captain’s Meeting" },
               ]}
             />
@@ -89,7 +67,10 @@ const Information = () => {
               events={[
                 { time: "7:00AM", text: "Call for 'Lines In'" },
                 { time: "4:00PM", text: "Lines OUT" },
-                { time: "6:00PM", text: "All boats must be checked in or visible to the tournament officials" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
               ]}
             />
             <DaySchedule
@@ -98,12 +79,15 @@ const Information = () => {
               events={[
                 { time: "7:00AM", text: "Call for 'Lines In'" },
                 { time: "4:00PM", text: "Lines OUT" },
-                { time: "6:00PM", text: "All boats must be checked in or visible to the tournament officials" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
               ]}
             />
           </div>
           <div className="text-center mt-5">
-            <p className="award-text">Awards ceremony 6:00PM</p>
+            <p className="award-text">Awards ceremony 7:30PM</p>
           </div>
         </div>
       </section>
