@@ -1,19 +1,25 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { UserAvatar } from "../../components/userAvater";
 import Line from "../../assets/images/line.png";
 import { useSelector, useDispatch } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import { setUser } from "../../features/user/userSlice";
-import { useUpdateRegisterUserMutation } from '../../features/registerMeatFish/api'
+import { useUpdateRegisterUserMutation } from "../../features/registerMeatFish/api";
 import { convertToFormData } from "../../utils/helpers";
 import "../../assets/css/profile.css";
 
-
 export default function ProfileEdit() {
+  const navigate = useNavigate();
   const userData = useSelector((state) => state.user?.user);
-   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-  const { register, handleSubmit, reset, formState: { errors } } = useForm();
+  const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -35,14 +41,17 @@ export default function ProfileEdit() {
 
   const onSubmit = async (data) => {
     const formData = convertToFormData(data);
-    try {   
-      setLoading(true)
-       const response = await UpdateRegisterUser(formData);
+    try {
+      setLoading(true);
+      const response = await UpdateRegisterUser(formData);
       if (response.data.success) {
         localStorage.setItem("user", JSON.stringify(response?.data?.data));
         dispatch(setUser({ user: response?.data?.data }));
         toast.success("Profile updated successfully!");
-        setLoading(false)
+        setLoading(false);
+        setTimeout(() => {
+          navigate("/profile/detail");
+        }, 2000);
       }
     } catch (error) {
       console.error("Error updating profile:", error);
@@ -60,7 +69,10 @@ export default function ProfileEdit() {
         </div>
         <section className="form-section">
           <div className="form-container bg-white">
-            <div className="w-full d-flex justify-content-center" style={{ marginTop: '-70px' }}>
+            <div
+              className="w-full d-flex justify-content-center"
+              style={{ marginTop: "-70px" }}
+            >
               <UserAvatar name={userData?.name} size={100} />
             </div>
 
@@ -70,8 +82,18 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">First Name*</label>
-                    <input type="text" className="form-control" {...register("name", { required: "First name is required" })} />
-                    {errors.name && <span className="text-danger font-12">{errors.name.message}</span>}
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("name", {
+                        required: "First name is required",
+                      })}
+                    />
+                    {errors.name && (
+                      <span className="text-danger font-12">
+                        {errors.name.message}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -79,8 +101,18 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Last Name*</label>
-                    <input type="text" className="form-control" {...register("last_name", { required: "Last name is required" })} />
-                    {errors.last_name && <span className="text-danger font-12">{errors.last_name.message}</span>}
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("last_name", {
+                        required: "Last name is required",
+                      })}
+                    />
+                    {errors.last_name && (
+                      <span className="text-danger font-12">
+                        {errors.last_name.message}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -88,8 +120,17 @@ export default function ProfileEdit() {
                 <div className="col-md-12">
                   <div className="mb-3">
                     <label className="form-label">Email*</label>
-                    <input type="email" className="form-control" {...register("email", { required: "Email is required" })} disabled />
-                    {errors.email && <span className="text-danger font-12">{errors.email.message}</span>}
+                    <input
+                      type="email"
+                      className="form-control"
+                      {...register("email", { required: "Email is required" })}
+                      disabled
+                    />
+                    {errors.email && (
+                      <span className="text-danger font-12">
+                        {errors.email.message}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -97,7 +138,11 @@ export default function ProfileEdit() {
                 <div className="col-md-12">
                   <div className="mb-3">
                     <label className="form-label">Address</label>
-                    <input type="text" className="form-control" {...register("address")} />
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("address")}
+                    />
                   </div>
                 </div>
 
@@ -105,7 +150,11 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">City</label>
-                    <input type="text" className="form-control" {...register("city")} />
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("city")}
+                    />
                   </div>
                 </div>
 
@@ -113,7 +162,11 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">State</label>
-                    <input type="text" className="form-control" {...register("state")} />
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("state")}
+                    />
                   </div>
                 </div>
 
@@ -121,7 +174,11 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Zip</label>
-                    <input type="text" className="form-control" {...register("zip")} />
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("zip")}
+                    />
                   </div>
                 </div>
 
@@ -129,7 +186,11 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Phone</label>
-                    <input type="number" className="form-control" {...register("phone")} />
+                    <input
+                      type="number"
+                      className="form-control"
+                      {...register("phone")}
+                    />
                   </div>
                 </div>
 
@@ -137,14 +198,22 @@ export default function ProfileEdit() {
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
                     <label className="form-label">Boat Name</label>
-                    <input type="text" className="form-control" {...register("boat_name")} />
+                    <input
+                      type="text"
+                      className="form-control"
+                      {...register("boat_name")}
+                    />
                   </div>
                 </div>
 
                 {/* Submit Button */}
                 <div className="container">
                   <div className="get-service space-remove">
-                    <button className="service-btn" type="submit" disabled={loading}>
+                    <button
+                      className="service-btn"
+                      type="submit"
+                      disabled={loading}
+                    >
                       {loading ? "Loading...." : "Update Profile"}
                     </button>
                   </div>

@@ -46,14 +46,14 @@ export default function Profile() {
 
   const navLinks = {
     West: [
-      {
-        path: "/tournaments/west-end-meatfish-madness",
-        title: "April 24-26, 2025",
-        image: WestEndMadnessImage,
-        price: "$110",
-        mainTitle: "West-end-meatfish-madness",
-        width: "245",
-      },
+      // {
+      //   path: "/tournaments/west-end-meatfish-madness",
+      //   title: "April 24-26, 2025",
+      //   image: WestEndMadnessImage,
+      //   price: "$110",
+      //   mainTitle: "West-end-meatfish-madness",
+      //   width: "245",
+      // },
       {
         path: "/tournaments/west-end-meatfish-mania",
         title: "May 8-10, 2025",

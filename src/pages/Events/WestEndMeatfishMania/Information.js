@@ -4,7 +4,6 @@ import WestEndMeatfishImage from "../../../assets/images/West-End-Meatfish-Mania
 import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
 
-
 const Information = () => {
 
   return (
@@ -55,7 +54,10 @@ const Information = () => {
               title="Schedule Of Events"
               date="May 8th to May 10th, 2025"
               events={[
-                { time: "4:00PM – 6:00PM", text: "Registration and Bag Pick up" },
+                {
+                  time: "4:00PM – 6:00PM",
+                  text: "Registration and Bag Pick up",
+                },
                 { time: "6:00PM", text: "Captain’s Meeting" },
               ]}
             />
@@ -65,7 +67,10 @@ const Information = () => {
               events={[
                 { time: "7:00AM", text: "Call for 'Lines In'" },
                 { time: "4:00PM", text: "Lines OUT" },
-                { time: "6:00PM", text: "All boats must be checked in or visible to the tournament officials" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
               ]}
             />
             <DaySchedule
@@ -74,12 +79,15 @@ const Information = () => {
               events={[
                 { time: "7:00AM", text: "Call for 'Lines In'" },
                 { time: "4:00PM", text: "Lines OUT" },
-                { time: "6:00PM", text: "All boats must be checked in or visible to the tournament officials" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
               ]}
             />
           </div>
           <div className="text-center mt-5">
-            <p className="award-text">Awards ceremony 6:00PM</p>
+            <p className="award-text">Awards ceremony 7:30PM</p>
           </div>
         </div>
       </section>
