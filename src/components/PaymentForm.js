@@ -12,20 +12,23 @@ function PaymentForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(null);
   const [error, setError] = useState(null);
-
+  const storedTotalAmount = parseInt(localStorage.getItem("total_amount")) || 0;
+  const storedSelectedEntries = JSON.parse(localStorage.getItem("selected_entries")) || [];
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!stripe || !elements) {
       return;
     }
+
     const cardElement = await elements.getElement(CardElement);
     const { error, token } = await stripe.createToken(cardElement);
     const authToken = localStorage.getItem("authToken");
     const formData ={
-      amount:amount,
-      stripe_token:token.id,
+      amount:amount + storedTotalAmount,
+      selectedEntries : storedSelectedEntries,
       purpose:"Subscription Payment"
     }
+    return console.log(formData,"formData")
     if (error) {
       setError(error.message);
     } else {
@@ -58,6 +61,7 @@ function PaymentForm() {
     }
   };
 
+
   return (
     <div className="container mt-3 event-payment-card">
       <div className="row justify-content-center">
@@ -66,7 +70,19 @@ function PaymentForm() {
             <div className="card-body">
               <h2 className="card-title text-center mb-4">Payment Details</h2>
               <form onSubmit={handleSubmit}>
-                {/* Amount Field */}
+              <div className="mb-3">
+                  <label htmlFor="amount" className="form-label">
+                    Optional Events
+                  </label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    id="totalAmount"
+                    value={storedTotalAmount}
+                    disabled={storedTotalAmount}
+                    placeholder="Optional Events Amount"
+                  />
+                </div>
                 <div className="mb-3">
                   <label htmlFor="amount" className="form-label">
                     Amount
@@ -82,8 +98,6 @@ function PaymentForm() {
                     required
                   />
                 </div>
-
-                {/* Stripe CardElement for Card Details */}
                 <div className="mb-3">
                   <label className="form-label">Card Details</label>
                   <div className="form-control" style={{ padding: "10px" }}>

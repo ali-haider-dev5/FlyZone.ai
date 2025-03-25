@@ -1,6 +1,6 @@
 import React from "react";
 import { toast } from "react-toastify";
-import { useDeleteTournamentMutation } from "../../../features/tournaments/api";
+import { useDeleteTournamentMutation } from "../../../features/registerMeatFish/api";
 import Modal from '../../../components/Modal';
 
 

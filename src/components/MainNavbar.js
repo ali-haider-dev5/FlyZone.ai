@@ -81,15 +81,15 @@ const MainNavbar = () => {
                   Our Solutions
                 </Link>
                 {/* Dropdown */}
-                <li class="dropdown nav-anchor">
+                <li className="dropdown nav-anchor">
                   <span
-                    class="nav-anchor dropdown-toggle"
+                    className="nav-anchor dropdown-toggle"
                     id="navbarDropdown"
                     data-bs-toggle="dropdown"
                   >
                     Tournaments
                   </span>
-                  <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                  <ul className="dropdown-menu " aria-labelledby="navbarDropdown">
                     <li>
                       <span
                         className="nav-anchor dropdown-item"
@@ -258,9 +258,9 @@ const MainNavbar = () => {
                           </li>
                         </ul>
                       </li> */}
-                      <li class="dropdown">
+                      <li className="dropdown">
                         <a
-                          class="nav-anchor "
+                          className="nav-anchor "
                           href="#"
                           id="navbarDropdown"
                           data-bs-toggle="dropdown"
@@ -268,7 +268,7 @@ const MainNavbar = () => {
                           <UserAvatar name={user?.name} size={42} />
                         </a>
                         <ul
-                          class="dropdown-menu dropdown-menu-end"
+                          className="dropdown-menu dropdown-menu-end"
                           aria-labelledby="navbarDropdown"
                         >
                           <li>

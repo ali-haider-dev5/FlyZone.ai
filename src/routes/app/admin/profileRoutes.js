@@ -11,7 +11,7 @@ const ProfileRoutes = () => (
     <Route path="/profile/detail" element={<Profile />} />
     <Route path="/profile/update" element={<ProfileEdit />} />
     <Route
-      path="/west-end-meat/register/:event_id"
+      path="/west-end-meat-fish/register/:event_id"
       element={<WestEndMeatFishMadnessRegistration />}
     />
   </>

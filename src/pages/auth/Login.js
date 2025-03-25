@@ -39,7 +39,6 @@ export default function Login() {
       const response = await createUser(formData).unwrap();
       if (response.success) {
         dispatch(setUser({ user: response?.data }));
-
         localStorage.setItem("authToken", response?.access_token);
         localStorage.setItem("user", JSON.stringify(response?.data));
 
