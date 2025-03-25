@@ -56,6 +56,18 @@ export const getValidationSchema = (formType) => {
           .max(10, "Maximum 10 team members allowed")
           .required("Number of team members is required"),
       });
+      case "tournamentEdit":
+        return yup.object().shape({
+          boat_name: yup.string().required("Boat name is required"),
+          email: yup.string().email("Invalid email").required("Email is required"),
+          captain_name: yup.string().required("Captain name is required"),
+          angler_name: yup.string().required("Event name is required"),
+          city: yup.string().required("City is required"),
+          phone: yup.string().required("Phone is required"),
+          state: yup.string().required("State is required"),
+          address: yup.string().required("Address is required"),
+        });
+  
     case "category":
       return yup.object({
         title: yup.string().trim().required("Title is required"),

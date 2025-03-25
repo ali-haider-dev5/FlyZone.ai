@@ -85,7 +85,7 @@ export default function EventsModal({ event, onClose }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [onClose]);
   if (!isModalVisible || !eventData) return null;
-
+  console.log(event,"event")
   return (
     <Modal show={isModalVisible} centered size={modalSize}>
       <div className="modal-container3" ref={modalRef}>
@@ -101,9 +101,9 @@ export default function EventsModal({ event, onClose }) {
                 <a
                   href={
                     event.name === "West And MeatFish Events"
-                      ? "/west-end-meat/register/2"
+                      ? "/west-end-meat-fish/register/2"
                       : event.name === "West And MeatFish"
-                      ? "/west-end-meat/register/3"
+                      ? "/west-end-meat-fish/register/3"
                       : "/register"
                   }
                   className={`${

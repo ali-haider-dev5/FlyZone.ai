@@ -27,7 +27,7 @@ import "./assets/css/home.css";;
 
 function App() {
   const [top, setTop] = useState(true);
-  const Loader = () =>  <span class="loader"></span>;
+  const Loader = () =>  <span className="loader"></span>;
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar =

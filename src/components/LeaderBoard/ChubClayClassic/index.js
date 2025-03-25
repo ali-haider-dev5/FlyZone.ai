@@ -246,6 +246,9 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             data={getPaginatedData(tournamentData?.day_2, pageNumber.day_2)}
             isEditable={false}
             isDeletable={false}
+            withPopover={true}
+            popoverColumnId="total_weight"
+            popoverColumnName="Boat Name" 
           />
           {tournamentData?.day_2.length > 15 ? (
             <>

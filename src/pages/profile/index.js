@@ -2,11 +2,13 @@ import React, { useState, useEffect } from "react";
 import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_large.png";
 import { UserAvatar } from "../../components/userAvater";
+import { CiCamera } from "react-icons/ci";
 import addressImg from "../../assets/images/profile/address.svg";
 import phoneImg from "../../assets/images/profile/phone.svg";
 import BoatImg from "../../assets/images/profile/boat-icon.svg";
+import { useUpdateRegisterUserMutation } from '../../features/registerMeatFish/api'
 
-import { useSelector } from "react-redux";
+import { useSelector,useDispatch } from "react-redux";
 import "../../assets/css/profile.css";
 import { Modal } from "react-bootstrap";
 import Gallery01 from "../../assets/images/new/gallery-01.png";
@@ -27,10 +29,36 @@ import Image16 from "../../assets/images/new/16.png";
 import Image17 from "../../assets/images/new/17.png";
 import Image18 from "../../assets/images/new/18.png";
 export default function Profile() {
+  const dispatch = useDispatch();
   const userData = useSelector((state) => state.user?.user);
   const [user, setUser] = useState(userData);
   const [modalImage, setModalImage] = useState(null);
   const [showModel, setShowModel] = useState(false);
+  const [profileImage, setProfileImage] = useState(null);
+  const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
+  const [previewUrl, setPreviewUrl] = useState(''); 
+  const [image, setImage] = useState(null);   
+  const handleImageChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if(file){
+      setImage(file);
+      setPreviewUrl(URL.createObjectURL(file));
+    }
+
+    const formData = new FormData();
+    formData.append("profile_image", file);
+    try {
+      const response =  await UpdateRegisterUser(formData);
+      if(response.data.success){
+        localStorage.setItem("user", JSON.stringify(response?.data?.data));
+        dispatch(setUser({ user: response?.data?.data }));
+      }
+      console.log(response,",kkk")
+    } catch (error) {
+      console.error("Failed to update image", error);
+    }
+  };
 
   // Function to open modal
   const openModal = (src) => {
@@ -38,12 +66,7 @@ export default function Profile() {
     setShowModel(true);
   };
 
-
-  useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem("user"));
-    setUser(storedUser);
-  }, []);
-
+  console.log(image,"file")
   const navLinks = {
     West: [
       // {
@@ -71,7 +94,30 @@ export default function Profile() {
         {/* Profile Section */}
         <div className="d-flex flex-column justify-content-center text-center">
           <div className="d-flex justify-content-center w-full">
-            <UserAvatar name={user?.name} size={150} topMargin={-84} />
+            <div className="d-flex justify-content-center w-full flex-column align-items-center">
+          {userData.profile_image ? (
+            <img
+              src={`/flyzone_laravel/application/public/storage/${userData.profile_image}`}
+              alt="No profile image"
+              className="rounded-circle rounded-image"
+              width="150px"
+              height="150px"
+            />
+          ) : (
+            <div
+              className="rounded-circle bg-secondary d-flex align-items-center justify-content-center"
+            >
+              <UserAvatar name={previewUrl} size={150} topMargin={-84} />
+            </div>
+          )}
+          <label className="btn btn-sm btn-outline-primary mt-2">
+          <span className="upload-icon"><CiCamera /></span>
+            {previewUrl ? "Change" : "Upload"} Photo
+           
+            <input type="file" accept="image/*" onChange={handleImageChange} hidden />
+          </label>
+        </div>
+
           </div>
           <h5 className="mt-2">{user?.name || "Guest User"}</h5>
           <p>{user?.email}</p>

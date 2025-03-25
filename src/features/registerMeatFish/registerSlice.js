@@ -4,10 +4,11 @@ export const registerMeatFishSlice = createSlice({
     name: "registerMeatFish",
     initialState: {
         data: null,  
+        tournament:null
     },
     reducers: {
         setTournamentData: (state, action) => {
-            state.data = action.payload; 
+            state.data = action.payload.tournament; 
         }
     },
 });

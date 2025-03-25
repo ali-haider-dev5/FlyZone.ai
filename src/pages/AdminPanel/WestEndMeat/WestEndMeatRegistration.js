@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
+import { BiSolidEdit } from "react-icons/bi";
+import { BiSolidTrash } from "react-icons/bi";
 import Table from "../../../components/admin/table";
 import DeleteModal from "./DeleteTeam";
+import EditModal from './EditTeam';
 import { useGetTournamentEventIdMutation } from "../../../features/registerMeatFish/api";
 import { ToastContainer } from "react-toastify";
 import "../../../assets/css/dashboard.css";
@@ -9,6 +12,8 @@ import "react-toastify/dist/ReactToastify.css";
 const WestEndMeatRegistration = () => {
   const [deletingRecordId, setDeletingRecordId] = useState(null);
   const [showRecords, setShowRecords] = useState([]);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [selectedData, setSelectedData] = useState(null);
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
   const [GetTournament, { isLoading: isFetching }] = useGetTournamentEventIdMutation();
 
@@ -48,7 +53,7 @@ const WestEndMeatRegistration = () => {
   };
 
   const columns = [
-    "No", "Boat Name", "Captain Name", "Email", "Event Name", "Phone", "City", "State", "Address"
+    "No", "Boat Name", "Captain Name", "Email", "Event Name", "Phone", "City", "State", "Address","Action"
   ];
 
   const renderRow = (record, index) => (
@@ -62,8 +67,18 @@ const WestEndMeatRegistration = () => {
       <td>{record.user.city || "N/A"}</td>
       <td>{record.user.state || "N/A"}</td>
       <td>{record.user.address || "N/A"}</td>
+      <td>
+        <div className="d-flex gap-2">
+            <BiSolidEdit className="fs-4 text-success cursor-pointer" onClick={()=> {
+              setShowEditModal(true)
+              setSelectedData(record)
+              }} />
+            <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger cursor-pointer" />
+          </div>
+    </td>
     </tr>
   );
+  console.log(selectedData,"selectedData")
 
   return (
     <>
@@ -71,7 +86,8 @@ const WestEndMeatRegistration = () => {
       <div className="mt-4">
         <Table columns={columns} data={showRecords} renderRow={renderRow} loading={isFetching} />
       </div>
-      <DeleteModal show={showConfirmDeleteModal} onClose={handleCloseDeleteModal} data={deletingRecordId} refreshData={getTournamentRecord}
+      <EditModal show={showEditModal}  data={selectedData} onClose={()=>setShowEditModal(false)} refreshData={getTournamentRecord} />
+      <DeleteModal show={showConfirmDeleteModal} onClose={(handleCloseDeleteModal)} data={deletingRecordId} refreshData={getTournamentRecord}
       />
     </>
   );
