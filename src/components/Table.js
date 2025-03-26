@@ -94,7 +94,7 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                   key={rowIndex}
                   {...row.getRowProps()}
                   onClick={(e) => handleRowClick(e, row)}
-                  style={{ cursor: "pointer" }}
+                  // style={{ cursor: "pointer" }}
                   className="hover-td"
                 >
                   {row.cells
@@ -110,9 +110,9 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                             isTooltipCell ? "has-tooltip" : ""
                           }`}
                         >
-                          {isTooltipCell && (
+                          {/* {isTooltipCell && (
                             <div className="tooltip-text">{tooltipText}</div>
-                          )}
+                          )} */}
                           {cell.render("Cell")}
                         </td>
                       );
