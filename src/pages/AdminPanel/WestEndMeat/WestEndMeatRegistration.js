@@ -69,16 +69,15 @@ const WestEndMeatRegistration = () => {
       <td>{record.user.address || "N/A"}</td>
       <td>
         <div className="d-flex gap-2">
-            <BiSolidEdit className="fs-4 text-success cursor-pointer" onClick={()=> {
+            {/* <BiSolidEdit className="fs-4 text-success cursor-pointer" onClick={()=> {
               setShowEditModal(true)
               setSelectedData(record)
-              }} />
+              }} /> */}
             <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger cursor-pointer" />
           </div>
     </td>
     </tr>
   );
-  console.log(selectedData,"selectedData")
 
   return (
     <>
@@ -86,7 +85,7 @@ const WestEndMeatRegistration = () => {
       <div className="mt-4">
         <Table columns={columns} data={showRecords} renderRow={renderRow} loading={isFetching} />
       </div>
-      <EditModal show={showEditModal}  data={selectedData} onClose={()=>setShowEditModal(false)} refreshData={getTournamentRecord} />
+      {/* <EditModal show={showEditModal}  data={selectedData} onClose={()=>setShowEditModal(false)} refreshData={getTournamentRecord} /> */}
       <DeleteModal show={showConfirmDeleteModal} onClose={(handleCloseDeleteModal)} data={deletingRecordId} refreshData={getTournamentRecord}
       />
     </>
