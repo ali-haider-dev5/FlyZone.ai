@@ -24,26 +24,11 @@ export const RegisterMeatFishApi = createApi({
         method: "GET",
       }),
     }),
-    DeleteTournament: builder.mutation({
-      query: (id) => ({
-        url: `/api/tournament/delete/${id}`,
-        method: "DELETE",
-      }),
-    }),
-    EditTournament: builder.mutation({
-      query: (data) => {
-        const { id, ...rest } = data;
-        return {
-          url: `/api/tournament/update/${id}`,
-          method: "PUT",
-          body: rest,
-        };
-      },
-    }),
+ 
     
   }),
 });
 
 export const {
-  useRegisterTournamentMutation,useUpdateRegisterUserMutation , useGetTournamentEventIdMutation,useDeleteTournamentMutation,useEditTournamentMutation
+  useRegisterTournamentMutation,useUpdateRegisterUserMutation , useGetTournamentEventIdMutation
 } = RegisterMeatFishApi;

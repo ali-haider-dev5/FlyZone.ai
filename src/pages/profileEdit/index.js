@@ -9,6 +9,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { setUser } from "../../features/user/userSlice";
 import { useUpdateRegisterUserMutation } from "../../features/registerMeatFish/api";
 import "../../assets/css/profile.css";
+import Avatar from "react-avatar";
 
 export default function ProfileEdit() {
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ export default function ProfileEdit() {
         console.log(response?.data)
         localStorage.setItem("user", JSON.stringify(response.data.data));
         dispatch(setUser({ user: response.data.data }));
-        setPreview(userData.profile_image); 
+        setPreview(userData.profile_image);
         toast.success("Profile updated successfully!");
       } else {
         toast.error("Failed to update profile.");
@@ -100,11 +101,8 @@ export default function ProfileEdit() {
                   />
                 ) : (
                   <div className="rounded-circle bg-secondary d-flex align-items-center justify-content-center">
-                    <UserAvatar
-                      name={userData?.name || "User"}
-                      size={150}
-                      topMargin={-84}
-                    />
+                    <Avatar size="120" name={userData?.name} src={userData?.profile_image} round={true} />
+
                   </div>
                 )}
 

@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
-import { useEditTournamentMutation } from "../../../features/registerMeatFish/api";
+import { useEditRegTournamentMutation } from "../../../features/tournaments/api";
 import { getValidationSchema } from "../../../utils/validationSchema";
 import { setTournamentData } from "../../../features/registerMeatFish/registerSlice";
 import Modal from "../../../components/Modal";
@@ -30,7 +30,7 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
         }
     });
 
-    const [updateTournament, { isLoading }] = useEditTournamentMutation();
+    const [updateTournament, { isLoading }] = useEditRegTournamentMutation();
 
     useEffect(() => {
         if (data?.user) {
@@ -74,7 +74,6 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
     };
 
     if (!show) return null;
-    console.log(data,"kjjj")
 
     return (
         <Modal centered show>
