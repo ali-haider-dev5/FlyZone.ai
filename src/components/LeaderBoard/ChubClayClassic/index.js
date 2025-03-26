@@ -36,9 +36,8 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-
-        // Assign points based on fish type
         let points = 0;
+
         switch (fish.fish_type) {
           case "Blue Marlin":
             points = 500;
@@ -54,7 +53,6 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
         }
 
         if (transformedData[dayKey]) {
-          // Prepend new data to ensure latest entries appear at the top
           transformedData[dayKey].unshift({
             id: item.id,
             boat_name: item.boat_name,
@@ -63,9 +61,9 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             release: fish.catch_up_time,
             species: fish.fish_type,
             point: points,
+            profile_image: item?.user?.profile_image || "",
           });
 
-          // Update total score for each day
           const fishCatchTime = new Date(fish.catch_up_time);
           if (fish.day_number === 1) {
             day1Score += points;
@@ -79,19 +77,18 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             }
           }
 
-          // Determine the earliest catch time across both days
           if (!earliestCatchOverall || fishCatchTime < earliestCatchOverall) {
             earliestCatchOverall = fishCatchTime;
           }
         }
       });
 
-      // Add to overall leaderboard
       if (day1Score > 0 || day2Score > 0) {
         transformedData.over_all.push({
           id: item.id,
           boat_name: item.boat_name,
           captain_name: item.captain_name,
+          profile_image: item?.user?.profile_image || "",
           day_1_total: day1Score,
           day_2_total: day2Score,
           total_score: day1Score + day2Score,
@@ -118,8 +115,6 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     setTournamentData(transformedData);
   };
 
-
-
   const getPaginatedData = (data, page) => {
     const startIndex = page * itemsPerPage;
     return data.slice(startIndex, startIndex + itemsPerPage);
@@ -132,25 +127,55 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     }));
   };
 
+  const ProfileColumn = {
+    Header: "Profile",
+    accessor: "profile_image",
+    Cell: ({ value }) =>
+      value ? (
+        <img
+          src={value}
+          alt="Profile"
+          style={{ width: "40px", height: "40px", borderRadius: "50%" }}
+        />
+      ) : (
+        "N/A"
+      ),
+  };
 
   const ChubCayDays = [
+    ProfileColumn,
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     {
       Header: "Hook Up Time",
       accessor: "hookup",
-      Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
+      Cell: ({ value }) =>
+        value
+          ? new Date(value).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })
+          : "N/A",
     },
     {
       Header: "Catch Up Time",
       accessor: "release",
-      Cell: ({ value }) => value ? new Date(value).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) : "N/A"
+      Cell: ({ value }) =>
+        value
+          ? new Date(value).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })
+          : "N/A",
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point", },
+    { Header: "Points", accessor: "point" },
   ];
 
   const ChubCayOverScore = [
+    ProfileColumn,
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },
@@ -160,9 +185,9 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
   return (
     <>
-      {/* Overall Chub Cay Classic */}
+      {/* Overall */}
       <div className="table-section">
-        <div className="title">Overall Score </div>
+        <div className="title">Overall Score</div>
         <div className="table-row my-2">
           <Table
             columns={ChubCayOverScore}
@@ -170,30 +195,26 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             isEditable={false}
             isDeletable={false}
           />
-          {tournamentData?.over_all.length > 15 ? (
-            <>
-              <ReactPaginate
-                previousLabel={<FaAngleLeft />}
-                nextLabel={<FaAngleRight />}
-                breakLabel={"..."}
-                pageCount={Math.ceil(tournamentData?.over_all.length / itemsPerPage)}
-                marginPagesDisplayed={2}
-                pageRangeDisplayed={3}
-                onPageChange={(selected) => handlePageClick(selected, "over_all")}
-                containerClassName={"pagination"}
-                pageClassName={"page-item"}
-                pageLinkClassName={"page-link"}
-                previousClassName={"page-item"}
-                previousLinkClassName={"page-link"}
-                nextClassName={"page-item"}
-                nextLinkClassName={"page-link"}
-                breakClassName={"page-item"}
-                breakLinkClassName={"page-link"}
-                activeClassName={"active"}
-              />
-            </>
-          ) : (
-            <></>
+          {tournamentData?.over_all.length > itemsPerPage && (
+            <ReactPaginate
+              previousLabel={<FaAngleLeft />}
+              nextLabel={<FaAngleRight />}
+              breakLabel={"..."}
+              pageCount={Math.ceil(tournamentData?.over_all.length / itemsPerPage)}
+              marginPagesDisplayed={2}
+              pageRangeDisplayed={3}
+              onPageChange={(selected) => handlePageClick(selected, "over_all")}
+              containerClassName={"pagination"}
+              pageClassName={"page-item"}
+              pageLinkClassName={"page-link"}
+              previousClassName={"page-item"}
+              previousLinkClassName={"page-link"}
+              nextClassName={"page-item"}
+              nextLinkClassName={"page-link"}
+              breakClassName={"page-item"}
+              breakLinkClassName={"page-link"}
+              activeClassName={"active"}
+            />
           )}
         </div>
       </div>
@@ -208,31 +229,26 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             isEditable={false}
             isDeletable={false}
           />
-          {tournamentData?.day_1.length > 15 ? (
-            <>
-              <ReactPaginate
-                previousLabel={<FaAngleLeft />}
-                nextLabel={<FaAngleRight />}
-                breakLabel={"..."}
-                pageCount={Math.ceil(tournamentData?.day_1.length / itemsPerPage)}
-                marginPagesDisplayed={2}
-                pageRangeDisplayed={10}
-                onPageChange={(selected) => handlePageClick(selected, "day_1")}
-                containerClassName={"pagination"}
-                pageClassName={"page-item"}
-                pageLinkClassName={"page-link"}
-                previousClassName={"page-item"}
-                previousLinkClassName={"page-link"}
-                nextClassName={"page-item"}
-                nextLinkClassName={"page-link"}
-                breakClassName={"page-item"}
-                breakLinkClassName={"page-link"}
-                activeClassName={"active"}
-              />
-            </>
-          ) : (
-            <>
-            </>
+          {tournamentData?.day_1.length > itemsPerPage && (
+            <ReactPaginate
+              previousLabel={<FaAngleLeft />}
+              nextLabel={<FaAngleRight />}
+              breakLabel={"..."}
+              pageCount={Math.ceil(tournamentData?.day_1.length / itemsPerPage)}
+              marginPagesDisplayed={2}
+              pageRangeDisplayed={3}
+              onPageChange={(selected) => handlePageClick(selected, "day_1")}
+              containerClassName={"pagination"}
+              pageClassName={"page-item"}
+              pageLinkClassName={"page-link"}
+              previousClassName={"page-item"}
+              previousLinkClassName={"page-link"}
+              nextClassName={"page-item"}
+              nextLinkClassName={"page-link"}
+              breakClassName={"page-item"}
+              breakLinkClassName={"page-link"}
+              activeClassName={"active"}
+            />
           )}
         </div>
       </div>
@@ -246,35 +262,27 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             data={getPaginatedData(tournamentData?.day_2, pageNumber.day_2)}
             isEditable={false}
             isDeletable={false}
-            withPopover={true}
-            popoverColumnId="total_weight"
-            popoverColumnName="Boat Name" 
           />
-          {tournamentData?.day_2.length > 15 ? (
-            <>
-
-              <ReactPaginate
-                previousLabel={<FaAngleLeft />}
-                nextLabel={<FaAngleRight />}
-                breakLabel={"..."}
-                pageCount={Math.ceil(tournamentData?.day_2.length / itemsPerPage)}
-                marginPagesDisplayed={2}
-                pageRangeDisplayed={3}
-                onPageChange={(selected) => handlePageClick(selected, "day_2")}
-                containerClassName={"pagination"}
-                pageClassName={"page-item"}
-                pageLinkClassName={"page-link"}
-                previousClassName={"page-item"}
-                previousLinkClassName={"page-link"}
-                nextClassName={"page-item"}
-                nextLinkClassName={"page-link"}
-                breakClassName={"page-item"}
-                breakLinkClassName={"page-link"}
-                activeClassName={"active"}
-              />
-            </>
-          ) : (
-            <></>
+          {tournamentData?.day_2.length > itemsPerPage && (
+            <ReactPaginate
+              previousLabel={<FaAngleLeft />}
+              nextLabel={<FaAngleRight />}
+              breakLabel={"..."}
+              pageCount={Math.ceil(tournamentData?.day_2.length / itemsPerPage)}
+              marginPagesDisplayed={2}
+              pageRangeDisplayed={3}
+              onPageChange={(selected) => handlePageClick(selected, "day_2")}
+              containerClassName={"pagination"}
+              pageClassName={"page-item"}
+              pageLinkClassName={"page-link"}
+              previousClassName={"page-item"}
+              previousLinkClassName={"page-link"}
+              nextClassName={"page-item"}
+              nextLinkClassName={"page-link"}
+              breakClassName={"page-item"}
+              breakLinkClassName={"page-link"}
+              activeClassName={"active"}
+            />
           )}
         </div>
       </div>
