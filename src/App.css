@@ -436,7 +436,7 @@ body {
       font-weight: bolder;
     }
 
-    .loader {
+    /* .loader {
       border: 4px solid #f3f3f3;
       border-top: 4px solid #4caf50;
       border-radius: 50%;
@@ -453,7 +453,7 @@ body {
       100% {
         transform: rotate(360deg);
       }
-    }
+    } */
 
     .btn {
       border-radius: 12px;
@@ -2577,7 +2577,7 @@ c-btn {
   color: white;
 }
 
-.loader {
+/* .loader {
   border: 4px solid #f3f3f3;
   border-top: 4px solid #3498db;
   border-radius: 50%;
@@ -2594,25 +2594,25 @@ c-btn {
   100% {
     transform: rotate(360deg);
   }
-}
+} */
 
 .loader-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 50vh;
+  height: 100vh;
 }
 
-.loader {
+/* .loader {
   border: 4px solid #f3f3f3;
   border-radius: 50%;
   border-top: 4px solid #3498db;
   width: 30px;
   height: 30px;
   animation: spin 1s linear infinite;
-}
+} */
 
-@keyframes spin {
+/* @keyframes spin {
   0% {
     transform: rotate(0deg);
   }
@@ -2620,7 +2620,7 @@ c-btn {
   100% {
     transform: rotate(360deg);
   }
-}
+} */
 
 /* .checkbox-group label{
   width: 100%;
