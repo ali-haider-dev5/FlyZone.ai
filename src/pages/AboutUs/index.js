@@ -128,7 +128,7 @@ export default function AboutUs() {
               </div>
             </div>
           </div>
-          <div>
+          <div className="img-box">
             <motion.img
               src={AboutMain}
               alt="Fish"

@@ -172,7 +172,7 @@ const Registration = () => {
     (sum, entry) => sum + entry.amount,
     0
   );
-  const steps = ["User Details", "Add Event Details", "Add Payment"];
+  const steps = ["User Details", "Add Optional", "Add Payment"];
   const segments = location.pathname.split('/');
   let firstSegment = segments[1];
   firstSegment = firstSegment.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)) .join(' ');                         
@@ -417,7 +417,7 @@ const Registration = () => {
             )}
             {formStep === 1 && (
               <>
-                <div className="rules-s-container">
+                <div className="rules-s-container mb-4">
                   <div className="rules-s-container">
                     {entrySections.map((section, idx) => (
                       <div key={idx} className="rule-description">

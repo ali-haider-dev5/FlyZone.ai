@@ -4,23 +4,20 @@ import { useForm } from "react-hook-form";
 import { UserAvatar } from "../../components/userAvater";
 import Line from "../../assets/images/line.png";
 import { useSelector, useDispatch } from "react-redux";
+import { CiCamera } from "react-icons/ci";
 import { ToastContainer, toast } from "react-toastify";
 import { setUser } from "../../features/user/userSlice";
 import { useUpdateRegisterUserMutation } from "../../features/registerMeatFish/api";
-import { convertToFormData } from "../../utils/helpers";
 import "../../assets/css/profile.css";
 
 export default function ProfileEdit() {
   const navigate = useNavigate();
   const userData = useSelector((state) => state.user?.user);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm();
+  const { register, handleSubmit, reset, formState: { errors } } = useForm();
   const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [preview, setPreview] = useState("");
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -36,25 +33,47 @@ export default function ProfileEdit() {
         phone: userData?.phone || "",
         boat_name: userData?.boat_name || "",
       });
+      setPreview(userData?.profile_image || "");
     }
   }, [userData, reset]);
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
   const onSubmit = async (data) => {
-    const formData = convertToFormData(data);
     try {
       setLoading(true);
+      const formData = new FormData();
+
+      Object.keys(data).forEach((key) => {
+        formData.append(key, data[key]);
+      });
+
+      if (imageFile) {
+        formData.append("profile_image", imageFile);
+      }
+
       const response = await UpdateRegisterUser(formData);
-      if (response.data.success) {
-        localStorage.setItem("user", JSON.stringify(response?.data?.data));
-        dispatch(setUser({ user: response?.data?.data }));
+
+      if (response?.data?.success) {
+        console.log(response?.data)
+        localStorage.setItem("user", JSON.stringify(response.data.data));
+        dispatch(setUser({ user: response.data.data }));
+        setPreview(userData.profile_image); 
         toast.success("Profile updated successfully!");
-        setLoading(false);
-        setTimeout(() => {
-          navigate("/profile/detail");
-        }, 2000);
+      } else {
+        toast.error("Failed to update profile.");
       }
     } catch (error) {
       console.error("Error updating profile:", error);
+      toast.error("An error occurred while updating profile.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -69,15 +88,41 @@ export default function ProfileEdit() {
         </div>
         <section className="form-section">
           <div className="form-container bg-white">
-            <div
-              className="w-full d-flex justify-content-center"
-              style={{ marginTop: "-70px" }}
-            >
-              <UserAvatar name={userData?.name} size={100} />
-            </div>
+            <form className="form-c mt-5" onSubmit={handleSubmit(onSubmit)} encType="multipart/form-data">
+              <div className="d-flex justify-content-center w-full flex-column align-items-center">
+                {preview ? (
+                  <img
+                    src={preview}
+                    alt="Profile Preview"
+                    className="rounded-circle rounded-image-edit"
+                    width="150px"
+                    height="150px"
+                  />
+                ) : (
+                  <div className="rounded-circle bg-secondary d-flex align-items-center justify-content-center">
+                    <UserAvatar
+                      name={userData?.name || "User"}
+                      size={150}
+                      topMargin={-84}
+                    />
+                  </div>
+                )}
 
-            <form className="form-c mt-5" onSubmit={handleSubmit(onSubmit)}>
-              <div className="row">
+                <label className="btn btn-sm btn-outline-primary mt-2">
+                  <span className="upload-icon">
+                    <CiCamera />
+                  </span>
+                  <span>Update Profile Image</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={handleImageChange}
+                  />
+                </label>
+              </div>
+
+              <div className="row mt-4">
                 {/* First Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
