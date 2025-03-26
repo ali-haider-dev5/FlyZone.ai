@@ -314,12 +314,12 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                   ) : null}
                 </div>
               </div>
-
+{/* 
               {loading && (
                 <div className="loader-container">
                   <div className="loader"></div>
                 </div>
-              )}
+              )} */}
               {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
                 <WahooOpenLeaderBoard
                   blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
