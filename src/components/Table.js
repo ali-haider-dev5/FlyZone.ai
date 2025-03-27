@@ -1,35 +1,37 @@
 import React, { useState } from "react";
 import { useTable, useSortBy } from "react-table";
 import sortIcon from "../assets/images/sorting.png";
+import { useNavigate } from "react-router-dom";
 import "../assets/css/table.css";
-import Button from "../components/Button/index";
+import Avatar from "react-avatar";
 
 const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
   const [popoverRow, setPopoverRow] = useState(null);
-  const [anchorEl, setAnchorEl] = useState(null);
 
   const { getTableProps, getTableBodyProps, headerGroups, rows, prepareRow } =
     useTable({ columns, data }, useSortBy);
 
-  const handleRowClick = (event, row) => {
-    setPopoverRow(row);
-    setAnchorEl(event.currentTarget);
+  const handleRowClick = (event, rowIndex) => {
+    event.stopPropagation();
+    setPopoverRow((prevRow) => (prevRow === rowIndex ? null : rowIndex));
   };
 
-  const closePopover = () => {
-    setPopoverRow(null);
-    setAnchorEl(null);
+  const navigate = useNavigate();
+
+  const handleNavigate = (userData) => {
+    navigate("/public/profile", { state: { user: userData } });
   };
+
 
   return (
-    <div className="container position-relative">
+    <div className="container">
       <div className="table-responsive">
         <table className="table custom-table text-center" {...getTableProps()}>
           <thead className="thead-dark">
             {headerGroups.map((headerGroup, index) => (
               <tr key={index} {...headerGroup.getHeaderGroupProps()}>
                 {headerGroup.headers
-                  .filter((column) => column.id !== "profile_image")
+                  .filter((column) => column.id !== "profile_image" && column.id !== "user_detail")
                   .map((column, index) => (
                     <th
                       key={index}
@@ -59,32 +61,36 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
             {rows.map((row, rowIndex) => {
               prepareRow(row);
               const { boat_name, captain_name, profile_image } = row.original;
-
               const tooltipText = (
-                <div style={{ textAlign: "left" }}>
-                  {profile_image && (
-                    <div
-                      style={{ marginBottom: "8px", textAlign: "center" }}
-                    >
-                      <img
-                        src={profile_image}
-                        alt="Profile"
-                        style={{
-                          width: "50px",
-                          height: "50px",
-                          borderRadius: "50%",
-                          objectFit: "cover",
-                        }}
-                      />
+                <div className="d-flex gap-2 align-items-stretch">
+                  <Avatar
+                    size="89"
+                    name={profile_image}
+                    src={profile_image}
+                    round={false}
+                    className="rounded rounded-1 flex-shrink-0"
+                    style={{ height: "100%" }}
+                  />
+
+                  <div className="d-flex flex-column justify-content-between">
+                    <div>
+                      <div className="mb-1">
+                        <span className="fw-semibold">Boat Name:</span> {boat_name}
+                      </div>
+                      <hr className="m-0 p-0" />
+                      <div className="mt-2 mb-1">
+                        <span className="fw-semibold">Captain Name:</span> {captain_name}
+                      </div>
+                      <hr className="m-0" />
+                      <button
+                        className="view-detail mt-2"
+                        onClick={() => handleNavigate(row.original)}
+                      >
+                        View Profile
+                      </button>
+
                     </div>
-                  )}
-                  <div>
-                    <div className="mb-2">
-                      <strong>Boat Name:</strong> {boat_name}
-                    </div>
-                    <div className="mb-2">
-                      <strong>Captain Name:</strong> {captain_name}
-                    </div>
+
                   </div>
                 </div>
               );
@@ -93,26 +99,27 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                 <tr
                   key={rowIndex}
                   {...row.getRowProps()}
-                  onClick={(e) => handleRowClick(e, row)}
-                  // style={{ cursor: "pointer" }}
-                  className="hover-td"
+                  onClick={(e) => handleRowClick(e, rowIndex)}
+                  style={{ cursor: "pointer" }}
+                  className=" position-relative"
+
                 >
                   {row.cells
-                    .filter((cell) => cell.column.id !== "profile_image")
+                    .filter((cell) => cell.column.id !== "profile_image" && cell.column.id !== "user_detail")
+
                     .map((cell, cellIndex) => {
-                      const isTooltipCell = cellIndex < 3;
 
                       return (
                         <td
                           key={cellIndex}
                           {...cell.getCellProps()}
-                          className={`align-middle ${
-                            isTooltipCell ? "has-tooltip" : ""
-                          }`}
+                          className={`align-middle ${popoverRow === rowIndex ? "has-tooltip" : ""
+                            }`}
                         >
-                          {/* {isTooltipCell && (
+                          {popoverRow === rowIndex && (
                             <div className="tooltip-text">{tooltipText}</div>
-                          )} */}
+                          )}
+
                           {cell.render("Cell")}
                         </td>
                       );

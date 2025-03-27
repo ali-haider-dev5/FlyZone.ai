@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
 import Table from "../../Table";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import Avatar from 'react-avatar';
 
 const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   const [tournamentData, setTournamentData] = useState({
@@ -61,7 +62,8 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             release: fish.catch_up_time,
             species: fish.fish_type,
             point: points,
-            profile_image: item?.user?.profile_image || "",
+            profile_image: item?.user?.profile_image || item?.boat_name ,
+            user : item?.user
           });
 
           const fishCatchTime = new Date(fish.catch_up_time);
@@ -88,7 +90,8 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           id: item.id,
           boat_name: item.boat_name,
           captain_name: item.captain_name,
-          profile_image: item?.user?.profile_image || "",
+          profile_image: item?.user?.profile_image || item?.boat_name,
+          user : item?.user,
           day_1_total: day1Score,
           day_2_total: day2Score,
           total_score: day1Score + day2Score,
@@ -130,20 +133,17 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   const ProfileColumn = {
     Header: "Profile",
     accessor: "profile_image",
-    Cell: ({ value }) =>
-      value ? (
-        <img
-          src={value}
-          alt="Profile"
-          style={{ width: "40px", height: "40px", borderRadius: "50%" }}
-        />
-      ) : (
-        "N/A"
-      ),
   };
+  const UserDetailColumn = {
+    Header: "User",
+    accessor: "user_detail",
+  
+  };
+
 
   const ChubCayDays = [
     ProfileColumn,
+    UserDetailColumn,
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     {
@@ -176,6 +176,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
 
   const ChubCayOverScore = [
     ProfileColumn,
+    UserDetailColumn,
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
     { Header: "Day 1", accessor: "day_1_total" },

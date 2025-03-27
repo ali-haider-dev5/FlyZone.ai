@@ -3456,7 +3456,7 @@ color: #b3b3b3;
   justify-content: center;
   margin-right: 16px; 
 }
-.has-tooltip {
+ .has-tooltip {
   position: relative;
 }
 
@@ -3502,25 +3502,3 @@ color: #b3b3b3;
   cursor: pointer;
 }
 
-.tooltip-texts {
-  visibility: hidden;
-  background-color: #000;
-  color: #fff!important;
-  text-align: center;
-  border-radius: 4px;
-  padding: 4px 8px;
-  position: absolute;
-  z-index: 1;
-  bottom: 125%; /* adjust for top position */
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 12px;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.info-icon:hover .tooltip-texts {
-  visibility: visible;
-  opacity: 1;
-}
