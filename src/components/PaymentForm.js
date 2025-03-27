@@ -22,10 +22,8 @@ function PaymentForm() {
 
   const userInfo = useSelector((state) => state.user?.user);
   const [userRegisterForEvent] = useEventforPaymentTournamentMutation();
-
   const storedTotalAmount = parseInt(localStorage.getItem("total_amount")) || 0;
   const storedSelectedEntries = JSON.parse(localStorage.getItem("selected_entries")) || [];
-
   const subTotal = amount + storedTotalAmount;
   const convenience_fee = (4 / 100) * subTotal;
   const total = subTotal + convenience_fee;
@@ -34,12 +32,9 @@ function PaymentForm() {
     email: userInfo?.email || "",
     name: userInfo?.name || "",
   };
-  console.log(storedSelectedEntries,"formData")
   const handleSubmit = async (event) => {
     event.preventDefault();
-  
     const authToken = localStorage.getItem("authToken");
-  
     const formData1 = convertToFormData({
       event_id: params?.event_id || 2,
       email: userInfo?.email || "",
@@ -86,7 +81,7 @@ function PaymentForm() {
     const formData = {
       amount: total,
       stripe_token: token.id,
-      selected_events: storedSelectedEntries.map((x) => x.value), // clean array without extra split
+      selected_events: storedSelectedEntries,
       purpose: "Subscription Payment",
       payment_method: "card",
     };
@@ -104,7 +99,6 @@ function PaymentForm() {
         }
       );
   
-      console.log("Payment Response:", response.data);
   
       if (response?.data?.success) {
         const registrationRes = await userRegisterForEvent(formData1);
@@ -128,7 +122,6 @@ function PaymentForm() {
     }
   };
   
-  console.log(selectedOption,"selectedOption")
 
   return (
     <div className="container mt-3 event-payment-card">

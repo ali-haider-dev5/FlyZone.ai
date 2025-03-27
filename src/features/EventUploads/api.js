@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import {baseQuery} from '../../utils/common';
+import { baseQuery } from '../../utils/common';
 export const EventUploadApi = createApi({
   reducerPath: "EventUpload",
   baseQuery,
