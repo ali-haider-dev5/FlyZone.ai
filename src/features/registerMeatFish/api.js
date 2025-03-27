@@ -24,11 +24,18 @@ export const RegisterMeatFishApi = createApi({
         method: "GET",
       }),
     }),
+
+    GetPaymentHistory: builder.mutation({
+      query: (id) => ({
+        url: `/api/user/payments/history`,
+        method: "GET",
+      }),
+    }),
  
     
   }),
 });
 
 export const {
-  useRegisterTournamentMutation,useUpdateRegisterUserMutation , useGetTournamentEventIdMutation
+  useRegisterTournamentMutation,useUpdateRegisterUserMutation , useGetTournamentEventIdMutation,useGetPaymentHistoryMutation
 } = RegisterMeatFishApi;
