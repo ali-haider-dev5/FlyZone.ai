@@ -3391,7 +3391,7 @@ color: #b3b3b3;
   justify-content: center;
   margin-right: 16px; 
 }
-.has-tooltip {
+/* .has-tooltip {
   position: relative;
 }
 
@@ -3419,4 +3419,4 @@ color: #b3b3b3;
 .has-tooltip:hover .tooltip-text {
   visibility: visible;
   opacity: 1;
-}
+} */
