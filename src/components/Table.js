@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useTable, useSortBy } from "react-table";
 import sortIcon from "../assets/images/sorting.png";
+import { useNavigate } from "react-router-dom";
 import "../assets/css/table.css";
 import Avatar from "react-avatar";
 
@@ -15,16 +16,22 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
     setPopoverRow((prevRow) => (prevRow === rowIndex ? null : rowIndex));
   };
 
+  const navigate = useNavigate();
+
+  const handleNavigate = (userData) => {
+    navigate("/public/profile", { state: { user: userData } });
+  };
+
 
   return (
-    <div className="container position-relative">
+    <div className="container">
       <div className="table-responsive">
         <table className="table custom-table text-center" {...getTableProps()}>
           <thead className="thead-dark">
             {headerGroups.map((headerGroup, index) => (
               <tr key={index} {...headerGroup.getHeaderGroupProps()}>
                 {headerGroup.headers
-                  .filter((column) => column.id !== "profile_image")
+                  .filter((column) => column.id !== "profile_image" && column.id !== "user_detail")
                   .map((column, index) => (
                     <th
                       key={index}
@@ -62,7 +69,7 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                     src={profile_image}
                     round={false}
                     className="rounded rounded-1 flex-shrink-0"
-                    style={{ height: "100%" }} 
+                    style={{ height: "100%" }}
                   />
 
                   <div className="d-flex flex-column justify-content-between">
@@ -75,7 +82,12 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                         <span className="fw-semibold">Captain Name:</span> {captain_name}
                       </div>
                       <hr className="m-0" />
-                      <button className="view-detail mt-2">View Profile</button>
+                      <button
+                        className="view-detail mt-2"
+                        onClick={() => handleNavigate(row.original)}
+                      >
+                        View Profile
+                      </button>
 
                     </div>
 
@@ -89,10 +101,12 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                   {...row.getRowProps()}
                   onClick={(e) => handleRowClick(e, rowIndex)}
                   style={{ cursor: "pointer" }}
-                  className="hover-td"
+                  className=" position-relative"
+
                 >
                   {row.cells
-                    .filter((cell) => cell.column.id !== "profile_image")
+                    .filter((cell) => cell.column.id !== "profile_image" && cell.column.id !== "user_detail")
+
                     .map((cell, cellIndex) => {
 
                       return (
