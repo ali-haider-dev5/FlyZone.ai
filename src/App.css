@@ -405,6 +405,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 
   .hero-details-box {
     width: 100%;
@@ -485,12 +486,11 @@ body {
 
   .img-box {
     width: 100%;
-    height: 100%;
+    height: 94%;
     display: flex;
     justify-content: end;
     align-items: center;
     position: relative;
-    overflow: hidden;
 
     .main-img {
       width: 520px;
@@ -784,7 +784,6 @@ body {
 
 .about-images {
   width: 40%;
-  overflow: hidden;
 }
 
 .about-images-1 {
@@ -911,7 +910,7 @@ body {
   justify-content: center;
   align-items: center;
   margin: 40px 0px;
-  flex-direction: column;
+  /* flex-direction: column; */
 
   h1 {
     font-weight: bold;
@@ -3276,11 +3275,22 @@ thead.background-row th {
   font-size: 14px;
   font-weight: 500;
 }
+.add-border{
+  border-bottom: 1px solid #a0a0a0;
+}
+.space-left{
+  padding-left: 146px;
+}
 
 .event-payment-card form label {
   font-size: 12px;
   font-weight: 500;
-  color: #c1c1c1 !important;
+  color: #5e5e5e !important;
+}
+.event-payment-card form span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #000;
 }
 
 .event-payment-card form button {
@@ -3446,7 +3456,7 @@ color: #b3b3b3;
   justify-content: center;
   margin-right: 16px; 
 }
-/* .has-tooltip {
+ .has-tooltip {
   position: relative;
 }
 
@@ -3474,4 +3484,21 @@ color: #b3b3b3;
 .has-tooltip:hover .tooltip-text {
   visibility: visible;
   opacity: 1;
-} */
+}
+.about-us-section{
+  overflow: hidden;
+}
+.radio-payment{
+  input{
+    width: 14px;
+  }
+}
+.radio-payment svg{
+  cursor: pointer;
+}
+.info-icon {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
