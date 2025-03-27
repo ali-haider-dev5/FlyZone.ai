@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
 import Table from "../../Table";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import Avatar from 'react-avatar';
 
 const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   const [tournamentData, setTournamentData] = useState({
@@ -61,7 +62,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
             release: fish.catch_up_time,
             species: fish.fish_type,
             point: points,
-            profile_image: item?.user?.profile_image || "",
+            profile_image: item?.user?.profile_image || item?.boat_name ,
           });
 
           const fishCatchTime = new Date(fish.catch_up_time);
@@ -88,7 +89,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
           id: item.id,
           boat_name: item.boat_name,
           captain_name: item.captain_name,
-          profile_image: item?.user?.profile_image || "",
+          profile_image: item?.user?.profile_image || item?.boat_name,
           day_1_total: day1Score,
           day_2_total: day2Score,
           total_score: day1Score + day2Score,
@@ -115,6 +116,7 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
     setTournamentData(transformedData);
   };
 
+
   const getPaginatedData = (data, page) => {
     const startIndex = page * itemsPerPage;
     return data.slice(startIndex, startIndex + itemsPerPage);
@@ -130,16 +132,14 @@ const ChubClayClassicLeaderBoard = ({ chubClayClassic }) => {
   const ProfileColumn = {
     Header: "Profile",
     accessor: "profile_image",
-    Cell: ({ value }) =>
-      value ? (
-        <img
-          src={value}
-          alt="Profile"
-          style={{ width: "40px", height: "40px", borderRadius: "50%" }}
-        />
+    Cell: ({ value }) => {
+      const isUrl = value && (value.startsWith("http://") || value.startsWith("https://"));
+      return isUrl ? (
+        <Avatar size="120" src={value} round={true} />
       ) : (
-        "N/A"
-      ),
+        <Avatar size="120" name={value} round={true} />
+      );
+    },
   };
 
   const ChubCayDays = [
