@@ -4,8 +4,8 @@ import {useSelector,useDispatch} from 'react-redux';
 import { useGetTournamentMutation } from "../../features/tournaments/api";
 import Avatar from "react-avatar";
 import { RiShip2Line } from "react-icons/ri";
-import { IoLocationOutline } from "react-icons/io5";
-import { MdPhone } from "react-icons/md"; 
+import { FaRegUser } from "react-icons/fa";
+import { LuUsersRound } from "react-icons/lu";
 import { setTournament } from "../../features/tournaments/tournamentSlice";
 import "../../assets/css/profile.css";
 
@@ -29,7 +29,7 @@ const PublicProfile = () => {
   }, [GetTournament, dispatch]);
   const tournament = useSelector((state) => state.tournament); 
   const PublicProfileData =  tournament?.tournament?.filter(x => x.boat_name === userData?.boat_name)[0]
-  
+  console.log(PublicProfileData,"PublicProfileData")
   return (
     <div className="container layout-space">
       <div className="main-forum-detail-1">
@@ -50,12 +50,12 @@ const PublicProfile = () => {
                 <p className="mb-0">{userData?.boat_name}</p>
               </div>
               <div className="d-flex flex-grow-1 flex-row align-items-center">
-                <span class="info-check"><MdPhone /> </span>
-                <p className="mb-0">{PublicProfileData?.user?.phone}</p>
+                <span class="info-check"><FaRegUser /> </span>
+                <p className="mb-0">{PublicProfileData?.captain_name}</p>
               </div>
               <div className="d-flex flex-grow-1 align-items-center">
-                <span class="info-check"><IoLocationOutline /> </span>
-                <p className="mb-0">{PublicProfileData?.user?.address}</p>
+                <span class="info-check"><LuUsersRound /> </span>
+                <p className="mb-0">{PublicProfileData?.number_of_team_members}</p>
               </div>
             </div>
           </div>
