@@ -13,12 +13,12 @@ import Table from "../../components/Table";
 
 const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
-  const [tournament, setTournament] = useState("Chub Cay Classic");
+  const [tournament, setTournament] = useState("Chub Cay Open");
   const [showRecords, setShowRecords] = useState([]);
   const [filteredRecords, setFilteredRecords] = useState([]);
   const [selectedOption, setSelectedOption] = useState({
-    value: "Chub Cay Classic",
-    label: "Chub Cay Classic",
+    value: "Chub Cay Open",
+    label: "Chub Cay Open",
   });
   const [pageNumber, setPageNumber] = useState(0);
   const itemsPerPage = 15;
