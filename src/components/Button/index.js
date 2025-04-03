@@ -31,7 +31,7 @@ const Index = (props) => {
       ) : (
         <>
           {startIcon && startIcon}
-          {text && <span>{text}</span>}
+          {text && <span className={startIcon ? "ms-1" : ""}>{text}</span>}
         </>
       )}
 

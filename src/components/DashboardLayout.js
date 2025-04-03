@@ -14,7 +14,7 @@ const DashboardLayout = () => {
     navigate("/login");
   };
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => path.includes(location.pathname);
 
   return (
     <div className="dashboard-page">
@@ -76,6 +76,7 @@ const DashboardLayout = () => {
                   Events Uploads
                 </Link>
               </li> */}
+          
              
               <li>
                 <Link
@@ -87,6 +88,18 @@ const DashboardLayout = () => {
                   }
                 >
                   Applicants
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/admin-dashboard/tournaments"
+                  className={
+                    isActive(["/admin-dashboard/tournaments", "/admin-dashboard/tournaments/tournaments-details"])
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Tournaments
                 </Link>
               </li>
             </ul>
