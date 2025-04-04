@@ -17,9 +17,6 @@ import {
 import { useEventforPaymentTournamentMutation } from "../../../features/tournaments/api";
 import { useParams } from "react-router-dom";
 import { convertToFormData } from "../../../utils/helpers";
-const values = [
-  "$500 - Level 1 - Heaviest Daily Fish Weighed Each Day (Winner Each Day)",
-];
 
 const stripePromise = loadStripe(
   "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
@@ -181,25 +178,6 @@ const Registration = () => {
 
   useEffect(() => { }, [formStep]);
 
-  // const handleCheckboxChange = (entry) => {
-  //   const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
-
-  //   setSelectedEvents((prev) => {
-  //     const updated = prev.includes(value)
-  //       ? prev.filter((item) => item !== value) // uncheck
-  //       : [...prev, value]; // check
-  //     return updated;
-  //   });
-
-  //   setSelectedEntries((prev) => {
-  //     const amount = entry.amount;
-  //     if (selectedEvents.includes(value)) {
-  //       return prev.filter((a) => a !== amount);
-  //     } else {
-  //       return [...prev, amount];
-  //     }
-  //   });
-  // };
   const handleCheckboxChange = (entry) => {
     const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
     const amount = entry.amount;
@@ -210,7 +188,6 @@ const Registration = () => {
         ? prev.filter((item) => item !== value)
         : [...prev, value];
 
-      // Now update selectedEntries based on updatedEvents
       setSelectedEntries((prevEntries) => {
         if (isSelected) {
           return prevEntries.filter((a) => a !== amount);
@@ -295,7 +272,6 @@ const Registration = () => {
             {formStep === 0 && (
               <form className="form-c" onSubmit={handleSubmit(onSubmit)}>
                 <div className="row">
-                  {/* Name Field */}
                   <div className="col-md-6 col-sm-12">
                     <div className="mb-3">
                       <label className="form-label">Name</label>
@@ -505,17 +481,15 @@ const Registration = () => {
                         <ul>
                           {section.options.map((entry, i) => {
                             const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
-
                             const isChecked = selectedEvents?.includes(value);
                             const isDisabled = preSelectedEvents?.includes(value); 
-
                             return (
                               <li key={i}>
                                 <label>
                                   <input
                                     type="checkbox"
                                     value={value}
-                                    checked={isChecked}
+                                    checked={isDisabled ? true : isChecked}
                                     disabled={isDisabled}
                                     onChange={() => handleCheckboxChange(entry)}
                                   />
