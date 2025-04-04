@@ -129,7 +129,7 @@ const TournamentRegistrationsRecords = () => {
             </div>
           </div>
         </div>
-        <div className="container d-flex justify-content-end align-items-center">
+        <div className="container d-flex justify-content-end align-items-center px-4">
           <div className="select-width">
             <Select
               options={optionsData}

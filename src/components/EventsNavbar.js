@@ -58,16 +58,7 @@ const EventsNavbar = ({ links }) => {
       },
       { path: "/forums", label: "Forum" },
     ],
-    // westEndMeatFishMadness: [
-    //   { path: "/tournaments/west-end-meatfish-madness", label: "Information" },
-    //   { path: "/tournaments/west-end-meatfish-madness/rules", label: "Rules" },
-    //   { path: "/forums", label: "Forum" },
-    //   { path: "/tournaments/west-end-meatfish-madness/optional", label: "Optional" },
-    //   {
-    //     path: "/tournaments/west-end-meatfish-madness/gallery",
-    //     label: "Gallery",
-    //   },
-    // ],
+   
     westEndMeatFishMania: [
       { path: "/tournaments/west-end-meatfish-mania", label: "Information" },
       { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
@@ -79,6 +70,11 @@ const EventsNavbar = ({ links }) => {
         path: "/tournaments/west-end-meatfish-mania/gallery",
         label: "Gallery",
       },
+      { path: "/forums", label: "Forum" },
+    ],
+     burunuBoma: [
+      { path: "/tournaments/burunu-Boma", label: "Information" },
+      { path: "/tournaments/burunu-Boma/rules", label: "Rules" },
       { path: "/forums", label: "Forum" },
     ],
   };
@@ -124,7 +120,7 @@ const EventsNavbar = ({ links }) => {
                     {link.label}
                   </Link>
                 ))}
-                {links !== "wahoo" && links !== "championship" && (
+                {links !== "wahoo" && links !== "championship" && links !== "burunuBoma" && (
                   <a
                     className={`nav-btn ${
                       location.pathname.includes("masnia")

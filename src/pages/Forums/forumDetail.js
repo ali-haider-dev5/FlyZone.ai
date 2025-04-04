@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
-import { UserAvatar } from "../../components/userAvater";
 import { MdEdit } from "react-icons/md";
 import { IoSend } from "react-icons/io5";
 import Pusher from "pusher-js";
@@ -17,6 +16,7 @@ import {
 } from "../../features/forum/api";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
+import Avatar from "react-avatar";
 
 export default function ForumDetail() {
   const { id } = useParams();
@@ -159,6 +159,7 @@ export default function ForumDetail() {
     checkLoginStatus();
   }, []);
 
+
   return (
     <>
       <div className="container layout-space ">
@@ -184,7 +185,7 @@ export default function ForumDetail() {
                                 </div> */}
                 <div className="post-sub-section-0 d-flex flex-column align-self-start">
                   <div className="d-flex gap-2">
-                    <UserAvatar name={thread?.user?.name} size={50} />
+                    <Avatar size="30" name={thread?.user?.name} src={thread?.user?.profile_image} round={true} />
                     <div>
                       <h3>{thread?.user?.name}</h3>
                       <p>
@@ -271,7 +272,6 @@ export default function ForumDetail() {
         <div className="forum-post post-section-0 main-forum-detail">
           <h2>Comments</h2>
           <hr></hr>
-
           <div>
             {/* Display Comments */}
             {paginatedComments.length > 0 &&
@@ -280,7 +280,8 @@ export default function ForumDetail() {
                   <div className="forum-post d-flex gap-2">
                     <div className="post-sub-section-0 d-flex flex-column align-self-center">
                       <div className="d-flex gap-2">
-                        <UserAvatar name={cmt?.user?.name} size={30} />
+                        <Avatar size="30" name={cmt?.user?.name} src={cmt?.user?.profile_image} round={true} />
+
                         <div>
                           <h1>{cmt?.user?.name}</h1>
                           <p className="m-0">{cmt?.message}</p>
@@ -368,10 +369,9 @@ export default function ForumDetail() {
                             >
                               <div className="post-sub-section-0 d-flex flex-column align-self-center">
                                 <div className="d-flex gap-2">
-                                  <UserAvatar
-                                    name={reply?.user?.name}
-                                    size={30}
-                                  />
+
+                                  <Avatar size="30" name={reply?.user?.name} src={reply?.user?.profile_image} round={true} />
+
                                   <div>
                                     <h1>{reply.user?.name}</h1>
                                     <p>{reply.message}</p>

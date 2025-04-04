@@ -55,16 +55,6 @@ function App() {
       location.pathname === "/signup";
     return hideFooter ? null : <Footer />;
   };
-
-  // useEffect(() => {
-  //   const scrollHandler = () => {
-  //     window.scrollY > 10 ? setTop(false) : setTop(true);
-  //   };
-  //   window.addEventListener("scroll", scrollHandler);
-  //   return () => window.removeEventListener("scroll", scrollHandler);
-  // }, [top]);
-
-  
   return (
     <Provider store={store}>
       <ThemeProvider theme={theme}>

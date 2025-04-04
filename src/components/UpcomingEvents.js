@@ -6,6 +6,8 @@ import ChubClayOpenImage from "../assets/images/Chub-Cay-Open.png";
 import ChubClayInvitationsImage from "../assets/images/Chub-Cay-Invitational.png";
 import WestEndMadnessImage from "../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large.png";
+import BurunuBomaImage from "../assets/images/BomaMain.png";
+
 import "../assets/css/upComingEvent.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 const events = [
@@ -36,16 +38,15 @@ const events = [
     link: "/tournaments/chub-cay-invitational",
     width: 400,
   },
-  // {
-  //   title: "West End Meatfish Madness",
-  //   description:
-  //     "Fly Zone Fishing is thrilled to announce the West End MeatFish Madness 2025, a premier fishing tournament hosted at the scenic Blue Marlin Cove in the beautiful West End of Grand Bahama. This exciting event will take place from April 24 to April 26, 2025, drawing anglers from around the world to compete for prizes while fishing for Tuna, Mahi-Mahi, and Wahoo in the crystal-clear waters of the Bahamas.",
-  //   date: "April 24th to April 26th, 2025",
-  //   image: WestEndMadnessImage,
-  //   link: '/tournaments/west-end-meatfish-madness',
-  //   width : 400,
-
-  // },
+  {
+    title: "Burunu Boma",
+    description:
+      "Brunu Boma 2025, hosted by the Visit Maldives Club, is a high-energy fishing competition set in the beautiful waters of Marina Bay, Crossroads Maldives. Taking place from May 2 to May 4, 2025, this three - day event welcomes anglers from around the world to showcase their skills and sportsmanship in a vibrant, eco-conscious setting. Designed to unite resorts and anglers in a spirit of friendly rivalry, Brunu Boma shines a light on ethical fishing, teamwork, and vibrant community experiences.",
+    date: "May 2nd to May 4th, 2025",
+    image: BurunuBomaImage,
+    link: "/tournaments/burunu-boma",
+    width: 250,
+  },
   {
     title: "West End Meatfish Mania",
     description:
@@ -53,7 +54,7 @@ const events = [
     date: "May 8th to May 10th, 2025",
     image: WestEndMeatfishImage,
     link: "/tournaments/west-end-meatfish-mania",
-    width: 400,
+    width: 370,
   },
 ];
 // Function to extract and parse start date
@@ -82,6 +83,7 @@ const EventItem = ({ event }) => (
             "Chub Cay Classic",
             "Chub Cay Open",
             "Chub Cay Invitational",
+            "Burunu Boma",
           ].includes(event.title) ? (
             <>
               <li className="d-flex align-items-center gap-2">
