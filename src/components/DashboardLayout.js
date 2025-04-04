@@ -120,7 +120,7 @@ const DashboardLayout = () => {
         </div>
         {/* Renders the nested routes */}
         <div className="main-content">
-          <Outlet />
+          <Outlet/>
         </div>
       </div>
     </div>

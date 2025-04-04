@@ -34,8 +34,13 @@ export { default as WestEndMeatFishMadnessInfomation } from "./Events/WestEndMea
 export { default as WestEndMeatFishMadnessRules } from "./Events/WestEndMeatfishMadness/Rules";
 export { default as WestEndMeatFishMadnessGallery } from "./Events/WestEndMeatfishMadness/Gallery";
 export { default as WestEndMeatFishMadnessRegistration } from "./Events/WestEndMeatfishMadness/Registeration";
+
+// Mania
 export { default as WestEndMeatFishManiaInformation } from "./Events/WestEndMeatfishMania/Information";
 export { default as WestEndMeatFishManiaRules } from "./Events/WestEndMeatfishMania/Rules";
 export { default as WestEndMeatFishManiaGallery } from "./Events/WestEndMeatfishMania/Gallery";
+export { default as WestEndMeatFishManiaOptional } from "./Events/WestEndMeatfishMania/Optional";
 
-
+// Burunu Boma
+export { default as BurunuBomaInformation } from "./Events/BurunuBoma/Information";
+export { default as BurunuBomaRules } from "./Events/BurunuBoma/Rules";

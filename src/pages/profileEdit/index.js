@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
-import { UserAvatar } from "../../components/userAvater";
 import Line from "../../assets/images/line.png";
 import { useSelector, useDispatch } from "react-redux";
 import { CiCamera } from "react-icons/ci";

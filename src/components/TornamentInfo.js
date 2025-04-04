@@ -32,7 +32,7 @@ const TournamentInfo = ({ title, imgSrc, altText, description, date }) => {
              animate={{ x: 0, opacity: 1 }}
              transition={{ type: "spring", stiffness: 60, damping: 15, delay: 0.5 }}
             >
-              <img src={imgSrc} alt={altText} width='400' />
+              <img src={imgSrc} alt={altText} width='350' />
             </motion.div>
 
           </div>
