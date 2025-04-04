@@ -1,6 +1,11 @@
 import React from "react";
+import { CiTrophy } from "react-icons/ci";
+import { FaWpforms } from "react-icons/fa6";
+import { FaRegPlusSquare } from "react-icons/fa";
+import { BiColumns } from "react-icons/bi";
+import { CiViewTable } from "react-icons/ci";
 import "../assets/css/dashboard.css";
-import Logo from "../assets/images/logo.png";
+import Logo from "../assets/images/sidebar-logo.svg";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 
 const DashboardLayout = () => {
@@ -35,7 +40,7 @@ const DashboardLayout = () => {
                       : ""
                   }
                 >
-                  Leaderboard
+                <CiViewTable />  Leaderboard
                 </Link>
               </li>
               <hr />
@@ -48,7 +53,7 @@ const DashboardLayout = () => {
                       : ""
                   }
                 >
-                  Registration
+                 <FaRegPlusSquare /> Registration
                 </Link>
               </li>
               <li>
@@ -60,7 +65,7 @@ const DashboardLayout = () => {
                       : ""
                   }
                 >
-                  Forums Uploads
+                <FaWpforms />  Forums Uploads
                 </Link>
               </li>
            
@@ -87,19 +92,19 @@ const DashboardLayout = () => {
                       : ""
                   }
                 >
-                  Applicants
+                <BiColumns />  Applicants
                 </Link>
               </li>
               <li>
                 <Link
                   to="/admin-dashboard/tournaments"
                   className={
-                    isActive(["/admin-dashboard/tournaments", "/admin-dashboard/tournaments/tournaments-details"])
+                    isActive(["/admin-dashboard/tournaments", "/admin-dashboard/tournaments/tournaments-details",'/admin-dashboard/tournaments/tournaments-details/add-event'])
                       ? "active-link"
                       : ""
                   }
                 >
-                  Tournaments
+                <CiTrophy />  Tournaments
                 </Link>
               </li>
             </ul>

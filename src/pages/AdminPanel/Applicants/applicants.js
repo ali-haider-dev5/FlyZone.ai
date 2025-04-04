@@ -72,7 +72,7 @@ const Applicants = () => {
       <ToastContainer />
       <div>
         {/* Top Header */}
-        <div className="header mb-3 p-3 text-white rounded">
+        <div className="header mb-3 text-white rounded">
           <div className="header-row">
             <h1 className="text-center">Applicants</h1>
           </div>
