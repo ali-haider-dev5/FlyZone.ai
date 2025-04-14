@@ -26,7 +26,7 @@ import Avatar from "react-avatar";
 
 const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
   const navigate = useNavigate();
-  const [tournament, setTournament] = useState("Chub Cay Open");
+  const [tournament, setTournament] = useState("Chub Cay Invitational");
   const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
   const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
@@ -383,7 +383,12 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                             >
                               {!isCurrentUser && (
                                 <>
-                                 <Avatar size="30" name={chat?.user?.name} src={chat?.user?.profile_image} round={true} />
+                                  <Avatar
+                                    size="30"
+                                    name={chat?.user?.name}
+                                    src={chat?.user?.profile_image}
+                                    round={true}
+                                  />
                                   <h4 className="m-0 chat-message">
                                     {chat?.user?.name}
                                   </h4>
@@ -402,7 +407,12 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                                   <h4 className="m-0 chat-message">
                                     {chat?.user?.name}
                                   </h4>
-                                 <Avatar size="30" name={chat?.user?.name} src={chat?.user?.profile_image} round={true} />
+                                  <Avatar
+                                    size="30"
+                                    name={chat?.user?.name}
+                                    src={chat?.user?.profile_image}
+                                    round={true}
+                                  />
                                 </>
                               )}
                             </div>
