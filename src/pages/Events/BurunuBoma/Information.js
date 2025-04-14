@@ -2,7 +2,6 @@ import React from "react";
 import EventsNavbar from "../../../components/EventsNavbar";
 import BurunuBomaImage from "../../../assets/images/BomaMain.png";
 import TournamentInfo from "../../../components/TornamentInfo";
-import DaySchedule from "../../../components/DaySchedule";
 
 const Information = () => {
   return (
@@ -48,7 +47,7 @@ const Information = () => {
               and experience the thrill of fishing in the Maldives. Let’s make
               <b> Brunu Boma the highlight of your year!</b>
             </p>
-            <DaySchedule
+            {/* <DaySchedule
               title="Schedule Of Events"
               date="May 2nd to May 4th, 2025"
               events={[
@@ -82,11 +81,11 @@ const Information = () => {
                   text: "All boats must be checked in or visible to the tournament officials",
                 },
               ]}
-            />
+            /> */}
           </div>
-          <div className="text-center mt-5">
+          {/* <div className="text-center mt-5">
             <p className="award-text">Awards ceremony 7:30PM</p>
-          </div>
+          </div> */}
         </div>
       </section>
     </div>

@@ -95,8 +95,7 @@ export default function ProfileEdit() {
                     src={preview}
                     alt="Profile Preview"
                     className="rounded-circle rounded-image-edit"
-                    width="150px"
-                    height="150px"
+                   
                   />
                 ) : (
                   <div className="rounded-circle bg-secondary d-flex align-items-center justify-content-center">
