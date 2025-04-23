@@ -1,111 +1,104 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { DevbaseUrl } from '../../apis/base'
+import { DevbaseUrl } from '../../apis/base';
+import {baseQuery} from '../../utils/common';
+
 export const ForumApi = createApi({
   reducerPath: "Forum",
-  baseQuery: fetchBaseQuery({
-    baseUrl: 'https://flyzone.ai/flyzone_laravel',
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem('authToken');
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery,
   endpoints: (builder) => ({
     GetCategory: builder.mutation({
       query: () => ({
-        url: `/api/forum-categories`,
+        url: `/forum-categories`,
         method: "GET",
       }),
     }),
     GetTypes: builder.mutation({
       query: () => ({
-        url: `/api/forum-types`,
+        url: `/forum-types`,
         method: "GET",
       }),
     }),
     GetByIdCategory: builder.mutation({
       query: (id) => ({
-        url: `/api/forum-categories/${id}`,
+        url: `/forum-categories/${id}`,
         method: "GET",
       }),
     }),
     GetByIdThreads: builder.mutation({
       query: (id) => ({
-        url: `/api/threads/${id}`,
+        url: `/threads/${id}`,
         method: "GET",
       }),
     }),
     GetByIdTypes: builder.mutation({
       query: (id) => ({
-        url: `/api/forum-subcategories/${id}`,
+        url: `/forum-subcategories/${id}`,
         method: "GET",
       }),
     }),
     GetSubCategory: builder.mutation({
       query: (value) => ({
-        url: `/api/forum-subcategories?name=${value}`,
+        url: `/forum-subcategories?name=${value}`,
         method: "GET",
       }),
     }),
     CreateTypes: builder.mutation({
       query: (data) => ({
-        url: `/api/forum-types`,
+        url: `/forum-types`,
         method: "POST",
         body: data,
       }),
     }),
     CreateCategory: builder.mutation({
       query: (data) => ({
-        url: `/api/forum-categories`,
+        url: `/forum-categories`,
         method: "POST",
         body: data,
       }),
     }),
     GetOneThreadComments: builder.mutation({
       query: (id) => ({
-        url: `/api/chat/messages/${id}`,
+        url: `/chat/messages/${id}`,
         method: "GET",
       }),
     }),
     CreateSubCategory: builder.mutation({
       query: (data) => ({
-        url: `/api/forum-subcategories`,
+        url: `/forum-subcategories`,
         method: "POST",
         body: data,
       }),
     }),
     CreateThread: builder.mutation({
       query: (data) => ({
-        url: `/api/threads`,
+        url: `/threads`,
         method: "POST",
         body: data,
       }),
     }),
     CreateComment: builder.mutation({
       query: (data) => ({
-        url: `/api/chat/send`,
+        url: `/chat/send`,
         method: "POST",
         body: data,
       }),
     }),
     UpdateForum: builder.mutation({
       query: (data) => ({
-        url: `/api/forum-categories`,
+        url: `/forum-categories`,
         method: "POST",
         body: data,
       }),
     }),
     DeleteCategory: builder.mutation({
       query: (data) => ({
-        url: `/api/forum-categories/${data}`,
+        url: `/forum-categories/${data}`,
         method: "DELETE",
       }),
     }),
     DeleteTypes: builder.mutation({
       query: (data) => ({
-        url: `/api/forum-types/${data}`,
+        url: `/forum-types/${data}`,
         method: "DELETE",
       }),
     }),

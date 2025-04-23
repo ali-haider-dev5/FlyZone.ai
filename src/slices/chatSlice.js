@@ -29,7 +29,7 @@ export const getComments = createAsyncThunk(
   async (id, { rejectWithValue }) => {
     try {
 
-      const response = await fetch(`${DevbaseUrl}/api/chat/messages/${id}`, {
+      const response = await fetch(`${process.env.REACT_APP_DEV_URL}/chat/messages/${id}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

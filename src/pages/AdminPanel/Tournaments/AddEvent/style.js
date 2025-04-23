@@ -22,6 +22,7 @@ const AddEventWrapper = Styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction : column;
     padding: 20px;
     gap: 8px;
     height: 253px;
@@ -77,9 +78,23 @@ const AddEventWrapper = Styled.div`
     margin-left: 11px;
 
   }
+.img-preview-wrapper {
+  width: 100%;
+  text-align: center;
+}
+
+.img-preview {
+  max-width: 100%;        
+  width: 20%;             
+  height: auto;          
+  max-height: 200px;      
+  object-fit: cover;      
+  border-radius: 10px;
+}
+
 
   `
-  const InputWrapper = Styled.div`
+const InputWrapper = Styled.div`
         margin-bottom: ${(props) => (props.marginBottom ? props.marginBottom : "16px")};
         width:100%;
         position: relative;
@@ -103,4 +118,4 @@ const AddEventWrapper = Styled.div`
 
   `
 
-export  {AddEventWrapper,InputWrapper};
+export { AddEventWrapper, InputWrapper };

@@ -44,7 +44,7 @@ const Registration = () => {
     const token = localStorage.getItem("authToken");
     try {
       const response = await axios.get(
-        " https://flyzone.ai/flyzone_laravel/api/get/events",
+        `${process.env.REACT_APP_DEV_URL}/get/events`,
         {
           headers: {
             "Content-Type": "application/json",

@@ -67,14 +67,17 @@ export default function ForumDetail() {
   };
 
   const handleGetAllComments = async () => {
-    try {
-      const response = await GetComments(id);
-      if (response?.data?.messages) {
-        setComments(response?.data?.messages);
+    if(id){
+      try {
+        const response = await GetComments(id);
+        if (response?.data?.messages) {
+          setComments(response?.data?.messages);
+        }
+      } catch (error) {
+        console.error("Error fetching comments:", error);
       }
-    } catch (error) {
-      console.error("Error fetching comments:", error);
     }
+
   };
   useEffect(() => {
     handleGetAllComments();

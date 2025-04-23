@@ -37,7 +37,7 @@ const ChatBox = ({ closeChatBox }) => {
       formData.append("query", outgoingMessage);
 
       const response = await axios.post(
-        "https://flyzone.ai/flyzone_laravel/api/chat_form",
+        `${process.env.REACT_APP_DEV_URL}/api/chat_form`,
         formData,
         {
           headers: {
