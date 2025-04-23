@@ -54,7 +54,7 @@ const ChubCayDatails = ({ }) => {
   const handleData = async () => {
     setLoading(true)
     try {
-      const response = await axios.get(`https://flyzone.ai/flyzone_laravel/api/tournaments/${selectedRow}`);
+      const response = await axios.get(`${process.env.REACT_APP_DEV_URL}/tournaments/${selectedRow}`);
       if (response?.data.length > 0) {
         const filteredFishWeights = response.data[0].fish_weights.filter(
           (fish) => fish.day_number === selectedDay

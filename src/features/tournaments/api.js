@@ -1,46 +1,40 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { productionBaseUrl, DevbaseUrl } from "../../apis/base";
+import {baseQuery} from '../../utils/common';
 
 export const TournamentApi = createApi({
   reducerPath: "Tournament",
-  baseQuery: fetchBaseQuery({
-    baseUrl: 'https://flyzone.ai/flyzone_laravel',
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem('authToken'); 
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery,
   endpoints: (builder) => ({
     GetTournament: builder.mutation({
       query: () => ({
-        url: `/api/tournaments`,
+        url: `/tournaments`,
         method: "GET",
       }),
     }),
-  
+
     CreateTournament: builder.mutation({
       query: (data) => ({
-        url: `/api/create-tournament`,
+        url: `/create-tournament`,
         method: "POST",
         body: data,
       }),
     }),
+
     UpdateTournament: builder.mutation({
       query: (data) => ({
-        url: `/api/update-tournament`,
+        url: `/update-tournament`,
         method: "POST",
         body: data,
       }),
     }),
+
     DeleteTournament: builder.mutation({
       query: (data) => ({
-        url: `/api/tournaments/${data}`, 
+        url: `/tournaments/${data}`, 
         method: "DELETE",
       }),
     }),
+
     EventforPaymentTournament: builder.mutation({
       query: (data) => ({
         url: `api/tournament/add`,
@@ -48,21 +42,70 @@ export const TournamentApi = createApi({
         body: data,
       }),
     }),
+
     DeleteRegTournament: builder.mutation({
       query: (id) => ({
-        url: `/api/tournament/delete/${id}`,
+        url: `/tournament/delete/${id}`,
         method: "DELETE",
       }),
     }),
+
     EditRegTournament: builder.mutation({
       query: (data) => {
         const { id, ...rest } = data;
         return {
-          url: `/api/tournament/update/${id}`,
+          url: `/tournament/update/${id}`,
           method: "PUT",
           body: rest,
         };
       },
+    }),
+
+    GetAllTournamentForAdmin: builder.mutation({
+      query: () => ({
+        url: `/tournament/get-all-tournament-categories`,
+        method: "GET",
+      }),
+    }),
+
+    CreateTournamentForAdmin: builder.mutation({
+      query: (data) => ({
+        url: `/tournament/create-tournament-category`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    DeleteTournamentForAdmin: builder.mutation({
+      query: (id) => ({
+        url: `/tournament/delete-tournament-category/${id}`,
+        method: "DELETE",
+      }),
+    }),
+    CreateTournamentEventForAdmin: builder.mutation({
+      query: (data) => ({
+        url: `/tournament/create-tournament-event`,
+        method: "POST",
+        body:data
+      }),
+    }),
+    
+    CreateTournamentCategoryForAdmin: builder.mutation({
+      query: (id) => ({
+        url: `/tournament/get-tournament-category/${id}`,
+        method: "GET",
+      }),
+    }),
+    DeleteTournamentCategoryForAdmin: builder.mutation({
+      query: (id) => ({
+        url: `/tournament/delete-tournament-event/${id}`,
+        method: "DELETE",
+      }),
+    }),
+    GetAllTournamentEvent: builder.mutation({
+      query: (id) => ({
+        url: `/tournament/get-all-tournament-events`,
+        method: "GET",
+      }),
     }),
   }),
 });
@@ -74,5 +117,12 @@ export const {
   useDeleteTournamentMutation,
   useDeleteRegTournamentMutation,
   useEditRegTournamentMutation,
-  useEventforPaymentTournamentMutation
+  useDeleteTournamentForAdminMutation,
+  useEventforPaymentTournamentMutation,
+  useGetAllTournamentForAdminMutation,
+  useCreateTournamentForAdminMutation,
+  useCreateTournamentCategoryForAdminMutation,
+  useDeleteTournamentCategoryForAdminMutation,
+  useCreateTournamentEventForAdminMutation,
+  useGetAllTournamentEventMutation,
 } = TournamentApi;

@@ -13,7 +13,7 @@ const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
     const token = await localStorage.getItem("authToken");
     try {
       const response = await axios.delete(
-        `https://flyzone.ai/flyzone_laravel/api/fish-weights/${data}`,
+        `${process.env.REACT_APP_DEV_URL}/fish-weights/${data}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       if (response?.data?.success) {

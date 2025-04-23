@@ -56,7 +56,7 @@ const UploadReceipt = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
-      const url = 'https://flyzone.ai/flyzone_laravel/api/invoice/upload';
+      const url = `${process.env.REACT_APP_DEV_URL}/invoice/upload`;
       const formData = new FormData();
       formData.append('invoice', file); 
       formData.append('email', email); 

@@ -1,47 +1,117 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import {baseQuery} from '../../utils/common';
+
 export const userApi = createApi({
   reducerPath: "userApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: 'https://flyzone.ai/flyzone_laravel',
-  }),
+  baseQuery,
   endpoints: (builder) => ({
     LoginUser: builder.mutation({
       query: (data) => ({
-        url: `/api/auth/login`,
+        url: `/auth/login`,
         method: "POST",
         body: data,
       }),
     }),
+    GetOneUser: builder.mutation({
+      query: ({ token, id }) => ({
+        url: `/user/${id}`,
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }),
+    }),
+    GetAllUser: builder.mutation({
+      query: ({ token }) => ({
+        url: `/user/all`,
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }),
+    }),
     UpdateUser: builder.mutation({
-      query: (data) => ({
-        url: `/api/auth/login`,
-        method: "POST",
+      query: ({ data, token, userId }) => ({
+        url: `/user/update?userId=${userId}`,
+        method: "PUT",
         body: data,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       }),
     }),
     RegisterUser: builder.mutation({
       query: (data) => ({
-        url: `/api/auth/user/register`,
+        url: `/auth/register`,
         method: "POST",
         body: data,
       }),
     }),
-    VerifyOtp: builder.mutation({
-      query: (data) => ({
-        url: `/api/auth/verify-otp`,
+    AddMemeber: builder.mutation({
+      query: ({data, token}) => ({
+        url: `/registration/add-team-members`,
         method: "POST",
         body: data,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }),
+    }),
+   DeleteMemeber: builder.mutation({
+      query: ({data, token}) => ({
+        url: `/registration/remove-team-members`,
+        method: "POST",
+        body: data,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }),
+    }),
+    GetEventBySlug: builder.mutation({
+      query: (slug) => ({
+        url: `/tournament/get-tournament-event/slug/${slug}`,
+        method: "GET",
+      }),
+    }),
+    uploadImage: builder.mutation({
+      query: ({data, token}) => ({
+        url: `/upload/image`,
+        method: "POST",
+        body: data,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }),
+    }),
+    VerifyOtp: builder.mutation({
+      query: ({ finalOtp, token }) => ({
+        url: `/auth/verification/${finalOtp}`,
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       }),
     }),
     ResendOtp: builder.mutation({
       query: (data) => ({
-        url: `/api/auth/send-otp`,
+        url: `/auth/send-otp`,
         method: "POST",
         body: data,
       }),
     }),
-   
   }),
 });
 
-export const { useLoginUserMutation, useRegisterUserMutation, useVerifyOtpMutation, useResendOtpMutation } = userApi;
+export const {
+  useLoginUserMutation,
+  useRegisterUserMutation,
+  useResendOtpMutation,
+  useVerifyOtpMutation,
+  useUpdateUserMutation,
+  useGetOneUserMutation,
+  useAddMemeberMutation,
+  useGetAllUserMutation,
+  useGetEventBySlugMutation,
+  useUploadImageMutation,
+  useDeleteMemeberMutation
+} = userApi;
