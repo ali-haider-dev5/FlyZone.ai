@@ -95,7 +95,6 @@ export default function ProfileEdit() {
     }
   };
 
-console.log(preview);
   return (
     <div className="container layout-space">
       <section className="register-section">
