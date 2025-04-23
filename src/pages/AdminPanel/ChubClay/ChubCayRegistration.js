@@ -11,6 +11,7 @@ import { BiSolidTrash } from "react-icons/bi";
 import { BsClipboard2Plus } from "react-icons/bs";
 import "../../../assets/css/dashboard.css";
 import "react-toastify/dist/ReactToastify.css";
+import {tournamentData} from '../../../utils/dummyData';
 
 const ChubCayRegistration = () => {
   const [showModal, setShowModal] = useState(false);
@@ -22,27 +23,22 @@ const ChubCayRegistration = () => {
   const [GetTournament, { isLoading: isFetching }] = useGetTournamentMutation();
 
 
-  // Fetch tournament records
-  const getTournamentRecord = async () => {
-    try {
-      const response = await GetTournament();
-      if (response?.data) {
-        const filteredData = response.data.filter(
-          (tournament) =>
-            tournament.tournament_category === "Chub Cay Classic" ||
-            tournament.tournament_category === "Chub Cay Open" ||
-            tournament.tournament_category === "Chub Cay Invitational"
-        );
-        setShowRecords(filteredData);
-      }
-    } catch (err) {
-      toast.error("Something went wrong while fetching data.");
-    }
-  };
+  // // Fetch tournament records
+  // const getTournamentRecord = async () => {
+  //   try {
+  //     const response = await GetTournament();
+  //     if (response?.data) {
+  //       const filteredData = tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay")
+  //       setShowRecords(tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay"));
+  //     }
+  //   } catch (err) {
+  //     toast.error("Something went wrong while fetching data.");
+  //   }
+  // };
 
-  useEffect(() => {
-    getTournamentRecord();
-  }, []);
+  // useEffect(() => {
+  //   getTournamentRecord();
+  // }, []);
 
   // Open add modal
   const handleCreateRegister = () => {
@@ -92,8 +88,8 @@ const ChubCayRegistration = () => {
       <td>{record.number_of_team_members || "N/A"}</td>
       <td className="image-pointer">
         <div className="d-flex gap-2">
-        <BiSolidEdit onClick={() => handleEditClick(record)} className="fs-4 text-success" />
-        <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger" />
+        <BiSolidEdit onClick={() => handleEditClick(record)} className="fs-4 text-success disabled-svg " />
+        <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger disabled-svg" />
           </div>
       </td>
     </tr>
@@ -103,17 +99,17 @@ const ChubCayRegistration = () => {
     <>
       <ToastContainer />
       <div className="d-flex justify-content-end">
-      <Button startIcon={<BsClipboard2Plus />} text="Add Tournament" className="d-flex gap-2 align-items-center" onClick={handleCreateRegister} />
+      {/* <Button startIcon={<BsClipboard2Plus />} text="Add Tournament" className="d-flex gap-2 align-items-center" onClick={handleCreateRegister} /> */}
       </div>
       
 
       <div className="mt-4">
-        <Table columns={columns} data={showRecords} renderRow={renderRow} loading={isFetching} />
+        <Table columns={columns} data={tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay")} renderRow={renderRow} loading={isFetching} />
       </div>
-      <AddModal show={showModal} onClose={handleCloseModal} refreshData={getTournamentRecord} />
+      {/* <AddModal show={showModal} onClose={handleCloseModal} refreshData={getTournamentRecord} />
       <EditModal show={showEditModal} onClose={handleCloseEditModal} data={selectedData} refreshData={getTournamentRecord} />
       <DeleteModal show={showConfirmDeleteModal} onClose={handleCloseDeleteModal} data={deletingRecordId} refreshData={getTournamentRecord}
-      />
+      /> */}
     </>
   );
 };

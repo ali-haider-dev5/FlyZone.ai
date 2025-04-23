@@ -93,7 +93,7 @@ const Register = () => {
 
     try {
       const response = await axios.post(
-        "https://flyzone.ai/flyzone_laravel/api/event/register",
+        `${process.env.REACT_APP_DEV_URL}/event/register`,
         formData,
         {
           headers: {

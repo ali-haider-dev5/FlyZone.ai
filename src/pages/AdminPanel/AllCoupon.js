@@ -38,7 +38,7 @@ const AllCoupon = () => {
     const token = await localStorage.getItem("authToken");
     try {     
       const response = await axios.get(
-        "https://flyzone.ai/flyzone_laravel/api/get/invoices",
+        `${process.env.REACT_APP_DEV_URL}/get/invoices`,
         {
           headers: {
             "Content-Type": "application/json",

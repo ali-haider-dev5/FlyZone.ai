@@ -9,11 +9,11 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BiDetail } from "react-icons/bi";
 import AddRecordModal from "./AddRecord";
-
+import { registerDummyData } from "../../utils/registerDummyData";
 const LeaderBoard = () => {
   const [day, setDay] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [tournament, setTournament] = useState("Chub Cay Invitational");
+  const [loading, setLoading] = useState(false);
+  const [tournament, setTournament] = useState("Chub Cay Open 2025");
   const [coveChampionshipData, setCoveChampionshiData] = useState(null);
   const [allwahooOpenData, setAllWahooOpenData] = useState([]);
   const [dayWahooOpenData, setDayWahooOpenData] = useState(null);
@@ -48,30 +48,29 @@ const LeaderBoard = () => {
   };
 
   const getTournamentRecord = async () => {
-    setLoading(true);
-
+    setLoading(true)
     try {
-      const response = await axios.get(
-        "https://flyzone.ai/flyzone_laravel/api/tournaments",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (response.data) {
+      // const response = await axios.get(
+      //   `https://flyzone.ai/flyzone_laravel/api/tournaments`,
+      //   {
+      //     headers: {
+      //       "Content-Type": "application/json",
+      //     },
+      //   }
+      // );
+      console.log(registerDummyData);
+      if (registerDummyData) {
         const wahooOpen = { day_1: [], day_2: [] };
         const Championship = { day_1: [], day_2: [] };
 
         // Create an object to store Chub Cay tournament data dynamically
         const chubCayData = {
-          "Chub Cay Classic": [],
-          "Chub Cay Open": [],
-          "Chub Cay Invitational": [],
+          "Chub Cay Classic 2025": [],
+          "Chub Cay Open 2025": [],
+          "Chub Cay Invitational 2025": [],
         };
 
-        response.data.forEach((record) => {
+        registerDummyData.forEach((record) => {
           if (record.tournament_category === "Blue Marline Cove Wahoo Open") {
             const data = {
               id: record.id,
@@ -159,14 +158,15 @@ const LeaderBoard = () => {
         setDayWahooOpenData(wahooOpen?.day_1);
         setCoveChampionshiData(Championship);
         setChampionshipData(Championship?.day_1);
-        setDayChubCay(chubCayData["Chub Cay Classic"]);
-        setDayChubCayOpen(chubCayData["Chub Cay Open"]);
-        setDayChubCayInvitational(chubCayData["Chub Cay Invitational"]);
+        setDayChubCay(chubCayData["Chub Cay Classic 2025"]);
+        setDayChubCayOpen(chubCayData["Chub Cay Open 2025"]);
+        setDayChubCayInvitational(chubCayData["Chub Cay Invitational 2025"]);
       }
     } catch (err) {
       console.error("Error fetching data:", err);
-    } finally {
-      setLoading(false);
+    }
+    finally {
+      setLoading(false)
     }
   };
 
@@ -210,6 +210,7 @@ const LeaderBoard = () => {
     ],
   };
 
+
   return (
     <>
       <ToastContainer />
@@ -224,7 +225,7 @@ const LeaderBoard = () => {
         <div className="content-section">
           <div className="d-flex justify-content-end filter-row w-100 gap-1">
             {tournament === "Blue Marline Cove Wahoo Open" ||
-            tournament === "Blue Marline Cove Championship" ? (
+              tournament === "Blue Marline Cove Championship" ? (
               <div className="col-md-auto">
                 <select
                   id="dropdown"
@@ -250,9 +251,9 @@ const LeaderBoard = () => {
                 name="touranment"
                 value={tournament}
               >
-                <option value="Chub Cay Open">Chub Cay Open</option>
-                <option value="Chub Cay Classic">Chub Cay Classic</option>
-                <option value="Chub Cay Invitational">
+                <option value="Chub Cay Open 2025">Chub Cay Open</option>
+                <option value="Chub Cay Classic 2025">Chub Cay Classic</option>
+                <option value="Chub Cay Invitational 2025">
                   Chub Cay Invitational
                 </option>
                 <option value="Blue Marline Cove Wahoo Open">
@@ -311,15 +312,15 @@ const LeaderBoard = () => {
                     {(tournament === "Blue Marline Cove Wahoo Open"
                       ? dayWahooOpenData
                       : tournament === "Blue Marline Cove Championship"
-                      ? dayChampionshipData
-                      : tournament === "Chub Cay Classic"
-                      ? dayChubCay
-                      : tournament === "Chub Cay Open"
-                      ? dayChubCayOpen
-                      : tournament === "Chub Cay Invitational"
-                      ? dayChubCayInvitational
-                      : []
-                    ).length === 0 ? (
+                        ? dayChampionshipData
+                        : tournament === "Chub Cay Classic 2025"
+                          ? dayChubCay
+                          : tournament === "Chub Cay Open 2025"
+                            ? dayChubCayOpen
+                            : tournament === "Chub Cay Invitational 2025"
+                              ? dayChubCayInvitational
+                              : []
+                    )?.length === 0 ? (
                       <tr>
                         <td colSpan="9" className="text-center  p-4">
                           <strong>No Data Found</strong>
@@ -359,7 +360,7 @@ const LeaderBoard = () => {
                             </tr>
                           ))}
 
-                        {tournament === "Blue Marline Cove Championship" &&
+                        {/* {tournament === "Blue Marline Cove Championship" &&
                           dayChampionshipData?.map((record, index) => (
                             <tr key={index}>
                               <th scope="row">{index + 1}</th>
@@ -419,17 +420,17 @@ const LeaderBoard = () => {
                                 )}
                               </td>
                             </tr>
-                          ))}
+                          ))} */}
 
                         {/* Render Chub Cay tournament data */}
-                        {(tournament === "Chub Cay Classic"
+                        {(tournament === "Chub Cay Classic 2025"
                           ? dayChubCay
-                          : tournament === "Chub Cay Open"
-                          ? dayChubCayOpen
-                          : tournament === "Chub Cay Invitational"
-                          ? dayChubCayInvitational
-                          : []
-                        ).map((record, index) => (
+                          : tournament === "Chub Cay Open 2025"
+                            ? dayChubCayOpen
+                            : tournament === "Chub Cay Invitational 2025"
+                              ? dayChubCayInvitational
+                              : []
+                        )?.map((record, index) => (
                           <tr key={index}>
                             <th scope="row">{index + 1}</th>
                             <td>{record.boat_name}</td>
@@ -441,7 +442,7 @@ const LeaderBoard = () => {
                                     state: { record },
                                   })
                                 }
-                                className="fs-3"
+                                className={`fs-3 ${tournament.includes("Chub") ? "disabled-svg" : ""} `}
                               />
                             </td>
                           </tr>

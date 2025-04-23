@@ -25,9 +25,9 @@ export default function ForumTable() {
     }
     setLoading(false);
   };
-  useEffect(() => {
-    GetTypesData();
-  }, []);
+  // useEffect(() => {
+  //   GetTypesData();
+  // }, []);
 
   // Fetch Subcategory Count for Each Category
   const fetchSubCategoryLength = async (categoryId) => {

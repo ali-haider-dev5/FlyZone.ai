@@ -58,9 +58,9 @@ const Index = () => {
     }
   };
 
-  useEffect(() => {
-    pageInitialization();
-  }, []);
+  // useEffect(() => {
+  //   pageInitialization();
+  // }, []);
 
   const pageInitialization = async () => {
     GetCategoryData();

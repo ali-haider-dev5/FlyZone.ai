@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
 import { ToastContainer, toast } from "react-toastify";
 import ReactPaginate from "react-paginate";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
@@ -10,59 +11,94 @@ import "../../assets/css/dashboard.css";
 import "react-toastify/dist/ReactToastify.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Table from "../../components/Table";
+import { registerDummyData } from "../../utils/registerDummyData";
 
 const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
-  const [tournament, setTournament] = useState("Chub Cay Invitational");
-  const [showRecords, setShowRecords] = useState([]);
+  const [tournament, setTournament] = useState("Chub Cay Classic 2025");
+  const [showRecords, setShowRecords] = useState(registerDummyData);
   const [filteredRecords, setFilteredRecords] = useState([]);
+  const [AllTournamentEvents] = useGetAllTournamentEventMutation();
+  const [optionsData, setOptionData] = useState([]);
+
   const [selectedOption, setSelectedOption] = useState({
-    value: "Chub Cay Invitational",
-    label: "Chub Cay Invitational",
+    value: "Chub Cay Classic 2025",
+    label: "Chub Cay Classic 2025",
   });
   const [pageNumber, setPageNumber] = useState(0);
   const itemsPerPage = 15;
 
-  const optionsData = [
-    { value: "Chub Cay Classic", label: "Chub Cay Classic" },
-    { value: "Chub Cay Open", label: "Chub Cay Open" },
-    { value: "Chub Cay Invitational", label: "Chub Cay Invitational" },
-  ];
+  const optionsDataEvents = optionsData.map((x) => ({
+    value: x.name,
+    label: x.name,
+  }));
 
   const handlePageClick = (selected) => {
     setPageNumber(selected.selected);
   };
 
-  const getTournamentRecord = async () => {
+  // const getTournamentRecord = async () => {
+  //   setLoading(true);
+  //   try {
+  //     const response = await axios.get(
+  //       "https://flyzone.ai/flyzone_laravel/api/tournaments",
+  //       {
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //       }
+  //     );
+
+  //     if (response?.data) {
+  //       setShowRecords(response?.data);
+  //       console.log(response.data);
+  //     }
+  //   } catch (err) {
+  //     toast.error("Something went wrong.");
+  //   }
+  //   setLoading(false);
+  // };
+
+  const AllTournamentEventsRecord = async () => {
     setLoading(true);
     try {
-      const response = await axios.get(
-        "https://flyzone.ai/flyzone_laravel/api/tournaments",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (response?.data) {
-        setShowRecords(response?.data);
+      const response = await AllTournamentEvents();
+      if (response) {
+        setOptionData(response.data.tournaments);
+      } else {
+        toast.error("Failed to fetch tournaments.");
       }
     } catch (err) {
-      toast.error("Something went wrong.");
+      toast.error("Something went wrong while fetching data.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
-    getTournamentRecord();
+    // getTournamentRecord();
+    AllTournamentEventsRecord();
   }, []);
+
+  useEffect(() => {
+    if (optionsData.length > 0) {
+      const defaultOption = optionsData.find(
+        (item) => item.name === "Chub Cay Classic 2025"
+      );
+      if (defaultOption) {
+        setSelectedOption({
+          value: defaultOption.name,
+          label: defaultOption.name,
+        });
+        setTournament(defaultOption.name);
+      }
+    }
+  }, [optionsData]);
 
   useEffect(() => {
     const filtered = showRecords.filter(
       (record) => record.tournament_category === tournament
     );
-
     setFilteredRecords(filtered);
     setPageNumber(0);
   }, [showRecords, tournament]);
@@ -70,8 +106,8 @@ const TournamentRegistrationsRecords = () => {
   const handleDropdownChange = (selected) => {
     setSelectedOption(selected);
     setTournament(selected.value);
+    setShowRecords(registerDummyData);
   };
-
   const isChubCay = tournament.includes("Chub Cay");
   const RegisterTableHeader = [
     { Header: "No", accessor: "index" },
@@ -117,6 +153,7 @@ const TournamentRegistrationsRecords = () => {
       index: startIndex + index + 1,
     }));
 
+
   return (
     <>
       <ToastContainer />
@@ -132,9 +169,10 @@ const TournamentRegistrationsRecords = () => {
         <div className="container d-flex justify-content-end align-items-center px-4">
           <div className="select-width">
             <Select
-              options={optionsData}
+              options={optionsDataEvents}
               value={selectedOption}
               onChange={handleDropdownChange}
+              placeholder="Select Tournament"
             />
           </div>
         </div>
@@ -144,8 +182,8 @@ const TournamentRegistrationsRecords = () => {
 
             {loading ? (
               <div className="loader-container">
-                  <div className="loader"></div>
-                </div>
+                <div className="loader"></div>
+              </div>
             ) : filteredRecords?.length > 0 ? (
               <>
                 <div className="table-row my-2">
@@ -157,7 +195,7 @@ const TournamentRegistrationsRecords = () => {
                   />
                 </div>
 
-                {filteredRecords.length > itemsPerPage && (
+                {filteredRecords?.length > itemsPerPage && (
                   <ReactPaginate
                     previousLabel={<FaAngleLeft />}
                     nextLabel={<FaAngleRight />}

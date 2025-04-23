@@ -47,7 +47,7 @@ const InvoiceManagement = () => {
     const token = await localStorage.getItem("authToken");
     try {     
       const response = await axios.get(
-        "https://flyzone.ai/flyzone_laravel/api/get/invoices",
+        `${process.env.REACT_APP_DEV_URL}/get/invoices`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -89,7 +89,7 @@ const InvoiceManagement = () => {
       }
       
       const response = await axios.post(
-        "https://flyzone.ai/flyzone_laravel/api/update/invoices/status",
+        `${process.env.REACT_APP_DEV_URL}update/invoices/status`,
         body,
         {
           headers: {
