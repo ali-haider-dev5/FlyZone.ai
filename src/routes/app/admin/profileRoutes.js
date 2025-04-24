@@ -1,5 +1,6 @@
 import React, { lazy } from "react";
 import { Route } from "react-router-dom";
+import Invite from "../../../pages/Invite/index.js";
 
 // Lazy load profile components
 const Profile = lazy(() => import("../../../pages/profile"));
@@ -12,7 +13,7 @@ const ProfileRoutes = () => (
     <Route path="/profile/detail" element={<Profile />} />
     <Route path="/profile/update" element={<ProfileEdit />} />
     <Route path="/profile/detail/event" element={<ProfileEventDetail />} />
-
+    <Route path="/join-team" element={<Invite />} />
     <Route
       path="/:id/register/:event_id"
       element={<WestEndMeatFishMadnessRegistration />}
