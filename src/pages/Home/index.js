@@ -141,7 +141,7 @@ export default function Home() {
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
-      {/* <OurPodcast /> */}
+      <OurPodcast />
       {/* <FlyzoneMemories /> */}
     </div>
   );
