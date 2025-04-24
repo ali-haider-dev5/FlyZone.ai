@@ -50,8 +50,10 @@ const OurPodcastWrpper = Styled.div`
     }
 
     .comment-title-main{
-      width:90%;
-    padding: 10px;
+      width:100%;
+    padding-block: 10px;
+    padding-inline:20px;
+    text-align:start;
 
     .comment-title{
     font-size: 14px;
@@ -66,8 +68,6 @@ const OurPodcastWrpper = Styled.div`
     }
 
     .all-comments{
-    display: flex;
-    flex-direction: column-reverse;
     height: 400px;
     overflow-y: scroll;
     margin-block: 20px;
@@ -110,7 +110,7 @@ const OurPodcastWrpper = Styled.div`
     .comment-text-field textarea {
     font-size: 17.42px;
     font-weight: 400;
-    color: #9E9EA8;
+    color: #000000;
     border:none;
     outline:none;
     }
