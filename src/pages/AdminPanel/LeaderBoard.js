@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
+
 import "../../assets/css/dashboard.css";
+import Select from '../../components/Select'
 import axios from "axios";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { FaRegEdit } from "react-icons/fa";
@@ -9,25 +11,65 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BiDetail } from "react-icons/bi";
 import AddRecordModal from "./AddRecord";
+import {useGetAllTournamentEventForAdminMutation} from '../../features/tournaments/api'
+import { useGetAllRegisterTournamentMutation } from "../../features/Registration/api";
 import { registerDummyData } from "../../utils/registerDummyData";
 const LeaderBoard = () => {
   const [day, setDay] = useState(1);
+ 
   const [loading, setLoading] = useState(false);
   const [tournament, setTournament] = useState("Chub Cay Open 2025");
   const [coveChampionshipData, setCoveChampionshiData] = useState(null);
+  const [showTournamentEvent, setShowTournamentEvent] = useState([]);
   const [allwahooOpenData, setAllWahooOpenData] = useState([]);
   const [dayWahooOpenData, setDayWahooOpenData] = useState(null);
   const [dayChampionshipData, setChampionshipData] = useState(null);
   const [dayChubCay, setDayChubCay] = useState(null);
+  const [registeredTeam,setRegisteredTeam]=useState([])
   const [dayChubCayOpen, setDayChubCayOpen] = useState(null);
   const [dayChubCayInvitational, setDayChubCayInvitational] = useState(null);
   const [selectedRow, setSelectedRow] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
+  const [GetAllRegisterTournament,{ isLoading: isFetching }] = useGetAllRegisterTournamentMutation();
+  const fetchTournamentsEvents = async () => {
+    try {
+      const response = await getTournamentEventAPI();
+      if (response?.data?.tournaments) {
+        setShowTournamentEvent(response.data.tournaments);
+      } else {
+      }
+    } catch (err) {
+    }
+  };
+
   const navigate = useNavigate();
   useEffect(() => {
     pageInitialization();
+    fetchTournamentsEvents();
   }, []);
+
+  const getTournamentRecord = async (selected) => {
+   const findId=  showTournamentEvent.find((x)=> x?.name === selected.label)
+   if(findId){
+    try {
+      const response = await GetAllRegisterTournament(findId.id);
+      if (response?.data) {
+        setRegisteredTeam(response?.data.registeredTeams)
+      }
+    } catch (err) {
+      // toast.error("Something went wrong while fetching data.");
+    }
+   }
+
+  };
+
+
+  // useEffect(() => {
+  //   getTournamentRecord();
+  // }, []);
+  console.log(tournament,"tournament")
 
   const pageInitialization = async () => {
     await checkIsUserLoggedIn();
@@ -47,128 +89,119 @@ const LeaderBoard = () => {
     }
   };
 
-  const getTournamentRecord = async () => {
-    setLoading(true)
-    try {
-      // const response = await axios.get(
-      //   `https://flyzone.ai/flyzone_laravel/api/tournaments`,
-      //   {
-      //     headers: {
-      //       "Content-Type": "application/json",
-      //     },
-      //   }
-      // );
-      console.log(registerDummyData);
-      if (registerDummyData) {
-        const wahooOpen = { day_1: [], day_2: [] };
-        const Championship = { day_1: [], day_2: [] };
+  // const getTournamentRecord = async () => {
+  //   setLoading(true)
+  //   try {
+  //     if (registerDummyData) {
+  //       const wahooOpen = { day_1: [], day_2: [] };
+  //       const Championship = { day_1: [], day_2: [] };
 
-        // Create an object to store Chub Cay tournament data dynamically
-        const chubCayData = {
-          "Chub Cay Classic 2025": [],
-          "Chub Cay Open 2025": [],
-          "Chub Cay Invitational 2025": [],
-        };
+  //       // Create an object to store Chub Cay tournament data dynamically
+  //       const chubCayData = {
+  //         "Chub Cay Classic 2025": [],
+  //         "Chub Cay Open 2025": [],
+  //         "Chub Cay Invitational 2025": [],
+  //       };
 
-        registerDummyData.forEach((record) => {
-          if (record.tournament_category === "Blue Marline Cove Wahoo Open") {
-            const data = {
-              id: record.id,
-              email: record.email,
-              team_name: record.team_name,
-              boat_name: record.boat_name,
-              captain_name: record.captain_name,
-              fish_weights_id: null,
-              fish_weights: [],
-            };
+  //       registerDummyData.forEach((record) => {
+  //         if (record.tournament_category === "Blue Marline Cove Wahoo Open") {
+  //           const data = {
+  //             id: record.id,
+  //             email: record.email,
+  //             team_name: record.team_name,
+  //             boat_name: record.boat_name,
+  //             captain_name: record.captain_name,
+  //             fish_weights_id: null,
+  //             fish_weights: [],
+  //           };
 
-            // Create copies for Day 1 and Day 2
-            let d1 = { ...data };
-            let d2 = { ...data };
+  //           // Create copies for Day 1 and Day 2
+  //           let d1 = { ...data };
+  //           let d2 = { ...data };
 
-            // Iterate through fish_weights and assign based on day_number
-            record.fish_weights.forEach((fw) => {
-              const day = parseInt(fw.day_number, 10);
-              if (day === 1) {
-                d1.fish_weights = fw.fish_weight;
-                d1.fish_weights_id = fw.id;
-              }
-              if (day === 2) {
-                d2.fish_weights = fw.fish_weight;
-                d2.fish_weights_id = fw.id;
-              }
-            });
+  //           // Iterate through fish_weights and assign based on day_number
+  //           record.fish_weights.forEach((fw) => {
+  //             const day = parseInt(fw.day_number, 10);
+  //             if (day === 1) {
+  //               d1.fish_weights = fw.fish_weight;
+  //               d1.fish_weights_id = fw.id;
+  //             }
+  //             if (day === 2) {
+  //               d2.fish_weights = fw.fish_weight;
+  //               d2.fish_weights_id = fw.id;
+  //             }
+  //           });
 
-            // Push the correct records
-            wahooOpen.day_1.push(d1);
-            wahooOpen.day_2.push(d2);
-          }
+  //           // Push the correct records
+  //           wahooOpen.day_1.push(d1);
+  //           wahooOpen.day_2.push(d2);
+  //         }
 
-          if (record.tournament_category === "Blue Marline Cove Championship") {
-            const data = {
-              id: record.id,
-              email: record.email,
-              team_name: record.team_name,
-              boat_name: record.boat_name,
-              captain_name: record.captain_name,
-              fish_weights_id: null,
-              fish_weights: [],
-            };
+  //         if (record.tournament_category === "Blue Marline Cove Championship") {
+  //           const data = {
+  //             id: record.id,
+  //             email: record.email,
+  //             team_name: record.team_name,
+  //             boat_name: record.boat_name,
+  //             captain_name: record.captain_name,
+  //             fish_weights_id: null,
+  //             fish_weights: [],
+  //           };
 
-            // Create copies for Day 1 and Day 2
-            let d1 = { ...data };
-            let d2 = { ...data };
+  //           // Create copies for Day 1 and Day 2
+  //           let d1 = { ...data };
+  //           let d2 = { ...data };
 
-            // Iterate through fish_weights and assign based on day_number
-            record.fish_weights.forEach((fw) => {
-              const day = parseInt(fw.day_number, 10);
-              if (day === 1) {
-                d1.fish_weights = fw.fish_weight;
-                d1.fish_weights_id = fw.id;
-              }
-              if (day === 2) {
-                d2.fish_weights = fw.fish_weight;
-                d2.fish_weights_id = fw.id;
-              }
-            });
+  //           // Iterate through fish_weights and assign based on day_number
+  //           record.fish_weights.forEach((fw) => {
+  //             const day = parseInt(fw.day_number, 10);
+  //             if (day === 1) {
+  //               d1.fish_weights = fw.fish_weight;
+  //               d1.fish_weights_id = fw.id;
+  //             }
+  //             if (day === 2) {
+  //               d2.fish_weights = fw.fish_weight;
+  //               d2.fish_weights_id = fw.id;
+  //             }
+  //           });
 
-            // Push the correct records
-            Championship.day_1.push(d1);
-            Championship.day_2.push(d2);
-          }
+  //           // Push the correct records
+  //           Championship.day_1.push(d1);
+  //           Championship.day_2.push(d2);
+  //         }
 
-          // Handle Chub Cay tournaments dynamically
-          else if (chubCayData.hasOwnProperty(record.tournament_category)) {
-            chubCayData[record.tournament_category].push({
-              id: record.id,
-              email: record.email,
-              tournament_category: record.tournament_category,
-              team_name: record.team_name,
-              boat_name: record.boat_name,
-              captain_name: record.captain_name,
-              fish_weights: record.fish_weights || [],
-              fish_weights_id: null,
-              day: day,
-            });
-          }
-        });
+  //         // Handle Chub Cay tournaments dynamically
+  //         else if (chubCayData.hasOwnProperty(record.tournament_category)) {
+  //           chubCayData[record.tournament_category].push({
+  //             id: record.id,
+  //             email: record.email,
+  //             tournament_category: record.tournament_category,
+  //             team_name: record.team_name,
+  //             boat_name: record.boat_name,
+  //             captain_name: record.captain_name,
+  //             fish_weights: record.fish_weights || [],
+  //             fish_weights_id: null,
+  //             day: day,
+  //           });
+  //         }
+  //       });
 
-        // Update state dynamically
-        setAllWahooOpenData(wahooOpen);
-        setDayWahooOpenData(wahooOpen?.day_1);
-        setCoveChampionshiData(Championship);
-        setChampionshipData(Championship?.day_1);
-        setDayChubCay(chubCayData["Chub Cay Classic 2025"]);
-        setDayChubCayOpen(chubCayData["Chub Cay Open 2025"]);
-        setDayChubCayInvitational(chubCayData["Chub Cay Invitational 2025"]);
-      }
-    } catch (err) {
-      console.error("Error fetching data:", err);
-    }
-    finally {
-      setLoading(false)
-    }
-  };
+  //       // Update state dynamically
+  //       setAllWahooOpenData(wahooOpen);
+  //       setDayWahooOpenData(wahooOpen?.day_1);
+  //       setCoveChampionshiData(Championship);
+  //       setChampionshipData(Championship?.day_1);
+  //       setDayChubCay(chubCayData["Chub Cay Classic 2025"]);
+  //       setDayChubCayOpen(chubCayData["Chub Cay Open 2025"]);
+  //       setDayChubCayInvitational(chubCayData["Chub Cay Invitational 2025"]);
+  //     }
+  //   } catch (err) {
+  //     console.error("Error fetching data:", err);
+  //   }
+  //   finally {
+  //     setLoading(false)
+  //   }
+  // };
 
   const addTournamentScoreHanlder = async (row) => {
     setSelectedRow(row);
@@ -210,6 +243,15 @@ const LeaderBoard = () => {
     ],
   };
 
+  const tournamentEvent = showTournamentEvent.map((x) => {
+    return {
+      value: x.name,
+      label: x.name
+    };
+  });
+
+
+  console.log(registeredTeam,"registeredTeam")
 
   return (
     <>
@@ -224,6 +266,7 @@ const LeaderBoard = () => {
         {/* Body */}
         <div className="content-section">
           <div className="d-flex justify-content-end filter-row w-100 gap-1">
+            <Select options={tournamentEvent} width="300px"  placeholder="Select Tournament" onChange={getTournamentRecord} value={tournamentEvent.find(option => option.name === tournament)} />
             {tournament === "Blue Marline Cove Wahoo Open" ||
               tournament === "Blue Marline Cove Championship" ? (
               <div className="col-md-auto">
@@ -242,7 +285,7 @@ const LeaderBoard = () => {
                 </select>
               </div>
             ) : null}
-
+{/* 
             <div className="col-md-auto ms-1">
               <select
                 id="dropdown"
@@ -263,7 +306,7 @@ const LeaderBoard = () => {
                   Blue Marline Cove Championship
                 </option>
               </select>
-            </div>
+            </div> */}
           </div>
 
           <div className="leader_board_table_container">
@@ -308,7 +351,6 @@ const LeaderBoard = () => {
                   </tr>
                 ) : (
                   <>
-                    {/* Determine the selected tournament's data */}
                     {(tournament === "Blue Marline Cove Wahoo Open"
                       ? dayWahooOpenData
                       : tournament === "Blue Marline Cove Championship"
@@ -423,18 +465,11 @@ const LeaderBoard = () => {
                           ))} */}
 
                         {/* Render Chub Cay tournament data */}
-                        {(tournament === "Chub Cay Classic 2025"
-                          ? dayChubCay
-                          : tournament === "Chub Cay Open 2025"
-                            ? dayChubCayOpen
-                            : tournament === "Chub Cay Invitational 2025"
-                              ? dayChubCayInvitational
-                              : []
-                        )?.map((record, index) => (
+                        {registeredTeam?.map((record, index) => (
                           <tr key={index}>
                             <th scope="row">{index + 1}</th>
                             <td>{record.boat_name}</td>
-                            <td>{record.captain_name}</td>
+                            <td>{record.captain.firstName}</td>
                             <td className="image-pointer">
                               <BiDetail
                                 onClick={() =>
@@ -442,7 +477,7 @@ const LeaderBoard = () => {
                                     state: { record },
                                   })
                                 }
-                                className={`fs-3 ${tournament.includes("Chub") ? "disabled-svg" : ""} `}
+                                className={`fs-3`}
                               />
                             </td>
                           </tr>

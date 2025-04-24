@@ -67,6 +67,12 @@ export const TournamentApi = createApi({
         method: "GET",
       }),
     }),
+    GetAllTournamentEventForAdmin: builder.mutation({
+      query: () => ({
+        url: `/tournament/get-all-tournament-events`,
+        method: "GET",
+      }),
+    }),
 
     CreateTournamentForAdmin: builder.mutation({
       query: (data) => ({
@@ -125,4 +131,5 @@ export const {
   useDeleteTournamentCategoryForAdminMutation,
   useCreateTournamentEventForAdminMutation,
   useGetAllTournamentEventMutation,
+  useGetAllTournamentEventForAdminMutation,
 } = TournamentApi;
