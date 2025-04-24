@@ -1,13 +1,13 @@
-import React from "react";
-import OurPodcastWrpper from "./style";
-//images
-import PodcastVideo from "../../assets/images/video-img.png";
-import CommmentProfile from "../../assets/images/comment-profile.png";
-import PodcastImg1 from "../../assets/images/podcast-1.png";
-import PodcastImg2 from "../../assets/images/podcast-2.png";
-import PodcastImg3 from "../../assets/images/podcast-3.png";
+import React, { useEffect, useState, useCallback } from "react";
+import OurPodcastWrapper from "./style";
+import {
+  useGetPodcastsMutation,
+  useAddCommentMutation,
+} from "../../features/podcasts/api";
+import { useSelector } from "react-redux";
 
-//icons
+// Assets
+import CommmentProfile from "../../assets/images/comment-profile.png";
 import UpArrow from "../../assets/icons/up-arrow.svg";
 import BoldIcons from "../../assets/icons/bold-icon.svg";
 import ItalicIcon from "../../assets/icons/italic-icon.svg";
@@ -17,80 +17,135 @@ import LinkIcon from "../../assets/icons/link-icon.svg";
 import SmileIcon from "../../assets/icons/smile-icon.svg";
 
 const OurPodcast = () => {
+  const [getData] = useGetPodcastsMutation();
+  const [podcasts, setPodcasts] = useState([]);
+  const [selectedPodcast, setSelectedPodcast] = useState(null);
+  const [addComment] = useAddCommentMutation();
+  const [commentText, setCommentText] = useState("");
+  const userData = useSelector((state) => state.user?.user);
+
+  const fetchPodcasts = useCallback(async () => {
+    try {
+      const response = await getData();
+      const data = response?.data?.podcasts;
+      if (Array.isArray(data)) {
+        setPodcasts(data);
+      } else {
+        setPodcasts([]);
+      }
+    } catch (error) {
+      console.error("Failed to fetch podcasts:", error);
+    }
+  }, [getData]);
+
+  useEffect(() => {
+    fetchPodcasts();
+  }, [fetchPodcasts]);
+
+  useEffect(() => {
+    if (!podcasts.length) return;
+
+    // If we don’t yet have a selectedPodcast, pick the latest one:
+    if (!selectedPodcast) {
+      const latestFour = podcasts.slice(-4);
+      setSelectedPodcast(latestFour[latestFour.length - 1]);
+      return;
+    }
+
+    // Otherwise, find the updated version of the same podcast by id:
+    const updated = podcasts.find((p) => p.id === selectedPodcast.id);
+    if (updated) {
+      setSelectedPodcast(updated);
+    }
+  }, [podcasts, selectedPodcast]);
+
+  const latestFour = podcasts.slice(-4);
+  const otherPodcasts = latestFour
+    .filter((p) => p.id !== selectedPodcast?.id)
+    .reverse();
+
+  // console.log("Comment payload:", {
+  //   podcastId: selectedPodcast?.id,
+  //   userId: userData?.id,
+  //   comment: commentText.trim(),
+  // });
+
+  const handleSendComment = async () => {
+    if (!commentText.trim()) return;
+
+    const newComment = {
+      podcastId: selectedPodcast.id,
+      userId: userData?.id,
+      comment: commentText.trim(),
+    };
+
+    try {
+      await addComment(newComment).unwrap();
+      setCommentText("");
+      fetchPodcasts();
+    } catch (error) {
+      console.error("Failed to add comment:", error);
+    }
+  };
+
   return (
-    <OurPodcastWrpper>
-      <div className="our-podcast-main  text-center d-flex flex-column justify-content-center align-items-center">
+    <OurPodcastWrapper>
+      <div className="our-podcast-main text-center d-flex flex-column justify-content-center align-items-center">
         <div className="container">
-        <h1 className="leaderboard-h1   mb-4">
-          Tune Into <span>Our Podcast</span>
-        </h1>
-        <p>
-          Every great performance starts with the right foundation. At Flyzone,
-          we provide the technology that powers excellence in sports and
-          entertainment. With a clear understanding of the industry’s fast-paced
-          nature, we design IT solutions that simplify operation..
-        </p>
+          <h1 className="leaderboard-h1 mb-4">
+            Tune Into <span>Our Podcast</span>
+          </h1>
+          <p>
+            Every great performance starts with the right foundation. At
+            Flyzone, we provide the technology that powers excellence in sports
+            and entertainment...
+          </p>
         </div>
-   
-        <div className="podcast-container container-lg d-flex flex-column flex-xl-row  ">
-          <div className="podcast-video ">
-            <img src={PodcastVideo} alt="Podcast Video"></img>
-          </div>
-          <div className="comment-main d-flex flex-column ">
-            <div className="comment-header d-flex flex-row ">
-              <div className=" comment-title-main">
+
+        <div className="podcast-container container-lg d-flex flex-column flex-xl-row">
+          {selectedPodcast && (
+            <div className="podcast-video">
+              <video key={selectedPodcast?.podcastUrl} controls>
+                <source src={selectedPodcast.podcastUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          )}
+
+          <div className="comment-main d-flex flex-column">
+            <div className="comment-header d-flex flex-row">
+              <div className="comment-title-main">
                 <div className="comment-title">Comments</div>
-                <div className="comment-paragraph">24 Comments</div>
-              </div>
-              <div className="  comment-icon d-flex justify-content-center align-items-center">
-                <img src={UpArrow} alt="Up Arrow "></img>
+                <div className="comment-paragraph">
+                  {selectedPodcast?.commentCount || 0} Comment
+                  {selectedPodcast?.commentCount === 1 ? "" : "s"}
+                </div>
               </div>
             </div>
+
             <div className="all-comments">
-              <div className="single-comment d-flex flex-column">
-                <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                  <img src={CommmentProfile} alt="Comment Profile"></img>
-                  <div className="profile-name">Maude Hall</div>
-                  <div className="comment-time">14 min</div>
+              {selectedPodcast?.comments?.map((comment, idx) => (
+                <div key={idx} className="single-comment d-flex flex-column">
+                  <div className="d-flex flex-row justify-content-start align-items-center gap-3">
+                    <img
+                      src={comment.user?.imageUrl || CommmentProfile}
+                      alt={`${comment.user?.firstName || "User"}'s profile`}
+                    />
+                    <div className="profile-name">
+                      {comment.user?.firstName} {comment.user?.lastName}
+                    </div>
+                    <div className="comment-time">
+                      {new Date(comment.createdAt).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </div>
+                  </div>
+                  <div className="comment-text text-start">
+                    {comment.comment}
+                  </div>
                 </div>
-                <div className="comment-text">
-                  That's a fantastic new app feature. You and your team did an
-                  excellent job of incorporating user testing feedback.
-                </div>
-              </div>
-              <div className="single-comment d-flex flex-column">
-                <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                  <img src={CommmentProfile} alt="Comment Profile"></img>
-                  <div className="profile-name">Maude Hall</div>
-                  <div className="comment-time">14 min</div>
-                </div>
-                <div className="comment-text">
-                  That's a fantastic new app feature. You and your team did an
-                  excellent job of incorporating user testing feedback.
-                </div>
-              </div>
-              <div className="single-comment d-flex flex-column">
-                <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                  <img src={CommmentProfile} alt="Comment Profile"></img>
-                  <div className="profile-name">Maude Hall</div>
-                  <div className="comment-time">14 min</div>
-                </div>
-                <div className="comment-text">
-                  That's a fantastic new app feature. You and your team did an
-                  excellent job of incorporating user testing feedback.
-                </div>
-              </div>
-              <div className="single-comment d-flex flex-column">
-                <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                  <img src={CommmentProfile} alt="Comment Profile"></img>
-                  <div className="profile-name">Maude Hall</div>
-                  <div className="comment-time">14 min</div>
-                </div>
-                <div className="comment-text">
-                  That's a fantastic new app feature. You and your team did an
-                  excellent job of incorporating user testing feedback.
-                </div>
-              </div>
+              ))}
             </div>
 
             <div className="comment-text-field d-flex flex-column justify-content-center">
@@ -98,62 +153,39 @@ const OurPodcast = () => {
                 className="add-comment"
                 placeholder="Type your comment here"
                 rows={2}
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
               />
-              <div className="comment-banner d-flex flex-row justify-content-between">
+              <div className="comment-banner d-flex flex-row justify-content-end">
                 <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
-                  <img
-                    src={BoldIcons}
-                    alt="Bold"
-                    className="comment-text-icon"
-                  ></img>
-                  <img
-                    src={ItalicIcon}
-                    alt="Italics"
-                    className="comment-text-icon"
-                  ></img>
-                  <img
-                    src={CutIcon}
-                    alt="Cut"
-                    className="comment-text-icon"
-                  ></img>
-                  <img
-                    src={AttachFilesIcon}
-                    alt="Attach"
-                    className="comment-text-icon"
-                  ></img>
-                </div>
-                <div className="d-flex flex-row align-items-center gap-2">
-                  <img
-                    src={LinkIcon}
-                    alt="Link"
-                    className="comment-text-icon"
-                  ></img>
-                  <img
-                    src={SmileIcon}
-                    alt="Smile"
-                    className="comment-text-icon"
-                  ></img>
-                  <button className="">
-                    <span className="mx-auto">Send </span>
+                  <button className="w-100" onClick={handleSendComment}>
+                    <span className="ms-auto">Send</span>
                   </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div className=" podcast-tiles  d-flex container-lg flex-column flex-md-row justify-content-around align-items-center">
-          <div className="tile ">
-            <img src={PodcastImg1} alt="Podcast 1"></img>
+
+        {otherPodcasts.length > 0 && (
+          <div className="podcast-tiles d-flex container-lg flex-column flex-md-row justify-content-around align-items-center">
+            {otherPodcasts.map((tile) => (
+              <div
+                key={tile.id}
+                className="tile"
+                style={{ cursor: "pointer" }}
+                onClick={() => setSelectedPodcast(tile)}
+              >
+                <video controls>
+                  <source src={tile.podcastUrl} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            ))}
           </div>
-          <div className="tile  ">
-            <img src={PodcastImg2} alt="Podcast 2"></img>
-          </div>
-          <div className="tile ">
-            <img src={PodcastImg3} alt="Podcast 3"></img>
-          </div>
-        </div>
+        )}
       </div>
-    </OurPodcastWrpper>
+    </OurPodcastWrapper>
   );
 };
 
