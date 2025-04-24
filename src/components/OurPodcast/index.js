@@ -45,14 +45,12 @@ const OurPodcast = () => {
   useEffect(() => {
     if (!podcasts.length) return;
 
-    // If we don’t yet have a selectedPodcast, pick the latest one:
     if (!selectedPodcast) {
       const latestFour = podcasts.slice(-4);
       setSelectedPodcast(latestFour[latestFour.length - 1]);
       return;
     }
 
-    // Otherwise, find the updated version of the same podcast by id:
     const updated = podcasts.find((p) => p.id === selectedPodcast.id);
     if (updated) {
       setSelectedPodcast(updated);
@@ -63,12 +61,6 @@ const OurPodcast = () => {
   const otherPodcasts = latestFour
     .filter((p) => p.id !== selectedPodcast?.id)
     .reverse();
-
-  // console.log("Comment payload:", {
-  //   podcastId: selectedPodcast?.id,
-  //   userId: userData?.id,
-  //   comment: commentText.trim(),
-  // });
 
   const handleSendComment = async () => {
     if (!commentText.trim()) return;
@@ -114,7 +106,7 @@ const OurPodcast = () => {
 
           <div className="comment-main d-flex flex-column">
             <div className="comment-header d-flex flex-row">
-              <div className="comment-title-main">
+              <div className="comment-title-main ">
                 <div className="comment-title">Comments</div>
                 <div className="comment-paragraph">
                   {selectedPodcast?.commentCount || 0} Comment
