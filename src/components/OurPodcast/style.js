@@ -69,7 +69,7 @@ const OurPodcastWrpper = Styled.div`
 
     .all-comments{
     height: 400px;
-    overflow-y: scroll;
+    overflow-y: auto;
     margin-block: 20px;
     margin-inline: 8px;
     }
@@ -79,6 +79,8 @@ const OurPodcastWrpper = Styled.div`
     font-size: 17.05px;
     font-weight: 500;
     }
+
+  
 
     .comment-time{
     font-size: 14.61px;
