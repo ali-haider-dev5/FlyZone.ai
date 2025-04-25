@@ -5,6 +5,7 @@ import NextEventImg1 from "../../assets/images/next-event-1.svg";
 import NextEventImg2 from "../../assets/images/next-event-2.svg";
 import NextEventImg3 from "../../assets/images/next-event-3.svg";
 
+
 import NextEventsWrapper from "./style";
 import { formatDateRange } from "../../utils/helpers";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
@@ -30,6 +31,7 @@ export const EventCard = ({
     <div className="d-flex flex-column justify-content-between h-100">
       <div className="d-flex flex-col justify-content-between align-items-start">
         <div className="text-side">
+
           <img
             src={FlyZoneLogo}
             alt="FlyZone"
@@ -39,6 +41,7 @@ export const EventCard = ({
           <h5 className="fw-bold">{event.name}</h5>
           <p className="text-muted mb-3">
             <strong>{formatDateRange(event.startDate, event.endDate)}</strong>
+
           </p>
         </div>
         <img
@@ -108,6 +111,7 @@ const NextEvents = () => {
             />
           ))
         )}
+
       </div>
     </NextEventsWrapper>
   );
