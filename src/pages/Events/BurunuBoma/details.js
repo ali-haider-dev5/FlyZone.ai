@@ -116,7 +116,7 @@ const EventDetails = () => {
       );
 
       if (uploadRes) {
-        setUploadedVideoUrl(uploadRes.data.url);
+        setUploadedVideoUrl(`https://api.flyzone.ai${uploadRes.data.url}`);
         setLoadingVideoFile(false);
       } else {
         toast.error("Video upload failed.");
@@ -252,7 +252,7 @@ const EventDetails = () => {
     }
   };
 
-
+  console.log(uploadedVideoUrl,"uploadedVideoUrl")
   return (
     <div>
       <ToastContainer />

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { motion } from "framer-motion";
-import { Link,useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -34,23 +34,23 @@ export default function Login() {
 
   const onSubmit = async (data) => {
     setLoading(true);
-  
+
     try {
       const response = await createUser(data).unwrap();
-  
+
       if (response.success) {
         const { user, token } = response;
         dispatch(setUser({ user, token }));
         localStorage.setItem("authToken", token);
         localStorage.setItem("user", JSON.stringify(user));
         toast.success("User is Login Successfully");
-  
+
         setTimeout(() => {
           const redirectPath = localStorage.getItem("redirectPath") || "/";
           localStorage.removeItem("redirectPath");
-  
+
           const isBurunuRegister = from === "/tournaments/burunu-Boma/register";
-  
+
           if (user?.role === "admin") {
             if (isBurunuRegister) {
               navigate(from, { replace: true });
@@ -74,7 +74,7 @@ export default function Login() {
       setLoading(false);
     }
   };
-  
+
 
   return (
     <>
