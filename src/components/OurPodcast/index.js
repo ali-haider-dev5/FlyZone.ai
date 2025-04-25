@@ -45,14 +45,12 @@ const OurPodcast = () => {
   useEffect(() => {
     if (!podcasts.length) return;
 
-    // If we don’t yet have a selectedPodcast, pick the latest one:
     if (!selectedPodcast) {
       const latestFour = podcasts.slice(-4);
       setSelectedPodcast(latestFour[latestFour.length - 1]);
       return;
     }
 
-    // Otherwise, find the updated version of the same podcast by id:
     const updated = podcasts.find((p) => p.id === selectedPodcast.id);
     if (updated) {
       setSelectedPodcast(updated);
@@ -63,12 +61,6 @@ const OurPodcast = () => {
   const otherPodcasts = latestFour
     .filter((p) => p.id !== selectedPodcast?.id)
     .reverse();
-
-  // console.log("Comment payload:", {
-  //   podcastId: selectedPodcast?.id,
-  //   userId: userData?.id,
-  //   comment: commentText.trim(),
-  // });
 
   const handleSendComment = async () => {
     if (!commentText.trim()) return;
@@ -105,16 +97,24 @@ const OurPodcast = () => {
         <div className="podcast-container container-lg d-flex flex-column flex-xl-row">
           {selectedPodcast && (
             <div className="podcast-video">
-              <video key={selectedPodcast?.podcastUrl} controls>
+              {/* <video key={selectedPodcast?.podcastUrl} controls>
                 <source src={selectedPodcast.podcastUrl} type="video/mp4" />
                 Your browser does not support the video tag.
-              </video>
+              </video> */}
+              <iframe
+                src={selectedPodcast.podcastUrl}
+                key={selectedPodcast?.podcastUrl}
+                frameborder="0"
+                // allow="autoplay; encrypted-media"
+                allowfullscreen
+                title={selectedPodcast.title}
+              />
             </div>
           )}
 
           <div className="comment-main d-flex flex-column">
             <div className="comment-header d-flex flex-row">
-              <div className="comment-title-main">
+              <div className="comment-title-main ">
                 <div className="comment-title">Comments</div>
                 <div className="comment-paragraph">
                   {selectedPodcast?.commentCount || 0} Comment
@@ -124,28 +124,35 @@ const OurPodcast = () => {
             </div>
 
             <div className="all-comments">
-              {selectedPodcast?.comments?.map((comment, idx) => (
-                <div key={idx} className="single-comment d-flex flex-column">
-                  <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                    <img
-                      src={comment.user?.imageUrl || CommmentProfile}
-                      alt={`${comment.user?.firstName || "User"}'s profile`}
-                    />
-                    <div className="profile-name">
-                      {comment.user?.firstName} {comment.user?.lastName}
+              {selectedPodcast?.comments &&
+              selectedPodcast.comments.length > 0 ? (
+                selectedPodcast.comments.map((comment, idx) => (
+                  <div key={idx} className="single-comment d-flex flex-column">
+                    <div className="d-flex flex-row justify-content-start align-items-center gap-3">
+                      <img
+                        src={comment.user?.imageUrl || CommmentProfile}
+                        alt={`${comment.user?.firstName || "User"}'s profile`}
+                      />
+                      <div className="profile-name">
+                        {comment.user?.firstName} {comment.user?.lastName}
+                      </div>
+                      <div className="comment-time">
+                        {new Date(comment.createdAt).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </div>
                     </div>
-                    <div className="comment-time">
-                      {new Date(comment.createdAt).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                    <div className="comment-text text-start">
+                      {comment.comment}
                     </div>
                   </div>
-                  <div className="comment-text text-start">
-                    {comment.comment}
-                  </div>
+                ))
+              ) : (
+                <div className=" no-comments text-center p-4">
+                  Be the first one to comment.
                 </div>
-              ))}
+              )}
             </div>
 
             <div className="comment-text-field d-flex flex-column justify-content-center">
@@ -172,14 +179,21 @@ const OurPodcast = () => {
             {otherPodcasts.map((tile) => (
               <div
                 key={tile.id}
-                className="tile"
+                className=" tile"
                 style={{ cursor: "pointer" }}
                 onClick={() => setSelectedPodcast(tile)}
               >
-                <video controls>
+                {/* <video controls>
                   <source src={tile.podcastUrl} type="video/mp4" />
                   Your browser does not support the video tag.
-                </video>
+                </video> */}
+                <iframe
+                  src={tile.podcastUrl}
+                  frameborder="0"
+                  // allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title={tile.title}
+                />
               </div>
             ))}
           </div>

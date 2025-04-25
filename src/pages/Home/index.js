@@ -10,7 +10,7 @@ import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
 import LeaderBoard from "../LeaderBoard/index";
 import "../../assets/css/LeaderBoard.css";
-import NextEvents from "../../components/NextEvents";
+import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
 import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
 
@@ -128,7 +128,7 @@ export default function Home() {
       </div>
 
       <div>
-        <NextEvents />
+        <StayHookedOnNextEvents />
       </div>
 
       <div className=" bg-image-section">
@@ -141,7 +141,7 @@ export default function Home() {
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
-      {/* <OurPodcast /> */}
+      <OurPodcast />
       {/* <FlyzoneMemories /> */}
     </div>
   );

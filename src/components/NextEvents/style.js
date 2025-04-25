@@ -50,7 +50,7 @@ object-fit: cover;
   .event-card {
    background-position: right;
   background-repeat: no-repeat;
-  background-size: contain !important;
+  background-size: cover !important;
     }
   }
 

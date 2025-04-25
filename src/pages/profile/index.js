@@ -36,7 +36,6 @@ export default function Profile() {
   const [AddMemeber] = useAddMemeberMutation();
   const [GetAllUser] = useGetAllUserMutation();
   const [DeleteMemeber] = useDeleteMemeberMutation();
-
   const fetchData = async (shouldUpdateSelectedEvent = false) => {
     try {
       const profileRes = await GetUserProfile({ token, id: userId });
@@ -50,18 +49,15 @@ export default function Profile() {
           setSelectedEvent(updatedEvent);
         }
       }
-
       const allUsersRes = await GetAllUser({ token });
       if (allUsersRes?.data?.success) {
         const teamMemberIds =
           selectedEvent?.teamMembersList?.map((member) => member.id) || [];
-
         const filteredUsers = allUsersRes.data.users.filter(
           (u) =>
             u.id !== selectedEvent?.scoringDetails?.userId &&
             !teamMemberIds.includes(u.id)
         );
-
         setUsers(filteredUsers);
       }
     } catch (error) {
@@ -69,33 +65,26 @@ export default function Profile() {
       console.error(error);
     }
   };
-
   const userOptions = users.map((user) => ({
     value: user.id,
     label: `${user.firstName} ${user.lastName}`,
   }));
-
   const toggleMemberSelection = () => {
     setShowMemberSelect(!showMemberSelect);
   };
-
   const handleAddMembers = async () => {
     try {
       const memberIds = selectedOptions.map((option) => option.value);
-
       if (memberIds.length === 0) {
         toast.warn("Please select at least one team member before adding!");
         return;
       }
-
       const data = {
         eventId: selectedEvent.eventId,
         captainId: selectedEvent?.scoringDetails?.userId,
         teamMemberIds: memberIds,
       };
-
       const response = await AddMemeber({ data, token });
-
       if (response?.data?.success) {
         toast.success(response.data.message);
         await fetchData(true);
@@ -107,7 +96,6 @@ export default function Profile() {
       toast.error("Error adding members!");
     }
   };
-
   const handleDelete = async (id) => {
     try {
       const data = {
@@ -115,9 +103,7 @@ export default function Profile() {
         captainId: selectedEvent?.scoringDetails?.userId,
         teamMemberId: id,
       };
-
       const response = await DeleteMemeber({ data, token });
-
       if (response?.data?.success) {
         toast.success(response.data.message);
         await fetchData(true);
@@ -129,31 +115,25 @@ export default function Profile() {
       toast.error("Error deleting members!");
     }
   };
-
   const handleEventClick = (event) => {
     setSelectedEvent(event);
   };
-
   const handleBackToProfile = () => {
     setSelectedEvent(null);
   };
-
   useEffect(() => {
     fetchData();
   }, [userId, selectedEvent]);
-
   // https://flyzone.ai/
   const inviteLink = selectedEvent?.eventId
     ? `${window.location.origin}/join-team?event=${selectedEvent.eventSlug}&captainId=${userId}`
     : "";
-
   const handleCopy = () => {
     navigator.clipboard.writeText(inviteLink);
     setCopied(true);
     toast.success("Invite link copied to clipboard!");
     setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
   };
-
   return (
     <div className="container layout-space">
       <div className="main-forum-detail-1">
@@ -175,7 +155,6 @@ export default function Profile() {
               <p>{userProfile?.email}</p>
               <hr />
             </div>
-
             <div className="details">
               <h5 className="text-left mb-3">Contact Info</h5>
               <div className="d-flex flex-column flex-md-row justify-content-center gap-2 gap-md-5 ps-5 ps-md-5">
@@ -200,7 +179,6 @@ export default function Profile() {
               </div>
             </div>
             <hr />
-
             {/* Events as Captain */}
             <div className="d-flex flex-column align-items-left justify-content-left">
               <h5>Events as Captain</h5>
@@ -231,7 +209,6 @@ export default function Profile() {
                 </div>
               )}
             </div>
-
             {/* Events as Team Member */}
             <div className="d-flex flex-column align-items-left justify-content-left">
               <h5>Events as Team Member</h5>
@@ -333,7 +310,6 @@ export default function Profile() {
                   </div>
                 </div>
               </section>
-
               {/* Conditionally render Add Members button */}
               {/* {userProfile?.registeredEventsAsTeamMember.length === 0 && (
                 <div className="mb-4 text-end">
@@ -354,7 +330,6 @@ export default function Profile() {
                   />
                 </div>
               )}
-
               {showMemberSelect && (
                 <div className="p-4 shadow rounded-3 bg-white text-start">
                   <h4 className="mb-3">Select Team Members</h4>
@@ -391,7 +366,6 @@ export default function Profile() {
                             round={false}
                           />
                         </div>
-
                         {/* Conditionally render the delete icon */}
                         {userProfile?.registeredEventsAsTeamMember.length ===
                           0 && (
@@ -402,7 +376,6 @@ export default function Profile() {
                             <IoTrashOutline />
                           </div>
                         )}
-
                         <div>
                           <p>
                             <strong>Name:</strong> {member.firstName}{" "}
@@ -424,7 +397,6 @@ export default function Profile() {
               </div>
             </div>
             <hr />
-
             <ToastContainer />
           </div>
         )}
