@@ -97,10 +97,18 @@ const OurPodcast = () => {
         <div className="podcast-container container-lg d-flex flex-column flex-xl-row">
           {selectedPodcast && (
             <div className="podcast-video">
-              <video key={selectedPodcast?.podcastUrl} controls>
+              {/* <video key={selectedPodcast?.podcastUrl} controls>
                 <source src={selectedPodcast.podcastUrl} type="video/mp4" />
                 Your browser does not support the video tag.
-              </video>
+              </video> */}
+              <iframe
+                src={selectedPodcast.podcastUrl}
+                key={selectedPodcast?.podcastUrl}
+                frameborder="0"
+                // allow="autoplay; encrypted-media"
+                allowfullscreen
+                title={selectedPodcast.title}
+              />
             </div>
           )}
 
@@ -164,14 +172,21 @@ const OurPodcast = () => {
             {otherPodcasts.map((tile) => (
               <div
                 key={tile.id}
-                className="tile"
+                className=" tile"
                 style={{ cursor: "pointer" }}
                 onClick={() => setSelectedPodcast(tile)}
               >
-                <video controls>
+                {/* <video controls>
                   <source src={tile.podcastUrl} type="video/mp4" />
                   Your browser does not support the video tag.
-                </video>
+                </video> */}
+                <iframe
+                  src={tile.podcastUrl}
+                  frameborder="0"
+                  // allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title={tile.title}
+                />
               </div>
             ))}
           </div>

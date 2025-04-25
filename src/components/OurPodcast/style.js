@@ -26,7 +26,7 @@ const OurPodcastWrpper = Styled.div`
   display: flex;
 }
 
-.podcast-video video {
+.podcast-video iframe {
   width: 100%;
   object-fit: cover;
   height: 100%;
@@ -146,7 +146,7 @@ const OurPodcastWrpper = Styled.div`
     padding-inline: 10px;
     }
 
-    .tile video{
+    .tile iframe{
     width: 100%;
     height: 100%;
     object-fit: cover;

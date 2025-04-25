@@ -3,10 +3,14 @@ import { Route } from "react-router-dom";
 import Invite from "../../../pages/Invite/index.js";
 
 // Lazy load profile components
-const Profile = lazy(() => import("../../../pages/profile"));
+const Profile = lazy(() => import("../../../pages/profile/index.js"));
 const ProfileEdit = lazy(() => import("../../../pages/profileEdit"));
-const ProfileEventDetail = lazy(()=> import('../../../components/EventDetail/index.js'))
-const WestEndMeatFishMadnessRegistration = lazy(() => import("../../../pages/Events/WestEndMeatfishMadness/Registeration.js"));
+const ProfileEventDetail = lazy(() =>
+  import("../../../components/EventDetail/index.js")
+);
+const WestEndMeatFishMadnessRegistration = lazy(() =>
+  import("../../../pages/Events/WestEndMeatfishMadness/Registeration.js")
+);
 
 const ProfileRoutes = () => (
   <>
