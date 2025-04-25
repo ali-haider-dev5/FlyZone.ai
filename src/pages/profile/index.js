@@ -17,7 +17,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { IoTrashOutline } from "react-icons/io5";
 import Select from "../../components/Select";
 import Button from "../../components/Button";
-import { FiPlus } from "react-icons/fi";
+import { FiPlus, FiX } from "react-icons/fi";
 import Line from "../../assets/images/line.png";
 import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
 import BurunuBomaLogo from "../../assets/images/BurunuBomaImg.png";
@@ -310,6 +310,30 @@ export default function Profile() {
                   </div>
                 </div>
               </section>
+              <div className="d-flex justify-content-end gap-3">
+                {userProfile?.registeredEventsAsTeamMember.length === 0 && (
+                  <div className="">
+                    <Button
+                      startIcon={showMemberSelect ? <FiX /> : <FiPlus />}
+                      text={showMemberSelect ? "Cancel" : "Add Members"}
+                      onClick={toggleMemberSelection}
+                      variant={showMemberSelect ? "danger" : "primary"}
+                    />
+                  </div>
+                )}
+                {selectedEvent?.scoringDetails?.userId === userId && (
+                  <div className="">
+                    <Button
+                      onClick={handleCopy}
+                      text={copied ? "Copied!" : "Invite Link: Copy"}
+                      variant={copied ? "success" : "primary"}
+                    />
+                  </div>
+                )}
+              </div>
+              {/* Conditionally render Add Members button */}
+
+
               {/* Conditionally render Add Members button */}
               {/* {userProfile?.registeredEventsAsTeamMember.length === 0 && (
                 <div className="mb-4 text-end">
@@ -369,6 +393,14 @@ export default function Profile() {
                         {/* Conditionally render the delete icon */}
                         {userProfile?.registeredEventsAsTeamMember.length ===
                           0 && (
+                            <div
+                              className="delete-icon position-absolute cursor-pointer"
+                              onClick={() => handleDelete(member.id)}
+                            >
+                              <IoTrashOutline />
+                            </div>
+                          )}
+
                           <div
                             className="delete-icon position-absolute cursor-pointer"
                             onClick={() => handleDelete(member.id)}
