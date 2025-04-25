@@ -24,7 +24,7 @@ const ChatBox = ({ closeChatBox }) => {
     const safeMessage = typeof message === "string" ? message.trim() : "";
     const safeInputText = typeof inputText === "string" ? inputText.trim() : "";
     if (safeMessage === "" && safeInputText === "") return;
-
+    const token = localStorage.getItem('authToken'); 
     const outgoingMessage = safeMessage || safeInputText;
     setIsLoading(true);
 
@@ -34,22 +34,26 @@ const ChatBox = ({ closeChatBox }) => {
 
     try {
       const formData = new FormData();
-      formData.append("query", outgoingMessage);
+      formData.append("prompt", outgoingMessage);
+      const dataSend={
+        prompt:outgoingMessage
+      }
 
       const response = await axios.post(
-        `${process.env.REACT_APP_DEV_URL}/api/chat_form`,
-        formData,
+        `${process.env.REACT_APP_DEV_URL}/chat/ask-chatbot`,
+        dataSend,
         {
           headers: {
-            "Content-Type": "multipart/form-data",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`, 
           },
         }
       );
-
+  
       if (response.status === 200) {
         const botMessage = {
           type: "incoming",
-          text: response.data
+          text: response.data.data
             .replace(/\s*\n\s*/g, " ")
             .replace(/>\s+</g, "><")
             .replace(/\*\*(.*?)\*\*/g, "<br><b>$1</b><br>"),

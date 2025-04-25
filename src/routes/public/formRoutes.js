@@ -9,10 +9,10 @@ const SubCategoryTable = lazy(() => import("../../pages/Forums/subCategory"));
 
 const ForumRoutes = () => (
   <>
-    <Route path="/forums" element={<Forum />} />
-    <Route path="/forum/detail/:id" element={<ForumDetail />} />
-    <Route path="/forum/category/:id" element={<Category />} />
-    <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} />
+    {/* <Route path="/forums" element={<Forum />} /> */}
+    {/* <Route path="/forum/detail/:id" element={<ForumDetail />} /> */}
+    {/* <Route path="/forum/category/:id" element={<Category />} /> */}
+    {/* <Route path="/forum/subcategory/:id" element={<SubCategoryTable />} /> */}
   </>
 );
 

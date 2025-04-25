@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
 import NextEventImg1 from "../../assets/images/next-event-1.svg";
+import NextEventImg2 from "../../assets/images/next-event-2.svg";
 import NextEventsWrapper from "./style";
 import { formatDateRange } from "../../utils/helpers";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
@@ -18,9 +19,9 @@ const EventCard = ({ event, backgroundImage, onRegister, onLearnMore }) => (
       <div className="d-flex flex-col justify-content-between align-items-start">
         <div className="text-side">
           <img src={FlyZoneLogo} alt="FlyZone" className="mb-2" style={{ height: 25 }} />
-          <h5 className="fw-bold">{event.name}</h5>
-          <p className="text-muted mb-3">
-            <strong>{formatDateRange(event.startDate, event.endDate)}</strong>
+          <h5 className="fw-bold event-name">{event.name}</h5>
+          <p className="text-muted text-left-event">
+            {formatDateRange(event.startDate, event.endDate)}
           </p>
         </div>
         <img alt={event?.imageURL} src={event?.imageURL} className="event-image" />
@@ -84,7 +85,7 @@ const NextEvents = () => {
               <EventCard
                 key={event.id || index}
                 event={event}
-                backgroundImage={NextEventImg1}
+                backgroundImage={event.name === "Burunu Boma" ? NextEventImg1 : NextEventImg2}
                 onLearnMore={() => navigate(`/tournaments/${event.slug}`)}
                 onRegister={() => navigate(`/${event.slug}/register/${event.id}`)}
               />
