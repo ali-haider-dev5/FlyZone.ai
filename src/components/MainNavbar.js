@@ -160,13 +160,13 @@ const MainNavbar = () => {
                   </ul>
 
                 </li>
-                <Link
-                  className={`nav-anchor ${location.pathname === "/forums" && "active-link"
-                    }`}
-                  to="/forums"
-                >
-                  Forums
-                </Link>
+              {/* <Link
+                className={`nav-anchor ${location.pathname === "/forums" && "active-link"
+                  }`}
+                to="/forums"
+              >
+                Forums
+              </Link> */}
                 <Link
                   className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
                     }`}

@@ -54,13 +54,14 @@ const EventDetails = () => {
       console.log("Something went wrong while fetching tournaments.");
     }
   };
+  console.log(event,"event?.id")
   const fetchScoreData = async () => {
     try {
       const response = await axios.get(
         `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/score/${event?.id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-
+      console.log(response,"response")
       if (response.data.success) {
         setSpeciesData(response.data.scorring);
       } else {
@@ -80,8 +81,7 @@ const EventDetails = () => {
     if (event) {
       fetchScoreData();
     }
-  }, [event]);
-
+  }, [event?.id]);
 
 
   const selectedSpeciesData = burunuBomaDetails.species.find(
@@ -178,36 +178,50 @@ const EventDetails = () => {
     setSpeciesLimitError("");
     setUploadedVideoUrl('');
   };
-
+  console.log(speciesData,"speciesData")
   const handleSpeciesChange = (selected) => {
     setSelectSpecies(selected);
     const selectedData = burunuBomaDetails.species.find(
       (s) => s.value === selected?.value
     );
+  
     const excludedSpecies = ["blue_black_marlin", "swordfish"];
-    const limit = selectedData?.catchLimit || 0;
+    const limit = selectedData?.catchLimit;
     const count = speciesData.filter((s) => s.species === selected?.value).length;
-    if (!excludedSpecies.includes(selected?.value) && limit <= count) {
+  
+    // If species is not excluded and catchLimit is defined, check limit
+    if (
+      !excludedSpecies.includes(selected?.value) &&
+      limit !== null &&
+      limit !== undefined &&
+      limit <= count
+    ) {
       setSpeciesLimitError(
         `Catch limit reached for ${selected.label}. You cannot submit more entries for this species.`
       );
     } else {
       setSpeciesLimitError("");
     }
-
   };
+  
 
   const handleRegisterEvent = async () => {
-    if (!selectSpecies || !selectDays) {
+    if (!selectSpecies || !selectDays || !uploadedVideoUrl) {
       return toast.warning("Please fill all required fields.");
     }
-
-    if (catchLimit <= alreadySubmitted) {
+  
+    const excludedSpecies = ["blue_black_marlin", "swordfish"];
+    if (
+      !excludedSpecies.includes(selectSpecies?.value) &&
+      catchLimit !== null &&
+      catchLimit !== undefined &&
+      catchLimit <= alreadySubmitted
+    ) {
       return toast.warning(
         `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
       );
     }
-
+  
     const formData = {
       species: selectSpecies.value,
       score: scoreData,
@@ -218,7 +232,7 @@ const EventDetails = () => {
       userId: user?.id,
       video: uploadedVideoUrl,
     };
-
+  
     try {
       const response = await axios.put(
         `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/update`,
@@ -230,18 +244,11 @@ const EventDetails = () => {
           },
         }
       );
-
+  
       if (response.data.success) {
         toast.success("Successfully registered for the tournament!");
         resetForm();
-        fetchScoreData()
-        // const updatedScores = await axios.get(
-        //   `${process.env.REACT_APP_DEV_URL}/api/registration/burunu-buma/score/67fe5b2b91e6e50d2c28cea7`,
-        //   { headers: { Authorization: `Bearer ${token}` } }
-        // );
-        // if (updatedScores?.data?.success) {
-        //   setSpeciesData(updatedScores?.data?.scorring);
-        // }
+        fetchScoreData();
       }
     } catch (err) {
       const errorMessage =
@@ -251,8 +258,8 @@ const EventDetails = () => {
       toast.error(errorMessage);
     }
   };
-
-  console.log(uploadedVideoUrl,"uploadedVideoUrl")
+  
+  console.log(speciesData,"speciesData")
   return (
     <div>
       <ToastContainer />
