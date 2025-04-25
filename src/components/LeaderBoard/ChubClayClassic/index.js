@@ -162,10 +162,10 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
       Cell: ({ value }) =>
         value
           ? new Date(value).toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: true,
-            })
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          })
           : "N/A",
     },
     {
@@ -174,10 +174,10 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
       Cell: ({ value }) =>
         value
           ? new Date(value).toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: true,
-            })
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          })
           : "N/A",
     },
     { Header: "Species", accessor: "species" },
