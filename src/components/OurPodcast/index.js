@@ -124,28 +124,35 @@ const OurPodcast = () => {
             </div>
 
             <div className="all-comments">
-              {selectedPodcast?.comments?.map((comment, idx) => (
-                <div key={idx} className="single-comment d-flex flex-column">
-                  <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                    <img
-                      src={comment.user?.imageUrl || CommmentProfile}
-                      alt={`${comment.user?.firstName || "User"}'s profile`}
-                    />
-                    <div className="profile-name">
-                      {comment.user?.firstName} {comment.user?.lastName}
+              {selectedPodcast?.comments &&
+              selectedPodcast.comments.length > 0 ? (
+                selectedPodcast.comments.map((comment, idx) => (
+                  <div key={idx} className="single-comment d-flex flex-column">
+                    <div className="d-flex flex-row justify-content-start align-items-center gap-3">
+                      <img
+                        src={comment.user?.imageUrl || CommmentProfile}
+                        alt={`${comment.user?.firstName || "User"}'s profile`}
+                      />
+                      <div className="profile-name">
+                        {comment.user?.firstName} {comment.user?.lastName}
+                      </div>
+                      <div className="comment-time">
+                        {new Date(comment.createdAt).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </div>
                     </div>
-                    <div className="comment-time">
-                      {new Date(comment.createdAt).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                    <div className="comment-text text-start">
+                      {comment.comment}
                     </div>
                   </div>
-                  <div className="comment-text text-start">
-                    {comment.comment}
-                  </div>
+                ))
+              ) : (
+                <div className=" no-comments text-center p-4">
+                  Be the first one to comment.
                 </div>
-              ))}
+              )}
             </div>
 
             <div className="comment-text-field d-flex flex-column justify-content-center">
