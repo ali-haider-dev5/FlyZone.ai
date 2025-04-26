@@ -37,26 +37,35 @@ const TournamentRegistrationsRecords = () => {
     setPageNumber(selected.selected);
   };
 
-  const getTournamentRecord = async (id) => {
+  let dummyEventNames = [
+    "Chub Cay Classic 2025",
+    "Chub Cay Invitational 2025",
+    "Chub Cay Open 2025"
+  ];
+
+  const getTournamentRecord = async (id, label) => {
     setLoading(true);
     try {
-      const response = await EventId(id);
-
-      if (response?.message === "Registration not found.") {
-        setShowRecords([]);
-        setFilteredRecords([]);
-        return;
-      }
-
-      if (response?.data?.registeredTeams) {
-        const captains = response.data.registeredTeams.map((team) => team.captain);
-        setShowRecords(captains);
-        setFilteredRecords(captains);
+      if (dummyEventNames.some((name) => label.includes(name))) {
+        const filteredDummyData = registerDummyData.filter(
+          (item) => item.tournament_category === label
+        );
+        setShowRecords(filteredDummyData); 
+        setFilteredRecords(filteredDummyData); 
       } else {
-        setShowRecords([]);
-        setFilteredRecords([]);
+        // Normal event, fetch from API
+        const response = await EventId(id);
+        if (response?.data?.registeredTeams) {
+          const captains = response.data.registeredTeams.map((team) => team.captain);
+          setShowRecords(captains);
+          setFilteredRecords(captains);
+        } else {
+          setShowRecords([]);
+          setFilteredRecords([]);
+        }
       }
     } catch (err) {
+      console.log(err);
       setShowRecords([]);
       setFilteredRecords([]);
     } finally {
@@ -69,11 +78,24 @@ const TournamentRegistrationsRecords = () => {
     try {
       const response = await AllTournamentEvents();
       if (response) {
-        const today = new Date();
-        const upcomingEvents = response.data.tournaments.filter(event => {
-          return new Date(event.endDate) >= today;
-        });
+        const blockedSlugs = ['blue-marlin-cove-championship', 'blue-marlin-cove-wahoo-open'];
+        const upcomingEvents = response.data.tournaments.filter(
+          (event) => !blockedSlugs.includes(event.slug)
+        );
         setOptionData(upcomingEvents);
+
+        if (upcomingEvents.length > 0) {
+          const firstEvent = {
+            value: upcomingEvents[4]?.slug,
+            label: upcomingEvents[4]?.name,
+            id: upcomingEvents[4]?.id
+          };
+          setSelectedOption(firstEvent);
+          setTournament(firstEvent.value);
+
+          // Pass both ID and Label
+          await getTournamentRecord(firstEvent.id, firstEvent.label);
+        }
       }
     } catch (err) {
       console.log(err);
@@ -82,6 +104,11 @@ const TournamentRegistrationsRecords = () => {
     }
   };
 
+  const handleDropdownChange = (selected) => {
+    setSelectedOption(selected);
+    setTournament(selected.value);
+    getTournamentRecord(selected.id, selected.label); // Pass both id and label
+  };
 
   useEffect(() => {
     AllTournamentEventsRecord();
@@ -121,27 +148,57 @@ const TournamentRegistrationsRecords = () => {
   }, [showRecords, tournament]);
 
 
-  const handleDropdownChange = (selected) => {
-    setSelectedOption(selected);
-    setTournament(selected.value);
-    getTournamentRecord(selected?.id)
+
+  const getTableHeaders = (label) => {
+    if (dummyEventNames.some((name) => label.includes(name))) {
+      return [
+        { Header: "No", accessor: "index" },
+        { Header: "Team Name", accessor: "team_name" }, 
+        {
+          Header: "Captain Name",
+          accessor: "captain_name",
+          Cell: ({ row }) => `${row.original.captain_name || ""}`,
+        },
+        {
+          Header: "Boat Name",
+          accessor: "boat_name",
+          Cell: ({ value }) => value || "N/A",
+        },
+      ];
+    }
+      return [
+      { Header: "No", accessor: "index" },
+      { Header: "Team Name", accessor: "firstName" },
+      {
+        Header: "Captain Name",
+        accessor: "captainName",
+        Cell: ({ row }) => `${row.original.firstName || ""} ${row.original.lastName || ""}`,
+      },
+      {
+        Header: "Boat Name",
+        accessor: "boatName",
+        Cell: ({ value }) => value || "N/A",
+      },
+    ];
   };
-  console.log(selectedOption);
+  
+  const RegisterTableHeader = getTableHeaders(selectedOption.label);
+  
 
   // const isChubCay = tournament.includes("Chub Cay");
-  const RegisterTableHeader = [
-    { Header: "No", accessor: "index" },
-    { Header: "Team Name", accessor: "firstName" },
-    {
-      Header: "Captain Name",
-      accessor: "captainName",
-      Cell: ({ row }) => `${row.original.firstName || ""} ${row.original.lastName || ""}`,
-    },
-    {
-      Header: "Boat Name",
-      accessor: "boatName",
-      Cell: ({ value }) => value || "N/A",
-    },
+  // const RegisterTableHeader = [
+  //   { Header: "No", accessor: "index" },
+  //   { Header: "Team Name", accessor: "firstName" },
+  //   {
+  //     Header: "Captain Name",
+  //     accessor: "captainName",
+  //     Cell: ({ row }) => `${row.original.firstName || ""} ${row.original.lastName || ""}`,
+  //   },
+  //   {
+  //     Header: "Boat Name",
+  //     accessor: "boatName",
+  //     Cell: ({ value }) => value || "N/A",
+  //   },
     // ...(!isChubCay
     //   ? [
     //     {
@@ -170,7 +227,7 @@ const TournamentRegistrationsRecords = () => {
     //     },
     //   ]
     //   : []),
-  ];
+  // ];
 
   const startIndex = pageNumber * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;

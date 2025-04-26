@@ -224,12 +224,19 @@ const LeaderBoard = ({
       const response = await AllTournamentEvents();
       if (response) {
         const blockedSlugs = ['blue-marlin-cove-championship', 'blue-marlin-cove-wahoo-open'];
-
+  
         const filteredEvents = response.data.tournaments.filter(
           (event) => !blockedSlugs.includes(event.slug)
         );
-
+  
         setOptionsData(filteredEvents);
+  
+        if (filteredEvents.length > 0) {
+          const firstEvent = filteredEvents[4];
+          setSelectedOption({ label: firstEvent.name, value: firstEvent.slug, id: firstEvent.id });
+          setTournament(firstEvent.slug);
+          getTournamentRecord(firstEvent.id);
+        }
       }
     } catch (err) {
       console.log(err);
@@ -238,6 +245,7 @@ const LeaderBoard = ({
     }
 >>>>>>> 263ac52 (profile)
   };
+  
 
   const handleDropdownChange = (selected) => {
     setSelectedOption(selected);
@@ -318,7 +326,7 @@ const LeaderBoard = ({
 
   useEffect(() => {
     AllTournamentEventsRecord()
-  }, [selectedOption]);
+  }, []);
 
   // useEffect(() => {
   //   const pusher = new Pusher("e043156dd8c59ea21bfe", {
