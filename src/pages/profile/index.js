@@ -331,29 +331,8 @@ export default function Profile() {
                   </div>
                 )}
               </div>
-              {/* Conditionally render Add Members button */}
 
 
-              {/* Conditionally render Add Members button */}
-              {/* {userProfile?.registeredEventsAsTeamMember.length === 0 && (
-                <div className="mb-4 text-end">
-                  <Button
-                    startIcon={showMemberSelect ? <FiX /> : <FiPlus />}
-                    text={showMemberSelect ? "Cancel" : "Add Members"}
-                    onClick={toggleMemberSelection}
-                    variant={showMemberSelect ? "danger" : "primary"}
-                  />
-                </div>
-              )} */}
-              {selectedEvent?.scoringDetails?.userId === userId && (
-                <div className="container text-end">
-                  <Button
-                    onClick={handleCopy}
-                    text={copied ? "Copied!" : "Invite Link: Copy"}
-                    variant={copied ? "success" : "primary"}
-                  />
-                </div>
-              )}
               {showMemberSelect && (
                 <div className="p-4 shadow rounded-3 bg-white text-start">
                   <h4 className="mb-3">Select Team Members</h4>
@@ -390,17 +369,9 @@ export default function Profile() {
                             round={false}
                           />
                         </div>
-                        {/* Conditionally render the delete icon */}
-                        {userProfile?.registeredEventsAsTeamMember.length ===
-                          0 && (
-                            <div
-                              className="delete-icon position-absolute cursor-pointer"
-                              onClick={() => handleDelete(member.id)}
-                            >
-                              <IoTrashOutline />
-                            </div>
-                          )}
 
+                        {/* Conditionally render the delete icon */}
+                        {userProfile?.registeredEventsAsTeamMember.length === 0 && (
                           <div
                             className="delete-icon position-absolute cursor-pointer"
                             onClick={() => handleDelete(member.id)}
@@ -408,10 +379,10 @@ export default function Profile() {
                             <IoTrashOutline />
                           </div>
                         )}
+
                         <div>
                           <p>
-                            <strong>Name:</strong> {member.firstName}{" "}
-                            {member.lastName}
+                            <strong>Name:</strong> {member.firstName} {member.lastName}
                           </p>
                           <p>
                             <strong>Email:</strong> {member.email}
@@ -426,6 +397,7 @@ export default function Profile() {
                 ) : (
                   <p>No team members found.</p>
                 )}
+
               </div>
             </div>
             <hr />
