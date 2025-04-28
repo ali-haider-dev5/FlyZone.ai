@@ -150,7 +150,7 @@ const TournamentRegistrationsRecords = () => {
 
 
   const getTableHeaders = (label) => {
-    if (dummyEventNames.some((name) => label.includes(name))) {
+    if (dummyEventNames?.some((name) => label?.includes(name))) {
       return [
         { Header: "No", accessor: "index" },
         { Header: "Team Name", accessor: "team_name" }, 
@@ -182,7 +182,7 @@ const TournamentRegistrationsRecords = () => {
     ];
   };
   
-  const RegisterTableHeader = getTableHeaders(selectedOption.label);
+  const RegisterTableHeader = getTableHeaders(selectedOption?.label);
   
 
   // const isChubCay = tournament.includes("Chub Cay");
