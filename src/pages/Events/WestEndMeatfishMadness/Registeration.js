@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Stepper, Step } from "react-form-stepper";
 import { useSelector, useDispatch } from "react-redux";
@@ -56,8 +56,7 @@ const Registration = () => {
 
       const res = await UpdateRegisterUser(formData);
       const response = await userRegisterForEvent(formData1);
-
-      if (response?.data) {
+      if (response?.data?.success) {
         toast.success(response.data.messages[0]);
         localStorage.setItem("step", "1");
         setStepNumber(1);
@@ -68,7 +67,8 @@ const Registration = () => {
           dispatch(setUser({ user: res.data.data }));
          
         }
-       
+        setFormStep((prevStep) => prevStep + 1);
+
       }
     } catch (err) {
       console.error("API Error:", err);
@@ -78,8 +78,10 @@ const Registration = () => {
     }
   };
 
-  
-  console.log(stepNumber,"stepNumber")
+  useEffect(() => {
+    console.log("Current Step:", formStep);
+  }, [formStep]);
+
   return (
     <div>
       <ToastContainer />
@@ -147,6 +149,25 @@ const Registration = () => {
                     </div>
                   </div>
 
+                  <div className="col-md-12 col-sm-12">
+                    <div className="mb-3">
+                      <label className="form-label">Boat Name</label>
+                      <input
+                        type="text"
+                        className="form-control"
+                        {...register("boat_name", {
+                          required: "Boat name is required",
+                        })}
+                        value={userInfo.boat_name}
+                        disabled={userInfo.boat_name}
+                      />
+                      {errors.boat_name && (
+                        <span className="text-danger font-12">
+                          {errors.boat_name.message}
+                        </span>
+                      )}
+                    </div>
+                  </div>
                   {/* Email Field */}
                   <div className="col-md-12">
                     <div className="mb-3">
@@ -264,25 +285,7 @@ const Registration = () => {
                     </div>
                   </div>
 
-                  <div className="col-md-12 col-sm-12">
-                    <div className="mb-3">
-                      <label className="form-label">Boat Name</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        {...register("boat_name", {
-                          required: "Boat name is required",
-                        })}
-                        value={userInfo.boat_name}
-                        disabled={userInfo.boat_name}
-                      />
-                      {errors.boat_name && (
-                        <span className="text-danger font-12">
-                          {errors.boat_name.message}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+
 
                   {/* Submit Button */}
                   <div className="container">

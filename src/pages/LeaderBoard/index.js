@@ -28,7 +28,8 @@ import { UserAvatar } from "../../components/userAvater";
 
 const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
   const navigate = useNavigate();
-  const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
+  const [tournament, setTournament] = useState("Chub Cay Open");
+  const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
   const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
     useState([]);
