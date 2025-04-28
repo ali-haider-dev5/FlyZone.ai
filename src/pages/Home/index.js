@@ -430,9 +430,14 @@ export default function Home() {
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
+<<<<<<< HEAD
       <OurPodcast />
       <FlyzoneMemories />
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
+=======
+      {/* <OurPodcast /> */}
+      {/* <FlyzoneMemories /> */}
+>>>>>>> 3ef7510 (Hide the static content on homepage)
     </div>
   );
 }

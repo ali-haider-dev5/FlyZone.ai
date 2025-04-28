@@ -350,7 +350,7 @@ const LeaderBoard = ({
                           pageType={pageType}
                         />
                       </div>
-                      {pageType === "home" && (
+                      {/* {pageType === "home" && (
                         <ChatBox
                           user={user}
                           commentnew={commentnew}
@@ -362,7 +362,7 @@ const LeaderBoard = ({
                           handleReplySubmit={handleReplySubmit}
                           isSending={isSending}
                         />
-                      )}
+                      )} */}
                     </div>
                   )}
                   {tournament === "Chub Cay Open" && (
@@ -373,7 +373,7 @@ const LeaderBoard = ({
                           pageType={pageType}
                         />
                       </div>
-                      {pageType === "home" && (
+                      {/* {pageType === "home" && (
                         <ChatBox
                           user={user}
                           commentnew={commentnew}
@@ -385,7 +385,7 @@ const LeaderBoard = ({
                           handleReplySubmit={handleReplySubmit}
                           isSending={isSending}
                         />
-                      )}
+                      )} */}
                     </div>
                   )}
                   {tournament === "Chub Cay Invitational" && (
@@ -396,7 +396,7 @@ const LeaderBoard = ({
                           pageType={pageType}
                         />
                       </div>
-                      {pageType === "home" && (
+                      {/* {pageType === "home" && (
                         <ChatBox
                           user={user}
                           commentnew={commentnew}
@@ -408,7 +408,7 @@ const LeaderBoard = ({
                           handleReplySubmit={handleReplySubmit}
                           isSending={isSending}
                         />
-                      )}
+                      )} */}
                     </div>
                   )}
                 </>
