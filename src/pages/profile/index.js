@@ -17,7 +17,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { IoTrashOutline } from "react-icons/io5";
 import Select from "../../components/Select";
 import Button from "../../components/Button";
-import { FiPlus } from "react-icons/fi";
+import { FiPlus, FiX } from "react-icons/fi";
 import Line from "../../assets/images/line.png";
 import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
 import BurunuBomaLogo from "../../assets/images/BurunuBomaImg.png";
@@ -310,26 +310,29 @@ export default function Profile() {
                   </div>
                 </div>
               </section>
-              {/* Conditionally render Add Members button */}
-              {/* {userProfile?.registeredEventsAsTeamMember.length === 0 && (
-                <div className="mb-4 text-end">
-                  <Button
-                    startIcon={showMemberSelect ? <FiX /> : <FiPlus />}
-                    text={showMemberSelect ? "Cancel" : "Add Members"}
-                    onClick={toggleMemberSelection}
-                    variant={showMemberSelect ? "danger" : "primary"}
-                  />
-                </div>
-              )} */}
-              {selectedEvent?.scoringDetails?.userId === userId && (
-                <div className="container text-end">
-                  <Button
-                    onClick={handleCopy}
-                    text={copied ? "Copied!" : "Invite Link: Copy"}
-                    variant={copied ? "success" : "primary"}
-                  />
-                </div>
-              )}
+              <div className="d-flex justify-content-end gap-3">
+                {userProfile?.registeredEventsAsTeamMember.length === 0 && (
+                  <div className="">
+                    <Button
+                      startIcon={showMemberSelect ? <FiX /> : <FiPlus />}
+                      text={showMemberSelect ? "Cancel" : "Add Members"}
+                      onClick={toggleMemberSelection}
+                      variant={showMemberSelect ? "danger" : "primary"}
+                    />
+                  </div>
+                )}
+                {selectedEvent?.scoringDetails?.userId === userId && (
+                  <div className="">
+                    <Button
+                      onClick={handleCopy}
+                      text={copied ? "Copied!" : "Invite Link: Copy"}
+                      variant={copied ? "success" : "primary"}
+                    />
+                  </div>
+                )}
+              </div>
+
+
               {showMemberSelect && (
                 <div className="p-4 shadow rounded-3 bg-white text-start">
                   <h4 className="mb-3">Select Team Members</h4>
@@ -366,9 +369,9 @@ export default function Profile() {
                             round={false}
                           />
                         </div>
+
                         {/* Conditionally render the delete icon */}
-                        {userProfile?.registeredEventsAsTeamMember.length ===
-                          0 && (
+                        {userProfile?.registeredEventsAsTeamMember.length === 0 && (
                           <div
                             className="delete-icon position-absolute cursor-pointer"
                             onClick={() => handleDelete(member.id)}
@@ -376,10 +379,10 @@ export default function Profile() {
                             <IoTrashOutline />
                           </div>
                         )}
+
                         <div>
                           <p>
-                            <strong>Name:</strong> {member.firstName}{" "}
-                            {member.lastName}
+                            <strong>Name:</strong> {member.firstName} {member.lastName}
                           </p>
                           <p>
                             <strong>Email:</strong> {member.email}
@@ -394,6 +397,7 @@ export default function Profile() {
                 ) : (
                   <p>No team members found.</p>
                 )}
+
               </div>
             </div>
             <hr />

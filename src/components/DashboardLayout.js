@@ -5,7 +5,7 @@ import { FaRegPlusSquare } from "react-icons/fa";
 import { BiColumns } from "react-icons/bi";
 import { CiViewTable } from "react-icons/ci";
 import "../assets/css/dashboard.css";
-import Logo from "../assets/images/sidebar-logo.svg";
+import Logo from "../assets/images/logo-light.png";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 
 const DashboardLayout = () => {
