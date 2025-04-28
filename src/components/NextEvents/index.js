@@ -21,51 +21,55 @@ const Loader = () => (
 // Background images array
 const nextEventImages = [NextEventImg1, NextEventImg2, NextEventImg3];
 
-// EventCard component
-export const EventCard = ({ event, backgroundImage, onRegister, onLearnMore }) => {
-  const { t } = useTranslation();
-
-  return (
-    <div
-      className="event-card"
-      style={{ backgroundImage: `url(${backgroundImage})` }}
-    >
-      <div className="d-flex flex-column justify-content-between h-100">
-        <div className="d-flex flex-column justify-content-between align-items-start">
-          <div className="text-side">
-            <img
-              src={FlyZoneLogo}
-              alt="FlyZone"
-              className="mb-2"
-              style={{ height: 25 }}
-            />
-            <h5 className="fw-bold">{event.name}</h5>
-            <p className="text-muted mb-3">
-              <strong>{formatDateRange(event.startDate, event.endDate)}</strong>
-            </p>
-          </div>
+  const { t } = useTranslation();// EventCard component
+export const EventCard = ({
+  event,
+  backgroundImage,
+  onRegister,
+  onLearnMore,
+}) => (
+  <div
+    className="event-card-1"
+    style={{ backgroundImage: `url(${backgroundImage})` }}
+  >
+    <div className="d-flex flex-column justify-content-between ">
+      <div className="main-event-section">
+        <div className="event-left">
           <img
-            alt={event?.imageURL || "Event Image"}
+            src={FlyZoneLogo}
+            alt="FlyZone"
+            className="mb-2 event-img"
+          />
+          <h3 className="event-h5">{event.name}</h3>
+          <p className="mb-3">
+            {formatDateRange(event.startDate, event.endDate)}
+          </p>
+          <div className="d-flex flex-column flex-lg-row gap-2 event-buttons">
+            <button className="btn  event-btn-1" onClick={onLearnMore}>
+                   {t('learnMore')}
+            </button>
+            {!event.comingSoon && (
+              <button
+                className="btn event-btn-1 "
+                id="event-btn-2"
+                disabled={event.name?.includes("Burunu Boma")}
+                onClick={onRegister}
+              >
+                       {t('register')}
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="event-right">
+          <img
+            alt={event?.imageURL}
             src={event?.imageURL}
             className="event-image"
           />
         </div>
-
-        <div className="d-flex gap-2 event-buttons">
-          <button className="btn btn-outline-dark btn-sm" onClick={onLearnMore}>
-            {t('learnMore')}
-          </button>
-          {!event.comingSoon && (
-            <button
-              className="btn btn-dark btn-sm"
-              disabled={event.name?.includes("Burunu Boma")}
-              onClick={onRegister}
-            >
-              {t('register')}
-            </button>
-          )}
-        </div>
       </div>
+
+
     </div>
   );
 };
