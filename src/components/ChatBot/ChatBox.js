@@ -65,14 +65,19 @@ const ChatBox = ({ closeChatBox }) => {
 
   return (
     <div className="chatbot">
-      <header>
-        <div className="header-container">
-          <div className="header_icon">
-            <img src={ChatBot_Image} alt="Chatbot Icon" />
+      <header className="chatbot-header">
+        <div className="header-container d-flex justify-content-between align-items-center">
+          <div className="d-flex align-items-center gap-2">
+            <div className="header_icon">
+              <img src={ChatBot_Image} alt="Chatbot Icon" />
+            </div>
+            <div className="header-detail">
+              <div className="heading">Ask Fly Anything</div>
+              <div className="sub-heading">24/7 support bot</div>
+            </div>
           </div>
-          <div className="header-detail">
-            <div className="heading">Ask Fly Anything</div>
-            <div className="sub-heading">24/7 support bot</div>
+          <div className="close-chat-btn text-end" onClick={closeChatBox} role="button">
+            <img src={Close_Chat_Icon} alt="Close Chat" className="w-50" />
           </div>
         </div>
         <img
@@ -82,7 +87,59 @@ const ChatBox = ({ closeChatBox }) => {
           onClick={closeChatBox}
         />
       </header>
+
       <ul className="chatbox" ref={chatBoxRef}>
+<<<<<<< HEAD
+=======
+        {messages.length === 0 &&
+          <div className="custom-messages">
+            <div
+              className="suggstion-chat"
+              onClick={(e) => {
+                if (isLoading) return;
+                e.preventDefault();
+                handleSendMessage("Details about upcoming tournaments");
+              }}
+            >
+              <div>
+                <img src={Chat_Suggestion_1} />
+              </div>
+              <div>
+                <p>Details about upcoming tournaments</p>
+              </div>
+            </div>
+            <div
+              className="suggstion-chat"
+              onClick={(e) => {
+                if (isLoading) return;
+                e.preventDefault();
+                handleSendMessage("Starting a thread in forums");
+              }}
+            >
+              <div>
+                <img src={Chat_Suggestion_2} />
+              </div>
+              <div>
+                <p>Starting a thread in forums</p>
+              </div>
+            </div>
+            <div
+              className="suggstion-chat"
+              onClick={(e) => {
+                if (isLoading) return;
+                e.preventDefault();
+                handleSendMessage("What FlyZone is offering?");
+              }}
+            >
+              <div>
+                <img src={Chat_Suggestion_3} />
+              </div>
+              <div>
+                <p>What FlyZone is offering?</p>
+              </div>
+            </div>
+          </div>}
+>>>>>>> 105b659 (responsive changing)
         {messages.map((message, index) => (
           <li key={index} className={`chat ${message.type}`}>
             {message.type === "incoming" && (
@@ -98,6 +155,7 @@ const ChatBox = ({ closeChatBox }) => {
           </li>
         ))}
         {isLoading && (
+<<<<<<< HEAD
           <div className="loading">
             <div className="dot"></div>
             <div className="dot"></div>
@@ -105,6 +163,20 @@ const ChatBox = ({ closeChatBox }) => {
             <div className="dot"></div>
             <div className="dot"></div>
           </div>
+=======
+          <span className="d-flex align-items-center gap-1">
+            <span className="chat-box-icon">
+              <img src={ChatBot_Image} alt="Chatbot Icon" />
+            </span>
+            <div className="loading">
+              <div className="dot"></div>
+              <div className="dot"></div>
+              <div className="dot"></div>
+              <div className="dot"></div>
+              <div className="dot"></div>
+            </div>
+          </span>
+>>>>>>> 105b659 (responsive changing)
         )}
       </ul>
 
