@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+
 import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
 import NextEventImg1 from "../../assets/images/next-event-1.svg";
 import NextEventImg2 from "../../assets/images/next-event-2.svg";
@@ -9,14 +11,17 @@ import NextEventsWrapper from "./style";
 import { formatDateRange } from "../../utils/helpers";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
 
+// Loader component
 const Loader = () => (
   <div className="loader-container">
     <span className="loader"></span>
   </div>
 );
 
+// Background images array
 const nextEventImages = [NextEventImg1, NextEventImg2, NextEventImg3];
 
+  const { t } = useTranslation();// EventCard component
 export const EventCard = ({
   event,
   backgroundImage,
@@ -41,7 +46,7 @@ export const EventCard = ({
           </p>
           <div className="d-flex flex-column flex-lg-row gap-2 event-buttons">
             <button className="btn  event-btn-1" onClick={onLearnMore}>
-              Learn More
+                   {t('learnMore')}
             </button>
             {!event.comingSoon && (
               <button
@@ -50,7 +55,7 @@ export const EventCard = ({
                 disabled={event.name?.includes("Burunu Boma")}
                 onClick={onRegister}
               >
-                Register
+                       {t('register')}
               </button>
             )}
           </div>
@@ -66,12 +71,14 @@ export const EventCard = ({
 
 
     </div>
-  </div>
-);
+  );
+};
 
+// NextEvents component
 const NextEvents = () => {
   const [getEvents, { isLoading }] = useGetAllTournamentEventMutation();
   const [eventData, setEventData] = useState([]);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -101,7 +108,7 @@ const NextEvents = () => {
         {isLoading ? (
           <Loader />
         ) : (
-          upcomingEvents?.map((event, index) => (
+          upcomingEvents.map((event, index) => (
             <EventCard
               key={event.id || index}
               event={event}
@@ -111,7 +118,6 @@ const NextEvents = () => {
             />
           ))
         )}
-
       </div>
     </NextEventsWrapper>
   );

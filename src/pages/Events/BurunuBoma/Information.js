@@ -1,4 +1,5 @@
 import React, { useEffect  , useState} from "react";
+import { useTranslation } from "react-i18next";
 import EventsNavbar from "../../../components/EventsNavbar";
 import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
@@ -6,6 +7,7 @@ import { formatDateRange } from '../../../utils/helpers'
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 import { useLocation } from "react-router-dom";
 const Information = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const parts = location.pathname.split("/");
   const slug = parts[2];
@@ -51,9 +53,9 @@ const Information = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Lock in your spot now</span>
-              and experience the thrill of fishing in the Maldives. Let’s make
-              <b> Brunu Boma the highlight of your year!</b>
+              <span>{t('lockSpot')}</span>
+              {t('experienceFishing')}
+              <b>{t('highlightOfYear')}</b>
             </p>
             {/* <DaySchedule
               title="Schedule Of Events"

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Correct from "../assets/correct.svg";
 import Classic from "../assets/images/Chub-Cay-Classic.png";
 import ChubClayOpenImage from "../assets/images/Chub-Cay-Open.png";
@@ -32,6 +33,7 @@ const eventAssets = {
 };
 
 const EventItem = ({ event }) => {
+
   const asset = eventAssets[event.slug] || {};
 
   return (
@@ -139,7 +141,7 @@ const EventItem = ({ event }) => {
 const UpcomingEvents = () => {
   const [getEvents] = useGetAllTournamentEventMutation();
   const [eventData, setEventData] = useState(null)
-
+  const { t } = useTranslation(); 
   const fetchTournaments = async () => {
     try {
       const response = await getEvents();
@@ -169,10 +171,10 @@ const UpcomingEvents = () => {
   return (
     <div className="mb-4 ">
       <h1 className="upcoming-event-head">
-        Upcoming <span>Events</span>
+        {t("upcoming")} <span>{t("event")}</span>
       </h1>
       {upcomingEvents?.length === 0 ? (
-        <p className="text-center">No upcoming events.</p>
+        <p className="text-center">No {t("upcoming")}{t("event")}</p>
       ) : (
         <div
           id="carouselExampleDark"
