@@ -2,17 +2,16 @@ import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
-
-import { useVerifyOtpMutation } from "../../features/user/api";
+import {
+  useVerifyOtpMutation,
+  useResendOtpMutation,
+} from "../../features/user/api";
 import { convertToFormData } from "../../utils/helpers";
 
 import MiniNavbar from "../../components/MiniNavbar";
 import MainNavbar from "../../components/MainNavbar";
 import Footer from "../../components/Footer";
 import { StarImages } from "../../utils/common";
-
-
-
 import "../../assets/css/login.css";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -75,6 +74,25 @@ export default function VerifyOtp() {
     }
   };
 
+  // Handle OTP Resend
+  const handleResendOtp = async () => {
+    if (resendDisabled) return;
+    try {
+      setResendDisabled(true);
+      const formData = convertToFormData({ user_id });
+      const response = await resendOtp(formData).unwrap();
+
+      if (response.success) {
+        toast.success(response?.messages[0] || "OTP resent successfully!");
+        setResendDisabled(false);
+      } else {
+        toast.error(response?.messages[0] || "Failed to resend OTP.");
+      }
+    } catch (error) {
+      toast.error(error?.message || "Something went wrong.");
+    }
+  };
+
   return (
     <>
       <MiniNavbar />
@@ -102,17 +120,46 @@ export default function VerifyOtp() {
                 ))}
               </div>
 
-              <div className="text-center mt-4">
-                <button className="login-btn" type="submit" disabled={isLoading}>
-                  {isLoading ? <>
-                    <div class="spinner-border text-light" role="status">
-                    </div>
-                  </> : "Verify"}
+              {/* Resend OTP */}
+              <div>
+                <div className="text-center mt-4">
+                  <button
+                    className="login-btn"
+                    type="submit"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <div
+                        className="spinner-border text-light"
+                        role="status"
+                      ></div>
+                    ) : (
+                      "Verify"
+                    )}
+                  </button>
+                </div>
+              </div>
+              <div className="text-center form-para text-muted mt-4">
+                <p>If your OTP has expired, click below to resend it.</p>
+                <button
+                  type="button"
+                  className="btn btn-link p-0"
+                  onClick={handleResendOtp}
+                  disabled={resendDisabled || isResending}
+                  style={{
+                    textDecoration: "underline",
+                    color: "#007bff",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    fontSize: "inherit",
+                  }}
+                >
+                  {isResending ? "Resending..." : "Resend OTP"}
                 </button>
               </div>
             </form>
           </div>
-
           {/* Star Motion Animation */}
           {StarImages.map((image, index) => (
             <motion.img
@@ -121,7 +168,12 @@ export default function VerifyOtp() {
               alt="Get Started Button Arrow"
               className={image.className}
               animate={{ x: ["0px", "10px", "0px"] }}
-              transition={{ repeat: Infinity, repeatType: "loop", duration: 2, ease: "easeInOut" }}
+              transition={{
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 2,
+                ease: "easeInOut",
+              }}
             />
           ))}
         </div>

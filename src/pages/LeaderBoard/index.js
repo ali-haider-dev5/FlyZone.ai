@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Pusher from "pusher-js";
+import {useNavigate } from "react-router-dom";
+import { convertToFormData } from "../../utils/helpers";
+import { IoSend } from "react-icons/io5";
 //component
 import Footer from "../../components/Footer";
 import MainNavbar from "../../components/MainNavbar";
@@ -10,29 +13,46 @@ import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineCha
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
 import ChubClayOpen from "../../components/LeaderBoard/ChubClayOpen";
 import ChubClayInvitational from "../../components/LeaderBoard/ChubClayInvitational";
+import Select from "../../components/Select";
+import Button from "../../components/Button";
 //images
 import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
+import {
+  useCreateCommentMutation,
+  useGetOneThreadCommentsMutation,
+  useGetSubCategoryMutation,
+} from "../../features/forum/api";
+import { UserAvatar } from "../../components/userAvater";
 
-const LeaderBoard = ({ footer, show,label }) => {
+const LeaderBoard = ({
+  footer,
+  show,
+  label,
+  chatBox,
+  defaultChatState = false,
+}) => {
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
-    useState([]);
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =useState([]);
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    getTournamentRecord();
-  }, [tournament]);
+  const [chatSection, setChatSection] = useState(defaultChatState);
+  const [commentnew, setCommentsNew] = useState();
+  const [GetComments] = useGetOneThreadCommentsMutation();
+  const [createComment] = useCreateCommentMutation();
+  const [getThreads] = useGetSubCategoryMutation();
+  const [message, setMessage] = useState("");
+  const [optionsData, setOptionsData] = useState([]);
+  const user = JSON.parse(localStorage.getItem("user"));
+  const [isSending, setIsSending] = useState(false);
 
   const getTournamentRecord = async () => {
     setLoading(true);
-
     try {
       const response = await axios.get(
         "https://flyzone.ai/flyzone_laravel/api/tournaments",
@@ -97,16 +117,21 @@ const LeaderBoard = ({ footer, show,label }) => {
       date: "May 8th to 10th, 2025",
       isRegistrationOpen: false, // Set to false if registration is closed
     },
-    {
-      id: "meatfish-madness",
-      image: MeatFishMadness,
-      date: "April 24th to 26th, 2025",
-      isRegistrationOpen: false, // Registration closed
-    },
+    // {
+    //   id: "meatfish-madness",
+    //   image: MeatFishMadness,
+    //   date: "April 24th to 26th, 2025",
+    //   isRegistrationOpen: true,
+    // },
   ];
 
-  const TournamentCard = ({ image, date, link, isRegistrationOpen, tournamentType }) => {
-
+  const TournamentCard = ({
+    image,
+    date,
+    link,
+    isRegistrationOpen,
+    tournamentType,
+  }) => {
     const getEventId = () => {
       if (tournamentType === "meatfish-mania") return 3;
       if (tournamentType === "meatfish-madness") return 2;
@@ -156,91 +181,335 @@ const LeaderBoard = ({ footer, show,label }) => {
     );
   };
 
+  useEffect(() => {
+    handleGetAllThreads();
+  }, [tournament]);
+
+  useEffect(() => {
+    console.log("Pusher useEffect running in this component...");
+
+    const pusher = new Pusher("e043156dd8c59ea21bfe", {
+      cluster: "us2",
+      encrypted: true,
+    });
+
+    const channel = pusher.subscribe(`thread-chat-${selectedOption?.value}`);
+    console.log("Subscribed to Pusher channel:", `${selectedOption?.value}`);
+
+    channel.bind("App\\Events\\MessageSent", (data) => {
+      console.log("Received Pusher event:", data);
+      const newData = {
+        ...data,
+        created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+      };
+      if (newData) {
+        setCommentsNew((prevComments) => [...prevComments, newData]);
+      }
+    });
+    handleGetAllComments();
+
+    return () => {
+      console.log("Unsubscribing from channel:", `${selectedOption?.value}`);
+      channel.unbind_all();
+      pusher.unsubscribe(`${selectedOption?.value}`);
+    };
+  }, [selectedOption?.value]);
+
+  const handleGetAllThreads = async () => {
+    try {
+      const response = await getThreads(tournament);
+      if (
+        response?.data?.data.length > 0 &&
+        response?.data?.data[0]?.threads?.length > 0
+      ) {
+        const formattedOptions = response?.data?.data[0]?.threads.map(
+          (thread) => ({
+            value: thread.id,
+            label: thread.name,
+          })
+        );
+
+        setOptionsData(formattedOptions);
+        if (formattedOptions.length > 0) {
+          setSelectedOption(formattedOptions[0]);
+        }
+      } else {
+        setOptionsData([]);
+        setSelectedOption(null);
+      }
+    } catch (error) {
+      console.error("Error fetching threads:", error);
+    }
+  };
+
+  // Fetch all comments for the selected thread
+  const handleGetAllComments = async () => {
+    try {
+      const response = await GetComments(selectedOption?.value);
+      if (response?.data?.messages) {
+        setCommentsNew(response.data.messages);
+      }
+    } catch (error) {
+      console.error("Error fetching comments:", error);
+    }
+  };
+
+  const handleReplySubmit = async () => {
+    if (!selectedOption?.value || !message.trim()) return;
+    setIsSending(true); 
+    const newReply = {
+      message: message,
+      thread_id: selectedOption.value,
+    };
+    const formData = convertToFormData(newReply);
+    try {
+      const response = await createComment(formData);
+      if (response?.data) {
+        await handleGetAllComments();
+      }
+    } catch (error) {
+      console.error("Error adding reply:", error);
+    } finally {
+      setIsSending(false);
+      setMessage("");
+    }
+  };
+
   return (
-    <>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
-       {label && <p className="leaderboard-p text-center">{tournament}</p> } 
-      <section className={`leaderboard-page ${label ? "" : "layout-space"}`}>
-        <div className="container">
-          <div className="row">
-            <div className="my-2 filter-row d-flex justify-content-end align-items-center">
-              <div>
-                <select
-                  id="dropdown"
-                  className="form-select custom-select"
-                  onChange={handleDropdownChange}
-                  name="touranment"
-                  value={tournament}
+    <div className="container">
+      {label && <p className="leaderboard-p text-center">{tournament}</p>}
+      <div
+        className={`row ${
+          chatSection ? "flex-column-reverse flex-lg-row " : ""
+        }`}
+      >
+        <div className={chatSection ? "col-lg-8" : "col-lg-12"}>
+          <section
+            className={`leaderboard-page ${label ? "" : "layout-space"}`}
+          >
+            <div>
+              <div className="my-2 filter-row d-flex justify-content-end align-items-center gap-4">
+                <div>
+                  <select
+                    id="dropdown"
+                    className="form-select custom-select"
+                    onChange={handleDropdownChange}
+                    name="touranment"
+                    value={tournament}
+                  >
+                    <option value="Chub Cay Classic">Chub Cay Classic</option>
+                    <option value="Chub Cay Open">Chub Cay Open</option>
+                    <option value="Chub Cay Invitational">
+                      Chub Cay Invitational
+                    </option>
+                    {/* <option value="Blue Marline Cove Wahoo Open">
+                        Blue Marline Cove Wahoo Open
+                      </option>
+                      <option value="Blue Marline Cove Championship">
+                        Blue Marline Cove Championship
+                      </option> */}
+                  </select>
+                </div>
+                <div>
+                  {chatBox ? (
+                    <Button
+                      text={!chatSection ? "Live Chat" : "Hide Chat"}
+                      height="38px"
+                      onClick={() => setChatSection(!chatSection)}
+                    />
+                  ) : null}
+                </div>
+              </div>
+
+              {loading && (
+                <div className="loader-container">
+                  <div className="loader"></div>
+                </div>
+              )}
+              {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
+                <WahooOpenLeaderBoard
+                  blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
+                />
+              )}
+              {!loading && tournament === "Blue Marline Cove Championship" && (
+                <ChampionshipLeaderBoard
+                  blueMarlineChampionSip={blueMarlineCoveChampionship}
+                />
+              )}
+              {!loading && tournament === "Chub Cay Classic" && (
+                <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
+              )}
+              {!loading && tournament === "Chub Cay Open" && (
+                <ChubClayOpen chubClayClassic={chubClayOpen} />
+              )}
+              {!loading && tournament === "Chub Cay Invitational" && (
+                <ChubClayInvitational chubClayClassic={chubClayInvitational} />
+              )}
+            </div>
+          </section>
+        </div>
+
+        {chatSection && (
+          <div className="col-lg-4">
+            <div className="chat-box">
+              <div className="chat-header">
+                <div className="d-flex justify-content-between gap-5">
+                  <div className="d-flex flex-column">
+                    <span className="fw-bold">Comments</span>
+                    <span style={{ fontSize: "0.7rem" }}>
+                      {commentnew?.length} Comments
+                    </span>
+                  </div>
+                  <div className="select-width">
+                    <Select
+                      options={optionsData}
+                      value={selectedOption}
+                      onChange={(selected) => {
+                        setSelectedOption(selected);
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="chat-body">
+                {user ? (
+                  <>
+                    {commentnew?.length > 0 ? (
+                      commentnew?.map((chat, index) => {
+                        const isCurrentUser = chat?.user?.id === user?.id;
+                        return (
+                          <div
+                            key={index}
+                            className={`d-flex flex-column ${
+                              isCurrentUser
+                                ? "align-items-end"
+                                : "align-items-start"
+                            }`}
+                          >
+                            <div
+                              className={`d-flex gap-2 align-items-center ${
+                                isCurrentUser
+                                  ? "justify-content-end"
+                                  : "justify-content-start"
+                              }`}
+                            >
+                              {!isCurrentUser && (
+                                <>
+                                  <UserAvatar
+                                    name={chat?.user?.name}
+                                    size={30}
+                                  />
+
+                                  <h4 className="chat-message m-0">
+                                    {chat?.user?.name}
+                                  </h4>
+                                </>
+                              )}
+
+                              <span className="time">
+                                {new Date(chat?.created_at).toLocaleTimeString(
+                                  [],
+                                  { hour: "2-digit", minute: "2-digit" }
+                                )}
+                              </span>
+
+                              {isCurrentUser && (
+                                <>
+                                  <h4 className="chat-message m-0">
+                                    {chat?.user?.name}
+                                  </h4>
+                                  <UserAvatar
+                                    name={chat?.user?.name}
+                                    size={30}
+                                  />
+                                </>
+                              )}
+                            </div>
+                            <p
+                              className={`chat-message p-2 rounded w-auto mt-2 bg-light text-dark ${
+                                isCurrentUser ? " text-end" : " text-start"
+                              }`}
+                            >
+                              {chat?.message}
+                            </p>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <p className="text-center mt-3">
+                        No messages yet. Start the conversation!
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <div className="text-center mt-4">
+                    <p>You need to log in to view messages.</p>
+                    <button
+                      className="btn btn-primary"
+                      onClick={() => navigate("/login")}
+                    >
+                      Login Now
+                    </button>
+                  </div>
+                )}
+              </div>
+              <div className="d-flex align-items-center mt-2">
+                <textarea
+                  placeholder="Add Message Here"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleReplySubmit();
+                    }
+                  }}
+                  className="form-control me-2"
+                  disabled={isSending}
+                  rows="3"
+                  style={{ height: "40px", resize: "none" }}
+                ></textarea>
+
+                <button
+                  onClick={handleReplySubmit}
+                  className="btn btn-primary"
+                  disabled={!user || isSending}
                 >
-                  <option value="Blue Marline Cove Wahoo Open">
-                    Blue Marline Cove Wahoo Open
-                  </option>
-                  <option value="Blue Marline Cove Championship">
-                    Blue Marline Cove Championship
-                  </option>
-                  <option value="Chub Clay Classic">Chub Clay Classic</option>
-                  <option value="Chub Clay Open">Chub Clay Open</option>
-                  <option value="Chub Clay Invitations">
-                    Chub Clay Invitational
-                  </option>
-                </select>
+                  {isSending ? (
+                    <span className="spinner-border spinner-border-sm"></span>
+                  ) : (
+                    <IoSend />
+                  )}
+                </button>
               </div>
             </div>
           </div>
-
-          {loading && (
-            <div className="loader-container">
-              <div className="loader"></div>
-            </div>
-          )}
-
-          {!loading && tournament == "Blue Marline Cove Wahoo Open" && (
-            <WahooOpenLeaderBoard
-              blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
-            />
-          )}
-
-          {!loading && tournament == "Blue Marline Cove Championship" && (
-            <ChampionshipLeaderBoard
-              blueMarlineChampionSip={blueMarlineCoveChampionship}
-            />
-          )}
-
-          {!loading && tournament == "Chub Clay Classic" && (
-            <ChubClayClassicLeaderBoard chubClayClassic={chubClayClassic} />
-          )}
-          {!loading && tournament == "Chub Clay Open" && (
-            <ChubClayOpen chubClayClassic={chubClayOpen} />
-          )}
-          {!loading && tournament == "Chub Clay Invitations" && (
-            <ChubClayInvitational chubClayClassic={chubClayInvitational} />
-          )}
-        </div>
-      </section>
-      <p className="leaderboard_para">
-        All payouts are unofficial. Displayed payouts may change throughout the
-        tournament and may not reflect final amounts.
-      </p>
+        )}
+      </div>
+      {/* <p className="leaderboard_para mt-5">
+        All payouts are unofficial. Displayed payouts may change throughout
+        the tournament and may not reflect final amounts.
+      </p> */}
       {show ? (
         ""
       ) : (
         <>
-          {" "}
-      
-          <div className="container mb-5">
-          <div className="text-center mb-3"><b>See what’s coming next in FlyZone Fishing world:</b></div>
-            <div className="row">
-              {tournaments.map((tournament) => (
-                <TournamentCard
-                  key={tournament.id}
-                  image={tournament.image}
-                  date={tournament.date}
-                  link={`/tournaments/west-end-${tournament.id}`}
-                  isRegistrationOpen={tournament.isRegistrationOpen}
-                />
+          <div className="container mb-5" style={{ marginTop: "4rem" }}>
+            <div className="text-center mb-3">
+              <b>See what’s coming next in FlyZone Fishing world:</b>
+            </div>
+            <div className="row d-flex justify-content-center">
+              {tournaments?.map((tournament) => (
+                <div className="col-md-6 ">
+                  <TournamentCard
+                    key={tournament.id}
+                    image={tournament.image}
+                    date={tournament.date}
+                    link={`/tournaments/west-end-${tournament.id}`}
+                    isRegistrationOpen={tournament.isRegistrationOpen}
+                    tournamentType={tournament.id}
+                  />
+                </div>
               ))}
             </div>
           </div>{" "}
@@ -252,3 +521,4 @@ const LeaderBoard = ({ footer, show,label }) => {
 };
 
 export default LeaderBoard;
+

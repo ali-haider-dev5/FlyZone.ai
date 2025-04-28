@@ -11,11 +11,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 import { useLoginUserMutation } from "../../features/user/api";
-import {  setUser } from "../../features/user/userSlice";
-
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
+import { setUser } from "../../features/user/userSlice";
 import { StarImages } from "../../utils/common";
 
 import FlyZoneWhiteLogo from '../../assets/images/flyzone-white.svg'
@@ -71,7 +67,13 @@ export default function Login() {
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="container d-flex gap-5 flex-column flex-lg-row ">
           <div className="login-left">
-            <img src={FlyZoneWhiteLogo} alt="fly zone logo" className="flyzone-login-img" />
+          <Link to="/">
+              <img
+                src={FlyZoneWhiteLogo}
+                alt="fly zone logo"
+                className="flyzone-login-img"
+              />
+            </Link>
             <h1 className="mt-3">
               Setting New Standards
               in Sports and Entertainment with AI-Driven Experiences

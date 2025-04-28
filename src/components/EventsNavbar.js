@@ -32,62 +32,60 @@ const EventsNavbar = ({ links }) => {
 
       { path: "/tournaments/championship/gallery", label: "Gallery" },
     ],
-    chub: [
-      { path: "/tournaments/chub-clay", label: "Information" },
-      { path: "/tournaments/chub-clay-classic", label: "Chub Clay Classic" },
-      { path: "/tournaments/chub-clay-open", label: "Chub Clay Open" },
-      {
-        path: "/tournaments/chub-clay-invitational",
-        label: "Chub Clay Invitational",
-      },
-      { path: "/tournaments/chub-clay/rules", label: "Rules" },
-    ],
     chubClayInvitational: [
       { path: "/tournaments/chub-clay-invitational", label: "Information" },
       ,
-      { path: "/tournaments/chub-clay-invitational/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-invitational/rules", label: "Rules" },
       {
         path: "/tournaments/chub-clay-invitational/gallery",
         label: "Gallery",
       },
+      { path: "/forums", label: "Forum" },
     ],
     chubClayOpen: [
-      { path: "/tournaments/chub-clay-open", label: "Information" },
-      { path: "/tournaments/chub-clay-open/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-open", label: "Information" },
+      { path: "/tournaments/chub-cay-open/rules", label: "Rules" },
       {
         path: "/tournaments/chub-clay-open/gallery",
         label: "Gallery",
       },
+      { path: "/forums", label: "Forum" },
     ],
     chubClayClassic: [
-      { path: "/tournaments/chub-clay-classic", label: "Information" },
-      { path: "/tournaments/chub-clay-classic/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-classic", label: "Information" },
+      { path: "/tournaments/chub-cay-classic/rules", label: "Rules" },
       {
         path: "/tournaments/chub-clay-classic/gallery",
         label: "Gallery",
       },
+      { path: "/forums", label: "Forum" },
     ],
-    westEndMeatFishMadness: [
-      { path: "/tournaments/west-end-meatfish-madness", label: "Information" },
-      { path: "/tournaments/west-end-meatfish-madness/rules", label: "Rules" },
-      {
-        path: "/tournaments/west-end-meatfish-madness/gallery",
-        label: "Gallery",
-      },
-    ],
+    // westEndMeatFishMadness: [
+    //   { path: "/tournaments/west-end-meatfish-madness", label: "Information" },
+    //   { path: "/tournaments/west-end-meatfish-madness/rules", label: "Rules" },
+    //   { path: "/forums", label: "Forum" },
+    //   { path: "/tournaments/west-end-meatfish-madness/optional", label: "Optional" },
+    //   {
+    //     path: "/tournaments/west-end-meatfish-madness/gallery",
+    //     label: "Gallery",
+    //   },
+    // ],
     westEndMeatFishMania: [
       { path: "/tournaments/west-end-meatfish-mania", label: "Information" },
       { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
       {
+        path: "/tournaments/west-end-meatfish-mania/optional",
+        label: "Optional",
+      },
+      {
         path: "/tournaments/west-end-meatfish-mania/gallery",
         label: "Gallery",
       },
+      { path: "/forums", label: "Forum" },
     ],
   };
 
   const selectedLinks = navLinks[links] || [];
-  console.log(selectedLinks);
-  console.log(links);
   return (
     <div className="container events-navbar">
       <div className="nav">
@@ -120,8 +118,9 @@ const EventsNavbar = ({ links }) => {
                 {selectedLinks.map((link) => (
                   <Link
                     key={link.path}
-                    className={`nav-anchor mx-2 ${location.pathname === link.path ? "active-link" : ""
-                      }`}
+                    className={`nav-anchor mx-2 ${
+                      location.pathname === link.path ? "active-link" : ""
+                    }`}
                     to={link.path}
                   >
                     {link.label}
@@ -129,20 +128,21 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className={`nav-btn ${location.pathname.includes("masnia") ? "disabled-button" : ""}`}
+                    className={`nav-btn ${
+                      location.pathname.includes("masnia")
+                        ? "disabled-button"
+                        : ""
+                    }`}
                     href={
                       links === "westEndMeatFishMania"
-                        ? "/west-end-meat/register/3"
-                        : links === "westEndMeatFishMadness"
-                          ? "/west-end-meat/register/2"
-                          : location.pathname.includes("west-end")
-                            ? "/west-end-meat/register?event_id=defaultWestEnd"
-                            : "/register?event_id=default"
+                        ? location.pathname.includes("west-end")
+                          ? "/west-end-meat/register/3"
+                          : "/west-end-meat/register/3"
+                        : "/register"
                     }
                   >
                     Register
                   </a>
-
                 )}
               </div>
             </ul>
