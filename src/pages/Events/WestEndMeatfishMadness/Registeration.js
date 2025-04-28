@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useLocation } from 'react-router-dom';
+import { useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { Stepper, Step } from "react-form-stepper";
 import { useSelector, useDispatch } from "react-redux";
@@ -10,14 +10,24 @@ import PaymentForm from "../../../components/PaymentForm";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { setUser } from "../../../features/user/userSlice";
-import { useUpdateRegisterUserMutation } from "../../../features/registerMeatFish/api";
+import {
+  useUpdateRegisterUserMutation,
+  useGetPaymentHistoryMutation,
+} from "../../../features/registerMeatFish/api";
 import { useEventforPaymentTournamentMutation } from "../../../features/tournaments/api";
 import { useParams } from "react-router-dom";
 import { convertToFormData } from "../../../utils/helpers";
+const values = [
+  "$500 - Level 1 - Heaviest Daily Fish Weighed Each Day (Winner Each Day)",
+];
 
+// const stripePromise = loadStripe(
+//   "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
+// );
 const stripePromise = loadStripe(
-  "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
+  "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
 );
+
 const entrySections = [
   {
     title: "Heaviest Fish",
@@ -106,10 +116,11 @@ const Registration = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const location = useLocation(); 
+  const location = useLocation();
   const userInfo = useSelector((state) => state.user?.user);
   const [loading, setLoading] = useState(false);
   const [selectedEntries, setSelectedEntries] = useState([]);
+  const [selectedEvents, setSelectedEvents] = useState([]);
   const params = useParams();
   const [stepNumber, setStepNumber] = useState(0);
   const dispatch = useDispatch();
@@ -122,12 +133,23 @@ const Registration = () => {
   }, [formStep]);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
   const [userRegisterForEvent] = useEventforPaymentTournamentMutation();
+  const [GetPaymentHistory] = useGetPaymentHistoryMutation();
   useEffect(() => {
-    const savedStep = parseInt(localStorage.getItem("step")) || 0;
-    setStepNumber(savedStep);
+    const fetchData = async () => {
+      try {
+        const data = await GetPaymentHistory();
+        const storeData = data?.data?.data || [];
+        const reversed = [...storeData].reverse();
+        const store_events = reversed[0];
+        setSelectedEvents(store_events?.selected_events);
+      } catch (error) {
+        console.error("Error fetching payment history:", error);
+      }
+    };
+
+    fetchData();
   }, []);
   const onSubmit = async (data) => {
-
     if (!data) {
       toast.error("Form submission failed. Required data is missing.");
       return;
@@ -136,25 +158,12 @@ const Registration = () => {
     setLoading(true);
 
     try {
-      const formData = convertToFormData(data);
-      const dataNew = {
-        event_id: params?.event_id || 2,
-        email: userInfo?.email || "",
-        name: userInfo?.name || "",
-      };
-
-      const formData1 = convertToFormData(dataNew);
       const res = await UpdateRegisterUser(data);
-      const response = await userRegisterForEvent(formData1);
-
-      if (response?.data?.success) {
-        toast.success(response.data.messages[0]);
-        // if (res?.data?.data) {
-        //   localStorage.setItem("user", JSON.stringify(res.data.data));
-        //   dispatch(setUser({ user: res.data.data }));
-        // }
-        setFormStep((prevStep) => prevStep + 1);
+      if (res?.data?.data) {
+        localStorage.setItem("user", JSON.stringify(res.data.data));
+        dispatch(setUser({ user: res.data.data }));
       }
+      setFormStep((prevStep) => prevStep + 1);
     } catch (err) {
       toast.error("An error occurred while registering. Please try again.");
     } finally {
@@ -164,28 +173,70 @@ const Registration = () => {
 
   useEffect(() => {}, [formStep]);
 
+  // const handleCheckboxChange = (entry) => {
+  //   const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
+  
+  //   setSelectedEvents((prev) => {
+  //     const updated = prev.includes(value)
+  //       ? prev.filter((item) => item !== value) // uncheck
+  //       : [...prev, value]; // check
+  //     return updated;
+  //   });
+  
+  //   setSelectedEntries((prev) => {
+  //     const amount = entry.amount;
+  //     if (selectedEvents.includes(value)) {
+  //       return prev.filter((a) => a !== amount);
+  //     } else {
+  //       return [...prev, amount];
+  //     }
+  //   });
+  // };
   const handleCheckboxChange = (entry) => {
-    setSelectedEntries((prev) =>
-      prev.some((e) => e.label === entry.label)
-        ? prev.filter((e) => e.label !== entry.label)
-        : [...prev, entry]
-    );
+    const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
+    const amount = entry.amount;
+  
+    setSelectedEvents((prev) => {
+      const isSelected = prev.includes(value);
+      const updatedEvents = isSelected
+        ? prev.filter((item) => item !== value)
+        : [...prev, value];
+  
+      // Now update selectedEntries based on updatedEvents
+      setSelectedEntries((prevEntries) => {
+        if (isSelected) {
+          return prevEntries.filter((a) => a !== amount);
+        } else {
+          return [...prevEntries, amount];
+        }
+      });
+  
+      return updatedEvents;
+    });
   };
+  
+  
 
+  
   const totalAmount = selectedEntries.reduce(
-    (sum, entry) => sum + entry.amount,
+    (sum, entry) => sum + entry,
     0
   );
+
   const steps = ["User Details", "Add Optional", "Add Payment"];
-  const segments = location.pathname.split('/');
+  const segments = location.pathname.split("/");
   let firstSegment = segments[1];
-  firstSegment = firstSegment.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)) .join(' ');                         
+  firstSegment = firstSegment
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
   useEffect(() => {
-    if(formStep === 1 ){
+    if (formStep === 1) {
       localStorage.setItem("total_amount", totalAmount);
-      localStorage.setItem("selected_entries", JSON.stringify(selectedEntries));
+      // localStorage.setItem("selected_entries", JSON.stringify(selectedEntries));
     }
-  }, [selectedEntries, totalAmount]);
+  }, [ totalAmount]);
+  console.log(totalAmount)
   return (
     <div>
       <ToastContainer />
@@ -197,38 +248,42 @@ const Registration = () => {
 
         <section className="form-section">
           <div className="form-container">
-            <Stepper
-              activeStep={formStep}>
+            <Stepper activeStep={formStep}>
               {steps.map((label, index) => (
                 <>
-                <div key={index} className="d-flex flex-column align-items-center w-full">
                   <div
-                    className={`rounded-full w-8 h-8 flex items-center justify-center step-stepper text-white ${
-                      index === formStep
-                        ? "active_step"
-                        : index < formStep
-                        ? "complete_step"
-                        : "in_active"
-                    }`}
+                    key={index}
+                    className="d-flex flex-column align-items-center w-full"
                   >
-                    {index + 1}
+                    <div
+                      className={`rounded-full w-8 h-8 flex items-center justify-center step-stepper text-white ${
+                        index === formStep
+                          ? "active_step"
+                          : index < formStep
+                          ? "complete_step"
+                          : "in_active"
+                      }`}
+                    >
+                      {index + 1}
+                    </div>
+                    <span
+                      className={`mt-4 fw-bold step-label ${
+                        index === formStep
+                          ? "active_step_label"
+                          : "complete_step_label"
+                      }`}
+                    >
+                      {label}
+                    </span>
                   </div>
-                  <span
-                    className={`mt-4 fw-bold step-label ${
-                      index === formStep ? "active_step_label" : "complete_step_label"
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </div>
-                    {index < steps.length - 1 && (
-                      <div
-                        className={`step-divider ${
-                          index < formStep ? "divider-completed" : ""
-                        }`}
-                      />
-                    )}
-                    </>
+                  {index < steps.length - 1 && (
+                    <div
+                      className={`step-divider ${
+                        index < formStep ? "divider-completed" : ""
+                      }`}
+                    />
+                  )}
+                </>
               ))}
             </Stepper>
             {parseInt(stepNumber) === 0 ?  (
@@ -423,6 +478,19 @@ const Registration = () => {
               <>
                 <div className="rules-s-container mb-4">
                   <div className="rules-s-container">
+                    <div className="rule-description">
+                      <p>
+                        <strong>Tournament </strong>
+                      </p>
+                      <ul className="list-none">
+                        <li>
+                          <label className="mb-2 d-block">
+                            <input type="checkbox" checked />
+                            Tournament registration Fee: <b>$1500</b>
+                          </label>
+                        </li>
+                      </ul>
+                    </div>
                     {entrySections.map((section, idx) => (
                       <div key={idx} className="rule-description">
                         <p>
@@ -433,9 +501,9 @@ const Registration = () => {
                             const value = entry.label
                               .replace(/[()]/g, "")
                               .replace(/\s+/g, "-");
-                            const isChecked = selectedEntries.some(
-                              (e) => e.value === value
-                            );
+
+                            const isChecked = selectedEvents.includes(value);
+                            const isDisabled = isChecked;
                             return (
                               <li key={i}>
                                 <label>
@@ -443,9 +511,8 @@ const Registration = () => {
                                     type="checkbox"
                                     value={value}
                                     checked={isChecked}
-                                    onChange={() =>
-                                      handleCheckboxChange({ ...entry, value })
-                                    }
+                                    disabled={isDisabled} 
+                                    onChange={() => handleCheckboxChange(entry)}
                                   />
                                   {entry.label}
                                 </label>
@@ -478,11 +545,9 @@ const Registration = () => {
             {formStep === 2 && (
               <div className="row">
                 <Elements stripe={stripePromise}>
-                  <PaymentForm
-                    selectedEntries={selectedEntries}
-                  />
+                  <PaymentForm selectedEntries={selectedEntries} />
                 </Elements>
-                <div className="get-service space-remove mt-4">
+                <div className="get-service d-flex space-remove mt-4">
                   <button
                     className="service-btn"
                     onClick={() => setFormStep((prevStep) => prevStep - 1)}

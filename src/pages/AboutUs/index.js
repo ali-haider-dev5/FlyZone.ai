@@ -71,12 +71,7 @@ export default function AboutUs() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   return (
-    <div>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
-      {/* Our About */}
+    <div className="about-us-section">
       <div className="container  layout-space">
         <div className="text-center">
           <h1 className="main-h1">
