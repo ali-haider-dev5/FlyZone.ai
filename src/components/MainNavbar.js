@@ -23,7 +23,20 @@ const MainNavbar = () => {
   const handleCloseModal = () => {
     setShowModal(false);
   };
-  const token = getTokenFromLocalStorage()
+
+  const logoutHandler = () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    navigate("/login");
+  };
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    setUser(storedUser);
+
+  }, []);
+  const token = getTokenFromLocalStorage();
   const location = useLocation();
   return (
     <div className="main-navbar p-0">
