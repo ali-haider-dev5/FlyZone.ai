@@ -27,65 +27,68 @@ function PaymentForm() {
   const subTotal = amount + storedTotalAmount;
   const convenience_fee = (4 / 100) * subTotal;
   const total = subTotal + convenience_fee;
+
   const dataNew = {
     event_id: params?.event_id || 2,
     email: userInfo?.email || "",
     name: userInfo?.name || "",
   };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setLoading(true);
+    setError(null);
+  
     const authToken = localStorage.getItem("authToken");
+    if (!authToken) {
+      toast.error("Authentication token is missing.", { autoClose: 3000 });
+      setLoading(false);
+      return;
+    }
+  
     const formData1 = convertToFormData({
       event_id: params?.event_id || 2,
       email: userInfo?.email || "",
       name: userInfo?.name || "",
     });
   
-    // CASH PAYMENT FLOW
-    if (selectedOption === "cash") {
-      try {
-        const registrationRes = await userRegisterForEvent(formData1);
-        if (registrationRes?.data?.success) {
-          toast.success("Registration Successful!", { autoClose: 3000 });
-          setSuccess("Registration successful!");
-          setTimeout(() => navigate("/"), 2000);
-        } else {
-          toast.error("Registration failed.", { autoClose: 3000 });
-        }
-      } catch (err) {
-        console.error("Registration Error:", err);
-        toast.error("Unable to register with cash method.", { autoClose: 3000 });
-      }
+    if (!stripe || !elements) {
+      toast.error("Stripe is not properly initialized.", { autoClose: 3000 });
+      setLoading(false);
       return;
     }
   
-    // CARD PAYMENT FLOW
-    if (!stripe || !elements) return;
-  
-    const cardElement = elements.getElement(CardElement);
-    const { error: stripeError, token } = await stripe.createToken(cardElement);
-  
-    if (stripeError) {
-      setError(stripeError.message);
-      return;
-    }
-  
-    if (!token) {
-      setError("Stripe token generation failed.");
-      return;
-    }
-  
-    setLoading(true);
-    setError(null);
-  
-    const formData = {
+    let formData = {
       amount: total,
-      stripe_token: token.id,
       selected_events: storedSelectedEntries,
       purpose: "Subscription Payment",
-      payment_method: "card",
+      payment_method: selectedOption,
+      stripe_token: null
     };
-
+  
+    if (selectedOption === "card") {
+      const cardElement = elements.getElement(CardElement);
+      if (!cardElement) {
+        toast.error("Card element not found.", { autoClose: 3000 });
+        setLoading(false);
+        return;
+      }
+  
+      const { error: stripeError, token } = await stripe.createToken(cardElement);
+      if (stripeError) {
+        setError(stripeError.message);
+        setLoading(false);
+        return;
+      }
+  
+      if (!token) {
+        setError("Stripe token generation failed.");
+        setLoading(false);
+        return;
+      }
+  
+      formData.stripe_token = token.id;
+    }
   
     try {
       const response = await axios.post(
@@ -99,20 +102,21 @@ function PaymentForm() {
         }
       );
   
-  
       if (response?.data?.success) {
         const registrationRes = await userRegisterForEvent(formData1);
         if (registrationRes?.data?.success) {
           toast.success("Registration Successful!", { autoClose: 3000 });
           setSuccess("Payment and registration successful!");
+          localStorage.removeItem("formStep");
+          localStorage.removeItem("selected_entries");
+           localStorage.removeItem("total_amount");
+
           setTimeout(() => navigate("/"), 2000);
         } else {
           toast.error("Payment done but registration failed.", { autoClose: 3000 });
         }
       } else {
-        toast.error(response?.data?.message?.[0] || "Payment failed.", {
-          autoClose: 3000,
-        });
+        toast.error(response?.data?.message?.[0] || "Payment failed.", { autoClose: 3000 });
       }
     } catch (err) {
       console.error("API Error:", err);
@@ -121,6 +125,8 @@ function PaymentForm() {
       setLoading(false);
     }
   };
+  
+  
   
 
   return (

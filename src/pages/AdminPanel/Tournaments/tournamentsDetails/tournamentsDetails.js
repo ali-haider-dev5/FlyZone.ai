@@ -52,7 +52,7 @@ const TournamentsDetails = () => {
         <span className="d-flex gap-2 align-items-center">
         <IoMdArrowBack className="cursor-pointer" onClick={()=>navigate(-1)} /> <h3 className="mb-0">Chub Cay Tournament</h3>
         </span>
-        <Button startIcon={<FiPlus />} text="Add Events" />
+        <Button startIcon={<FiPlus />}  onClick={()=>navigate("/admin-dashboard/tournaments/tournaments-details/add-event")} text="Add Events" />
       </div>
 
       <span className="caption">

@@ -1,7 +1,17 @@
 import React from "react";
+import { CiTrophy } from "react-icons/ci";
+import { FaWpforms } from "react-icons/fa6";
+import { FaRegPlusSquare } from "react-icons/fa";
+import { BiColumns } from "react-icons/bi";
+import { CiViewTable } from "react-icons/ci";
 import "../assets/css/dashboard.css";
+<<<<<<< HEAD
 import Logo from "../assets/images/logo.png";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+=======
+import Logo from "../assets/images/sidebar-logo.svg";
+import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
+>>>>>>> 9e7e66d (payment-method-done)
 
 const DashboardLayout = ({ children }) => {
   const navigate = useNavigate();
@@ -32,7 +42,7 @@ const DashboardLayout = ({ children }) => {
                       : ""
                   }
                 >
-                  Leaderboard
+                <CiViewTable />  Leaderboard
                 </Link>
               </li>
               <hr />
@@ -47,7 +57,11 @@ const DashboardLayout = ({ children }) => {
                       : ""
                   }
                 >
+<<<<<<< HEAD
                  Registration
+=======
+                 <FaRegPlusSquare /> Registration
+>>>>>>> 9e7e66d (payment-method-done)
                 </Link>
               </li>
               <li>
@@ -59,7 +73,7 @@ const DashboardLayout = ({ children }) => {
                       : ""
                   }
                 >
-                  Forums Uploads
+                <FaWpforms />  Forums Uploads
                 </Link>
               </li>
            
@@ -88,19 +102,23 @@ const DashboardLayout = ({ children }) => {
                       : ""
                   }
                 >
+<<<<<<< HEAD
                  Applicants
+=======
+                <BiColumns />  Applicants
+>>>>>>> 9e7e66d (payment-method-done)
                 </Link>
               </li>
               <li>
                 <Link
                   to="/admin-dashboard/tournaments"
                   className={
-                    isActive(["/admin-dashboard/tournaments", "/admin-dashboard/tournaments/tournaments-details"])
+                    isActive(["/admin-dashboard/tournaments", "/admin-dashboard/tournaments/tournaments-details",'/admin-dashboard/tournaments/tournaments-details/add-event'])
                       ? "active-link"
                       : ""
                   }
                 >
-                  Tournaments
+                <CiTrophy />  Tournaments
                 </Link>
               </li>
             </ul>

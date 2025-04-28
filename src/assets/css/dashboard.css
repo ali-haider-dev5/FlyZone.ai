@@ -14,6 +14,7 @@
   top: 0;
   left: 0;
   height: 100vh;
+
 }
 
 .sidebar-container {
@@ -23,7 +24,13 @@
   padding: 10px;
   font-size: 16px;
   font-weight: 500;
+<<<<<<< HEAD
   border-radius: 20px;
+=======
+  padding: 16px;
+  background: linear-gradient(90deg, #0C3EF2 0%, #01B4FF 100%);
+
+>>>>>>> 9e7e66d (payment-method-done)
 }
 
 .sidebar .sidebar-container .logo-link img {
@@ -215,18 +222,31 @@
 
 .sidebar ul li a {
   text-decoration: none;
+<<<<<<< HEAD
   color: #000;
   padding: 3px 5px;
+=======
+  color: #fff;
+  padding: 8px 12px;
+>>>>>>> 9e7e66d (payment-method-done)
   display: block;
   border-radius: 4px;
   font-size: 14px;
   font-weight: 500;
 }
+.sidebar ul li a svg{
+  font-size:20px
+}
 
 .sidebar ul li a.active-link {
+<<<<<<< HEAD
   background-color: #a0ceff;
   border: 1px solid #007bff;
   color: white;
+=======
+  background: #0000004D; 
+  color: #fff;
+>>>>>>> 9e7e66d (payment-method-done)
 }
 
 /* Leader Board Page End */
@@ -245,4 +265,25 @@
 .add-btn:hover {
   background: #007bff;
   color: #fff;
+<<<<<<< HEAD
+=======
+
+
+}
+.logout-button{
+     background: #0000004D;
+    color: #fff;
+    width: 100%;
+}
+.logout-button:hover{
+  background: #0000004D;
+  color: #fff;
+}
+.sidebar-content{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100vh - 112px);
+  overflow: auto;
+>>>>>>> 9e7e66d (payment-method-done)
 }
