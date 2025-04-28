@@ -432,6 +432,7 @@ export default function Home() {
       </div>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       <OurPodcast />
       <FlyzoneMemories />
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
@@ -440,6 +441,9 @@ export default function Home() {
 =======
       <OurPodcast />
 >>>>>>> e201c28 (Integrate podcast api with frontend for dynamic data)
+=======
+      {/* <OurPodcast /> */}
+>>>>>>> 9422459 (invitational done)
       {/* <FlyzoneMemories /> */}
 >>>>>>> 3ef7510 (Hide the static content on homepage)
     </div>

@@ -250,8 +250,7 @@ const LeaderBoard = () => {
     };
   });
 
-
-  console.log(registeredTeam,"registeredTeam")
+console.log(registeredTeam);
 
   return (
     <>
@@ -468,7 +467,7 @@ const LeaderBoard = () => {
                         {registeredTeam?.map((record, index) => (
                           <tr key={index}>
                             <th scope="row">{index + 1}</th>
-                            <td>{record.boat_name}</td>
+                            <td>{record?.captain?.boatName || 'N/A'} </td>
                             <td>{record.captain.firstName}</td>
                             <td className="image-pointer">
                               <BiDetail

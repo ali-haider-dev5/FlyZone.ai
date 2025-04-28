@@ -2,11 +2,15 @@ import React, { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup"
 import { motion } from "framer-motion";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
 import { convertToFormData } from '../../utils/helpers'
 =======
 import { Link,useLocation } from "react-router-dom";
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
+=======
+import { Link, useLocation } from "react-router-dom";
+>>>>>>> 9422459 (invitational done)
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
@@ -51,7 +55,7 @@ export default function Login() {
 
   const onSubmit = async (data) => {
     setLoading(true);
-  
+
     try {
 <<<<<<< HEAD
       const formData = convertToFormData(data)
@@ -63,21 +67,25 @@ export default function Login() {
         toast.success(response?.messages[0]);
 =======
       const response = await createUser(data).unwrap();
-  
+
       if (response.success) {
         const { user, token } = response;
         dispatch(setUser({ user, token }));
         localStorage.setItem("authToken", token);
         localStorage.setItem("user", JSON.stringify(user));
         toast.success("User is Login Successfully");
+<<<<<<< HEAD
   
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
+=======
+
+>>>>>>> 9422459 (invitational done)
         setTimeout(() => {
           const redirectPath = localStorage.getItem("redirectPath") || "/";
           localStorage.removeItem("redirectPath");
-  
+
           const isBurunuRegister = from === "/tournaments/burunu-Boma/register";
-  
+
           if (user?.role === "admin") {
             if (isBurunuRegister) {
               navigate(from, { replace: true });
@@ -107,7 +115,7 @@ export default function Login() {
       setLoading(false);
     }
   };
-  
+
 
 
   return (
