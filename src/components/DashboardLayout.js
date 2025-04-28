@@ -133,7 +133,10 @@ const DashboardLayout = ({ children }) => {
             </ul>
           </div>
         </div>
-        {children}
+        {/* Renders the nested routes */}
+        <div className="main-content">
+          <Outlet/>
+        </div>
       </div>
     </div>
   );

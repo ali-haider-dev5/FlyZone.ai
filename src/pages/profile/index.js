@@ -11,15 +11,12 @@ import ChubClayInvitationsImage from "../../assets/images/Chub-Cay-Invitational.
 import ChubClayOpenImage from "../../assets/images/Chub-Cay-Open.png";
 import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_large.png";
-import { UserAvatar } from "../../components/userAvater";
 import Avatar from 'react-avatar';
-
 import { CiCamera } from "react-icons/ci";
 import { RiShip2Line } from "react-icons/ri";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdPhone } from "react-icons/md";
 import { useUpdateRegisterUserMutation } from "../../features/registerMeatFish/api";
-
 import { useSelector, useDispatch } from "react-redux";
 import "../../assets/css/profile.css";
 import { Modal } from "react-bootstrap";
@@ -55,7 +52,6 @@ export default function Profile() {
     setModalImage(src);
     setShowModel(true);
   };
-  console.log(userData, "userData")
   const navLinks = {
     West: [
       {

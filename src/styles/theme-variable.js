@@ -13,7 +13,7 @@ const fsMini = '8px';
 const theme = {
   name: 'theme',
   colors: {
-    primaryColor:'#2563EB',
+    primaryColor:'#007bff',
     blackColor:'#000000',
     grayColor:'#353535',
     whiteColor:'#ffffff'

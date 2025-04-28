@@ -1,67 +1,207 @@
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import { MdEdit } from "react-icons/md";
+import { IoSend } from "react-icons/io5";
+import Pusher from "pusher-js";
+import {
+  getTokenFromLocalStorage,
+  convertToFormData,
+} from "../../utils/helpers";
+import ReactPaginate from "react-paginate";
+import {
+  useGetByIdThreadsMutation,
+  useCreateCommentMutation,
+  useGetOneThreadCommentsMutation,
+} from "../../features/forum/api";
+import "../../assets/css/forumDetails.css";
+import "../../assets/css/forumTable.css";
+import Avatar from "react-avatar";
 
-import React from "react";
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
-import LikeImage from '../../assets/forum-svg/like-blue.svg'
-import SeenImage from '../../assets/forum-svg/seen-blue.svg'
-import MessageImage from '../../assets/forum-svg/message-blue.svg'
-import ForumImg from "../../assets/images/forum-img.png";
-import LikeBlackImage from "../../assets/forum-svg/like-black.svg";
-import MessageBlackImage from "../../assets/forum-svg/message-black.svg";
-import LikeGradImage from "../../assets/forum-svg/like-gradiant.svg";
-import MessageGradImage from "../../assets/forum-svg/message-gradiant.svg";
-import ShareBlackImage from "../../assets/forum-svg/share-black.svg";
-import ForumImage from "../../assets/forum-svg/forum.png";
-import CommentImage from "../../assets/forum-svg/comment-forum.png";
-import '../../assets/css/forumDetails.css'
-import UpcomingEvents from "../../components/UpcomingEvents";
 export default function ForumDetail() {
-    return (
-        <>
-            <MiniNavbar />
-            <MainNavbar />
-            <div className="container mt-4">
-                <div className="main-forum-detail">
-                    <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
-                        <div className="detail-head d-flex align-items-center"><p>What an amazing catch today in the South Pacific!</p></div>
-                        <div className="d-flex flex-column flex-lg-row flex-md-row flex-sm-row  gap-lg-5  gap-md-5 gap-sm-5 gap-2">
-                            <div className="detail-head d-flex align-items-center">
-                                <img
-                                    src={LikeImage}
-                                    alt="like"
-                                />
-                                <p>910</p>
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [thread, setThread] = useState([]);
+  const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
+  const [showReplyInput, setShowReplyInput] = useState(false);
+  const [comment, setComment] = useState("");
+  const [comments, setComments] = useState([]);
+  const [reply, setReply] = useState("");
+  const [GetThreadById] = useGetByIdThreadsMutation();
+  const [GetComments] = useGetOneThreadCommentsMutation();
+  const [createComment] = useCreateCommentMutation();
+  const [activeReplyIndex, setActiveReplyIndex] = useState(null);
+  const [currentPage, setCurrentPage] = useState(0);
+  const commentsPerPage = 5;
+  const [showInput, setShowInput] = useState(false);
 
-                            </div>
-                            <div className="detail-head d-flex align-items-center">
-                                <img
-                                    src={MessageImage}
-                                    alt="message"
-                                />
-                                <p>63,758</p>
+  const handlePageClick = ({ selected }) => {
+    setCurrentPage(selected);
+  };
 
-                            </div>
-                            <div className="detail-head d-flex align-items-center">
-                                <img
-                                    src={SeenImage}
-                                    alt="Seen"
-                                />
-                                <p>57,266</p>
+  const startIndex = currentPage * commentsPerPage;
+  const paginatedComments = comments
+    .slice()
+    .reverse()
+    .slice(startIndex, startIndex + commentsPerPage);
+  const handleReplyClick = (index) => {
+    setActiveReplyIndex(activeReplyIndex === index ? null : index);
+  };
 
-                            </div>
-                        </div>
-                    </div>
-                    <div className="forum-post d-flex flex-column flex-lg-row">
-                        <div className="post-left">
-                            <div className="post-section-0  d-flex flex-column flex-lg-row">
-                                <div className="d-flex justify-content-center post-section-img">
+  const handleCommentSubmit = async () => {
+    if (comment.trim()) {
+      const newComment = { message: comment, thread_id: id };
+      setComment("");
+      setShowReplyInput(false);
+      const formData = convertToFormData(newComment);
+      try {
+        const response = await createComment(formData);
+        if (response?.data) {
+          await handleGetAllComments();
+        }
+      } catch (error) {
+        console.error("Error adding comment:", error);
+      }
+
+    }
+  };
+
+  const handleGetAllComments = async () => {
+    try {
+      const response = await GetComments(id);
+      if (response?.data?.messages) {
+        setComments(response?.data?.messages);
+      }
+    } catch (error) {
+      console.error("Error fetching comments:", error);
+    }
+  };
+  useEffect(() => {
+    handleGetAllComments();
+
+    const pusher = new Pusher("e043156dd8c59ea21bfe", {
+      cluster: "us2",
+      encrypted: true,
+    });
+
+    const channel = pusher.subscribe(`thread-chat-${id}`);
+
+    channel.bind("App\\Events\\MessageSent", (data) => {
+      console.log("Received Pusher event:", data);
+
+      const reply = parseInt(data?.reply_of);
+
+      // Override created_at with the current local time
+      const newData = {
+        ...data,
+        created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+      };
+
+      if (reply) {
+        setComments((prevComments) =>
+          prevComments.map((comment) =>
+            comment.id === reply
+              ? { ...comment, replies: [...(comment.replies || []), newData] }
+              : comment
+          )
+        );
+      } else {
+        setComments((prevComments) => [newData, ...prevComments]);
+      }
+    });
+
+    return () => {
+      channel.unbind_all();
+      pusher.unsubscribe(`thread-chat-${id}`);
+    };
+  }, [id]);
+
+  const handleReplySubmit = async () => {
+    if (reply.trim()) {
+      const newReply = {
+        message: reply,
+        thread_id: id,
+        message_id: activeReplyIndex,
+      };
+      setReply("");
+      setShowReplyInput(false);
+      const formData = convertToFormData(newReply);
+
+      try {
+        const response = await createComment(formData);
+        if (response?.data) {
+          await handleGetAllComments();
+        }
+      } catch (error) {
+        console.error("Error adding reply:", error);
+      }
+
+    }
+  };
+
+  const GetThreadData = async () => {
+    try {
+      const response = await GetThreadById(id);
+      setThread(response?.data?.data || []);
+    } catch (error) {
+      console.error("Fetch Error:", error);
+    }
+  };
+  useEffect(() => {
+    GetThreadData();
+  }, [id, GetThreadById]);
+
+  useEffect(() => {
+    const checkLoginStatus = async () => {
+      const tokenValidation = await getTokenFromLocalStorage();
+      setIsUserLoggedIn(!!tokenValidation.token);
+    };
+    checkLoginStatus();
+  }, []);
+
+
+  return (
+    <>
+      <div className="container layout-space ">
+        <div className="main-forum-detail ">
+          <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
+            <div className="detail-head d-flex align-items-center">
+              <p>{thread?.name}</p>
+            </div>
+            <div className="d-flex flex-column flex-lg-row flex-md-row flex-sm-row  gap-lg-5  gap-md-5 gap-sm-5 gap-2">
+              <div className="detail-head d-flex align-items-center">
+                {/* <button className="btn btn-white text-capitalize">
+                                    <MdEdit size={20}/>
+                                    Add Comment
+                                </button> */}
+              </div>
+            </div>
+          </div>
+          <div className="forum-post d-flex flex-column  justify-content-lg-between   flex-lg-row gap-lg-5">
+            <div>
+              <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
+                {/* <div className="post-section-img ">
                                     <img src={ForumImg} alt="forum" />
-                                </div>
-                                <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                    <h1>What an amazing catch today in the South Pacific!</h1>
-                                    <p>02-12-2025 03:07 PM</p>
-                                </div>
+                                </div> */}
+                <div className="post-sub-section-0 d-flex flex-column align-self-start">
+                  <div className="d-flex gap-2">
+                    <Avatar size="30" name={thread?.user?.name} src={thread?.user?.profile_image} round={true} />
+                    <div>
+                      <h3>{thread?.user?.name}</h3>
+                      <p>
+                        {thread?.created_at
+                          ? new Date(thread.created_at).toLocaleString([], {
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })
+                          : "Loading..."}
+                      </p>
+                      <p>{thread?.description}</p>
+                    </div>
+                  </div>
 
                   {/* <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row gap-2">
                                         <button className="d-flex align-items-center justify-content-center">
@@ -94,73 +234,80 @@ export default function ForumDetail() {
               </button>
             </div>
 
+            {/* Input field and send button */}
+            {showInput && (
+              <div className="mt-lg-0 mt-2 px-3" data-label="Quote">
+                <div className="input-group">
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        if (comment.trim()) {
+                          handleCommentSubmit();
+                        }
+                      }
+                    }}
+                    placeholder="Write a reply..."
+                  />
+                  <button
+                    className="btn btn-black"
+                    onClick={handleCommentSubmit}
+                    disabled={!isUserLoggedIn || !comment.trim()}
+                  >
+
+                    <IoSend />
+                  </button>
+                </div>
+              </div>
+
+            )}
+          </div>
+
+          {/* When we reply then after this show */}
+        </div>
+        <div className="forum-post post-section-0 main-forum-detail">
+          <h2>Comments</h2>
+          <hr></hr>
+          <div>
+            {/* Display Comments */}
+            {paginatedComments.length > 0 &&
+              paginatedComments.map((cmt, index) => (
+                <div key={index}>
+                  <div className="forum-post d-flex gap-2">
+                    <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                      <div className="d-flex gap-2">
+                        <Avatar size="30" name={cmt?.user?.name} src={cmt?.user?.profile_image} round={true} />
+
+                        <div>
+                          <h1>{cmt?.user?.name}</h1>
+                          <p className="m-0">{cmt?.message}</p>
+                          <div className="d-flex justify-content-start gap-2">
+                            <div
+                              className={`d-flex align-items-center justify-content-center ${activeReplyIndex === cmt?.id
+                                ? "active-reply"
+                                : ""
+                                }`}
+                              onClick={() => handleReplyClick(cmt?.id)}
+                            >
+                              <p
+                                className="mt-2 m-0"
+                                style={{
+                                  color:
+                                    activeReplyIndex === cmt?.id
+                                      ? "#0e8ff6"
+                                      : "black",
+                                  cursor: "pointer",
+                                }}
+                              >
+                                Reply
+                              </p>
                             </div>
-                            <div className="post-section-01">
-                                <p id="post-section-para">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                </p>
-                            </div>
-                            <div className="post-social-media d-flex flex-column   flex-sm-row flex-md-row flex-lg-row">
-                                <button>
-                                    <img src={LikeBlackImage} />
-                                    Like
-                                </button>
-                                <button>
-                                    <img src={MessageBlackImage} />
-                                    Reply
-                                </button>
-                            </div>
+                          </div>
                         </div>
-                        <div className="post-right">
-                            <div className="d-flex post-first-social d-flex  flex-column flex-lg-row justify-content-lg-end justify-content-center end mb-2 align-items-center">
-                                <div className="d-flex align-items-center justify-content-center post-first-social-btn">
-                                    <img src={LikeGradImage} width={15} />
-                                    <p>29 likes</p>
-                                </div>
-                                <div className="d-flex align-items-center justify-content-center post-first-social-btn">
-                                    <img src={MessageGradImage} width={15} />
-                                    <p>14 replies</p>
-                                </div>
-                            </div>
-                            <img src={CommentImage} className="commentImage" />
-                        </div>
-                    </div>
-                    <div className="forum-post first-post-detail-1 mt-3">
-                        <div className="post-right">
-                            <div className="d-flex post-first-social d-flex  flex-column flex-lg-row justify-content-lg-end justify-content-center end mb-2 align-items-center">
-                                <div className="d-flex align-items-center justify-content-center post-first-social-btn">
-                                    <img src={LikeGradImage} width={15} />
-                                    <p>29 likes</p>
-                                </div>
-                                <div className="d-flex align-items-center justify-content-center post-first-social-btn">
-                                    <img src={MessageGradImage} width={15} />
-                                    <p>14 replies</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="post-message card" data-label="Quote">
-                            <div className="post-section-0  d-flex flex-column flex-lg-row">
-                                <div className="post-message-img">
-                                    <img src={ForumImg} alt="forum" />
-                                </div>
-                                <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                    <h1>Jack Daniels</h1>
-                                    <p>02-12-2025 03:07 PM</p>
-                                    <p id="post-message-para">
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="post-left">
-                            <div className="post-section-0  d-flex flex-column flex-lg-row">
-                                <div className="d-flex justify-content-center post-section-img">
-                                    <img src={ForumImg} alt="forum" />
-                                </div>
-                                <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                    <h1>Jack Daniels</h1>
-                                    <p>02-12-2025 03:07 PM</p>
-                                </div>
 
                             </div>
                             <div className="post-section-01">
@@ -179,61 +326,41 @@ export default function ForumDetail() {
                                 </button>
                             </div>
                         </div>
+                      )}
 
+                      {/* Display Replies */}
+                      {cmt?.replies && cmt?.replies.length > 0 && (
+                        <div className="mt-3">
+                          {cmt.replies.map((reply, replyIndex) => (
+                            <div
+                              key={replyIndex}
+                              className="d-flex gap-2 mt-2 reply-comment p-3 pt-0 pb-0"
+                            >
+                              <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                                <div className="d-flex gap-2">
+
+                                  <Avatar size="30" name={reply?.user?.name} src={reply?.user?.profile_image} round={true} />
+
+                                  <div>
+                                    <h1>{reply.user?.name}</h1>
+                                    <p>{reply.message}</p>
+                                  </div>
+                                  <p className="m-0">
+                                    {new Date(
+                                      cmt?.created_at
+                                    ).toLocaleTimeString([], {
+                                      hour: "2-digit",
+                                      minute: "2-digit",
+                                    })}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                    <div className="forum-post first-post-detail-1 mt-3">
-                        <div className="post-right">
-                            <div className="d-flex post-first-social d-flex  flex-column flex-lg-row justify-content-lg-end justify-content-center end mb-2 align-items-center">
-                                <div className="d-flex align-items-center justify-content-center post-first-social-btn">
-                                    <img src={LikeGradImage} width={15} />
-                                    <p>29 likes</p>
-                                </div>
-                                <div className="d-flex align-items-center justify-content-center post-first-social-btn">
-                                    <img src={MessageGradImage} width={15} />
-                                    <p>14 replies</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="post-left">
-                            <div className="post-section-0  d-flex flex-column flex-lg-row">
-                                <div className="d-flex justify-content-center post-section-img">
-                                    <img src={ForumImg} alt="forum" />
-                                </div>
-                                <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                    <h1>Jack Daniels</h1>
-                                    <p>02-12-2025 03:07 PM</p>
-                                </div>
-
-                            </div>
-                            <div className="post-section-01">
-                                <p id="post-section-para">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                </p>
-                            </div>
-                            <div className="post-social-media d-flex flex-column  flex-sm-row flex-md-row flex-lg-row">
-                                <button>
-                                    <img src={LikeBlackImage} />
-                                    Like
-                                </button>
-                                <button>
-                                    <img src={MessageBlackImage} />
-                                    Reply
-                                </button>
-                            </div>
-                        </div>
-                        <div className="post-reply p-3 mt-4" data-label="Quote">
-                            <input type="text" className="mt-2" />
-                            <div className="post-social-media  m-0 mt-2 p-0 d-flex flex-column text-center justify-content-end  flex-sm-row flex-md-row flex-lg-row">
-                                <button>
-                                    Upload Media
-                                </button>
-                                <button >
-                                    Reply
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                  </div>
                 </div>
                 <UpcomingEvents />
             </div>

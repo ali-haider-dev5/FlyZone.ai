@@ -20,8 +20,10 @@
 }
 
 .upcoming-image {
-    max-width: 30rem;
-    max-height: 400px;
+    margin-top: -2rem;
+    /* width: 50%; */
+    /* max-width: 30rem; */
+    /* max-height: 400px; */
 }
 
 .carousel-indicators button {

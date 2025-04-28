@@ -7,8 +7,8 @@ import Close from "../assets/images/close.png";
 import EventsModel from "./EventsModel";
 import ProfileImg from "../assets/images/forum-img.png";
 import NotifyImg from "../assets/images/notify.png";
-import { getTokenFromLocalStorage } from '../utils/helpers'
-import '../assets/css/navbar.css'
+import { getTokenFromLocalStorage } from "../utils/helpers";
+import "../assets/css/navbar.css";
 const MainNavbar = () => {
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
@@ -121,6 +121,14 @@ const MainNavbar = () => {
                         onClick={() => handleOpenModal("West")}
                       >
                         West End Meat
+                      </span>
+                    </li>
+                    <li>
+                      <span
+                        className="nav-anchor dropdown-item"
+                        onClick={() => handleOpenModal("Burunu")}
+                      >
+                        Burunu Boma 
                       </span>
                     </li>
                   </ul>

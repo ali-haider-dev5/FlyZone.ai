@@ -5,8 +5,9 @@ import Camp from "../assets/images/camp.png";
 import ClubClayClassicImage from "../assets/images/Chub-Cay-Classic.png";
 import ChubClayInvitationsImage from "../assets/images/Chub-Cay-Invitational.png";
 import ChubClayOpenImage from "../assets/images/Chub-Cay-Open.png";
-import WestEndMadnessImage from "../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large.png";
+import BurunuBomaImage from "../assets/images/BomaMain.png";
+
 import "../assets/css/eventModel.css";
 
 const navLinks = {
@@ -52,7 +53,6 @@ const navLinks = {
     },
   ],
   West: [
-    // { path: "/tournaments/west-end-meatfish-madness", title: "April 24th to 26th, 2025", image: WestEndMadnessImage, width: "80%", register: true, name: "West And MeatFish Events" },
     {
       path: "/tournaments/west-end-meatfish-mania",
       title: "May 8th to 10th, 2025",
@@ -60,6 +60,16 @@ const navLinks = {
       width: "71%",
       register: true,
       name: "West And MeatFish",
+    },
+  ],
+  Burunu: [
+    {
+      path: "/tournaments/burunu-boma",
+      title: "May 2nd to 4th, 2025",
+      image: BurunuBomaImage,
+      width: "71%",
+      register: false,
+      name: "Burunu Boma",
     },
   ],
 };
@@ -80,7 +90,9 @@ export default function EventsModal({ event, onClose }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [onClose]);
   if (!isModalVisible || !eventData) return null;
-  console.log(event,"event")
+
+
+
   return (
     <Modal show={isModalVisible} centered>
       <div className="modal-container3" ref={modalRef}>
@@ -93,20 +105,22 @@ export default function EventsModal({ event, onClose }) {
               </div>
               <p className="card-text">{event.title}</p>
               <div className="event-model-btn">
-                <a
-                  href={
-                    event.name === "West And MeatFish Events"
-                      ? "/west-end-meat-fish/register/2"
-                      : event.name === "West And MeatFish"
-                      ? "/west-end-meat-fish/register/3"
-                      : "/register"
-                  }
-                  className={`${
-                    event.register ? "btn-register" : "disabled-new"
-                  }`}
-                >
-                  {event.register ? "Register" : "Event Closed"}
-                </a>
+                {event.name !== "Burunu Boma" && (
+                  <a
+                    href={
+                      event.name === "West And MeatFish Events"
+                        ? "/west-end-meat-fish/register/2"
+                        : event.name === "West And MeatFish"
+                        ? "/west-end-meat-fish/register/3"
+                        : "/register"
+                    }
+                    className={`${
+                      event.register ? "btn-register" : "disabled-new"
+                    }`}
+                  >
+                    {event.register ? "Register" : "Event Closed"}
+                  </a>
+                )}
                 <a href={event.path} className="btn-learn-more">
                   Learn More
                 </a>

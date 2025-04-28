@@ -20,20 +20,21 @@ import TournamentSelect from "../../components/TourementContext/tourmentSelect";
 //images
 import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
-import MeatFishMadness from "../../assets/images/west_end_meatfish_madness.svg";
 import {
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
   useGetSubCategoryMutation,
 } from "../../features/forum/api";
-import { UserAvatar } from "../../components/userAvater";
+import BurunuBomaImage from "../../assets/images/BomaMain.png";
+import Avatar from "react-avatar";
 
 const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Chub Cay Open");
   const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] = useState([]);
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
+    useState([]);
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
@@ -109,17 +110,24 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
   };
   const tournaments = [
     {
+      id: "Burunu-Boma",
+      image: BurunuBomaImage,
+      date: "May 2th to 4th, 2025",
+      isRegistrationOpen: true,
+      width: "120",
+      link: "",
+      isRegistrationOpen: false,
+      learnMore: "/tournaments/burunu-boma",
+    },
+    {
       id: "meatfish-mania",
       image: MeatFishMania,
       date: "May 8th to 10th, 2025",
-      isRegistrationOpen: false, // Set to false if registration is closed
+      isRegistrationOpen: true,
+      width: "160",
+      link: "/west-end-meat-fish/register/3",
+      learnMore: "/tournaments/west-end-meatfish-mania",
     },
-    // {
-    //   id: "meatfish-madness",
-    //   image: MeatFishMadness,
-    //   date: "April 24th to 26th, 2025",
-    //   isRegistrationOpen: true,
-    // },
   ];
 
   const TournamentCard = ({
@@ -127,26 +135,19 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
     date,
     link,
     isRegistrationOpen,
-    tournamentType,
+    width,
+    learnMore,
   }) => {
-    const getEventId = () => {
-      if (tournamentType === "meatfish-mania") return 3;
-      if (tournamentType === "meatfish-madness") return 2;
-      return "defaultWestEnd";
-    };
-
-    const eventId = getEventId();
-
     return (
       <div className="tournament-card">
         <div
           className="d-flex first-banner"
           onClick={(e) => {
             if (!isRegistrationOpen) return;
-            navigate(`${link}/${eventId}`);
+            navigate(`${link}`);
           }}
         >
-          <img src={image} alt="Tournament Banner" />
+          <img src={image} alt="Tournament Banner" width={width} />
           <div className="align-content-lg-end gap-1 info-event">
             <h4>Happening From</h4>
             <span>{date}</span>
@@ -155,24 +156,23 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                 className="btn btn-white mt-2"
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate(`${link}`);
+                  navigate(learnMore);
                 }}
               >
                 Learn More
               </button>
-              <button
-                className="btn btn-black mt-2"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (isRegistrationOpen) {
-                    navigate(`/west-end-meat-fish/register/${eventId}`);
-                  }
-                }}
-                disabled={!isRegistrationOpen}
-              >
-                {isRegistrationOpen ? "Register Now" : "Registration Closed"}
-              </button>
-            </span>
+              {isRegistrationOpen && (
+                <button
+                  className="btn btn-black"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(link);
+                  }}
+                >
+                  Register Now
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -286,7 +286,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
             className={`leaderboard-page ${label ? "" : "layout-space"}`}
           >
             <div>
-              <div className="d-flex align-items-center justify-content-end filter-row gap-4 my-2">
+              <div className="d-flex align-items-center justify-content-end filter-row ">
                 <div>
                   <TournamentProvider>
                     <TournamentSelect
@@ -299,12 +299,14 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                         Chub Cay Invitational
                       </option>
                       {/* <option value="Blue Marline Cove Wahoo Open">Blue Marline Cove Wahoo Open</option>
-                            <option value="Blue Marline Cove Championship">Blue Marline Cove Championship</option> */}
+        <option value="Blue Marline Cove Championship">Blue Marline Cove Championship</option> */}
                     </TournamentSelect>
-                    {/* You can access tournament anywhere inside this provider */}
                   </TournamentProvider>
                 </div>
-                <div>
+
+                <div className={chatBox ? "ms-3" : ""}>
+                  {" "}
+                  {/* Add margin left only if chatBox is true */}
                   {chatBox ? (
                     <Button
                       text={!chatSection ? "Live Chat" : "Hide Chat"}
@@ -314,12 +316,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                   ) : null}
                 </div>
               </div>
-{/* 
-              {loading && (
-                <div className="loader-container">
-                  <div className="loader"></div>
-                </div>
-              )} */}
+
               {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
                 <WahooOpenLeaderBoard
                   blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
@@ -389,11 +386,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                             >
                               {!isCurrentUser && (
                                 <>
-                                  <UserAvatar
-                                    name={chat?.user?.name}
-                                    size={30}
-                                  />
-
+                                 <Avatar size="30" name={chat?.user?.name} src={chat?.user?.profile_image} round={true} />
                                   <h4 className="m-0 chat-message">
                                     {chat?.user?.name}
                                   </h4>
@@ -412,10 +405,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                                   <h4 className="m-0 chat-message">
                                     {chat?.user?.name}
                                   </h4>
-                                  <UserAvatar
-                                    name={chat?.user?.name}
-                                    size={30}
-                                  />
+                                 <Avatar size="30" name={chat?.user?.name} src={chat?.user?.profile_image} round={true} />
                                 </>
                               )}
                             </div>
@@ -499,9 +489,11 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                     key={tournament.id}
                     image={tournament.image}
                     date={tournament.date}
-                    link={`/tournaments/west-end-${tournament.id}`}
+                    link={tournament.link}
                     isRegistrationOpen={tournament.isRegistrationOpen}
                     tournamentType={tournament.id}
+                    width={tournament.width}
+                    learnMore={tournament.learnMore}
                   />
                 </div>
               ))}
