@@ -62,6 +62,69 @@ import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetail
 
 // May no 08 --> Meat fish Mania
 function App() {
+
+  const [top, setTop] = useState(true);
+  const NavbarWrapper = () => {
+    const location = useLocation();
+    const hideNavbar =
+      location.pathname.includes("tournaments") ||
+      location.pathname.includes("admin-dashboard") ||
+      location.pathname === "/login" || 
+      location.pathname === "/signup"; 
+      
+    const hideFooter = location.pathname.includes("admin-dashboard");
+
+    return !hideNavbar ? (
+      <div className={`${top ? "" : "add-box-shadow"} fixed-navbar`}>
+        <MiniNavbar />
+        <MainNavbar />
+      </div>
+    ) : null;
+  };
+
+  const HideFooter = () => {
+    const location = useLocation();
+    const hideFooter = location.pathname.includes("admin-dashboard") ||  location.pathname === "/login" || location.pathname === "/signup"; 
+    return hideFooter ? null : <Footer />;
+  };
+
+  // useEffect(() => {
+  //   ReactGA.initialize(TRACKING_ID);
+  //   ReactGA.send("pageview");;
+  // }, [])
+
+  useEffect(() => {
+    const scrollHandler = () => {
+      window.scrollY > 10 ? setTop(false) : setTop(true);
+    };
+    window.addEventListener("scroll", scrollHandler);
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, [top]);
+
+  const AppWrapper = () => {
+    const [top, setTop] = useState(true);
+    const navigate = useNavigate(); // Now safe to use
+    const location = useLocation(); // Used for Navbar visibility
+  
+    useEffect(() => {
+      checkIsUserLoggedIn(navigate);
+    }, []);
+  
+    const checkIsUserLoggedIn = async (navigate) => {
+      const tokenValidation = await getTokenFromLocalStorage();
+      if (!tokenValidation?.token) {
+        localStorage.clear();
+        navigate("/login");
+        return;
+      }
+  
+      const isAdmin = await IsAdminLoggedIn();
+      if (!isAdmin) {
+        navigate("/");
+      }
+    };
+  }
+
   return (
     <Router>
 

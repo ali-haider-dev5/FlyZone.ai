@@ -128,8 +128,15 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className="nav-btn"
-                    href="/register"
+                    className={`nav-btn ${location.pathname.includes("masnia")
+                        ? "disabled-button"
+                        : ""
+                      }`}
+                    href={
+                      location.pathname.includes("west-end")
+                        ? "/west-end-meat/register"
+                        : "/register"
+                    }
                   >
                     Register
                   </a>

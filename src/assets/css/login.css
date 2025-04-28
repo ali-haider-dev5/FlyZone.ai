@@ -1,6 +1,7 @@
 /* Main Login */
 .login-page {
-  padding-block: 5rem;
+  /* padding: clamp(1rem , 10vw , 5rem); */
+  padding-top: 3rem;
   min-height: 100vh;
   background: linear-gradient(to top, rgba(1, 181, 255, 1) 20%,
       rgba(12, 61, 242, 1) 100%);
