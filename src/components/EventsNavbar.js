@@ -1,19 +1,53 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
-
+import { useGetOneUserMutation } from "../features/user/api";
 const EventsNavbar = ({ links }) => {
   const location = useLocation();
+<<<<<<< HEAD
+=======
+  const [GetUserProfile] = useGetOneUserMutation();
+  const [userProfile, setUserProfile] = useState(null);
+  const token = localStorage.getItem("authToken");
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const fetchUser = async () => {
+    try {
+      const profileRes = await GetUserProfile({ token, id: user.id });
+      if (profileRes?.data?.user) {
+        setUserProfile(profileRes.data.user);
+
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+
+  useEffect(() => {
+    fetchUser()
+  }, [])
+
+  const isBurunuRegistered =
+    userProfile?.registeredEventsAsCaptain?.some(
+      (event) => event.eventSlug === "burunu-boma"
+    ) ||
+    userProfile?.registeredEventsAsTeamMember?.some(
+      (event) => event.eventSlug === "burunu-boma"
+    );
+
+>>>>>>> 98c79a5 ( Node js flyzone migration completed)
 
   const navLinks = {
     wahoo: [
       { path: "/tournaments/blue-marlin-cove-wahoo-open", label: "Information" },
       { path: "/tournaments/blue-marlin-cove-wahoo-open/rules", label: "Rules" },
-      { path: "/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina",
+      {
+        path: "/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina",
         label: "Resort & Marina",
-      },{
+      }, {
         path: "/tournaments/blue-marlin-cove-wahoo-open/gallery",
         label: "Gallery",
       },
@@ -72,7 +106,7 @@ const EventsNavbar = ({ links }) => {
       },
       { path: "/forums", label: "Forum" },
     ],
-   
+
     westEndMeatFishMania: [
       { path: `/tournaments/west-end-meatfish-mania`, label: "Information" },
       { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
@@ -86,14 +120,15 @@ const EventsNavbar = ({ links }) => {
       },
       { path: "/forums", label: "Forum" },
     ],
-     burunuBoma: [
+    burunuBoma: [
       { path: `/tournaments/burunu-boma`, label: "Information" },
       { path: "/tournaments/burunu-boma/rules", label: "Rules" },
-      { path: `/tournaments/burunu-boma/details`, label: "Details" },
+      ...(isBurunuRegistered
+        ? [{ path: `/tournaments/burunu-boma/details`, label: "Details" }]
+        : []),
       { path: "/forums", label: "Forum" },
     ],
   };
-
   const selectedLinks = navLinks[links] || [];
   return (
     <div className="container events-navbar">
@@ -127,9 +162,8 @@ const EventsNavbar = ({ links }) => {
                 {selectedLinks.map((link) => (
                   <Link
                     key={link.path}
-                    className={`nav-anchor mx-2 ${
-                      location.pathname === link.path ? "active-link" : ""
-                    }`}
+                    className={`nav-anchor mx-2 ${location.pathname === link.path ? "active-link" : ""
+                      }`}
                     to={link.path}
                   >
                     {link.label}
@@ -137,11 +171,10 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && links !== "burunuBoma" && (
                   <a
-                    className={`nav-btn ${
-                      location.pathname.includes("masnia")
-                        ? "disabled-button"
-                        : ""
-                    }`}
+                    className={`nav-btn ${location.pathname.includes("masnia")
+                      ? "disabled-button"
+                      : ""
+                      }`}
                     href={
                       links === "westEndMeatFishMania"
                         ? location.pathname.includes("west-end")

@@ -113,7 +113,7 @@ export default function Profile() {
 
   const userOptions = users.map((user) => ({
     value: user.id,
-    label: user.firstName,
+    label: `${user.firstName} ${user.lastName}`,
   }));
 
   const toggleMemberSelection = () => {
@@ -539,7 +539,7 @@ export default function Profile() {
                     )}
 
                     <div>
-                      <p><strong>Name:</strong> {member.firstName}</p>
+                      <p><strong>Name:</strong> {member.firstName} {member.lastName}</p>
                       <p><strong>Email:</strong> {member.email}</p>
                       <p><strong>Role:</strong> Member</p>
                     </div>
