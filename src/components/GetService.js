@@ -3,7 +3,7 @@ import Line from "../assets/images/service-line.png";
 function GetService() {
   return (
     <div className="container">
-      <div className="get-service">
+      <div className="get-service flex-column">
         <h1>
           Achieve Your Goals Through{" "}
           <span>

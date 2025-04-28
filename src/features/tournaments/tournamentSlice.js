@@ -7,7 +7,7 @@ export const tournamentSlice = createSlice({
     },
     reducers: {
         setTournament: (state, action) => {
-            state.tournament = action.payload.tournament;
+            state.tournament = action.payload;
         }
     },
 });

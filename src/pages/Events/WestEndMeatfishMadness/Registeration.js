@@ -508,7 +508,7 @@ const Registration = () => {
                             const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
 
                             const isChecked = selectedEvents?.includes(value);
-                            const isDisabled = preSelectedEvents?.includes(value); // Disable only pre-selected ones
+                            const isDisabled = preSelectedEvents?.includes(value); 
 
                             return (
                               <li key={i}>
@@ -517,7 +517,7 @@ const Registration = () => {
                                     type="checkbox"
                                     value={value}
                                     checked={isChecked}
-                                    disabled={isDisabled} // Only disable API-selected options
+                                    disabled={isDisabled}
                                     onChange={() => handleCheckboxChange(entry)}
                                   />
                                   {entry.label}

@@ -12,7 +12,7 @@ const DashboardLayout = ({ children }) => {
     navigate("/login");
   };
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => path.includes(location.pathname);
 
   return (
     <div className="dashboard-page">
@@ -52,6 +52,33 @@ const DashboardLayout = ({ children }) => {
               </li>
               <li>
                 <Link
+                  to="/admin-dashboard/forum-uploads"
+                  className={
+                    isActive("/admin-dashboard/forum-uploads")
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Forums Uploads
+                </Link>
+              </li>
+           
+              {/* <li>
+                <Link
+                  to="/admin-dashboard/events"
+                  className={
+                    isActive("/admin-dashboard/events")
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Events Uploads
+                </Link>
+              </li> */}
+          
+             
+              <li>
+                <Link
                   to="/admin-dashboard/applicants"
                   className={
                     isActive(
@@ -65,6 +92,18 @@ const DashboardLayout = ({ children }) => {
                 </Link>
               </li>
               <li>
+                <Link
+                  to="/admin-dashboard/tournaments"
+                  className={
+                    isActive(["/admin-dashboard/tournaments", "/admin-dashboard/tournaments/tournaments-details"])
+                      ? "active-link"
+                      : ""
+                  }
+                >
+                  Tournaments
+                </Link>
+              </li>
+            </ul>
                 <button
                   onClick={logoutHandler}
                   className="btn"
