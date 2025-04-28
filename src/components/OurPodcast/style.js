@@ -12,26 +12,35 @@ const OurPodcastWrpper = Styled.div`
     padding: 0 4rem;
     }
 
-    .podcast-container{
-    gap: 10px; 
-    padding-inline: 2.5rem;
-    }
+  
 
-    .podcast-video{
-    width: 70%;
-    }
+    .podcast-container {
+  gap: 10px; 
+  padding-inline: 2.5rem;
+  align-items: stretch; 
+}
 
-    .podcast-video img {
-    width: 100%;
-    height:100%;
-    object-fit: cover:
-    }
+.podcast-video {
+  width: 70%;
+  height: full; 
+  display: flex;
+}
 
-    .comment-main{
-    background-color:#FFFFFF;
-    width:30%;
-    border-radius: 9.74px;
-    }
+.podcast-video video {
+  width: 100%;
+  object-fit: cover;
+  height: 100%;
+  border-radius: 10.79px;
+}
+
+.comment-main {
+  background-color: #FFFFFF;
+  width: 30%;
+  border-radius: 9.74px;
+  height: 100%; /* NEW */
+  display: flex; /* NEW */
+  flex-direction: column; /* NEW: to let comments and input take vertical space */
+}
 
     .comment-header{
     border-bottom: 1px solid #E4E4E7;}
@@ -46,7 +55,9 @@ const OurPodcastWrpper = Styled.div`
 
     .comment-title{
     font-size: 14px;
-    font-weight: 500;}
+    font-weight: 500;
+    
+    }
     }
     .comment-paragraph{
     font-size: 12px;
@@ -55,6 +66,8 @@ const OurPodcastWrpper = Styled.div`
     }
 
     .all-comments{
+    display: flex;
+    flex-direction: column-reverse;
     height: 400px;
     overflow-y: scroll;
     margin-block: 20px;
@@ -103,7 +116,7 @@ const OurPodcastWrpper = Styled.div`
     }
 
     .comment-banner{
-    background-color: #F8F8F8;
+    // background-color: #F8F8F8;
     border-radius: 4.84px;
     padding: 10px;
     }
@@ -129,10 +142,16 @@ const OurPodcastWrpper = Styled.div`
 
     .tile{
     width: 100%;
-    padding-inline: 10px;}
+    height: 300px;
+    padding-inline: 10px;
+    }
 
-    .tile img{
+    .tile video{
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+  border-radius: 10.79px;
+
     }
    
 @media (max-width: 1200px) {
