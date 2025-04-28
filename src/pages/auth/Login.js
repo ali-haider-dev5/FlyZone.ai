@@ -1,16 +1,9 @@
 import React, { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup"
 import { motion } from "framer-motion";
-<<<<<<< HEAD
-<<<<<<< HEAD
 import { Link } from "react-router-dom";
 import { convertToFormData } from '../../utils/helpers'
-=======
-import { Link,useLocation } from "react-router-dom";
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
-=======
 import { Link, useLocation } from "react-router-dom";
->>>>>>> 9422459 (invitational done)
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
@@ -37,14 +30,10 @@ export default function Login() {
     register,
     handleSubmit,
     formState: { errors },
-<<<<<<< HEAD
+
   } = useForm({ resolver: yupResolver(schema) })
 
-
-=======
-  } = useForm({ resolver: yupResolver(schema) });
   const from = location.state?.from?.pathname || "/";
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
   const [createUser] = useLoginUserMutation();
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false);
@@ -57,16 +46,8 @@ export default function Login() {
     setLoading(true);
 
     try {
-<<<<<<< HEAD
       const formData = convertToFormData(data)
       const response = await createUser(formData).unwrap();
-
-      if (response.success) {
-        dispatch(setUser({ user: response?.data }));
-        localStorage.setItem("authToken", response?.access_token);
-        toast.success(response?.messages[0]);
-=======
-      const response = await createUser(data).unwrap();
 
       if (response.success) {
         const { user, token } = response;
@@ -74,12 +55,7 @@ export default function Login() {
         localStorage.setItem("authToken", token);
         localStorage.setItem("user", JSON.stringify(user));
         toast.success("User is Login Successfully");
-<<<<<<< HEAD
-  
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
-=======
 
->>>>>>> 9422459 (invitational done)
         setTimeout(() => {
           const redirectPath = localStorage.getItem("redirectPath") || "/";
           localStorage.removeItem("redirectPath");
@@ -100,21 +76,17 @@ export default function Login() {
             }
           }
         }, 1000);
-<<<<<<< HEAD
       }
       else {
         toast.error(response?.messages[0]);
-=======
-      } else {
-        toast.error(response?.message);
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
-      }
-    } catch (error) {
+    } 
+  }catch (error) {
       toast.error(error?.data?.message || "Failed to login.");
     } finally {
       setLoading(false);
     }
-  };
+  }
+
 
 
 
