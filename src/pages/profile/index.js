@@ -13,12 +13,12 @@ import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_C
 import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_large.png";
 import { UserAvatar } from "../../components/userAvater";
 import { CiCamera } from "react-icons/ci";
-import addressImg from "../../assets/images/profile/address.svg";
-import phoneImg from "../../assets/images/profile/phone.svg";
-import BoatImg from "../../assets/images/profile/boat-icon.svg";
-import { useUpdateRegisterUserMutation } from '../../features/registerMeatFish/api'
+import { RiShip2Line } from "react-icons/ri";
+import { IoLocationOutline } from "react-icons/io5";
+import { MdPhone } from "react-icons/md";
+import { useUpdateRegisterUserMutation } from "../../features/registerMeatFish/api";
 
-import { useSelector,useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import "../../assets/css/profile.css";
 import { Modal } from "react-bootstrap";
 import Gallery01 from "../../assets/images/new/gallery-01.png";
@@ -38,45 +38,22 @@ import Image14 from "../../assets/images/new/14.png";
 import Image16 from "../../assets/images/new/16.png";
 import Image17 from "../../assets/images/new/17.png";
 import Image18 from "../../assets/images/new/18.png";
+import { setUser } from "../../features/user/userSlice";
 export default function Profile() {
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.user?.user);
-  const [user, setUser] = useState(userData);
   const [modalImage, setModalImage] = useState(null);
   const [showModel, setShowModel] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-  const [previewUrl, setPreviewUrl] = useState(''); 
-  const [image, setImage] = useState(null);   
-  const handleImageChange = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if(file){
-      setImage(file);
-      setPreviewUrl(URL.createObjectURL(file));
-    }
+  const [loading,setLoading] = useState(false)
+  const [image, setImage] = useState(null);
 
-    const formData = new FormData();
-    formData.append("profile_image", file);
-    try {
-      const response =  await UpdateRegisterUser(formData);
-      if(response.data.success){
-        localStorage.setItem("user", JSON.stringify(response?.data?.data));
-        dispatch(setUser({ user: response?.data?.data }));
-      }
-      console.log(response,",kkk")
-    } catch (error) {
-      console.error("Failed to update image", error);
-    }
-  };
-
-  // Function to open modal
   const openModal = (src) => {
     setModalImage(src);
     setShowModel(true);
   };
-
-  console.log(image,"file")
+  console.log(userData,"userData")
   const navLinks = {
     West: [
       {
@@ -105,49 +82,45 @@ export default function Profile() {
         <div className="d-flex flex-column justify-content-center text-center">
           <div className="d-flex justify-content-center w-full">
             <div className="d-flex justify-content-center w-full flex-column align-items-center">
-          {userData.profile_image ? (
-            <img
-              src={`/flyzone_laravel/application/public/storage/${userData.profile_image}`}
-              alt="No profile image"
-              className="rounded-circle rounded-image"
-              width="150px"
-              height="150px"
-            />
-          ) : (
-            <div
-              className="rounded-circle bg-secondary d-flex align-items-center justify-content-center"
-            >
-              <UserAvatar name={previewUrl} size={150} topMargin={-84} />
+              {userData.profile_image ? (
+                <img
+                  src={userData?.profile_image}
+                  alt="Profile preview"
+                  className="rounded-circle rounded-image"
+                  width="150px"
+                  height="150px"
+                />
+              ) : (
+                <div className="rounded-circle bg-secondary d-flex align-items-center justify-content-center">
+                  <UserAvatar
+                    name={userData?.name || "User"}
+                    size={150}
+                    topMargin={-84}
+                  />
+                </div>
+              )}
             </div>
-          )}
-          <label className="btn btn-sm btn-outline-primary mt-2">
-          <span className="upload-icon"><CiCamera /></span>
-            {previewUrl ? "Change" : "Upload"} Photo
-           
-            <input type="file" accept="image/*" onChange={handleImageChange} hidden />
-          </label>
+          </div>
+          <h5 className="mt-2">{userData?.name || "Guest User"}</h5>
+          <p>{userData?.email}</p>
+          <hr />
         </div>
-
-          </div>
-          <hr></hr>
-          <div>
-            <h1>Contact Info</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          </div>
-          <h1>About Me</h1>
-
-          <div className="d-flex gap-3">
-            <div>
-              <img />
-              <p>williammorriss@flyzone.com</p>
-            </div>
-            <div>
-              <img />
-              <p>williammorriss@flyzone.com</p>
-            </div>
-            <div>
-              <img />
-              <p>williammorriss@flyzone.com</p>
+        <div className="details">
+          <div className="">
+            <h5 className="text-left mb-3">Contact Info</h5>
+            <div className="d-flex flex-column flex-md-row justify-content-center gap-2 gap-md-5 ps-5 ps-md-5">
+              <div className="d-flex flex-grow-1 align-items-center">
+                <span class="info-check"><RiShip2Line /> </span>
+                <p className="mb-0">{userData?.boat_name}</p>
+              </div>
+              <div className="d-flex flex-grow-1 flex-row align-items-center">
+              <span class="info-check"><MdPhone /> </span>
+                <p className="mb-0">{userData?.phone}</p>
+              </div>
+              <div className="d-flex flex-grow-1 align-items-center">
+              <span class="info-check"><IoLocationOutline /> </span>
+                <p className="mb-0">{userData?.address}</p>
+              </div>
             </div>
           </div>
           <div>

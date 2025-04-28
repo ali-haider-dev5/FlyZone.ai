@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useTable, useSortBy } from "react-table";
-import * as Popover from "@radix-ui/react-popover";
 import sortIcon from "../assets/images/sorting.png";
 import "../assets/css/table.css";
 
@@ -62,52 +61,39 @@ const Table = ({ columns, data, isEditable = false, isDeletable = false }) => {
                   {...row.getRowProps()}
                   onClick={(e) => handleRowClick(e, row)}
                   style={{ cursor: "pointer" }}
+                  className="hover-td"
                 >
-                  {row.cells.map((cell, cellIndex) => (
-                    <td
-                      key={cellIndex}
-                      {...cell.getCellProps()}
-                      className="align-middle"
-                    >
-                      {cell.render("Cell")}
-                    </td>
-                  ))}
+                  {row.cells.map((cell, cellIndex) => {
+                    const isTooltipCell = cellIndex < 2;
+                    const tooltipText = row.cells
+                      .slice(0, 2)
+                      .map(
+                        (tooltipCell) =>
+                          `${tooltipCell.column.Header}: ${tooltipCell.value}`
+                      )
+                      .join(" | ");
+
+                    return (
+                      <td
+                        key={cellIndex}
+                        {...cell.getCellProps()}
+                        className={`align-middle ${
+                          isTooltipCell ? "has-tooltip" : ""
+                        }`}
+                      >
+                        {isTooltipCell && (
+                          <span className="tooltip-text">{tooltipText}</span>
+                        )}
+                        {cell.render("Cell")}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-
-      {/* Popover for first two columns */}
-      {popoverRow && anchorEl && (
-        <Popover.Root open>
-          <Popover.Anchor asChild>
-            <div ref={anchorEl} />
-          </Popover.Anchor>
-
-          <Popover.Portal>
-            <Popover.Content
-              className="bg-white border shadow p-3 rounded z-50"
-              sideOffset={5}
-              align="center"
-              onPointerDownOutside={closePopover}
-              onEscapeKeyDown={closePopover}
-            >
-              <div>
-                <h6 className="mb-2">Row Details</h6>
-                {popoverRow.cells.slice(0, 2).map((cell, idx) => (
-                  <div key={idx}>
-                    <strong>{cell.column.Header}:</strong>{" "}
-                    {cell.render("Cell")}
-                  </div>
-                ))}
-              </div>
-              <Popover.Arrow className="fill-white" />
-            </Popover.Content>
-          </Popover.Portal>
-        </Popover.Root>
-      )}
     </div>
   );
 };

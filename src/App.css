@@ -492,6 +492,7 @@ body {
     justify-content: end;
     align-items: center;
     position: relative;
+    overflow: hidden;
 
     .main-img {
       width: 520px;
@@ -677,6 +678,7 @@ body {
 
 .detail-images-2 {
   width: 100%;
+  overflow: hidden;
 }
 
 .detail-content {
@@ -786,6 +788,7 @@ body {
 
 .about-images {
   width: 40%;
+  overflow: hidden;
 }
 
 .about-images-1 {
@@ -927,7 +930,7 @@ body {
   .service-btn {
     background-color: #0493fb;
     border: none;
-    padding: 1rem 2rem;
+    padding: 12px 2rem;
     font-weight: 500;
     color: white;
     min-width: 200px;
@@ -1013,7 +1016,7 @@ body {
 
 .solution-img {
   width: 100%;
-
+  overflow: hidden;
 }
 
 .solution-motion {
@@ -3369,7 +3372,50 @@ color: #b3b3b3;
 .rounded-image{
   margin-top: -98px;
 }
+.rounded-image-edit{
+  margin-top: -156px;
+}
 .upload-icon{
   font-size:16px;
   margin-right: 8px;
+}
+.info-check{
+  background-color: rgb(51, 87, 255);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px; 
+}
+.has-tooltip {
+  position: relative;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: white;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+.has-tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
 }

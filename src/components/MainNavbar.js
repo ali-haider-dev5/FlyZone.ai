@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useLocation,useNavigate } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
+import Avatar from 'react-avatar';
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
 import EventsModel from "./EventsModel";
@@ -229,7 +230,8 @@ const MainNavbar = () => {
                           id="navbarDropdown"
                           data-bs-toggle="dropdown"
                         >
-                          <UserAvatar name={user?.name} size={42} />
+                          {/* <UserAvatar name={user?.name} size={42} /> */}
+                          <Avatar src={user?.profile_image} size="30"  name={user?.name} round={true} />
                         </a>
                         <ul
                           className="dropdown-menu dropdown-menu-end"
@@ -242,8 +244,8 @@ const MainNavbar = () => {
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
                                 <p className="mb-0">My Profile</p>
-                                <UserAvatar name={user?.name} size={20} />
-
+                                <Avatar  size="20"  name={user?.name} round={true} />
+      
                               </div>
                             </a>
                           </li>
