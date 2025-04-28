@@ -43,16 +43,15 @@ const OurPodcast = () => {
   }, [fetchPodcasts]);
 
   useEffect(() => {
-    if (!podcasts.length) return;
-
-    if (!selectedPodcast) {
-      const latestFour = podcasts.slice(-4);
-      setSelectedPodcast(latestFour[latestFour.length - 1]);
-      return;
+    if (podcasts.length && selectedPodcast === null) {
+      setSelectedPodcast(podcasts[podcasts.length - 1]);
     }
+  }, [podcasts, selectedPodcast]);
 
+  useEffect(() => {
+    if (!selectedPodcast) return;
     const updated = podcasts.find((p) => p.id === selectedPodcast.id);
-    if (updated) {
+    if (updated && updated !== selectedPodcast) {
       setSelectedPodcast(updated);
     }
   }, [podcasts, selectedPodcast]);
@@ -61,6 +60,11 @@ const OurPodcast = () => {
   const otherPodcasts = latestFour
     .filter((p) => p.id !== selectedPodcast?.id)
     .reverse();
+
+  useEffect(() => {
+    const intervalId = setInterval(fetchPodcasts, 60 * 1000);
+    return () => clearInterval(intervalId);
+  }, [fetchPodcasts]);
 
   const handleSendComment = async () => {
     if (!commentText.trim()) return;
@@ -179,20 +183,16 @@ const OurPodcast = () => {
             {otherPodcasts.map((tile) => (
               <div
                 key={tile.id}
-                className=" tile"
-                style={{ cursor: "pointer" }}
+                className="tile position-relative"
                 onClick={() => setSelectedPodcast(tile)}
+                style={{ cursor: "pointer" }}
               >
-                {/* <video controls>
-                  <source src={tile.podcastUrl} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video> */}
                 <iframe
                   src={tile.podcastUrl}
-                  frameborder="0"
-                  // allow="autoplay; encrypted-media"
-                  allowfullscreen
+                  frameBorder="0"
+                  allowFullScreen
                   title={tile.title}
+                  style={{ pointerEvents: "none" }}
                 />
               </div>
             ))}
