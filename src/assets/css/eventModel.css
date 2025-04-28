@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .modal-container3 {
   border-radius: 11px;
   border: 1px solid #01B4FF;
@@ -9,6 +10,15 @@
   display: flex;
   justify-content: space-around;
   gap: 2rem;
+=======
+
+
+.event-model-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+>>>>>>> fe5bf2d (event manage)
 }
 
 .event-model-card {
@@ -17,7 +27,7 @@
   background: #FFF;
   box-shadow: 7px 11px 16.7px 0px rgba(0, 0, 0, 0.11);
   padding: 1rem;
-  width: 300px;
+  /* width: 300px; */
   text-align: center;
   margin-top: 1rem;
 }
@@ -39,6 +49,11 @@
   padding: 0.4rem;
   text-decoration: none;
   text-align: center;
+<<<<<<< HEAD
+=======
+  cursor: pointer;
+  font-size: 13px;
+>>>>>>> fe5bf2d (event manage)
 }
 
 .btn-register {
@@ -92,5 +107,8 @@
 @media (max-width: 800px) {
   .event-model-card {
     width: 100%;
+  }
+  .event-model-container{
+    flex-direction: column;
   }
 }

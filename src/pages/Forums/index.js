@@ -10,6 +10,7 @@ import ForumTable from "../../components/ForumTable";
 import UpcomingEvents from "../../components/UpcomingEvents";
 
 export default function Forum() {
+<<<<<<< HEAD
     return (
         <>
             <MiniNavbar />
@@ -41,6 +42,21 @@ export default function Forum() {
                         </motion.div>
                     </div>
                 </div>
+=======
+  return (
+    <>
+      <div className="container layout-space overflow-hidden">
+        <div className="row">
+          <div className="col-sm-12 col-md-12 col-lg-6  mt-4">
+            <div className="info-des-container">
+              <h1 className=""> Join the Conversation and Have your Say!</h1>
+              <p>
+                Got something on your mind? Connect with a community of curious
+                minds, share your unique viewpoints or start a new topic by
+                creating your thread and keep the buzz alive with all other
+                sparking angulars.
+              </p>
+>>>>>>> fe5bf2d (event manage)
             </div>
             <ForumTable title='Podcast'/>
             <ForumTable title='Podcast'/>

@@ -9,7 +9,16 @@ import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large
 import BurunuBomaImage from "../assets/images/BomaMain.png";
 
 import "../assets/css/eventModel.css";
+<<<<<<< HEAD
 
+=======
+const modalSizeMap = {
+  Wahoo: "md",
+  Chub: "lg",
+  West: "sm",
+  Burunu: "sm",
+};
+>>>>>>> fe5bf2d (event manage)
 const navLinks = {
   Wahoo: [
     {
@@ -24,7 +33,7 @@ const navLinks = {
       path: "/tournaments/championship",
       title: "February 13th to 15th 2025",
       image: Camp,
-      width: "53%",
+      width: "56%",
       register: false,
     },
   ],
@@ -41,14 +50,14 @@ const navLinks = {
       path: "/tournaments/chub-cay-open",
       title: "March 27th to 29th, 2025",
       image: ChubClayOpenImage,
-      width: "53%",
+      width: "57%",
       register: true,
     },
     {
       path: "/tournaments/chub-cay-invitational",
       title: "April 11th to 13th, 2025",
       image: ChubClayInvitationsImage,
-      width: "70%",
+      width: "72%",
       register: true,
     },
   ],
@@ -67,7 +76,7 @@ const navLinks = {
       path: "/tournaments/burunu-boma",
       title: "May 2nd to 4th, 2025",
       image: BurunuBomaImage,
-      width: "71%",
+      width: "61%",
       register: false,
       name: "Burunu Boma",
     },
@@ -94,8 +103,13 @@ export default function EventsModal({ event, onClose }) {
 
 
   return (
+<<<<<<< HEAD
     <Modal show={isModalVisible} centered>
       <div className="modal-container3" ref={modalRef}>
+=======
+    <Modal show={isModalVisible} centered size={modalSize}>
+      <div ref={modalRef}>
+>>>>>>> fe5bf2d (event manage)
         <h4 className="textHeading-1">{eventData[0].name}</h4>
         <div className="event-model-container">
           {eventData.map((event, index) => (
