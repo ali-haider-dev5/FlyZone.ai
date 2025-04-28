@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 import React , {useState} from "react";
 import MiniNavbar from "../../components/MiniNavbar";
@@ -741,4 +742,10 @@ export default function Profile() {
     </div>
 >>>>>>> 9422459 (invitational done)
   );
+=======
+import ProfileLayout from "../../components/Profile/ProfileLayout.js";
+
+export default function Profile() {
+  return <ProfileLayout />;
+>>>>>>> 2913daa (Create MyProfile section dynamic by integrating apis)
 }

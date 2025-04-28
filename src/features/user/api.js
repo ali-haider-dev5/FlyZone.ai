@@ -1,8 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { productionBaseUrl , DevbaseUrl } from "../../apis/base";
 =======
 import {baseQuery} from '../../utils/common';
+=======
+import { baseQuery } from "../../utils/common";
+>>>>>>> 2913daa (Create MyProfile section dynamic by integrating apis)
 
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
 export const userApi = createApi({
@@ -55,7 +59,7 @@ export const userApi = createApi({
       }),
     }),
     AddMemeber: builder.mutation({
-      query: ({data, token}) => ({
+      query: ({ data, token }) => ({
         url: `/registration/add-team-members`,
         method: "POST",
         body: data,
@@ -64,8 +68,8 @@ export const userApi = createApi({
         },
       }),
     }),
-   DeleteMemeber: builder.mutation({
-      query: ({data, token}) => ({
+    DeleteMemeber: builder.mutation({
+      query: ({ data, token }) => ({
         url: `/registration/remove-team-members`,
         method: "POST",
         body: data,
@@ -81,7 +85,7 @@ export const userApi = createApi({
       }),
     }),
     uploadImage: builder.mutation({
-      query: ({data, token}) => ({
+      query: ({ data, token }) => ({
         url: `/upload/image`,
         method: "POST",
         body: data,
@@ -126,6 +130,6 @@ export const {
   useGetAllUserMutation,
   useGetEventBySlugMutation,
   useUploadImageMutation,
-  useDeleteMemeberMutation
+  useDeleteMemeberMutation,
 } = userApi;
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
