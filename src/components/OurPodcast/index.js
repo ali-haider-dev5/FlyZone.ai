@@ -5,6 +5,7 @@ import {
   useAddCommentMutation,
 } from "../../features/podcasts/api";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 // Assets
 import CommmentProfile from "../../assets/images/comment-profile.png";
@@ -17,6 +18,7 @@ import LinkIcon from "../../assets/icons/link-icon.svg";
 import SmileIcon from "../../assets/icons/smile-icon.svg";
 
 const OurPodcast = () => {
+  const { t } = useTranslation(); 
   const [getData] = useGetPodcastsMutation();
   const [podcasts, setPodcasts] = useState([]);
   const [selectedPodcast, setSelectedPodcast] = useState(null);
@@ -85,12 +87,10 @@ const OurPodcast = () => {
       <div className="our-podcast-main text-center d-flex flex-column justify-content-center align-items-center">
         <div className="container">
           <h1 className="leaderboard-h1 mb-4">
-            Tune Into <span>Our Podcast</span>
+            {t('turnIntro')} <span>{t('ourPodcast')}</span>
           </h1>
           <p>
-            Every great performance starts with the right foundation. At
-            Flyzone, we provide the technology that powers excellence in sports
-            and entertainment...
+            {t('prodcastPara')}
           </p>
         </div>
 
@@ -115,10 +115,9 @@ const OurPodcast = () => {
           <div className="comment-main d-flex flex-column">
             <div className="comment-header d-flex flex-row">
               <div className="comment-title-main ">
-                <div className="comment-title">Comments</div>
+                <div className="comment-title">{t('comments')}</div>
                 <div className="comment-paragraph">
-                  {selectedPodcast?.commentCount || 0} Comment
-                  {selectedPodcast?.commentCount === 1 ? "" : "s"}
+                  {selectedPodcast?.commentCount || 0} {t('comments')}
                 </div>
               </div>
             </div>
@@ -150,7 +149,7 @@ const OurPodcast = () => {
                 ))
               ) : (
                 <div className=" no-comments text-center p-4">
-                  Be the first one to comment.
+                  {t('firstcomment')}
                 </div>
               )}
             </div>
@@ -158,7 +157,7 @@ const OurPodcast = () => {
             <div className="comment-text-field d-flex flex-column justify-content-center">
               <textarea
                 className="add-comment"
-                placeholder="Type your comment here"
+                placeholder={t('typecomment')}
                 rows={2}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
@@ -166,7 +165,7 @@ const OurPodcast = () => {
               <div className="comment-banner d-flex flex-row justify-content-end">
                 <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
                   <button className="w-100" onClick={handleSendComment}>
-                    <span className="ms-auto">Send</span>
+                    <span className="ms-auto">{t('send')}</span>
                   </button>
                 </div>
               </div>

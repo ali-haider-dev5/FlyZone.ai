@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import Logo from "../assets/images/logo.png";
 import Avatar from "react-avatar";
 import Menu from "../assets/images/menu.png";
@@ -12,6 +13,7 @@ import { getTokenFromLocalStorage } from "../utils/helpers";
 import { useGetAllTournamentForAdminMutation } from "../features/tournaments/api";
 import "../assets/css/navbar.css";
 const MainNavbar = () => {
+  const { t } = useTranslation(); 
   const navigate = useNavigate();
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
   const [showModal, setShowModal] = useState(false);
@@ -55,6 +57,14 @@ const MainNavbar = () => {
   useEffect(() => {
     fetchTournaments();
   }, []);
+  const home = t("header.home");
+  const solution = t("header.solution");
+  const tournament = t("header.tournament");
+  const leaderboard = t("header.leaderboard");
+  const aboutUs = t("header.aboutUs");
+  const contact = t("header.contact");
+  const signin = t("header.signin");
+  const registrations = t("header.registrations");
   return (
     <div className="main-navbar p-0">
       <div className="container">
@@ -92,7 +102,7 @@ const MainNavbar = () => {
                   }`}
                   to="/"
                 >
-                  Home
+                  {home}
                 </Link>
                 <Link
                   className={`nav-anchor ${
@@ -100,7 +110,7 @@ const MainNavbar = () => {
                   }`}
                   to="/our-solutions"
                 >
-                  Our Solutions
+                  {solution}
                 </Link>
                 {/* Dropdown */}
                 <li className="dropdown nav-anchor">
@@ -109,7 +119,7 @@ const MainNavbar = () => {
                     id="navbarDropdown"
                     data-bs-toggle="dropdown"
                   >
-                    Tournaments
+                    {tournament}
                   </span>
                   {/* <ul className="dropdown-menu " aria-labelledby="navbarDropdown">
                     <li>
@@ -177,7 +187,7 @@ const MainNavbar = () => {
                   }`}
                   to="/leaderboard"
                 >
-                  Leaderboard
+                  {leaderboard}
                 </Link>
                 <Link
                   className={`nav-anchor ${
@@ -185,7 +195,7 @@ const MainNavbar = () => {
                   }`}
                   to="/registrations"
                 >
-                  Registrations
+                  {registrations}
                 </Link>
                 <Link
                   className={`nav-anchor ${
@@ -193,7 +203,7 @@ const MainNavbar = () => {
                   }`}
                   to="/about-us"
                 >
-                  About us
+                  {aboutUs}
                 </Link>
 
                 <Link
@@ -202,7 +212,7 @@ const MainNavbar = () => {
                   }`}
                   to="/contact-us"
                 >
-                  Contact us
+                  {contact}
                 </Link>
 
                 {token?.isValid === true ? (
@@ -335,7 +345,7 @@ const MainNavbar = () => {
                               href="/profile/detail"
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
-                                <p className="mb-0">My Profile</p>
+                                <p className="mb-0">{t('my')} {t('profile')} </p>
                                 <Avatar
                                   src={user?.imageUrl}
                                   size="20"
@@ -350,7 +360,7 @@ const MainNavbar = () => {
                               className="nav-anchor dropdown-item pt-2"
                               href="/profile/update"
                             >
-                              Edit Profile
+                             {t('edit')} {t('profile')} 
                             </a>
                           </li>
                           <li>
@@ -359,7 +369,7 @@ const MainNavbar = () => {
                               href="/"
                               onClick={logoutHandler}
                             >
-                              Log out
+                                   {t('logout')}
                             </a>
                           </li>
                         </ul>
@@ -374,7 +384,7 @@ const MainNavbar = () => {
                       }`}
                       to="/login"
                     >
-                      <button className="nav-btn">Sign In</button>
+                      <button className="nav-btn">{signin}</button>
                     </Link>
                   </>
                 )}

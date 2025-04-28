@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import GetService from "../../components/GetService";
 import MiniNavbar from "../../components/MiniNavbar";
 import VideoPlayer from "../../components/VideoPlayer";
@@ -68,20 +69,19 @@ export default function AboutUs() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  const { t } = useTranslation(); 
   return (
     <div className="about-us-section">
       {/* Our About */}
       <div className="container  layout-space">
         <div className="text-center">
           <h1 className="main-h1 pt-3">
-            We provide perfect <br></br> IT Solutions & Technology <br></br>
-            for any Business
+          {t('aboutUs.title')}
           </h1>
           <div className="w-10 d-flex justify-content-center">
             <p className="main-p w-50">
-              We specialize in providing comprehensive IT solutions and advanced
-              technology tailored for your Business. Join our innovative team
-              and be a part of our mission to empower businesses for success!
+            {t('aboutUs.description')}
+
             </p>
           </div>
           <VideoPlayer />
@@ -93,35 +93,25 @@ export default function AboutUs() {
               <Typewriter text="About Our Company" />
             </h1>
             <p className="des">
-              Every great performance starts with the right foundation. At
-              Flyzone, we provide the technology that powers excellence in
-              sports and entertainment. With a clear understanding of the
-              industry’s fast-paced nature, we design IT solutions that
-              simplify operations, elevate experiences, and ensure lasting
-              impact.
-              <br></br>
-              <br></br>
-              From AI-driven systems that optimize decision-making to secure
-              platforms that build trust, our work is grounded in one goal:
-              to help your business achieve more.
+            {t('aboutUs.aboutCompanyText')}
             </p>
             <div className="d-flex flex-column gap-3 my-2 about-list">
               <div className="d-flex gap-2 ">
                 <img src={AboutCircle} alt="" width="35px" />
                 <span className="align-self-center">
-                  Operational Optimization
+                  {t('operationalOptimization')}
                 </span>
               </div>
               <div className="d-flex gap-2">
                 <img src={AboutCircle} alt="" width="35px" />
 
                 <span className=" align-self-center">
-                  Custom-Fit Strategies
+                  {t('customFitStrategies')}
                 </span>
               </div>
               <div className="d-flex gap-2">
                 <img src={AboutCircle} alt="" width="35px" />
-                <span className=" align-self-center">Tech Expertise</span>
+                <span className=" align-self-center">          {t('techExpertise')}</span>
               </div>
             </div>
           </div>
@@ -146,7 +136,7 @@ export default function AboutUs() {
         <div className="about-us-inro-section" id="about-us-inro-section">
           <div className="container">
             <h1 className="main-title">
-              About <span>Us</span>
+              {t('aboutUsHeading')}
             </h1>
             <div className="row">
               <motion.div
@@ -178,26 +168,13 @@ export default function AboutUs() {
                       </a>
                     </div>
                     <p>
-                      With over 30 years of experience in the fishing industry,
-                      Robert Fly has brought his expertise into a new chapter with
-                      FlyZone. Known for creating impactful sporting experiences
-                      across six continents, he is now combining his knowledge
-                      with advanced AI technology to transform the sports and
-                      entertainment industry.
+                    {t('aboutUs.experienceText')}
                     </p>
                     <p>
-                      FlyZone focuses on improving event management, audience
-                      engagement, and business connectivity through innovative
-                      solutions, setting the standard for how sports and
-                      entertainment should be managed, ensuring every experience
-                      is smarter, smoother, and more impactful.
+                    {t('aboutUs.focusText')}
                     </p>
                     <p>
-                      By blending traditional sporting expertise with modern
-                      technology, Robert and Mike are creating new opportunities
-                      for partners and stakeholders, setting a new standard in the
-                      industry. Their shared vision is raising the bar in the
-                      management and experience of sports and entertainment.
+                    {t('aboutUs.partnershipText')}
                     </p>
                   </div>
                   <div className="team-img-container">
@@ -238,28 +215,11 @@ export default function AboutUs() {
                       </a>
                     </div>
                     <p>
-                      With years of experience in technology and business, Mike
-                      Callahan knows how to bring the right tools to the table and
-                      turn ideas into action. His expertise in building strong
-                      teams and creating winning strategies drives FlyZone’s
-                      mission to reshape the sports and entertainment industry
-                      through smart, AI-driven solutions.
+                    {t('mikeCallahan.experienceText')}
                     </p>
-                    <p>
-                      Whether it’s simplifying venue operations, boosting
-                      security, or enhancing audience experiences, Mike has a
-                      knack for tackling challenges head-on and turning roadblocks
-                      into stepping stones. He believes in solutions that don’t
-                      just work but leave a lasting impact.
-                    </p>
-                    <p>
-                      But FlyZone’s story is about more than just technology—it’s
-                      about a partnership built to last. For over 45 years, Mike
-                      and Robert Fly have shared a friendship that’s the heartbeat
-                      of the company. Their collaboration isn’t just about
-                      business; it’s about trust, shared vision, and creating a
-                      legacy that stands the test of time.
-                    </p>
+                    <p>{t('mikeCallahan.challengeText')}</p>
+                    <p>{t('mikeCallahan.partnershipText')}</p>
+
                   </div>
                 </div>
               </motion.div>
@@ -268,16 +228,10 @@ export default function AboutUs() {
         </div>
         <div className="difference-section" id="our-differentiations-section">
           <h1 className="difference-title">
-            Our Key <span>Differentiators</span>
+            {t('sectionTitle')}
           </h1>
           <p className="difference-des">
-            At Flyzone, we deliver IT solutions that tackle your most complex
-            challenges and drive meaningful results. Trusted by some of the
-            biggest names in the sports and entertainment industry, we harness
-            the power of data and AI technology to expand audience reach and
-            foster long-term engagement. From financial management to AI-powered
-            insights and seamless audience interactions, our solutions make your
-            daily operations smarter and more efficient.
+          {t('sectionDescription')}
           </p>
           <div className="row mt-4">
             <div className="col-lg-7 col-md-12 order-lg-1 order-2 mt-lg-0 mt-3">
@@ -299,14 +253,9 @@ export default function AboutUs() {
 
                   </div>
                   <div className="detail-content">
-                    <h6>Solutions That Fit Your Goals</h6>
+                    <h6>      {t('solutionTitle')}</h6>
                     <p>
-                      At Flyzone, we know that every business has unique goals.
-                      That's why our solutions are tailored to your
-                      needs—whether it's enhancing audience engagement with
-                      advanced tools or streamlining backend processes for
-                      greater efficiency, we design strategies that align with
-                      your objectives.
+                    {t('solutionDescription')}
                     </p>
                   </div>
                 </motion.div>
@@ -328,13 +277,9 @@ export default function AboutUs() {
                     <img src={Security} alt="" width={80} />
                   </div>
                   <div className="detail-content">
-                    <h6>Partnerships That Power Growth</h6>
+                    <h6>        {t('partnershipTitle')}</h6>
                     <p>
-                      Our partnerships with industry leaders bring the latest
-                      tools and technologies directly to your business. This
-                      collaboration empowers you to stay agile, embrace
-                      innovation faster, and strengthen your position in a
-                      competitive market.
+                    {t('partnershipDescription')}
                     </p>
                   </div>
                 </motion.div>
@@ -355,12 +300,9 @@ export default function AboutUs() {
                     <img src={Shakehand} alt="" width={80} />
                   </div>
                   <div className="detail-content">
-                    <h6>Your Security, Our Priority</h6>
+                    <h6>        {t('securityTitle')}</h6>
                     <p>
-                      Data breaches and system vulnerabilities cost more than
-                      money—they erode trust. With Flyzone, your business is
-                      protected by robust security protocols that evolve with
-                      the threats, keeping your operations safe and reliable.
+                    {t('securityDescription')}
                     </p>
                   </div>
                 </motion.div>
@@ -381,12 +323,9 @@ export default function AboutUs() {
                     <img src={Agreement} alt="" width={80} />
                   </div>
                   <div className="detail-content">
-                    <h6>Multilingual Support</h6>
+                    <h6>          {t('supportTitle')}</h6>
                     <p>
-                      Whether your audience is local or global, our multilingual
-                      support ensures seamless communication at every
-                      touchpoint. We help you connect without limitations,
-                      opening new doors to growth.
+                    {t('supportDescription')}
                     </p>
                   </div>
                 </motion.div>
@@ -416,20 +355,10 @@ export default function AboutUs() {
             />
             <div className="details-box d-flex flex-column justify-content-center">
               <h1 className="details-title">
-                <Typewriter text="Why Choose FlyZone" />
+                <Typewriter text={t('whyChooseTitle')} />
               </h1>
               <p className="details-des">
-                Choosing the right technology partner can make all the
-                difference. At Flyzone, we combine industry expertise with
-                innovative IT solutions tailored for the sports and
-                entertainment industry. With expertise in AI, data analytics,
-                and cloud systems, we streamline operations, enhance audience
-                engagement, and ensure robust security.
-                <br></br>
-                <br></br>
-                At Flyzone, it’s not just about keeping up—it’s about giving
-                you the tools to lead, innovate, and succeed in a rapidly
-                evolving industry.
+                {t('whyChooseDescription')}
               </p>
             </div>
           </div>
@@ -437,21 +366,18 @@ export default function AboutUs() {
         <div className=" container d-flex  flex-column flex-lg-row gap-lg-5 gap-2 mt-5 mb-5">
           <div className="main-left ">
             <h1 className="about-h1">
-              Our Aim &&nbsp;<span className="about-span">Philosophy</span>
+            {t('ourAimTitle')}&&nbsp;<span className="about-span">{t('philosophyTitle')}</span>
             </h1>
 
             <p className="main-p">
-              At CyberGen, our philosophy is rooted in the belief that
-              collaboration and unity are key to achieving success. When you
-              partner with us, we become one team, working tirelessly to ensure
-              your success becomes our success.
+            {t('philosophyDescription')}
             </p>
             <ul className="fw-bold">
-              <li>Collaboration & Unity as Key Drivers of Success</li>
+              <li>           {t('collaborationTitle')}</li>
               <li className="mt-3 ">
-                Tireless Commitment to Shared Accomplishments
+              {t('commitmentTitle')}
               </li>
-              <li className="mt-3 ">Partnership Creates a Unified Team</li>
+              <li className="mt-3 ">     {t('partnershipTitleTeam')}</li>
             </ul>
           </div>
           <div className="d-flex justify-content-center">

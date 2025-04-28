@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Avatar from "react-avatar";
+import { useTranslation } from "react-i18next";
 import { RiShip2Line } from "react-icons/ri";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdPhone } from "react-icons/md";
@@ -24,6 +25,7 @@ import BurunuBomaLogo from "../../assets/images/BurunuBomaImg.png";
 import "../../assets/css/profile.css";
 
 export default function Profile() {
+  const { t } = useTranslation(); 
   const userId = useSelector((state) => state?.user?.user.id);
   const token = useSelector((state) => state?.user?.token);
   const [copied, setCopied] = useState(false);
@@ -156,7 +158,7 @@ export default function Profile() {
               <hr />
             </div>
             <div className="details">
-              <h5 className="text-left mb-3">Contact Info</h5>
+              <h5 className="text-left mb-3">{t('contactInfo')}</h5>
               <div className="d-flex flex-column flex-md-row justify-content-center gap-2 gap-md-5 ps-5 ps-md-5">
                 <div className="d-flex flex-grow-1 align-items-center">
                   <span className="info-check">
@@ -181,10 +183,10 @@ export default function Profile() {
             <hr />
             {/* Events as Captain */}
             <div className="d-flex flex-column align-items-left justify-content-left">
-              <h5>Events as Captain</h5>
+              <h5>{t('eventsAsCaptain')}</h5>
               {userProfile?.registeredEventsAsCaptain.length === 0 ? (
                 <p className="text-center">
-                  You have not registered for any events!
+                  {t('noEventsRegisteredCaptain')}
                 </p>
               ) : (
                 <div className="p-3 event-list">
@@ -201,7 +203,7 @@ export default function Profile() {
                           className="btn btn-registerr text-decoration-none text-white"
                           onClick={() => handleEventClick(event)}
                         >
-                          View Event
+                                  {t('viewEvent')}
                         </button>
                       </div>
                     )
@@ -211,10 +213,10 @@ export default function Profile() {
             </div>
             {/* Events as Team Member */}
             <div className="d-flex flex-column align-items-left justify-content-left">
-              <h5>Events as Team Member</h5>
+              <h5>     {t('eventsAsTeamMember')}</h5>
               {userProfile?.registeredEventsAsTeamMember.length === 0 ? (
                 <p className="text-center">
-                  You have not registered for any events!
+                  {t('noEventsRegisteredTeam')}
                 </p>
               ) : (
                 <div className="p-3 event-list">
@@ -231,7 +233,7 @@ export default function Profile() {
                           className="btn btn-registerr text-decoration-none text-white"
                           onClick={() => handleEventClick(event)}
                         >
-                          View Event
+                          {t('viewEvent')}
                         </button>
                       </div>
                     )

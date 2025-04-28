@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import EventsNavbar from "../../../components/EventsNavbar";
 import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
@@ -6,6 +7,7 @@ import { useLocation } from "react-router-dom";
 import { formatDateRange } from '../../../utils/helpers'
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 const Information = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const parts = location.pathname.split("/");
   const slug = parts[2];
@@ -30,7 +32,7 @@ const Information = () => {
       <section className="whoo-open-hero-section">
         <EventsNavbar basePath="/events" links="westEndMeatFishMania" />
         <div class="text-center mt-5 d-block d-lg-none d-md-none">
-          <a class="register-top-show" href="/west-end-meat-fish/register/3">Register</a>
+          <a class="register-top-show" href="/west-end-meat-fish/register/3">{t('register')}</a>
         </div>
         <TournamentInfo
           title={event?.name}
@@ -53,8 +55,8 @@ const Information = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Secure your spot today</span>
-              and make memories that will last a lifetime. Let's make this{" "}
+              <span>{t('secureYourSpotToday')}</span>
+              {t('makeMemories')}
               <b>West End Meatfish Mania a real adventure!</b>
             </p>
             <DaySchedule
