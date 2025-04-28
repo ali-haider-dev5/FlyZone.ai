@@ -9,13 +9,8 @@
 }
 
 .leaderboard-h1 {
-<<<<<<< HEAD
-    font-size: 36.302px;
-    font-weight: 700;
-=======
     font-size: 2rem;
     font-weight: 600;
->>>>>>> 105b659 (responsive changing)
 }
 
 @media (max-width : 991px){

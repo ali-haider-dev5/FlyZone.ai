@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import ReactPaginate from "react-paginate";
 import Table from "../../Table";
 import { chubClayClassic } from "../../../utils/dummyData";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
@@ -10,6 +11,12 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
     day_2: [],
     over_all: [],
   });
+  const [pageNumber, setPageNumber] = useState({
+    day_1: 0,
+    day_2: 0,
+    over_all: 0,
+  });
+  const itemsPerPage = 15;
 
   useEffect(() => {
     leaderBoardDataHandler();
@@ -149,8 +156,8 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
     UserDetailColumn,
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
-    { 
-      Header: "Hook Up", 
+    {
+      Header: "Hook Up Time",
       accessor: "hookup",
       Cell: ({ value }) =>
         value
@@ -161,8 +168,8 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
           })
           : "N/A",
     },
-    { 
-      Header: "Releases", 
+    {
+      Header: "Catch Up Time",
       accessor: "release",
       Cell: ({ value }) =>
         value
@@ -174,7 +181,6 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
           : "N/A",
     },
     { Header: "Species", accessor: "species" },
-    { Header: "Points", accessor: "point" },
     { Header: "Points", accessor: "point" },
   ];
 
@@ -193,111 +199,6 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
   }, []);
 
   return (
-<<<<<<< HEAD
-    <>
-      {/* Overall */}
-      <div className="table-section">
-        <div className="title">Overall Score</div>
-        <div className="table-row my-2">
-          <Table
-            columns={ChubCayOverScore}
-            data={getPaginatedData(tournamentData?.over_all, pageNumber.over_all)}
-            isEditable={false}
-            isDeletable={false}
-          />
-          {tournamentData?.over_all.length > itemsPerPage && (
-            <ReactPaginate
-              previousLabel={<FaAngleLeft />}
-              nextLabel={<FaAngleRight />}
-              breakLabel={"..."}
-              pageCount={Math.ceil(tournamentData?.over_all.length / itemsPerPage)}
-              marginPagesDisplayed={2}
-              pageRangeDisplayed={3}
-              onPageChange={(selected) => handlePageClick(selected, "over_all")}
-              containerClassName={"pagination"}
-              pageClassName={"page-item"}
-              pageLinkClassName={"page-link"}
-              previousClassName={"page-item"}
-              previousLinkClassName={"page-link"}
-              nextClassName={"page-item"}
-              nextLinkClassName={"page-link"}
-              breakClassName={"page-item"}
-              breakLinkClassName={"page-link"}
-              activeClassName={"active"}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* Day 1 */}
-      <div className="table-section">
-        <div className="title">Day no 1 - 13th March 2025</div>
-        <div className="table-row my-2">
-          <Table
-            columns={ChubCayDays}
-            data={getPaginatedData(tournamentData?.day_1, pageNumber.day_1)}
-            isEditable={false}
-            isDeletable={false}
-          />
-          {tournamentData?.day_1.length > itemsPerPage && (
-            <ReactPaginate
-              previousLabel={<FaAngleLeft />}
-              nextLabel={<FaAngleRight />}
-              breakLabel={"..."}
-              pageCount={Math.ceil(tournamentData?.day_1.length / itemsPerPage)}
-              marginPagesDisplayed={2}
-              pageRangeDisplayed={3}
-              onPageChange={(selected) => handlePageClick(selected, "day_1")}
-              containerClassName={"pagination"}
-              pageClassName={"page-item"}
-              pageLinkClassName={"page-link"}
-              previousClassName={"page-item"}
-              previousLinkClassName={"page-link"}
-              nextClassName={"page-item"}
-              nextLinkClassName={"page-link"}
-              breakClassName={"page-item"}
-              breakLinkClassName={"page-link"}
-              activeClassName={"active"}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* Day 2 */}
-      <div className="table-section">
-        <div className="title">Day no 2 - 14th March 2025</div>
-        <div className="table-row my-2">
-          <Table
-            columns={ChubCayDays}
-            data={getPaginatedData(tournamentData?.day_2, pageNumber.day_2)}
-            isEditable={false}
-            isDeletable={false}
-          />
-          {tournamentData?.day_2.length > itemsPerPage && (
-            <ReactPaginate
-              previousLabel={<FaAngleLeft />}
-              nextLabel={<FaAngleRight />}
-              breakLabel={"..."}
-              pageCount={Math.ceil(tournamentData?.day_2.length / itemsPerPage)}
-              marginPagesDisplayed={2}
-              pageRangeDisplayed={3}
-              onPageChange={(selected) => handlePageClick(selected, "day_2")}
-              containerClassName={"pagination"}
-              pageClassName={"page-item"}
-              pageLinkClassName={"page-link"}
-              previousClassName={"page-item"}
-              previousLinkClassName={"page-link"}
-              nextClassName={"page-item"}
-              nextLinkClassName={"page-link"}
-              breakClassName={"page-item"}
-              breakLinkClassName={"page-link"}
-              activeClassName={"active"}
-            />
-          )}
-        </div>
-      </div>
-    </>
-=======
     <LeaderboardTable
       tabs={[
         { label: "Overall Score", key: "over_all" },
@@ -316,7 +217,6 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
       }}
       pageType={pageType}
     />
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
   );
 };
 

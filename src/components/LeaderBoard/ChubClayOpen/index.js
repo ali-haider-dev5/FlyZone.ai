@@ -16,37 +16,22 @@ const ChubClayOpen = ({ pageType = "full" }) => {
     }
   };
 
-<<<<<<< HEAD
-  useEffect(() => {
-    leaderBoardDataHandler();
-  }, [chubClayClassic]);
-
-  const leaderBoardDataHandler = () => {
-=======
   const transformData = () => {
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
     const transformedData = {
       day_1: [],
       day_2: [],
       over_all: [],
     };
 
-<<<<<<< HEAD
-    chubClayClassic.forEach((item) => {
-=======
     chubClayOpen.forEach((item) => {
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
       let day1Score = 0;
       let day2Score = 0;
       let lastCatchTime = null;
 
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
-<<<<<<< HEAD
-=======
         const points = getFishPoints(fish.fish_type);
         const fishCatchTime = new Date(fish.catch_up_time);
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
 
         if (transformedData[dayKey]) {
           transformedData[dayKey].unshift({
@@ -56,7 +41,7 @@ const ChubClayOpen = ({ pageType = "full" }) => {
             hookup: fish.hook_up_time,
             release: fish.catch_up_time,
             species: fish.fish_type,
-            point: "100",
+            point: points,
           });
 
           if (fish.day_number === 1) {
@@ -107,8 +92,8 @@ const ChubClayOpen = ({ pageType = "full" }) => {
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
-    { 
-      Header: "Hook Up", 
+    {
+      Header: "Hook Up Time",
       accessor: "hookup",
       Cell: ({ value }) =>
         value
@@ -120,7 +105,7 @@ const ChubClayOpen = ({ pageType = "full" }) => {
           : "N/A",
     },
     {
-      Header: "Releases",
+      Header: "Catch Up Time",
       accessor: "release",
       Cell: ({ value }) =>
         value
@@ -144,60 +129,6 @@ const ChubClayOpen = ({ pageType = "full" }) => {
   ];
 
   return (
-<<<<<<< HEAD
-    <>
-      {/* Overall Chub Cay Classic */}
-      <div className="table-section">
-        <div className="title">Overall Score</div>
-        <div className="table-row my-2">
-          {tournamentData?.over_all.length > 0 ? (
-            <Table
-              columns={ChubCayOverScore}
-              data={tournamentData?.over_all}
-              isEditable={false}
-              isDeletable={false}
-            />
-          ) : (
-            <div className="text-center my-3">No Data Found</div>
-          )}
-        </div>
-      </div>
-
-      {/* Day 1 */}
-      <div className="table-section">
-        <div className="title">Day no 1 - 13th March 2025</div>
-        <div className="table-row my-2">
-          {tournamentData?.day_1.length > 0 ? (
-            <Table
-              columns={ChubCayDays}
-              data={tournamentData?.day_1}
-              isEditable={false}
-              isDeletable={false}
-            />
-          ) : (
-            <div className="text-center my-3">No Data Found</div>
-          )}
-        </div>
-      </div>
-
-      {/* Day 2 */}
-      <div className="table-section">
-        <div className="title">Day no 2 - 14th March 2025</div>
-        <div className="table-row my-2">
-          {tournamentData?.day_2.length > 0 ? (
-            <Table
-              columns={ChubCayDays}
-              data={tournamentData?.day_2}
-              isEditable={false}
-              isDeletable={false}
-            />
-          ) : (
-            <div className="text-center my-3">No Data Found</div>
-          )}
-        </div>
-      </div>
-    </>
-=======
     <LeaderboardTable
       tabs={[
         { label: "Overall Score", key: "overall" },
@@ -216,7 +147,6 @@ const ChubClayOpen = ({ pageType = "full" }) => {
       }}
       pageType={pageType}
     />
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
   );
 };
 

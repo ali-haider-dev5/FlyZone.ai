@@ -312,22 +312,53 @@ export default function ForumDetail() {
                           </div>
                         </div>
 
+                        <p className="m-0">
+                          {new Date(cmt?.created_at).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </p>
+                      </div>
+
+                      {/* Show reply input only for the active comment */}
+                      {activeReplyIndex === cmt?.id && (
+                        <div className="mt-2 d-flex align-items-center justify-content-between reply-box mx-5">
+                          {isUserLoggedIn ? (
+                            <>
+                              <input
+                                type="text"
+                                className="reply-input flex-grow-1 p-1"
+                                value={reply}
+                                onChange={(e) => setReply(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter" && !e.shiftKey) {
+                                    e.preventDefault();
+                                    if (reply.trim()) {
+                                      handleReplySubmit();
+                                    }
+                                  }
+                                }}
+                                placeholder="Write a reply..."
+                              />
+                              <button
+                                className="btn btn-black ms-2 w-25 p-1"
+                                onClick={handleReplySubmit}
+                                disabled={!isUserLoggedIn || !reply.trim()}
+                              >
+                                <IoSend />
+                              </button>
+                            </>
+                          ) : (
+                            <div className="text-center w-100 p-2 bg-light text-danger">
+                              <p>You need to log in to reply.</p>
+                              <button
+                                className="btn btn-primary w-100"
+                                onClick={() => navigate("/login")}
+                              >
+                                Login Now
+                              </button>
                             </div>
-                            <div className="post-section-01">
-                                <p id="post-section-para">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                </p>
-                            </div>
-                            <div className="post-social-media d-flex flex-column  flex-sm-row flex-md-row flex-lg-row">
-                                <button>
-                                    <img src={LikeBlackImage} />
-                                    Like
-                                </button>
-                                <button>
-                                    <img src={MessageBlackImage} />
-                                    Reply
-                                </button>
-                            </div>
+                          )}
                         </div>
                       )}
 
@@ -365,9 +396,34 @@ export default function ForumDetail() {
                     </div>
                   </div>
                 </div>
-                <UpcomingEvents />
-            </div>
-            <Footer />
-        </>
-    );
+              ))}
+
+            {/* Pagination */}
+            {comments.length > commentsPerPage && (
+              <ReactPaginate
+                previousLabel={<FaAngleLeft />}
+                nextLabel={<FaAngleRight />}
+                breakLabel={"..."}
+                pageCount={Math.ceil(comments.length / commentsPerPage)}
+                marginPagesDisplayed={2}
+                pageRangeDisplayed={3}
+                onPageChange={handlePageClick}
+                containerClassName={"pagination"}
+                pageClassName={"page-item"}
+                pageLinkClassName={"page-link"}
+                previousClassName={"page-item"}
+                previousLinkClassName={"page-link"}
+                nextClassName={"page-item"}
+                nextLinkClassName={"page-link"}
+                breakClassName={"page-item"}
+                breakLinkClassName={"page-link"}
+                activeClassName={"active"}
+              />
+            )}
+          </div>
+        </div>
+        {/* <UpcomingEvents /> */}
+      </div>
+    </>
+  );
 }

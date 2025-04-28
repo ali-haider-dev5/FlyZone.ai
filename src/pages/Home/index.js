@@ -1,303 +1,43 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
-
+import { useTranslation } from "react-i18next";
 import HomeMain from "../../assets/images/HomeMain.png";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
-<<<<<<< HEAD
-import Table from "../../components/Table";
-import LeaderBoard from '../../pages/LeaderBoard/index'
-=======
 import LeaderBoard from "../LeaderBoard/index";
 import "../../assets/css/LeaderBoard.css";
 import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
 import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
 
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
 export default function Home() {
   const navigate = useNavigate();
-  const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
-  const [loading, setLoading] = useState(false);
-  const [coveChampionshipData, setCoveChampionshiData] = useState(null);
-  const [wahooOpenData, setWahooOpenData] = useState(null);
-  const [totalCalcutta, setTotalCalcutta] = useState({
-    total_heaviest_10: 0,
-    total_daily_heaviest_fish: 0,
-    total_daily_aggregate: 0,
-    total_overall_heavy_fish: 0,
-  });
-
-  const handleDropdownChange = (e) => {
-    const value = e.target.options[e.target.selectedIndex].value;
-    setTournament(value);
-  };
-  useEffect(() => {
-    getTournamentRecord();
-  }, []);
-  const dataSortingAndCalculatiing = (sortingAndCalculating) => {
-    const getTotalWeightList = calculateTotalWaight(sortingAndCalculating);
-    sortingAndCalculating["overall_weight"] = getTotalWeightList;
-
-    for (const key in sortingAndCalculating) {
-      const dataSorting = sortingRecordHandler(sortingAndCalculating[key]);
-      sortingAndCalculating[key] = dataSorting;
-    }
-
-    return sortingAndCalculating;
-  };
-  const calculateTotalWaight = (data) => {
-    const overallWeight = [];
-
-    data.day_1.forEach((day1) => {
-      const matchingDay2 = data.day_2.find(
-        (day2) => day2.boat_name === day1.boat_name
-      );
-
-      const day1Total = day1.total_weight || 0;
-      const day2Total = matchingDay2 ? matchingDay2.total_weight || 0 : 0;
-
-      overallWeight.push({
-        tournament_category: day1.tournament_category,
-        boat_name: day1.boat_name,
-        captain_name: day1.captain_name,
-        email: day1.email,
-        angler_name: day1.angler_name,
-        base: day1.base,
-        heaviest_10: day1.heaviest_10,
-        daily_heaviest_fish: day1.daily_heaviest_fish,
-        daily_aggregate: day1.daily_aggregate,
-        overall_heavy_fish: day1.overall_heavy_fish,
-        day_1_total: parseFloat(day1Total.toFixed(2)),
-        day_2_total: parseFloat(day2Total.toFixed(2)),
-        total_weight: parseFloat((day1Total + day2Total).toFixed(2)),
-      });
-    });
-
-    data.day_2.forEach((day2) => {
-      const existsInDay1 = data.day_1.find(
-        (day1) => day1.boat_name === day2.boat_name
-      );
-      if (!existsInDay1) {
-        overallWeight.push({
-          tournament_category: day2.tournament_category,
-          boat_name: day2.boat_name,
-          captain_name: day2.captain_name,
-          email: day2.email,
-          angler_name: day2.angler_name,
-          base: day2.base,
-          heaviest_10: day2.heaviest_10,
-          daily_heaviest_fish: day2.daily_heaviest_fish,
-          daily_aggregate: day2.daily_aggregate,
-          overall_heavy_fish: day2.overall_heavy_fish,
-          day_1_total: 0,
-          day_2_total: parseFloat(day2.total_weight.toFixed(2)) || 0,
-          total_weight: parseFloat(day2.total_weight.toFixed(2)) || 0,
-        });
-      }
-    });
-
-    return overallWeight;
-  };
-
-  const sortingRecordHandler = (records) => {
-    records.sort((a, b) => b.total_weight - a.total_weight);
-    return records;
-  };
-  const getTournamentRecord = async () => {
-    setLoading(true);
-
-    try {
-      const response = await axios.get(
-        "https://flyzone.ai/flyzone_laravel/api/tournaments",
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      let total_heaviest_10 = 0;
-      let total_daily_heaviest_fish = 0;
-      let total_daily_aggregate = 0;
-      let total_overall_heavy_fish = 0;
-
-      if (response.data) {
-        const wahooOpen = { day_1: [], day_2: [] };
-        const coveChampionship = { day_1: [], day_2: [] };
-
-        response.data.forEach((record) => {
-          record.heaviest_10 && ++total_heaviest_10;
-          record.daily_heaviest_fish && ++total_daily_heaviest_fish;
-          record.daily_aggregate && ++total_daily_aggregate;
-          record.overall_heavy_fish && ++total_overall_heavy_fish;
-
-          if (record.tournament_category === "Blue Marline Cove Wahoo Open") {
-            if (record?.fish_weights.length > 0) {
-              for (const fw of record.fish_weights) {
-                const day = parseInt(fw.day_number, 10);
-                if (isNaN(day) || day < 1 || day > 2) {
-                  continue;
-                }
-                const dayKey = `day_${day}`;
-
-                const totalWeight = fw.fish_weight.reduce((total, r) => {
-                  if (r) {
-                    return total + parseFloat(r);
-                  } else {
-                    return total;
-                  }
-                }, 0);
-
-                const newRecord = {
-                  id: record.id,
-                  tournament_category: record.tournament_category,
-                  boat_name: record.boat_name,
-                  captain_name: record.captain_name,
-                  email: record.email,
-                  angler_name: record.angler_name,
-                  fish_weights: fw.fish_weight,
-                  base: record.base,
-                  heaviest_10: record.heaviest_10,
-                  daily_heaviest_fish: record.daily_heaviest_fish,
-                  daily_aggregate: record.daily_aggregate,
-                  overall_heavy_fish: record.overall_heavy_fish,
-                  total_weight: parseFloat(totalWeight.toFixed(2)),
-                };
-
-                wahooOpen[dayKey].push(newRecord);
-              }
-            }
-          } else if (
-            record.tournament_category === "Blue Marline Cove Championship"
-          ) {
-            // if (record?.fish_weights.length > 0) {
-            //   record.fish_weights.forEach((fw) => {
-            //     const day = parseInt(fw.day_number, 10);
-            //     const totalWeight = fw.fish_weight.reduce((total, r) => {
-            //       if (r) {
-            //         return total + parseInt(r);
-            //       } else {
-            //         return total;
-            //       }
-            //     }, 0);
-            //     const newRecord = {
-            //       id: record.id,
-            //       tournament_category: record.tournament_category,
-            //       boat_name: record.boat_name,
-            //       captain_name: record.captain_name,
-            //       email: record.email,
-            //       angler_name: record.angler_name,
-            //       fish_weights: fw.fish_weight,
-            //       base: record.base,
-            //       heaviest_10: record.heaviest_10,
-            //       daily_heaviest_fish: record.daily_heaviest_fish,
-            //       daily_aggregate: record.daily_aggregate,
-            //       overall_heavy_fish: record.overall_heavy_fish,
-            //       total_weight: totalWeight,
-            //     };
-            //     coveChampionship[`day_${day}`].push(newRecord);
-            //   });
-            // }
-          }
-        });
-
-        const sortedWahooOpen = dataSortingAndCalculatiing(wahooOpen);
-        setWahooOpenData(sortedWahooOpen);
-
-        // const sortedCoveChampionship =
-        //   dataSortingAndCalculatiing(coveChampionship);
-        // setCoveChampionshiData(sortedCoveChampionship);
-      }
-
-      setTotalCalcutta({
-        total_heaviest_10: total_heaviest_10 * 3000,
-        total_daily_heaviest_fish: total_daily_heaviest_fish * 3000,
-        total_daily_aggregate: total_daily_aggregate * 3000,
-        total_overall_heavy_fish: total_overall_heavy_fish * 3000,
-      });
-    } catch (err) {
-      console.log("Error : ", err);
-    }
-
-    setLoading(false);
-  };
-  const touranmentDayRecordsTableColumn = [
-    {
-      Header: "Boat Name",
-      accessor: "boat_name",
-    },
-    {
-      Header: "Captain Name",
-      accessor: "captain_name",
-    },
-    {
-      Header: "Fish Weight.1",
-      accessor: (row) => row.fish_weights?.[0] || "---",
-    },
-    {
-      Header: "Fish Weight.2",
-      accessor: (row) => row.fish_weights?.[1] || "---",
-    },
-    {
-      Header: "Fish Weight.3",
-      accessor: (row) => row.fish_weights?.[2] || "---",
-    },
-    {
-      Header: "Fish Weight.4",
-      accessor: (row) => row.fish_weights?.[3] || "---",
-    },
-    {
-      Header: "Fish Weight.5",
-      accessor: (row) => row.fish_weights?.[4] || "---",
-    },
-    {
-      Header: "Total Weight (lbs)",
-      accessor: (row) => row.total_weight || "---",
-      id: "total_weight",
-      sortType: "basic",
-    },
-  ];
+  const { t } = useTranslation(); 
+  const line1 = t("detail.line1");
+  const line2 = t("detail.line2");
   return (
     <div>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       {/* Main Section */}
-      <div className="main-hero-section layout-space">
+      <div className="main-hero-section layout-space ">
         <div className="container ">
           <div className="row">
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter text="Setting New Standards" className="mb-0" />
+                  <Typewriter text={t("welcome")} className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-<<<<<<< HEAD
-                  in Sports and Entertainment with AI-Driven Experiences
-=======
-                  in Sports and Entertainment <br></br> with AI-Driven
-                  Experiences
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
+                  {line1}<br></br> {line2}
                 </h2>
                 <p className="des">
-                  Flyzone specializes in delivering IT solutions tailored to the
-                  unique needs of the sports and entertainment industry. Our
-                  AI-driven solutions enable businesses to improve audience
-                  engagement, streamline operations, and strengthen security. By
-                  integrating advanced systems and innovative strategies, we
-                  help organizations overcome challenges, adapt to change, and
-                  achieve growth opportunities in a highly competitive
-                  landscape.
+                 {t("description")}
                 </p>
                 <button className="btn" onClick={() => navigate("/contact-us")}>
-                  <span className="me-3">Get Started</span>
+                  <span className="me-3"> {t("getStarted")}</span>
                   <img src={GetStartedButtonArrowImage} alt="" />
                 </button>
               </div>
@@ -377,41 +117,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-<<<<<<< HEAD
-      <div className="rating-section">
-        <div className="container">
-          <div className="d-flex justify-content-between text-center flex-column flex-lg-row">
-            {[
-              { targetNumber: 970, label: "Visitors" },
-              { targetNumber: 30, label: "Clients" },
-              { targetNumber: 10, label: "Partners" },
-              { targetNumber: 7, label: "Awards" },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="d-flex flex-column align-items-center"
-              >
-                <span className="d-flex">
-                  <Counter targetNumber={item.targetNumber} duration={2000} />
-                  <span className="fs-24">+</span>
-                </span>
-                <p>{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <UpcomingEvents />
-      <div className="container text-center mt-5">
-        <h1 className="leaderboard-h1">
-          Events<span> Leaderboard</span>
-        </h1>
-
-      </div>
-      <LeaderBoard  show label />
-      <GetService />
-      <Footer />
-=======
       <div className="my-5">
         <UpcomingEvents />
       </div>
@@ -424,32 +129,14 @@ export default function Home() {
         <div className="container bg-overlay ">
           <div className="container text-center pt-5">
             <h1 className="leaderboard-h1 text-white">
-              Events<span> Leaderboard</span>
+              {t('event')}<span> {t('leaderboard')}</span>
             </h1>
           </div>
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
       <OurPodcast />
-      <FlyzoneMemories />
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
-=======
-      {/* <OurPodcast /> */}
-=======
-      <OurPodcast />
->>>>>>> e201c28 (Integrate podcast api with frontend for dynamic data)
-=======
-      {/* <OurPodcast /> */}
->>>>>>> 9422459 (invitational done)
-=======
-      <OurPodcast />
->>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
       {/* <FlyzoneMemories /> */}
->>>>>>> 3ef7510 (Hide the static content on homepage)
     </div>
   );
 }

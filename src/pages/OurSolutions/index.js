@@ -1,49 +1,36 @@
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import GetService from "../../components/GetService";
 // Images
 import Solution1 from "../../assets/images/solution.png";
 
 export default function OurSolution() {
+  const { t } = useTranslation(); 
   return (
     <div>
-         <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       {/* Our Solution */}
       <div className="our-solutions-page">
         <div className="text-center">
           <h1 className="main-title">
-            We provide perfect IT Solutions & Technology for
-            any Business
+            {t('itSolutionsTitle')}
           </h1>
           <p className="main-des">
-            Every business deserves solutions that match its ambition. At
-            Flyzone, Our IT expertise and innovative technology empower
-            organizations to overcome challenges, seize new
-            opportunities, and thrive in today’s competitive environment. Be
-            part of a journey where success is redefined!
+          {t('itSolutionsDescription')}
           </p>
         </div>
 
         <div className="container my-5 our-solution-section d-flex  flex-column flex-lg-row gap-5" id="about-us-section">
           <div className="details-box">
             <h2 className="title">
-              Sports <span>App</span>
+              {t('sportsAppTitle')}
             </h2>
             <p className="des">
-              Flyzone redefines how sports organizations manage events and
-              performance tracking. Our Sports App is designed to simplify
-              scoring systems, streamline event registration, and provide
-              efficient management solutions. Whether it’s keeping scores
-              accurate or managing complex event logistics, our app
-              ensures you stay organized, efficient, and focused on what
-              matters most—delivering an exceptional sports experience.
+            {t('sportsAppDescription')}
             </p>
             <ul>
-              <li>Real-time performance tracking</li>
-              <li>Streamlined Event Registration</li>
-              <li>Manage schedules, logistics, and more</li>
+              <li> {t('features.realTimePerformanceTracking')}</li>
+              <li>{t('features.streamlinedEventRegistration')}</li>
+              <li>{t('features.manageSchedules')}</li>
             </ul>
           </div>
           <div className="solution-img">
@@ -66,7 +53,6 @@ export default function OurSolution() {
         </div>
       </div>
       <GetService />
-      <Footer />
     </div>
   );
 }

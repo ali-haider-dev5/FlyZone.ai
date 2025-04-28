@@ -8,9 +8,6 @@ import { useGetAllTournamentEventMutation } from "../../features/tournaments/api
 import { useGetAllRegisterTournamentMutation } from "../../features/Registration/api";
 
 //component
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
-import MiniNavbar from "../../components/MiniNavbar";
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
@@ -21,7 +18,6 @@ import Button from "../../components/Button";
 import { TournamentProvider } from "../../components/TourementContext/tourmentContext";
 import TournamentSelect from "../../components/TourementContext/tourmentSelect";
 //images
-import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
 import {
   useCreateCommentMutation,
@@ -73,57 +69,10 @@ const LeaderBoard = ({
   const getTournamentRecord = async (id) => {
     setLoading(true);
     try {
-<<<<<<< HEAD
-      const response = await axios.get(
-        `${process.env.REACT_APP_DEV_URL}/api/tournaments`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      if (response.data) {
-        const getWahooOpen = response.data.filter(
-          (record) =>
-            record.tournament_category === "Blue Marline Cove Wahoo Open"
-        );
-        if (getWahooOpen.length > 0) {
-          setBlueMarlineCoveWahooOpen(getWahooOpen);
-        }
-
-        const getChampionship = response.data.filter(
-          (record) =>
-            record.tournament_category === "Blue Marline Cove Championship"
-        );
-        if (getChampionship.length > 0) {
-          setBlueMarlineCoveChampionship(getChampionship);
-        }
-        const getChubClayClassic = response.data.filter(
-          (record) => record.tournament_category === "Chub Cay Classic"
-        );
-        if (getChubClayClassic.length > 0) {
-          setChubClayClassic(getChubClayClassic);
-        }
-        const getChubClayOpen = response.data.filter(
-          (record) => record.tournament_category === "Chub Cay Open"
-        );
-        if (getChubClayClassic.length > 0) {
-          setChubClayOpen(getChubClayOpen);
-        }
-        
-        const getChubClayInvitational = response.data.filter(
-          (record) => record.tournament_category === "Chub Cay Invitational"
-        );
-        console.log(getChubClayInvitational,"getChubClayInvitational")
-        if (getChubClayInvitational.length > 0) {
-          setChubClayInvitational(getChubClayInvitational);
-        }
-=======
       const response = await EventId(id)
       const captains = response?.data?.registeredTeams
       if (response?.data?.eventSlug === 'burunu-boma') {
         setBurunu(captains);
->>>>>>> 263ac52 (profile)
       }
       if (response?.data?.eventSlug === 'west-end-meatfish-mania') {
         setWestEndMeat(captains);
@@ -135,88 +84,6 @@ const LeaderBoard = ({
 
     setLoading(false);
   };
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
-  // useEffect(() => {
-  //   getTournamentRecord();
-  // }, [tournament]);
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
-  const handleDropdownChange = (e) => {
-    const value = e.target.options[e.target.selectedIndex].value;
-    setTournament(value);
-  };
-  const tournaments = [
-    {
-      id: "Burunu-Boma",
-      image: BurunuBomaImage,
-      date: "May 2th to 4th, 2025",
-      isRegistrationOpen: true,
-      width: "120",
-      link: "",
-      isRegistrationOpen: false,
-      learnMore: "/tournaments/burunu-boma",
-    },
-    {
-      id: "meatfish-mania",
-      image: MeatFishMania,
-      date: "May 8th to 10th, 2025",
-      isRegistrationOpen: true,
-      width: "160",
-      link: "/west-end-meat-fish/register/3",
-      learnMore: "/tournaments/west-end-meatfish-mania",
-    },
-  ];
-
-  const TournamentCard = ({
-    image,
-    date,
-    link,
-    isRegistrationOpen,
-    width,
-    learnMore,
-  }) => {
-    return (
-      <div className="border border-danger tournament-card">
-        <div
-          className="d-flex first-banner"
-          onClick={(e) => {
-            if (!isRegistrationOpen) return;
-            navigate(`${link}`);
-          }}
-        >
-          <img src={image} alt="Tournament Banner" width={width} />
-          <div className="align-content-lg-end gap-1 info-event">
-            <h4>Happening From</h4>
-            <span>{date}</span>
-            <div className="d-flex flex-column flex-lg-row gap-2 mt-2">
-              <button
-                className="btn btn-white mt-2"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigate(learnMore);
-                }}
-              >
-                Learn More
-              </button>
-              {isRegistrationOpen && (
-                <button
-                  className="btn btn-black"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    navigate(link);
-                  }}
-                >
-                  Register Now
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-=======
 
   const AllTournamentEventsRecord = async () => {
     setLoading(true);
@@ -243,7 +110,6 @@ const LeaderBoard = ({
     } finally {
       setLoading(false);
     }
->>>>>>> 263ac52 (profile)
   };
   
 
@@ -671,43 +537,7 @@ const LeaderBoard = ({
           </div>
         </section>
       </div>
-<<<<<<< HEAD
-      {/* <p className="leaderboard_para mt-5">
-        All payouts are unofficial. Displayed payouts may change throughout
-        the tournament and may not reflect final amounts.
-      </p> */}
-      {show ? (
-        ""
-      ) : (
-        <>
-          <div className="container mb-5" style={{ marginTop: "4rem" }}>
-            <div className="text-center mb-3">
-              <b>See what’s coming next in FlyZone Fishing world:</b>
-            </div>
-            <div className="row d-flex justify-content-center">
-              {tournaments?.map((tournament) => (
-                <div className="col-md-6 ">
-                  <TournamentCard
-                    key={tournament.id}
-                    image={tournament.image}
-                    date={tournament.date}
-                    link={tournament.link}
-                    isRegistrationOpen={tournament.isRegistrationOpen}
-                    tournamentType={tournament.id}
-                    width={tournament.width}
-                    learnMore={tournament.learnMore}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>{" "}
-        </>
-      )}
-      {show ? "" : <Footer />}
-    </>
-=======
     </div>
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
   );
 };
 

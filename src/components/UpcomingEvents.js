@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Correct from "../assets/correct.svg";
 import Classic from "../assets/images/Chub-Cay-Classic.png";
 import ChubClayOpenImage from "../assets/images/Chub-Cay-Open.png";
@@ -26,114 +27,13 @@ const eventAssets = {
   "west-end-meatfish-mania": {
     width: 370,
   },
-<<<<<<< HEAD
-];
-
-// Function to extract and parse start date
-const parseStartDate = (dateString) => {
-  const match = dateString.match(/([A-Za-z]+) (\d+)[a-z]* to/);
-  if (!match) return null;
-
-  const [, month, day] = match;
-  return new Date(`${month} ${day}, ${new Date().getFullYear()}`);
-};
-
-const EventItem = ({ event }) => (
-  <div className="container d-flex mt-5 flex-column flex-xl-row gap-5 events-inner">
-    <div className="hero-left p-lg-5 p-3 pb-5">
-      <h1 className="champ-h1">{event.title}</h1>
-      <p className="hero-p">{event.description}</p>
-      <span className="d-flex justify-content-between">
-        <ul className="list-unstyled text-start d-flex flex-column gap-4">
-          <li className="d-flex align-items-center gap-2">
-            <div className="checkmark-circle">
-              <img src={Correct} alt="Checkmark" width={30} />
-            </div>
-            <strong>{event.date}</strong>
-          </li>
-          {[
-            "Chub Cay Classic",
-            "Chub Cay Open",
-            "Chub Cay Invitational",
-            "Burunu Boma",
-          ].includes(event.title) ? (
-            <>
-              <li className="d-flex align-items-center gap-2">
-                <div className="checkmark-circle">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>8:00AM - Call for 'Lines In'</strong>
-              </li>
-              <li className="d-flex align-items-center gap-2">
-                <div className="checkmark-circle">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>3:00PM - Lines OUT</strong>
-              </li>
-              <li className="d-flex align-items-center gap-2">
-                <div className="checkmark-circle">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>
-                  5:00PM - All boats must be back in channel marker lines
-                </strong>
-              </li>
-              <li className="d-flex align-items-center gap-2">
-                <div className="checkmark-circle">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>5:30PM - Scale closes</strong>
-              </li>
-            </>
-          ) : (
-            <>
-              <li className="d-flex align-items-center">
-                <div className="checkmark-circle me-2">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>Registration and Bag Pick up 4:00PM–6:00PM</strong>
-              </li>
-              <li className="d-flex align-items-center">
-                <div className="checkmark-circle me-2">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>Captain’s Meeting 6:00PM on 8th May</strong>
-              </li>
-              <li className="d-flex align-items-center">
-                <div className="checkmark-circle me-2">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>7:00AM - Call for 'Lines In'</strong>
-              </li>
-              <li className="d-flex align-items-center">
-                <div className="checkmark-circle me-2">
-                  <img src={Correct} alt="Checkmark" width={30} />
-                </div>
-                <strong>4:00PM - Lines OUT</strong>
-              </li>
-            </>
-          )}
-          <li>
-            <Link className="text-decoration-none text-white" to={event.link}>
-              <button className="contact-button mt-0">More Information</button>
-            </Link>
-          </li>
-        </ul>
-        <div className="d-none d-lg-flex flex-column">
-          <img
-            src={event.image}
-            width={event.width}
-            className="upcoming-image"
-          />
-        </div>
-      </span>
-=======
   "burunu-boma": {
     width: 250,
   },
 };
 
 const EventItem = ({ event }) => {
+
   const asset = eventAssets[event.slug] || {};
 
   return (
@@ -234,7 +134,6 @@ const EventItem = ({ event }) => {
           </div>
         </span>
       </div>
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
     </div>
   );
 };
@@ -242,7 +141,7 @@ const EventItem = ({ event }) => {
 const UpcomingEvents = () => {
   const [getEvents] = useGetAllTournamentEventMutation();
   const [eventData, setEventData] = useState(null)
-
+  const { t } = useTranslation(); 
   const fetchTournaments = async () => {
     try {
       const response = await getEvents();
@@ -270,12 +169,12 @@ const UpcomingEvents = () => {
 
 
   return (
-    <div className="mb-4">
+    <div className="mb-4 ">
       <h1 className="upcoming-event-head">
-        Upcoming <span>Events</span>
+        {t("upcoming")} <span>{t("event")}</span>
       </h1>
       {upcomingEvents?.length === 0 ? (
-        <p className="text-center">No upcoming events.</p>
+        <p className="text-center">No {t("upcoming")}{t("event")}</p>
       ) : (
         <div
           id="carouselExampleDark"
@@ -295,6 +194,8 @@ const UpcomingEvents = () => {
               ></button>
             ))}
           </div>
+
+          {/* Carousel Inner */}
           <div className="carousel-inner">
             {upcomingEvents?.map((event, index) => (
               <div

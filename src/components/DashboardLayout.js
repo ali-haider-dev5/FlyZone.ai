@@ -5,24 +5,17 @@ import { FaRegPlusSquare } from "react-icons/fa";
 import { BiColumns } from "react-icons/bi";
 import { CiViewTable } from "react-icons/ci";
 import "../assets/css/dashboard.css";
-<<<<<<< HEAD
-<<<<<<< HEAD
-import Logo from "../assets/images/logo.png";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-=======
-import Logo from "../assets/images/sidebar-logo.svg";
-=======
 import Logo from "../assets/images/logo-light.png";
->>>>>>> 263ac52 (profile)
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
->>>>>>> 9e7e66d (payment-method-done)
 
-const DashboardLayout = ({ children }) => {
+const DashboardLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
   const logoutHandler = () => {
-    localStorage.clear();
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("user");
+    sessionStorage.clear();
     navigate("/login");
   };
 
@@ -36,6 +29,7 @@ const DashboardLayout = ({ children }) => {
             <a href="/" className="logo-link">
               <img src={Logo} alt="Logo" className="logo" />
             </a>
+            <span className="sidebar-content">
             <ul>
               <li>
                 <Link
@@ -54,18 +48,12 @@ const DashboardLayout = ({ children }) => {
                 <Link
                   to="/admin-dashboard/registration"
                   className={
-                    isActive(
-                      "/admin-dashboard/registration"
-                    )
+                    isActive("/admin-dashboard/registration")
                       ? "active-link"
                       : ""
                   }
                 >
-<<<<<<< HEAD
-                 Registration
-=======
                  <FaRegPlusSquare /> Registration
->>>>>>> 9e7e66d (payment-method-done)
                 </Link>
               </li>
               <li>
@@ -99,18 +87,12 @@ const DashboardLayout = ({ children }) => {
                 <Link
                   to="/admin-dashboard/applicants"
                   className={
-                    isActive(
-                      "/admin-dashboard/applicants"
-                    )
+                    isActive("/admin-dashboard/applicants")
                       ? "active-link"
                       : ""
                   }
                 >
-<<<<<<< HEAD
-                 Applicants
-=======
                 <BiColumns />  Applicants
->>>>>>> 9e7e66d (payment-method-done)
                 </Link>
               </li>
               <li>
@@ -128,18 +110,17 @@ const DashboardLayout = ({ children }) => {
             </ul>
                 <button
                   onClick={logoutHandler}
-                  className="btn"
-                  style={{ backgroundColor: "#007BFF", color: "white" }}
+                  className="btn w-100 logout-button"
                 >
                   Logout
                 </button>
-              </li>
-            </ul>
+                </span>
+  
           </div>
         </div>
         {/* Renders the nested routes */}
         <div className="main-content">
-          <Outlet />
+          <Outlet/>
         </div>
       </div>
     </div>

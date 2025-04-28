@@ -25,7 +25,10 @@
     /* max-width: 30rem; */
     /* max-height: 400px; */
 }
-
+.hero-left{
+    padding: 3rem;
+    /* height: 70vh; */
+}
 .carousel-indicators button {
     width: 10px !important;
     height: 10px !important;

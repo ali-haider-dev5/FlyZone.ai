@@ -114,36 +114,9 @@ const TournamentRegistrationsRecords = () => {
     AllTournamentEventsRecord();
   }, []);
 
-<<<<<<< HEAD
-  useEffect(() => {
-<<<<<<< HEAD
-    // Filter records based on selected tournament category
-=======
-    if (optionsData.length > 0) {
-      const defaultOption = optionsData.find(
-        (item) => item.name === "Chub Cay Classic 2025"
-      );
-      if (defaultOption) {
-        setSelectedOption({
-          value: defaultOption.name,
-          label: defaultOption.name,
-        });
-        setTournament(defaultOption.name);
-      }
-    }
-  }, [optionsData]);
-
-  useEffect(() => {
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
-    const filtered = showRecords.filter(
-      (record) => record.tournament_category === tournament
-    );
-    setFilteredRecords(filtered);
-=======
 
   useEffect(() => {
     setFilteredRecords(showRecords);
->>>>>>> 263ac52 (profile)
     setPageNumber(0);
   }, [showRecords, tournament]);
 
@@ -240,10 +213,6 @@ const TournamentRegistrationsRecords = () => {
 
   return (
     <>
-      <div className="fixed-navbar">
-        <MiniNavbar />
-        <MainNavbar />
-      </div>
       <ToastContainer />
       <div className="w-100">
         <div className="header layout-space gallery-section">
@@ -310,7 +279,6 @@ const TournamentRegistrationsRecords = () => {
             )}
           </div>
         </div>
-        <Footer />
       </div>
     </>
   );

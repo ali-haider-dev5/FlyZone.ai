@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import EventsNavbar from "../../../components/EventsNavbar";
 import WestEndMadnessImage from "../../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
@@ -6,6 +7,7 @@ import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
 
 const Information = () => {
+  const { t } = useTranslation();
   return (
     <div>
       <section className="whoo-open-hero-section">
@@ -48,8 +50,8 @@ const Information = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Secure your spot today</span>
-              and make memories that will last a lifetime. Let's make this{" "}
+              <span>{t('secureYourSpotToday')}</span>
+              {t('makeMemories')}{" "}
               <b>West End Madness a Invitational adventure!</b>
             </p>
             <DaySchedule
@@ -93,7 +95,6 @@ const Information = () => {
           </div>
         </div>
       </section>
-      <Footer />
     </div>
   );
 };

@@ -115,7 +115,7 @@ const Register = () => {
                 </div>
 
                 {[
-                  { label: "Chub Cay Classic", name: "chub_cay_classic" },
+                  // { label: "Chub Cay Classic", name: "chub_cay_classic" },
                   { label: "Chub Cay Open", name: "chub_cay_open" },
                   {
                     label: "Chub Cay Invitational",

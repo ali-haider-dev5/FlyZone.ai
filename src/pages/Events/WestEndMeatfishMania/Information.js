@@ -1,21 +1,13 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import EventsNavbar from "../../../components/EventsNavbar";
-<<<<<<< HEAD
-import Footer from "../../../components/Footer";
-import WestEndMeatfishImage from "../../../assets/images/West-End-Meatfish-Mania_large.png";
-import EventInformationBg from "../../../assets/images/event-informat-bg.png";
-import TournamentInfo from "../../../components/TornamentInfo";
-import DaySchedule from "../../../components/DaySchedule";
-
-
-=======
 import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
 import { useLocation } from "react-router-dom";
 import { formatDateRange } from '../../../utils/helpers'
 import { useGetEventBySlugMutation } from "../../../features/user/api";
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
 const Information = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const parts = location.pathname.split("/");
   const slug = parts[2];
@@ -40,7 +32,7 @@ const Information = () => {
       <section className="whoo-open-hero-section">
         <EventsNavbar basePath="/events" links="westEndMeatFishMania" />
         <div class="text-center mt-5 d-block d-lg-none d-md-none">
-          <a class="register-top-show" href="/west-end-meat-fish/register/3">Register</a>
+          <a class="register-top-show" href="/west-end-meat-fish/register/3">{t('register')}</a>
         </div>
         <TournamentInfo
           title={event?.name}
@@ -63,15 +55,18 @@ const Information = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Secure your spot today</span>
-              and make memories that will last a lifetime. Let's make this{" "}
+              <span>{t('secureYourSpotToday')}</span>
+              {t('makeMemories')}
               <b>West End Meatfish Mania a real adventure!</b>
             </p>
             <DaySchedule
               title="Schedule Of Events"
               date="May 8th to May 10th, 2025"
               events={[
-                { time: "4:00PM – 6:00PM", text: "Registration and Bag Pick up" },
+                {
+                  time: "4:00PM – 6:00PM",
+                  text: "Registration and Bag Pick up",
+                },
                 { time: "6:00PM", text: "Captain’s Meeting" },
               ]}
             />
@@ -81,7 +76,10 @@ const Information = () => {
               events={[
                 { time: "7:00AM", text: "Call for 'Lines In'" },
                 { time: "4:00PM", text: "Lines OUT" },
-                { time: "6:00PM", text: "All boats must be checked in or visible to the tournament officials" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
               ]}
             />
             <DaySchedule
@@ -90,12 +88,15 @@ const Information = () => {
               events={[
                 { time: "7:00AM", text: "Call for 'Lines In'" },
                 { time: "4:00PM", text: "Lines OUT" },
-                { time: "6:00PM", text: "All boats must be checked in or visible to the tournament officials" },
+                {
+                  time: "6:00PM",
+                  text: "All boats must be checked in or visible to the tournament officials",
+                },
               ]}
             />
           </div>
           <div className="text-center mt-5">
-            <p className="award-text">Awards ceremony 6:00PM</p>
+            <p className="award-text">Awards ceremony 7:30PM</p>
           </div>
         </div>
       </section>

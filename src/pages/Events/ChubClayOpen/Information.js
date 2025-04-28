@@ -1,4 +1,5 @@
 import React , {useState , useEffect} from "react";
+import { useTranslation } from "react-i18next";
 import EventsNavbar from "../../../components/EventsNavbar";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
@@ -8,6 +9,7 @@ import { useLocation } from "react-router-dom";
 import { formatDateRange } from '../../../utils/helpers'
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 const ChubClayOpen = () => {
+  const { t } = useTranslation();
    const location = useLocation();
    const parts = location.pathname.split("/");
    const slug = parts[2];
@@ -54,7 +56,7 @@ const ChubClayOpen = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Secure your spot today</span> and make memories that will
+              <span>{t('secureYourSpotToday')}</span> and make memories that will
               last a lifetime.{" "}
               <b>Let's make this Chub Cay Open a real adventure!</b>
             </p>
@@ -100,7 +102,7 @@ const ChubClayOpen = () => {
             />
           </div>
           <div className="text-center mt-5">
-            <p className="award-text">Award Dinner 6:00PM</p>
+            <p className="award-text">Awards ceremony 7:00PM</p>
           </div>
         </div>
       </section>

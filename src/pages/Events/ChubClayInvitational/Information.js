@@ -1,4 +1,5 @@
 import React , {useState , useEffect} from "react";
+import { useTranslation } from "react-i18next";
 import ChubClayInvitationsImage from "../../../assets/images/Chub-Cay-Invitational.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
@@ -11,6 +12,7 @@ import { useGetEventBySlugMutation } from "../../../features/user/api";
 
 
 const Information = () => {
+  const { t } = useTranslation();
   const location = useLocation();
   const parts = location.pathname.split("/");
   const slug = parts[2];
@@ -61,7 +63,7 @@ const Information = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Secure your spot today</span> and make memories that will
+              <span>{t('secureYourSpotToday')}</span> and make memories that will
               last a lifetime.{" "}
               <b>Let's make this Chub Cay Invitational a real adventure!</b>
             </p>
@@ -107,7 +109,7 @@ const Information = () => {
             />
           </div>
           <div className="text-center mt-5">
-            <p className="award-text">Award Dinner 6:00PM</p>
+            <p className="award-text">Awards ceremony 7:00PM</p>
           </div>
         </div>
       </section>

@@ -31,16 +31,6 @@ const Registration = () => {
   } = useForm();
   const userInfo = useSelector((state) => state.user?.user);
   const [loading, setLoading] = useState(false);
-<<<<<<< HEAD
-  const [selectedEntries, setSelectedEntries] = useState([]);
-  const [preSelectedEvents, setPreSelectedEvents] = useState([]);
-
-
-  const [selectedEvents, setSelectedEvents] = useState([]);
-  const params = useParams();
-  const [stepNumber, setStepNumber] = useState(0);
-=======
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
   const dispatch = useDispatch();
   const [formStep, setFormStep] = useState(() => {
     const savedStep = localStorage.getItem("formStep");
@@ -201,7 +191,7 @@ const Registration = () => {
                 </>
               ))}
             </Stepper>
-            {parseInt(stepNumber) === 0 ?  (
+            {formStep === 0 && (
               <form className="form-c" onSubmit={handleSubmit(onSubmit)}>
                 <div className="row">
                   <div className="col-md-6 col-sm-12">

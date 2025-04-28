@@ -1,14 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-<<<<<<< HEAD
-<<<<<<< HEAD
-import { productionBaseUrl , DevbaseUrl } from "../../apis/base";
-=======
-import {baseQuery} from '../../utils/common';
-=======
 import { baseQuery } from "../../utils/common";
->>>>>>> 2913daa (Create MyProfile section dynamic by integrating apis)
 
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
 export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery,
@@ -20,8 +12,6 @@ export const userApi = createApi({
         body: data,
       }),
     }),
-<<<<<<< HEAD
-=======
     GetOneUser: builder.mutation({
       query: ({ token, id }) => ({
         url: `/user/${id}`,
@@ -50,7 +40,6 @@ export const userApi = createApi({
         },
       }),
     }),
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
     RegisterUser: builder.mutation({
       query: (data) => ({
         url: `/auth/register`,
@@ -103,12 +92,6 @@ export const userApi = createApi({
         },
       }),
     }),
-<<<<<<< HEAD
-  }),
-});
-
-export const { useLoginUserMutation, useRegisterUserMutation , useVerifyOtpMutation } = userApi;
-=======
     ResendOtp: builder.mutation({
       query: (data) => ({
         url: `/auth/send-otp`,
@@ -132,4 +115,3 @@ export const {
   useUploadImageMutation,
   useDeleteMemeberMutation,
 } = userApi;
->>>>>>> 2ff50bc ( Node js flyzone migration completed)

@@ -1,11 +1,7 @@
-<<<<<<< HEAD
-import React, { useState } from "react";
-import { Link, useLocation,useNavigate } from "react-router-dom";
-=======
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
+import { useTranslation } from "react-i18next";
 import Logo from "../assets/images/logo.png";
 import Avatar from "react-avatar";
 import Menu from "../assets/images/menu.png";
@@ -17,18 +13,10 @@ import { getTokenFromLocalStorage } from "../utils/helpers";
 import { useGetAllTournamentForAdminMutation } from "../features/tournaments/api";
 import "../assets/css/navbar.css";
 const MainNavbar = () => {
+  const { t } = useTranslation(); 
   const navigate = useNavigate();
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
   const [showModal, setShowModal] = useState(false);
-<<<<<<< HEAD
-  const [eventName, setEventName] = useState('');
-  const handleLogout = () => {
-    localStorage.removeItem("authToken");
-  };
-
-  const handleOpenModal = (name) => {
-    setEventName(name)
-=======
   const [showTournament, setShowTournament] = useState([]);
   const [event, setEvent] = useState("");
   const userData = useSelector((state) => state.user?.user);
@@ -44,7 +32,6 @@ const MainNavbar = () => {
 
   const handleOpenModal = (data) => {
     setEvent(data);
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
     setShowModal(true);
   };
   const handleCloseModal = () => {
@@ -70,12 +57,20 @@ const MainNavbar = () => {
   useEffect(() => {
     fetchTournaments();
   }, []);
+  const home = t("header.home");
+  const solution = t("header.solution");
+  const tournament = t("header.tournament");
+  const leaderboard = t("header.leaderboard");
+  const aboutUs = t("header.aboutUs");
+  const contact = t("header.contact");
+  const signin = t("header.signin");
+  const registrations = t("header.registrations");
   return (
     <div className="main-navbar p-0">
       <div className="container">
         <nav className="navbar navbar-expand-lg">
           <Link className="nav-anchor" to="/">
-            <img src={Logo} alt="flyzone" width="190"  />
+            <img src={Logo} alt="flyzone" width="190" />
           </Link>
 
           <button
@@ -107,7 +102,7 @@ const MainNavbar = () => {
                   }`}
                   to="/"
                 >
-                  Home
+                  {home}
                 </Link>
                 <Link
                   className={`nav-anchor ${
@@ -115,21 +110,16 @@ const MainNavbar = () => {
                   }`}
                   to="/our-solutions"
                 >
-                  Our Solutions
+                  {solution}
                 </Link>
                 {/* Dropdown */}
-<<<<<<< HEAD
-                <li class="dropdown nav-anchor">
-                  <span class="nav-anchor dropdown-toggle"  id="navbarDropdown" data-bs-toggle="dropdown">
-=======
                 <li className="dropdown nav-anchor">
                   <span
                     className="nav-anchor dropdown-toggle"
                     id="navbarDropdown"
                     data-bs-toggle="dropdown"
                   >
->>>>>>> 71ca2c1 (issue-solved)
-                    Tournaments
+                    {tournament}
                   </span>
                   {/* <ul className="dropdown-menu " aria-labelledby="navbarDropdown">
                     <li>
@@ -182,23 +172,7 @@ const MainNavbar = () => {
                     ))}
                   </ul>
                 </li>
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-                {/* <Link
-                  className={`nav-anchor ${location.pathname === "/forums" && "active-link"
-                    }`}
-=======
-                <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/forums" && "active-link"
-                  }`}
->>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
-                  to="/forums"
-                >
-                  Forums
-                </Link> */}
-=======
               {/* <Link
                 className={`nav-anchor ${location.pathname === "/forums" && "active-link"
                   }`}
@@ -206,29 +180,22 @@ const MainNavbar = () => {
               >
                 Forums
               </Link> */}
->>>>>>> aa68c80 (new-api-added)
+
                 <Link
                   className={`nav-anchor ${
                     location.pathname === "/leaderboard" && "active-link"
                   }`}
                   to="/leaderboard"
                 >
-                  Leaderboard
+                  {leaderboard}
                 </Link>
                 <Link
-<<<<<<< HEAD
-                  className={`nav-anchor ${location.pathname === "/tournaments/registrations" &&
-                    "active-link"
-                    }`}
-                  to="/tournaments/registrations"
-=======
                   className={`nav-anchor ${
                     location.pathname === "/registrations" && "active-link"
                   }`}
                   to="/registrations"
->>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
                 >
-                  Registrations
+                  {registrations}
                 </Link>
                 <Link
                   className={`nav-anchor ${
@@ -236,39 +203,16 @@ const MainNavbar = () => {
                   }`}
                   to="/about-us"
                 >
-                  About us
+                  {aboutUs}
                 </Link>
-                <button className="nav-btn" onClick={() => navigate('/contact-us')} >
-                  Contact
-                </button>
 
-<<<<<<< HEAD
-                {/* {token?.isValid === true ? <>
-                  <div className="d-flex gap-2 flex-column flex-lg-row ">
-                    <li class="dropdown align-self-center">
-                      <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
-                        <img src={NotifyImg} alt="profile" width={40} />
-                      </a>
-                      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li>
-                          <a
-                            className="nav-anchor dropdown-item"
-                            href="#"
-                          >
-                            <div className="d-flex align-items-center justify-content-between gap-4">
-                              <div className="d-flex align-items-center justify-content-between gap-2">
-                                <img src={ProfileImg} alt="profile" width={40} />
-                                <div className="mt-3">
-                                  <p className="mb-0 navbar-para">7 Things to Do be</p>
-                                  <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
-=======
                 <Link
                   className={`nav-anchor ${
                     location.pathname === "/contact-us" && "active-link"
                   }`}
                   to="/contact-us"
                 >
-                  Contact us
+                  {contact}
                 </Link>
 
                 {token?.isValid === true ? (
@@ -314,41 +258,56 @@ const MainNavbar = () => {
                                       Lorem Ipsum is siimply dummy
                                     </p>
                                   </div>
->>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
                                 </div>
+                                <p
+                                  className="mb-0 "
+                                  style={{ fontWeight: "lighter" }}
+                                >
+                                  45 min Ago
+                                </p>
                               </div>
-                              <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
-                            </div>
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            className="nav-anchor dropdown-item"
-                            href="#"
-                          >
-                            <div className="d-flex align-items-center justify-content-between gap-4">
-                              <div className="d-flex align-items-center justify-content-between gap-2">
-                                <img src={ProfileImg} alt="profile" width={40} />
-                                <div className="mt-3">
-                                  <p className="mb-0 navbar-para">7 Things to Do be</p>
-                                  <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
+                            </a>
+                          </li>
+                          <li>
+                            <a className="nav-anchor dropdown-item" href="#">
+                              <div className="d-flex align-items-center justify-content-between gap-4">
+                                <div className="d-flex align-items-center justify-content-between gap-2">
+                                  <img
+                                    src={ProfileImg}
+                                    alt="profile"
+                                    width={40}
+                                  />
+                                  <div className="mt-3">
+                                    <p className="mb-0 navbar-para">
+                                      7 Things to Do be
+                                    </p>
+                                    <p style={{ fontWeight: "lighter" }}>
+                                      Lorem Ipsum is siimply dummy
+                                    </p>
+                                  </div>
                                 </div>
+                                <p
+                                  className="mb-0 "
+                                  style={{ fontWeight: "lighter" }}
+                                >
+                                  45 min Ago
+                                </p>
                               </div>
-                              <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
-                            </div>
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            className="nav-anchor dropdown-item"
-                            href="#"
-                          >
-                            <div className="d-flex align-items-center justify-content-between gap-4">
-                              <div className="d-flex align-items-center justify-content-between gap-2">
-                                <img src={ProfileImg} alt="profile" width={40} />
-                                <div className="mt-3">
-                                  <p className="mb-0 navbar-para">7 Things to Do be</p>
-                                  <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
+                            </a>
+                          </li>
+                          <li>
+                            <a className="nav-anchor dropdown-item" href="#">
+                              <div className="d-flex align-items-center justify-content-between gap-4">
+                                <div className="d-flex align-items-center justify-content-between gap-2">
+                                  <UserAvatar name={user?.name} size={50} />
+                                  <div className="mt-3">
+                                    <p className="mb-0 navbar-para">
+                                      7 Things to Do be
+                                    </p>
+                                    <p style={{ fontWeight: "lighter" }}>
+                                      Lorem Ipsum is siimply dummy
+                                    </p>
+                                  </div>
                                 </div>
                                 <p
                                   className="mb-0 "
@@ -386,7 +345,7 @@ const MainNavbar = () => {
                               href="/profile/detail"
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
-                                <p className="mb-0">My Profile</p>
+                                <p className="mb-0">{t('my')} {t('profile')} </p>
                                 <Avatar
                                   src={user?.imageUrl}
                                   size="20"
@@ -401,7 +360,7 @@ const MainNavbar = () => {
                               className="nav-anchor dropdown-item pt-2"
                               href="/profile/update"
                             >
-                              Edit Profile
+                             {t('edit')} {t('profile')} 
                             </a>
                           </li>
                           <li>
@@ -410,7 +369,7 @@ const MainNavbar = () => {
                               href="/"
                               onClick={logoutHandler}
                             >
-                              Log out
+                                   {t('logout')}
                             </a>
                           </li>
                         </ul>
@@ -425,7 +384,7 @@ const MainNavbar = () => {
                       }`}
                       to="/login"
                     >
-                      <button className="nav-btn">Sign In</button>
+                      <button className="nav-btn">{signin}</button>
                     </Link>
                   </>
                 )}
@@ -436,15 +395,11 @@ const MainNavbar = () => {
       </div>
 
       {showModal && (
-<<<<<<< HEAD
-        <EventsModel event={eventName} show={showModal} onClose={handleCloseModal} />
-=======
         <EventsModel
           event={event}
           show={showModal}
           onClose={handleCloseModal}
         />
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
       )}
     </div>
   );

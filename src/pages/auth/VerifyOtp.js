@@ -7,28 +7,14 @@ import {
   useResendOtpMutation,
 } from "../../features/user/api";
 import { convertToFormData } from "../../utils/helpers";
-
-import MiniNavbar from "../../components/MiniNavbar";
-import MainNavbar from "../../components/MainNavbar";
-import Footer from "../../components/Footer";
 import { StarImages } from "../../utils/common";
 import "../../assets/css/login.css";
 import "react-toastify/dist/ReactToastify.css";
-
 
 export default function VerifyOtp() {
   const [otp, setOtp] = useState(["", "", "", "", ""]);
   const inputRefs = [useRef(), useRef(), useRef(), useRef(), useRef()];
   const [verifyOtp, { isLoading }] = useVerifyOtpMutation();
-<<<<<<< HEAD
-  const location = useLocation();
-  const navigate = useNavigate();
-  const user_id = location.state?.userId;
-
-  if (!user_id) {
-    toast.error("User ID is missing. Please register again.");
-    navigate("/register");
-=======
   const [resendOtp, { isLoading: isResending }] = useResendOtpMutation();
   const [resendDisabled, setResendDisabled] = useState(false);
   const location = useLocation();
@@ -37,7 +23,6 @@ export default function VerifyOtp() {
   if (!token) {
     toast.error("Token is missing. Please register again.");
     navigate("/signup");
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
   }
 
   // Handle input change
@@ -58,7 +43,7 @@ export default function VerifyOtp() {
     }
   };
 
-  // Handle form submit
+  // Handle form submit (OTP verification)
   const onSubmit = async (e) => {
     e.preventDefault();
     const finalOtp = Number(otp.join(""));
@@ -102,11 +87,9 @@ export default function VerifyOtp() {
 
   return (
     <>
-      <MiniNavbar />
-      <MainNavbar />
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
-        <div className="login-right w-25">
+        <div className="otp-right">
           <div className="login-wrapper">
             <form onSubmit={onSubmit}>
               <h1 className="mb-4 text-center fw-bold">Verify OTP</h1>
@@ -185,7 +168,6 @@ export default function VerifyOtp() {
           ))}
         </div>
       </div>
-      <Footer />
     </>
   );
 }

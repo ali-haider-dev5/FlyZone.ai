@@ -6,7 +6,7 @@ export { default as AboutUs } from "./AboutUs";
 export { default as ContactUs } from "./ContactUs";
 export { default as LeaderBoard } from "./LeaderBoard";
 
-// Waho Open 
+// Waho Open
 export { default as WahooOpen } from "./Events/WahoOpen/WahooOpen";
 export { default as WahooOpenRules } from "./Events/WahoOpen/Rules";
 export { default as WahooOpenResortAndMarina } from "./Events/WahoOpen/ResortAndMarina";

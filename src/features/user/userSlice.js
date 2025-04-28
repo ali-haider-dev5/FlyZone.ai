@@ -8,12 +8,8 @@ export const userSlice = createSlice({
     },
     reducers: {
         setUser: (state, action) => {
-<<<<<<< HEAD
-            state.user = action.payload.user;
-=======
             state.user = action?.payload?.user;
             state.token = action?.payload?.token;
->>>>>>> 2ff50bc ( Node js flyzone migration completed)
         },
         logout: (state) => {
             state.user = null;

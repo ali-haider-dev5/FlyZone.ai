@@ -39,6 +39,12 @@
   align-self: center;
 }
 
+.otp-right {
+  width: 30%;
+  position: relative;
+  align-self: center;
+}
+
 .password-container {
   position: relative;
 }
@@ -142,8 +148,20 @@
 }
 
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
+ 
+  .otp-right {
+    width: 80%;
+  }
+}
+
+
+@media (max-width: 955px) {
   .login-right {
     width: 100%;
+    margin-bottom: 4rem;
+  }
+  .otp-right {
+    width: 90%;
   }
 }

@@ -20,8 +20,9 @@ import AuthRoutes from "./routes/public/publicRoutes";
 import { Provider } from "react-redux";
 import "./App.css";
 import "./assets/css/home.css";
+import './i18n';
+import LanguageSelector from "../src/components/languageSelector";
 
-// May no 08 --> Meat fish Mania
 function App() {
   const [top, setTop] = useState(true);
   const Loader = () => (
@@ -59,9 +60,11 @@ function App() {
         <GlobalStyles />
         <Suspense fallback={<Loader />}>
           <Router>
+          
             <NavbarWrapper />
             <ScrollToTop />
             <ChatBotIcon />
+
             <Routes>
               {AuthRoutes()}
               {AppRoutes()}
@@ -73,6 +76,6 @@ function App() {
       </ThemeProvider>
     </Provider>
   );
-};
+}
 
 export default App;
