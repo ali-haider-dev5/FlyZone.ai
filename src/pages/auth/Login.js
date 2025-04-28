@@ -31,7 +31,8 @@ export default function Login() {
   } = useForm({ resolver: yupResolver(schema) })
 
 
-  const [createUser, { isLoading }] = useLoginUserMutation();
+  const [createUser] = useLoginUserMutation();
+  const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false);
 
   const dispatch = useDispatch();
@@ -39,23 +40,36 @@ export default function Login() {
 
 
   const onSubmit = async (data) => {
+    setLoading(true);
     try {
       const formData = convertToFormData(data)
       const response = await createUser(formData).unwrap();
+
       if (response.success) {
         dispatch(setUser({ user: response?.data }));
         localStorage.setItem("authToken", response?.access_token);
         toast.success(response?.messages[0]);
         setTimeout(() => {
-          navigate("/");
+          // Retrieve the last visited route before login
+          const redirectPath = localStorage.getItem("redirectPath") || "/";
+
+          // Clear the stored path after use
+          localStorage.removeItem("redirectPath");
+
+          if (response?.data?.user_type === "admin") {
+            navigate("/admin-dashboard/registration");
+          } else {
+            navigate(redirectPath);
+          }
         }, 1000);
       }
       else {
         toast.error(response?.messages[0]);
       }
     } catch (error) {
-      toast.error(error)
+      toast.error(error.message || "Something went wrong");
     }
+    setLoading(false);
   };
 
 
@@ -67,7 +81,7 @@ export default function Login() {
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="container d-flex gap-5 flex-column flex-lg-row ">
           <div className="login-left">
-          <Link to="/">
+            <Link to="/">
               <img
                 src={FlyZoneWhiteLogo}
                 alt="fly zone logo"
@@ -97,7 +111,8 @@ export default function Login() {
                   <label className="mt-3">Password</label>
                   <input
                     type={showPassword ? "text" : "password"}
-                    className={`login-input ${errors.password ? "input-error" : ""}`}
+                    className={`login-input ${errors.password ? "input-error" : ""
+                      }`}
                     {...register("password")}
                   />
                   <span className="eye-icon" onClick={() => setShowPassword(!showPassword)}>

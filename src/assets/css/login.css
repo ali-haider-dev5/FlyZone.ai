@@ -46,7 +46,7 @@
 .eye-icon {
   position: absolute;
   right: 10px;
-  top: 75%;
+  top: 70%;
   transform: translateY(-50%);
   cursor: pointer;
   color: #808080;

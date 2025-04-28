@@ -136,8 +136,8 @@ const EventsNavbar = ({ links }) => {
                     href={
                       links === "westEndMeatFishMania"
                         ? location.pathname.includes("west-end")
-                          ? "/west-end-meat/register/3"
-                          : "/west-end-meat/register/3"
+                          ? "/west-end-meat-fish/register/3"
+                          : "/west-end-meat-fish/register/3"
                         : "/register"
                     }
                   >
