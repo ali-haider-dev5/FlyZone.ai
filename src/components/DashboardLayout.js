@@ -6,10 +6,14 @@ import { BiColumns } from "react-icons/bi";
 import { CiViewTable } from "react-icons/ci";
 import "../assets/css/dashboard.css";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import Logo from "../assets/images/logo.png";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 =======
 import Logo from "../assets/images/sidebar-logo.svg";
+=======
+import Logo from "../assets/images/logo-light.png";
+>>>>>>> 263ac52 (profile)
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 >>>>>>> 9e7e66d (payment-method-done)
 

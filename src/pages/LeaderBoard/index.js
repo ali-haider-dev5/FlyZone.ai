@@ -4,6 +4,9 @@ import Pusher from "pusher-js";
 import { useNavigate } from "react-router-dom";
 import { convertToFormData } from "../../utils/helpers";
 import { IoSend } from "react-icons/io5";
+import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
+import { useGetAllRegisterTournamentMutation } from "../../features/Registration/api";
+
 //component
 import Footer from "../../components/Footer";
 import MainNavbar from "../../components/MainNavbar";
@@ -27,6 +30,8 @@ import {
 } from "../../features/forum/api";
 import BurunuBomaImage from "../../assets/images/BomaMain.png";
 import ChatBox from "../../components/Chatbox";
+import BurunuBoma from "../../components/LeaderBoard/BurunuBoma";
+import WestEndMeatfishMania from "../../components/LeaderBoard/WestEndMeatfishMania";
 
 const LeaderBoard = ({
   show,
@@ -36,13 +41,19 @@ const LeaderBoard = ({
   pageType = "full",
 }) => {
   const navigate = useNavigate();
-  const [tournament, setTournament] = useState("Chub Cay Invitational");
+  const [AllTournamentEvents] = useGetAllTournamentEventMutation();
+  const [EventId] = useGetAllRegisterTournamentMutation();
+
+  const [tournament, setTournament] = useState("burunu-boma");
   const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
-    useState([]);
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] = useState([]);
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
+  const [Burunu, setBurunu] = useState([]);
+  const [WestEndMeat, setWestEndMeat] = useState([]);
+
+
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
   const [loading, setLoading] = useState(false);
   const [chatSection, setChatSection] = useState(defaultChatState);
@@ -54,10 +65,15 @@ const LeaderBoard = ({
   const [optionsData, setOptionsData] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
   const [isSending, setIsSending] = useState(false);
-
-  const getTournamentRecord = async () => {
+  const optionsDataEvents = optionsData.map((x) => ({
+    value: x.slug,
+    label: x.name,
+    id: x.id
+  }));
+  const getTournamentRecord = async (id) => {
     setLoading(true);
     try {
+<<<<<<< HEAD
       const response = await axios.get(
         `${process.env.REACT_APP_DEV_URL}/api/tournaments`,
         {
@@ -102,13 +118,24 @@ const LeaderBoard = ({
         if (getChubClayInvitational.length > 0) {
           setChubClayInvitational(getChubClayInvitational);
         }
+=======
+      const response = await EventId(id)
+      const captains = response?.data?.registeredTeams
+      if (response?.data?.eventSlug === 'burunu-boma') {
+        setBurunu(captains);
+>>>>>>> 263ac52 (profile)
       }
+      if (response?.data?.eventSlug === 'west-end-meatfish-mania') {
+        setWestEndMeat(captains);
+      }
+
     } catch (err) {
       console.log("Error : ", err);
     }
 
     setLoading(false);
   };
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 =======
@@ -189,168 +216,283 @@ const LeaderBoard = ({
         </div>
       </div>
     );
+=======
+
+  const AllTournamentEventsRecord = async () => {
+    setLoading(true);
+    try {
+      const response = await AllTournamentEvents();
+      if (response) {
+        const blockedSlugs = ['blue-marlin-cove-championship', 'blue-marlin-cove-wahoo-open'];
+
+        const filteredEvents = response.data.tournaments.filter(
+          (event) => !blockedSlugs.includes(event.slug)
+        );
+
+        setOptionsData(filteredEvents);
+      }
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setLoading(false);
+    }
+>>>>>>> 263ac52 (profile)
   };
 
-  // useEffect(() => {
-  //   handleGetAllThreads();
-  // }, [tournament]);
+  const handleDropdownChange = (selected) => {
+    setSelectedOption(selected);
+    setTournament(selected.value);
+    getTournamentRecord(selected?.id)
+  };
+
+  // const tournaments = [
+  //   {
+  //     id: "Burunu-Boma",
+  //     image: BurunuBomaImage,
+  //     date: "May 2th to 4th, 2025",
+  //     isRegistrationOpen: true,
+  //     width: "120",
+  //     link: "",
+  //     isRegistrationOpen: false,
+  //     learnMore: "/tournaments/burunu-boma",
+  //   },
+  //   {
+  //     id: "meatfish-mania",
+  //     image: MeatFishMania,
+  //     date: "May 8th to 10th, 2025",
+  //     isRegistrationOpen: true,
+  //     width: "160",
+  //     link: "/west-end-meat-fish/register/3",
+  //     learnMore: "/tournaments/west-end-meatfish-mania",
+  //   },
+  // ];
+
+  // const TournamentCard = ({
+  //   image,
+  //   date,
+  //   link,
+  //   isRegistrationOpen,
+  //   width,
+  //   learnMore,
+  // }) => {
+  //   return (
+  //     <div className="border border-danger tournament-card">
+  //       <div
+  //         className="d-flex first-banner"
+  //         onClick={(e) => {
+  //           if (!isRegistrationOpen) return;
+  //           navigate(`${link}`);
+  //         }}
+  //       >
+  //         <img src={image} alt="Tournament Banner" width={width} />
+  //         <div className="align-content-lg-end gap-1 info-event">
+  //           <h4>Happening From</h4>
+  //           <span>{date}</span>
+  //           <div className="d-flex flex-column flex-lg-row gap-2 mt-2">
+  //             <button
+  //               className="btn btn-white"
+  //               onClick={(e) => {
+  //                 e.stopPropagation();
+  //                 navigate(learnMore);
+  //               }}
+  //             >
+  //               Learn More
+  //             </button>
+  //             {isRegistrationOpen && (
+  //               <button
+  //                 className="btn btn-black"
+  //                 onClick={(e) => {
+  //                   e.stopPropagation();
+  //                   navigate(link);
+  //                 }}
+  //               >
+  //                 Register Now
+  //               </button>
+  //             )}
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // };
 
   useEffect(() => {
-    const pusher = new Pusher("e043156dd8c59ea21bfe", {
-      cluster: "us2",
-      encrypted: true,
-    });
+    AllTournamentEventsRecord()
+  }, [selectedOption]);
 
-    const channel = pusher.subscribe(`thread-chat-${selectedOption?.value}`);
+  // useEffect(() => {
+  //   const pusher = new Pusher("e043156dd8c59ea21bfe", {
+  //     cluster: "us2",
+  //     encrypted: true,
+  //   });
 
-    channel.bind("App\\Events\\MessageSent", (data) => {
-      console.log("Received Pusher event:", data);
-      const newData = {
-        ...data,
-        created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
-      };
-      if (newData) {
-        setCommentsNew((prevComments) => [...prevComments, newData]);
-      }
-    });
-    handleGetAllComments();
+  //   const channel = pusher.subscribe(`thread-chat-${selectedOption?.value}`);
 
-    return () => {
-      channel.unbind_all();
-      pusher.unsubscribe(`${selectedOption?.value}`);
-    };
-  }, [selectedOption?.value]);
+  //   channel.bind("App\\Events\\MessageSent", (data) => {
+  //     console.log("Received Pusher event:", data);
+  //     const newData = {
+  //       ...data,
+  //       created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+  //     };
+  //     if (newData) {
+  //       setCommentsNew((prevComments) => [...prevComments, newData]);
+  //     }
+  //   });
+  //   handleGetAllComments();
 
-  const handleGetAllThreads = async () => {
-    if (tournament) {
-      try {
-        const response = await getThreads(tournament);
-        if (
-          response?.data?.data.length > 0 &&
-          response?.data?.data[0]?.threads?.length > 0
-        ) {
-          const formattedOptions = response?.data?.data[0]?.threads.map(
-            (thread) => ({
-              value: thread.id,
-              label: thread.name,
-            })
-          );
+  //   return () => {
+  //     channel.unbind_all();
+  //     pusher.unsubscribe(`${selectedOption?.value}`);
+  //   };
+  // }, [selectedOption?.value]);
 
-          setOptionsData(formattedOptions);
-          if (formattedOptions.length > 0) {
-            setSelectedOption(formattedOptions[0]);
-          }
-        } else {
-          setOptionsData([]);
-          setSelectedOption(null);
-        }
-      } catch (error) {
-        console.error("Error fetching threads:", error);
-      }
-    }
-  };
+  // const handleGetAllThreads = async () => {
+  //   if (tournament) {
+  //     try {
+  //       const response = await getThreads(tournament);
+  //       if (
+  //         response?.data?.data.length > 0 &&
+  //         response?.data?.data[0]?.threads?.length > 0
+  //       ) {
+  //         const formattedOptions = response?.data?.data[0]?.threads.map(
+  //           (thread) => ({
+  //             value: thread.id,
+  //             label: thread.name,
+  //           })
+  //         );
 
-  const handleGetAllComments = async () => {
-    if (selectedOption?.value) {
-      try {
-        const response = await GetComments(selectedOption?.value);
-        if (response?.data?.messages) {
-          setCommentsNew(response.data.messages);
-        }
-      } catch (error) {
-        console.error("Error fetching comments:", error);
-      }
-    }
-  };
+  //         setOptionsData(formattedOptions);
+  //         if (formattedOptions.length > 0) {
+  //           setSelectedOption(formattedOptions[0]);
+  //         }
+  //       } else {
+  //         setOptionsData([]);
+  //         setSelectedOption(null);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching threads:", error);
+  //     }
+  //   }
+  // };
 
-  const handleReplySubmit = async () => {
-    if (!selectedOption?.value || !message.trim()) return;
-    setIsSending(true);
-    const newReply = {
-      message: message,
-      thread_id: selectedOption.value,
-    };
-    const formData = convertToFormData(newReply);
-    try {
-      const response = await createComment(formData);
-      if (response?.data) {
-        await handleGetAllComments();
-      }
-    } catch (error) {
-      console.error("Error adding reply:", error);
-    } finally {
-      setIsSending(false);
-      setMessage("");
-    }
-  };
+  // const handleGetAllComments = async () => {
+  //   if (selectedOption?.value) {
+  //     try {
+  //       const response = await GetComments(selectedOption?.value);
+  //       if (response?.data?.messages) {
+  //         setCommentsNew(response.data.messages);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching comments:", error);
+  //     }
+  //   }
+  // };
+
+  // const handleReplySubmit = async () => {
+  //   if (!selectedOption?.value || !message.trim()) return;
+  //   setIsSending(true);
+  //   const newReply = {
+  //     message: message,
+  //     thread_id: selectedOption.value,
+  //   };
+  //   const formData = convertToFormData(newReply);
+  //   try {
+  //     const response = await createComment(formData);
+  //     if (response?.data) {
+  //       await handleGetAllComments();
+  //     }
+  //   } catch (error) {
+  //     console.error("Error adding reply:", error);
+  //   } finally {
+  //     setIsSending(false);
+  //     setMessage("");
+  //   }
+  // };
+
 
   return (
-    <div className="">
-      <div
-        className={`row ${
-          chatSection ? "flex-column-reverse flex-lg-row " : ""
+    <div
+      className={`row ${chatSection ? "flex-column-reverse flex-lg-row " : ""
         }`}
-      >
-        <div className="w-full">
-          <section
-            className={`leaderboard-page ${label ? "" : "layout-space"}`}
-          >
-            <div>
-              <div
-                className={` d-flex align-items-center  filter-row pb-4 ${
-                  pageType === "home"
-                    ? "justify-content-center"
-                    : "container justify-content-end"
+    >
+      <div className="w-full">
+        <section
+          className={`leaderboard-page ${label ? "" : "layout-space"}`}
+        >
+          <div>
+            <div
+              className={` d-flex align-items-center  filter-row pb-4 ${pageType === "home"
+                ? "justify-content-center"
+                : "container justify-content-end"
                 }`}
-              >
-                <div>
-                  <TournamentProvider>
-                    <TournamentSelect
-                      value={tournament}
-                      onChange={handleDropdownChange}
-                      className="custom-select form-select"
-                    >
-                      <option value="Chub Cay Classic">Chub Cay Classic</option>
-                      <option value="Chub Cay Open">Chub Cay Open</option>
-                      <option value="Chub Cay Invitational">
-                        Chub Cay Invitational
-                      </option>
-                    </TournamentSelect>
-                  </TournamentProvider>
+            >
+              <div>
+                <TournamentProvider>
+                  <Select
+                    options={optionsDataEvents}
+                    value={selectedOption}
+                    onChange={handleDropdownChange}
+                    placeholder="Select Tournament"
+                  />
+
+                </TournamentProvider>
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="loading-screen d-flex justify-content-center align-items-center my-5">
+                <div
+                  className="spinner-border text-primary"
+                  role="status"
+                  style={{ width: "3rem", height: "3rem" }}
+                >
+                  <span className="visually-hidden">Loading...</span>
                 </div>
               </div>
-
-              {loading ? (
-                <div className="loading-screen d-flex justify-content-center align-items-center my-5">
-                  <div
-                    className="spinner-border text-primary"
-                    role="status"
-                    style={{ width: "3rem", height: "3rem" }}
-                  >
-                    <span className="visually-hidden">Loading...</span>
+            ) : (
+              <>
+                {tournament === "blue-marlin-cove-wahoo-open" && (
+                  <WahooOpenLeaderBoard
+                    blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
+                  />
+                )}
+                {tournament === "blue-marlin-cove-championship" && (
+                  <ChampionshipLeaderBoard
+                    blueMarlineChampionSip={blueMarlineCoveChampionship}
+                  />
+                )}
+                {tournament === "chub-cay-classic-2025" && (
+                  <div className="d-flex flex-column flex-lg-row gap-4">
+                    <div className="left-leadberboard">
+                      <ChubClayClassicLeaderBoard
+                        // chubClayClassic={chubClayClassic}
+                        pageType={pageType}
+                      />
+                    </div>
+                    {/* {pageType === "home" && (
+                        <ChatBox
+                          user={user}
+                          commentnew={commentnew}
+                          optionsData={optionsData}
+                          selectedOption={selectedOption}
+                          setSelectedOption={setSelectedOption}
+                          message={message}
+                          setMessage={setMessage}
+                          handleReplySubmit={handleReplySubmit}
+                          isSending={isSending}
+                        />
+                      )} */}
                   </div>
-                </div>
-              ) : (
-                <>
-                  {tournament === "Blue Marline Cove Wahoo Open" && (
-                    <WahooOpenLeaderBoard
-                      blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
-                    />
-                  )}
-                  {tournament === "Blue Marline Cove Championship" && (
-                    <ChampionshipLeaderBoard
-                      blueMarlineChampionSip={blueMarlineCoveChampionship}
-                    />
-                  )}
-                  {tournament === "Chub Cay Classic" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <ChubClayClassicLeaderBoard
-                          chubClayClassic={chubClayClassic}
-                          pageType={pageType}
-                        />
-                      </div>
-                      {/* {pageType === "home" && (
+                )}
+                {tournament === "chub-cay-open-2025" && (
+                  <div className="d-flex flex-column flex-lg-row gap-4">
+                    <div className="left-leadberboard">
+                      <ChubClayOpen
+                        // chubClayClassic={chubClayOpen}
+                        pageType={pageType}
+                      />
+                    </div>
+                    {/* {pageType === "home" && (
                         <ChatBox
                           user={user}
                           commentnew={commentnew}
@@ -363,68 +505,92 @@ const LeaderBoard = ({
                           isSending={isSending}
                         />
                       )} */}
+                  </div>
+                )}
+                {tournament === "chub-cay-invitational-2025" && (
+                  <div className="d-flex flex-column flex-lg-row gap-4">
+                    <div className="left-leadberboard">
+                      <ChubClayInvitational
+                        // chubClayClassic={chubClayInvitational}
+                        pageType={pageType}
+                      />
                     </div>
-                  )}
-                  {tournament === "Chub Cay Open" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <ChubClayOpen
-                          chubClayClassic={chubClayOpen}
-                          pageType={pageType}
-                        />
-                      </div>
-                      {/* {pageType === "home" && (
-                        <ChatBox
-                          user={user}
-                          commentnew={commentnew}
-                          optionsData={optionsData}
-                          selectedOption={selectedOption}
-                          setSelectedOption={setSelectedOption}
-                          message={message}
-                          setMessage={setMessage}
-                          handleReplySubmit={handleReplySubmit}
-                          isSending={isSending}
-                        />
-                      )} */}
+                    {/* {pageType === "home" && (
+                   <ChatBox
+                     user={user}
+                     commentnew={commentnew}
+                     optionsData={optionsData}
+                     selectedOption={selectedOption}
+                     setSelectedOption={setSelectedOption}
+                     message={message}
+                     setMessage={setMessage}
+                     handleReplySubmit={handleReplySubmit}
+                     isSending={isSending}
+                   />
+                 )} */}
+                  </div>
+                )}
+                {tournament === "burunu-boma" && (
+                  <div className="d-flex flex-column flex-lg-row gap-4">
+                    <div className="left-leadberboard">
+                      <BurunuBoma
+                        event={Burunu}
+                        pageType={pageType}
+                      />
                     </div>
-                  )}
-                  {tournament === "Chub Cay Invitational" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <ChubClayInvitational
-                          chubClayClassic={chubClayInvitational}
-                          pageType={pageType}
-                        />
-                      </div>
-                      {/* {pageType === "home" && (
-                        <ChatBox
-                          user={user}
-                          commentnew={commentnew}
-                          optionsData={optionsData}
-                          selectedOption={selectedOption}
-                          setSelectedOption={setSelectedOption}
-                          message={message}
-                          setMessage={setMessage}
-                          handleReplySubmit={handleReplySubmit}
-                          isSending={isSending}
-                        />
-                      )} */}
-                    </div>
-                  )}
-                </>
-              )}
+                    {/* {pageType === "home" && (
+                   <ChatBox
+                     user={user}
+                     commentnew={commentnew}
+                     optionsData={optionsData}
+                     selectedOption={selectedOption}
+                     setSelectedOption={setSelectedOption}
+                     message={message}
+                     setMessage={setMessage}
+                     handleReplySubmit={handleReplySubmit}
+                     isSending={isSending}
+                   />
+                 )} */}
+                  </div>
+                )}
 
-              {/* {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
+                {tournament === "west-end-meatfish-mania" && (
+                  <div className="d-flex flex-column flex-lg-row gap-4">
+                    <div className="left-leadberboard">
+                      <WestEndMeatfishMania
+                        event={WestEndMeat}
+                        pageType={pageType}
+                      />
+                    </div>
+                    {/* {pageType === "home" && (
+                   <ChatBox
+                     user={user}
+                     commentnew={commentnew}
+                     optionsData={optionsData}
+                     selectedOption={selectedOption}
+                     setSelectedOption={setSelectedOption}
+                     message={message}
+                     setMessage={setMessage}
+                     handleReplySubmit={handleReplySubmit}
+                     isSending={isSending}
+                   />
+                 )} */}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* {!loading && tournament === "Blue Marline Cove Wahoo Open" && (
                 <WahooOpenLeaderBoard
                   blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
                 />
               )} */}
-              {/* {!loading && tournament === "Blue Marline Cove Championship" && (
+            {/* {!loading && tournament === "Blue Marline Cove Championship" && (
                 <ChampionshipLeaderBoard
                   blueMarlineChampionSip={blueMarlineCoveChampionship}
                 />
               )} */}
-              {/* {!loading && tournament === "Chub Cay Classic" && (
+            {/* {!loading && tournament === "Chub Cay Classic" && (
                 <div className=" d-flex flex-column flex-lg-row gap-4">
                   <div className="left-leadberboard">
                     <ChubClayClassicLeaderBoard
@@ -448,7 +614,7 @@ const LeaderBoard = ({
                 </div>
               )} */}
 
-              {/* {!loading && tournament === "Chub Cay Open" && (
+            {/* {!loading && tournament === "Chub Cay Open" && (
                 <div className=" d-flex flex-column flex-lg-row gap-4">
                   <div className="left-leadberboard">
                     <ChubClayOpen
@@ -471,7 +637,7 @@ const LeaderBoard = ({
                   )}
                 </div>
               )} */}
-              {/* {!loading && tournament === "Chub Cay Invitational" && (
+            {/* {!loading && tournament === "Chub Cay Invitational" && (
                 <div className=" d-flex flex-column flex-lg-row gap-4">
                   <div className="left-leadberboard">
                     <ChubClayInvitational
@@ -494,9 +660,8 @@ const LeaderBoard = ({
                   )}
                 </div>
               )} */}
-            </div>
-          </section>
-        </div>
+          </div>
+        </section>
       </div>
 <<<<<<< HEAD
       {/* <p className="leaderboard_para mt-5">
