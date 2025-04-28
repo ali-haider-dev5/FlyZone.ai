@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 import React , {useState} from "react";
 import MiniNavbar from "../../components/MiniNavbar";
@@ -13,45 +14,80 @@ import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_C
 import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_large.png";
 import Avatar from 'react-avatar';
 import { CiCamera } from "react-icons/ci";
+=======
+import React, { useState, useEffect } from "react";
+import Avatar from "react-avatar";
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
 import { RiShip2Line } from "react-icons/ri";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdPhone } from "react-icons/md";
-import { useUpdateRegisterUserMutation } from "../../features/registerMeatFish/api";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import "../../assets/css/profile.css";
-import { Modal } from "react-bootstrap";
-import Gallery01 from "../../assets/images/new/gallery-01.png";
-import Gallery02 from "../../assets/images/new/gallery-02.png";
-import Gallery03 from "../../assets/images/new/gallery-03.png";
-import Gallery04 from "../../assets/images/new/gallery-04.png";
-import Gallery05 from "../../assets/images/new/gallery-05.png";
-import Gallery06 from "../../assets/images/new/gallery-06.png";
-import Gallery07 from "../../assets/images/new/gallery-07.png";
-import Gallery08 from "../../assets/images/new/gallery-08.png";
-import Image8 from "../../assets/images/new/image8.png";
-import Image9 from "../../assets/images/new/image9.png";
-import Image10 from "../../assets/images/new/10.png";
-import Image12 from "../../assets/images/new/12.png";
-import Image13 from "../../assets/images/new/13.png";
-import Image14 from "../../assets/images/new/14.png";
-import Image16 from "../../assets/images/new/16.png";
-import Image17 from "../../assets/images/new/17.png";
-import Image18 from "../../assets/images/new/18.png";
-import { setUser } from "../../features/user/userSlice";
-export default function Profile() {
-  const dispatch = useDispatch();
-  const userData = useSelector((state) => state.user?.user);
-  const [modalImage, setModalImage] = useState(null);
-  const [showModel, setShowModel] = useState(false);
-  const [profileImage, setProfileImage] = useState(null);
-  const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-  const [loading, setLoading] = useState(false)
-  const [image, setImage] = useState(null);
+import {
+  useGetOneUserMutation, useAddMemeberMutation,
+  useGetAllUserMutation,
+  useDeleteMemeberMutation,
+} from "../../features/user/api";
+import { useLocation } from "react-router-dom";
+import { IoMdArrowBack } from "react-icons/io";
+import { formatDateRange } from "../../utils/helpers";
+import { motion } from "framer-motion";
+import { ToastContainer, toast } from "react-toastify";
+import { IoTrashOutline } from "react-icons/io5";
+import Select from "../../components/Select";
+import Button from "../../components/Button";
+import { FiPlus, FiX } from "react-icons/fi";
+import Line from "../../assets/images/line.png";
+import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
+import BurunuBomaLogo from "../../assets/images/BurunuBomaImg.png";
 
-  const openModal = (src) => {
-    setModalImage(src);
-    setShowModel(true);
+export default function Profile() {
+  const userId = useSelector((state) => state?.user?.user.id);
+  const token = useSelector((state) => state?.user?.token);
+  const [userProfile, setUserProfile] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [showMemberSelect, setShowMemberSelect] = useState(false);
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [GetUserProfile, { isLoading: isFetching }] = useGetOneUserMutation();
+  const [users, setUsers] = useState([]);
+  const [AddMemeber] = useAddMemeberMutation();
+  const [GetAllUser] = useGetAllUserMutation();
+  const [DeleteMemeber] = useDeleteMemeberMutation();
+
+  const fetchData = async (shouldUpdateSelectedEvent = false) => {
+    try {
+      const profileRes = await GetUserProfile({ token, id: userId });
+      if (profileRes?.data?.user) {
+        setUserProfile(profileRes.data.user);
+
+        // Update selectedEvent if requested
+        if (shouldUpdateSelectedEvent && selectedEvent) {
+          const updatedEvent = profileRes.data.user.registeredEventsAsCaptain.find(
+            (e) => e.eventId === selectedEvent.eventId
+          );
+          setSelectedEvent(updatedEvent);
+        }
+      }
+
+      const allUsersRes = await GetAllUser({ token });
+      if (allUsersRes?.data?.success) {
+        const teamMemberIds = selectedEvent?.teamMembersList?.map(member => member.id) || [];
+      
+        const filteredUsers = allUsersRes.data.users.filter(
+          (u) =>
+            u.id !== selectedEvent?.scoringDetails?.userId && 
+            !teamMemberIds.includes(u.id) 
+        );
+      
+        setUsers(filteredUsers);
+      }
+      
+    } catch (error) {
+      toast.error("Error loading data");
+      console.error(error);
+    }
   };
+<<<<<<< HEAD
   const navLinks = {
     West: [
       {
@@ -71,42 +107,137 @@ export default function Profile() {
         width: "215",
       },
     ],
+=======
+
+
+
+  const userOptions = users.map((user) => ({
+    value: user.id,
+    label: user.firstName,
+  }));
+
+  const toggleMemberSelection = () => {
+    setShowMemberSelect(!showMemberSelect);
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
   };
 
+
+  const handleAddMembers = async () => {
+    try {
+      const memberIds = selectedOptions.map((option) => option.value);
+
+      if (memberIds.length === 0) {
+        toast.warn("Please select at least one team member before adding!");
+        return;
+      }
+
+      const data = {
+        eventId: selectedEvent.eventId,
+        captainId: selectedEvent?.scoringDetails?.userId,
+        teamMemberIds: memberIds,
+      };
+
+      const response = await AddMemeber({ data, token });
+
+      if (response?.data?.success) {
+        toast.success(response.data.message);
+        await fetchData(true);
+      } else {
+        toast.error("Failed to add members.");
+      }
+
+    } catch (err) {
+      console.error(err);
+      toast.error("Error adding members!");
+    }
+  };
+
+
+
+  const handleDelete = async (id) => {
+    try {
+      const data = {
+        eventId: selectedEvent.eventId,
+        captainId: selectedEvent?.scoringDetails?.userId,
+        teamMemberId: id,
+      };
+
+      const response = await DeleteMemeber({ data, token });
+
+      if (response?.data?.success) {
+        toast.success(response.data.message);
+        await fetchData(true);
+
+      } else {
+        toast.error("Failed to Delete members.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Error deleting members!");
+    }
+  };
+
+
+  const handleEventClick = (event) => {
+    setSelectedEvent(event);
+  };
+
+  const handleBackToProfile = () => {
+    setSelectedEvent(null);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [userId, selectedEvent]);
+
+
+
+
   return (
-    <div className="container layout-space">
-      <div className="main-forum-detail-1">
-        {/* Profile Section */}
+<div className="container layout-space">
+  <div className="main-forum-detail-1">
+    {/* Profile Section */}
+    {!selectedEvent ? (
+      <div>
         <div className="d-flex flex-column justify-content-center text-center">
           <div className="d-flex justify-content-center w-full">
             <div className="d-flex justify-content-center w-full flex-column align-items-center">
-            <Avatar size="120" name={userData?.name} src={userData?.profile_image} round={true} />
-            
+              <Avatar
+                size="120"
+                name={userProfile?.firstName}
+                src={userProfile?.imageUrl}
+                round={true}
+              />
             </div>
-
           </div>
-          <h5 className="mt-2">{userData?.name || "Guest User"}</h5>
-          <p>{userData?.email}</p>
+          <h5 className="mt-2">{userProfile?.firstName || "Guest User"}</h5>
+          <p>{userProfile?.email}</p>
           <hr />
         </div>
+
         <div className="details">
-          <div className="">
-            <h5 className="text-left mb-3">Contact Info</h5>
-            <div className="d-flex flex-column flex-md-row justify-content-center gap-2 gap-md-5  ps-md-5">
-              <div className="d-flex flex-grow-1 align-items-center">
-                <span class="info-check"><RiShip2Line /> </span>
-                <p className="mb-0">{userData?.boat_name}</p>
-              </div>
-              <div className="d-flex flex-grow-1 flex-row align-items-center">
-                <span class="info-check"><MdPhone /> </span>
-                <p className="mb-0">{userData?.phone}</p>
-              </div>
-              <div className="d-flex flex-grow-1 align-items-center">
-                <span class="info-check"><IoLocationOutline /> </span>
-                <p className="mb-0">{userData?.address}</p>
-              </div>
+          <h5 className="text-left mb-3">Contact Info</h5>
+          <div className="d-flex flex-column flex-md-row justify-content-center gap-2 gap-md-5 ps-5 ps-md-5">
+            <div className="d-flex flex-grow-1 align-items-center">
+              <span className="info-check">
+                <RiShip2Line />
+              </span>
+              <p className="mb-0">{userProfile?.email}</p>
+            </div>
+            <div className="d-flex flex-grow-1 flex-row align-items-center">
+              <span className="info-check">
+                <MdPhone />
+              </span>
+              <p className="mb-0">{userProfile?.phoneNo}</p>
+            </div>
+            <div className="d-flex flex-grow-1 align-items-center">
+              <span className="info-check">
+                <IoLocationOutline />
+              </span>
+              <p className="mb-0">{userProfile?.address}</p>
             </div>
           </div>
+<<<<<<< HEAD
           <div>
             <h1>Events</h1>
             <div className="modal-body event-model-container">
@@ -245,5 +376,188 @@ export default function Profile() {
       </div>
       <Footer />
     </>
+=======
+        </div>
+        <hr />
+
+        {/* Events as Captain */}
+        <div className="d-flex flex-column align-items-left justify-content-left">
+          <h5>Events as Captain</h5>
+          {userProfile?.registeredEventsAsCaptain.length === 0 ? (
+            <p className="text-center">You have not registered for any events!</p>
+          ) : (
+            <div className="p-3 event-list">
+              {userProfile?.registeredEventsAsCaptain?.map((event, index) => (
+                <div key={index} className="event-card">
+                  <img width={100} alt={event?.imageUrl} src={event?.imageUrl} />
+                  <p>{event.eventName}</p>
+                  <button
+                    className="btn btn-registerr text-decoration-none text-white"
+                    onClick={() => handleEventClick(event)}
+                  >
+                    View Event
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Events as Team Member */}
+        <div className="d-flex flex-column align-items-left justify-content-left">
+          <h5>Events as Team Member</h5>
+          {userProfile?.registeredEventsAsTeamMember.length === 0 ? (
+            <p className="text-center">You have not registered for any events!</p>
+          ) : (
+            <div className="p-3 event-list">
+              {userProfile?.registeredEventsAsTeamMember?.map((event, index) => (
+                <div key={index} className="event-card">
+                  <img width={100} alt={event?.imageUrl} src={event?.imageUrl} />
+                  <p>{event.eventName}</p>
+                  <button
+                    className="btn btn-registerr text-decoration-none text-white"
+                    onClick={() => handleEventClick(event)}
+                  >
+                    View Event
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    ) : (
+      <div>
+        <div className="d-flex flex-column align-items-left justify-content-left">
+          <section>
+            <div className="container mt-4 add-z-index overflow-hidden">
+              <div className="row">
+                <div className="col-sm-12 col-md-12 col-lg-6">
+                  <div className="des-container">
+                    <IoMdArrowBack
+                      className="cursor-pointer fs-1"
+                      onClick={handleBackToProfile}
+                    />
+                    <h2 className="title">{selectedEvent.eventName} Tournament</h2>
+                    <div className="des">
+                      <img src={Line} alt="line" className="responsive-line" />
+                      <p className="text-center fw-bold">
+                        {formatDateRange(selectedEvent?.startDate, selectedEvent?.endDate)}
+                      </p>
+                    </div>
+                    <p className="events-para">{selectedEvent?.eventDescription}</p>
+                  </div>
+                </div>
+                <div className="col-sm-12 col-md-12 col-lg-6 d-flex flex-column gap-4 justify-content-center">
+                  <div className="d-flex justify-content-center mb-4">
+                    {selectedEvent.eventSlug === "burunu-boma" ? (
+                      <img src={BurunuBomaLogo} alt="Burunu Boma Logo" width="250" />
+                    ) : (
+                      <img src={FlyZoneLogo} alt="Fly Zone Logo" width="250" />
+                    )}
+                  </div>
+                  <motion.div
+                    className="d-flex justify-content-center mt-0"
+                    initial={{ x: "100vw", opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 60,
+                      damping: 15,
+                      delay: 0.5,
+                    }}
+                  >
+                    <img
+                      src={selectedEvent.imageUrl}
+                      alt="West End Meatfish Mania"
+                      width="220"
+                    />
+                  </motion.div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Conditionally render Add Members button */}
+          {userProfile?.registeredEventsAsTeamMember.length === 0 && (
+            <div className="mb-4 text-end">
+              <Button
+                startIcon={showMemberSelect ? <FiX /> : <FiPlus />}
+                text={showMemberSelect ? "Cancel" : "Add Members"}
+                onClick={toggleMemberSelection}
+                variant={showMemberSelect ? "danger" : "primary"}
+              />
+            </div>
+          )}
+
+          {showMemberSelect && (
+            <div className="p-4 shadow rounded-3 bg-white text-start">
+              <h4 className="mb-3">Select Team Members</h4>
+              <Select
+                isMulti
+                options={userOptions}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Choose members..."
+                disableWidth={true}
+              />
+              <div className="d-flex justify-content-end mt-3">
+                <Button
+                  startIcon={<FiPlus />}
+                  text="Add to Team"
+                  onClick={handleAddMembers}
+                />
+              </div>
+            </div>
+          )}
+
+        </div>
+        <div className="d-flex flex-column align-items-start justify-content-start mt-3">
+          <h5>Team Members</h5>
+          <div className="p-3 event-list">
+            {selectedEvent?.teamMembersList?.length > 0 ? (
+              selectedEvent.teamMembersList.map((member, index) => (
+                <div key={index}>
+                  <span className="position-relative tournament-box">
+                    <div className="text-center mb-3">
+                      <Avatar
+                        size="100"
+                        name={member?.firstName}
+                        src={member?.imageUrl}
+                        round={false}
+                      />
+                    </div>
+
+                    {/* Conditionally render the delete icon */}
+                    {userProfile?.registeredEventsAsTeamMember.length === 0 && (
+                      <div
+                        className="delete-icon position-absolute cursor-pointer"
+                        onClick={() => handleDelete(member.id)}
+                      >
+                        <IoTrashOutline />
+                      </div>
+                    )}
+
+                    <div>
+                      <p><strong>Name:</strong> {member.firstName}</p>
+                      <p><strong>Email:</strong> {member.email}</p>
+                      <p><strong>Role:</strong> Member</p>
+                    </div>
+                  </span>
+                </div>
+              ))
+            ) : (
+              <p>No team members found.</p>
+            )}
+          </div>
+        </div>
+        <hr />
+        <ToastContainer />
+      </div>
+    )}
+  </div>
+</div>
+
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
   );
 }

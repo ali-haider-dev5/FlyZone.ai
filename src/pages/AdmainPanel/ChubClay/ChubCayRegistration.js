@@ -10,6 +10,7 @@ import EditModal from "./EditModel";
 
 import "../../../assets/css/dashboard.css";
 import "react-toastify/dist/ReactToastify.css";
+import {tournamentData} from '../../../utils/dummyData';
 
 const ChubCayRegistration = () => {
   const [showModal, setShowModal] = useState(false);
@@ -21,6 +22,7 @@ const ChubCayRegistration = () => {
   
   const [GetTournament, { isLoading: isFetching }] = useGetTournamentMutation();
 
+<<<<<<< HEAD:src/pages/AdmainPanel/ChubClay/ChubCayRegistration.js
   // Fetch tournament records
   const getTournamentRecord = async () => {
     try {
@@ -38,10 +40,25 @@ const ChubCayRegistration = () => {
       toast.error("Something went wrong while fetching data.");
     }
   };
+=======
 
-  useEffect(() => {
-    getTournamentRecord();
-  }, []);
+  // // Fetch tournament records
+  // const getTournamentRecord = async () => {
+  //   try {
+  //     const response = await GetTournament();
+  //     if (response?.data) {
+  //       const filteredData = tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay")
+  //       setShowRecords(tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay"));
+  //     }
+  //   } catch (err) {
+  //     toast.error("Something went wrong while fetching data.");
+  //   }
+  // };
+>>>>>>> 2ff50bc ( Node js flyzone migration completed):src/pages/AdminPanel/ChubClay/ChubCayRegistration.js
+
+  // useEffect(() => {
+  //   getTournamentRecord();
+  // }, []);
 
   // Open add modal
   const handleCreateRegister = () => {
@@ -92,10 +109,17 @@ const ChubCayRegistration = () => {
       <td>{record.angler_name || "N/A"}</td>
       <td>{record.number_of_team_members || "N/A"}</td>
       <td className="image-pointer">
+<<<<<<< HEAD:src/pages/AdmainPanel/ChubClay/ChubCayRegistration.js
         <img onClick={() => handleEditClick(record)} src={EditIcon} alt="Edit" width={20} height={20} />
       </td>
       <td className="image-pointer">
         <img onClick={() => showDeleteModalHandler(record.id)} src={RemoveIcon} alt="Delete" width={25} height={25} />
+=======
+        <div className="d-flex gap-2">
+        <BiSolidEdit onClick={() => handleEditClick(record)} className="fs-4 text-success disabled-svg " />
+        <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger disabled-svg" />
+          </div>
+>>>>>>> 2ff50bc ( Node js flyzone migration completed):src/pages/AdminPanel/ChubClay/ChubCayRegistration.js
       </td>
     </tr>
   );
@@ -104,10 +128,15 @@ const ChubCayRegistration = () => {
     <>
       <ToastContainer />
       <div className="d-flex justify-content-end">
+<<<<<<< HEAD:src/pages/AdmainPanel/ChubClay/ChubCayRegistration.js
         <button onClick={handleCreateRegister} className="add-btn">Add +</button>
+=======
+      {/* <Button startIcon={<BsClipboard2Plus />} text="Add Tournament" className="d-flex gap-2 align-items-center" onClick={handleCreateRegister} /> */}
+>>>>>>> 2ff50bc ( Node js flyzone migration completed):src/pages/AdminPanel/ChubClay/ChubCayRegistration.js
       </div>
 
       <div className="mt-4">
+<<<<<<< HEAD:src/pages/AdmainPanel/ChubClay/ChubCayRegistration.js
         <Table columns={columns} data={showRecords} renderRow={renderRow} />
       </div>
 
@@ -127,6 +156,14 @@ const ChubCayRegistration = () => {
           refreshData={getTournamentRecord}
         />
       )}
+=======
+        <Table columns={columns} data={tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay")} renderRow={renderRow} loading={isFetching} />
+      </div>
+      {/* <AddModal show={showModal} onClose={handleCloseModal} refreshData={getTournamentRecord} />
+      <EditModal show={showEditModal} onClose={handleCloseEditModal} data={selectedData} refreshData={getTournamentRecord} />
+      <DeleteModal show={showConfirmDeleteModal} onClose={handleCloseDeleteModal} data={deletingRecordId} refreshData={getTournamentRecord}
+      /> */}
+>>>>>>> 2ff50bc ( Node js flyzone migration completed):src/pages/AdminPanel/ChubClay/ChubCayRegistration.js
     </>
   );
 };

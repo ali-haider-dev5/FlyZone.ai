@@ -6,33 +6,33 @@ export const EventUploadApi = createApi({
   endpoints: (builder) => ({
     GetEvent: builder.mutation({
       query: () => ({
-        url: `/api/events`,
+        url: `/events`,
         method: "GET",
       }),
     }),
     CreateEventsTypes: builder.mutation({
       query: (data) => ({
-        url: `/api/events`,
+        url: `/events`,
         method: "POST",
         body: data,
       }),
     }),
     CreateEvent: builder.mutation({
       query: (data) => ({
-        url: `/api/event-details`,
+        url: `/event-details`,
         method: "POST",
         body: data,
       }),
     }),
     GetEventDetails: builder.mutation({
       query: (data) => ({
-        url: `/api/event-details?title=${data}`,
+        url: `/event-details?title=${data}`,
         method: "GET",
       }),
     }),
     DeleteEvent: builder.mutation({
       query: (data) => ({
-        url: `/api/events/${data}`,
+        url: `/events/${data}`,
         method: "DELETE",
       }),
     }),

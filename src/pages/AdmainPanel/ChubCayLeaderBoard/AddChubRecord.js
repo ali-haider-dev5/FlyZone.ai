@@ -93,7 +93,7 @@ const AddChubCayRecordModal = ({
         requestFormData.append("tournament_id", formData?.id);
 
         response = await axios.post(
-          "https://flyzone.ai/flyzone_laravel/api/create-fish-weight",
+          `${process.env.REACT_APP_DEV_URL}/create-fish-weight`,
           requestFormData,
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -108,7 +108,7 @@ const AddChubCayRecordModal = ({
         requestFormData.append("tournament_id", formData?.tournament_id);
 
         response = await axios.post(
-          "https://flyzone.ai/flyzone_laravel/api/update-fish-weight",
+          `${process.env.REACT_APP_DEV_URL}/update-fish-weight`,
           requestFormData,
           { headers: { Authorization: `Bearer ${token}` } }
         );

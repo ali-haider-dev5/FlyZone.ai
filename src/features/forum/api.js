@@ -1,0 +1,124 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { DevbaseUrl } from '../../apis/base';
+import {baseQuery} from '../../utils/common';
+
+export const ForumApi = createApi({
+  reducerPath: "Forum",
+  baseQuery,
+  endpoints: (builder) => ({
+    GetCategory: builder.mutation({
+      query: () => ({
+        url: `/forum-categories`,
+        method: "GET",
+      }),
+    }),
+    GetTypes: builder.mutation({
+      query: () => ({
+        url: `/forum-types`,
+        method: "GET",
+      }),
+    }),
+    GetByIdCategory: builder.mutation({
+      query: (id) => ({
+        url: `/forum-categories/${id}`,
+        method: "GET",
+      }),
+    }),
+    GetByIdThreads: builder.mutation({
+      query: (id) => ({
+        url: `/threads/${id}`,
+        method: "GET",
+      }),
+    }),
+    GetByIdTypes: builder.mutation({
+      query: (id) => ({
+        url: `/forum-subcategories/${id}`,
+        method: "GET",
+      }),
+    }),
+    GetSubCategory: builder.mutation({
+      query: (value) => ({
+        url: `/forum-subcategories?name=${value}`,
+        method: "GET",
+      }),
+    }),
+    CreateTypes: builder.mutation({
+      query: (data) => ({
+        url: `/forum-types`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    CreateCategory: builder.mutation({
+      query: (data) => ({
+        url: `/forum-categories`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    GetOneThreadComments: builder.mutation({
+      query: (id) => ({
+        url: `/chat/messages/${id}`,
+        method: "GET",
+      }),
+    }),
+    CreateSubCategory: builder.mutation({
+      query: (data) => ({
+        url: `/forum-subcategories`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    CreateThread: builder.mutation({
+      query: (data) => ({
+        url: `/threads`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    CreateComment: builder.mutation({
+      query: (data) => ({
+        url: `/chat/send`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    UpdateForum: builder.mutation({
+      query: (data) => ({
+        url: `/forum-categories`,
+        method: "POST",
+        body: data,
+      }),
+    }),
+    DeleteCategory: builder.mutation({
+      query: (data) => ({
+        url: `/forum-categories/${data}`,
+        method: "DELETE",
+      }),
+    }),
+    DeleteTypes: builder.mutation({
+      query: (data) => ({
+        url: `/forum-types/${data}`,
+        method: "DELETE",
+      }),
+    }),
+  }),
+});
+
+export const {
+  useGetCategoryMutation,
+  useGetTypesMutation,
+  useGetByIdThreadsMutation,
+  useCreateCategoryMutation,
+  useCreateTypesMutation,
+  useCreateSubCategoryMutation,
+  useCreateThreadMutation,
+  useUpdateForumMutation,
+  useDeleteCategoryMutation,
+  useDeleteTypesMutation,
+  useGetByIdCategoryMutation,
+  useGetByIdTypesMutation,
+  useCreateCommentMutation,
+  useGetOneThreadCommentsMutation,
+  useGetSubCategoryMutation
+} = ForumApi;

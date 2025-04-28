@@ -56,7 +56,7 @@ const AddRecordModal = ({
         requestFormData.append("day_number", day);
         requestFormData.append("fish_weight", formData.fishWeight);
         const response = await axios.post(
-          "https://flyzone.ai/flyzone_laravel/api/create-fish-weight",
+          `${process.env.REACT_APP_DEV_URL}api/create-fish-weight`,
           requestFormData,
           {
             headers: {
@@ -87,7 +87,7 @@ const AddRecordModal = ({
         requestFormData.append("fish_weight", formData.fishWeight);
 
         const response = await axios.post(
-          "https://flyzone.ai/flyzone_laravel/api/update-fish-weight",
+          `${process.env.REACT_APP_DEV_URL}update-fish-weight`,
           requestFormData,
           {
             headers: {

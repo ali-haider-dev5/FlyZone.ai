@@ -32,7 +32,11 @@ const ChatBox = ({ closeChatBox }) => {
       formData.append("query", inputText);
 
       const response = await axios.post(
+<<<<<<< HEAD
         "http://10.229.220.21/api/chat_form",
+=======
+        `${process.env.REACT_APP_DEV_URL}/api/chat_form`,
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
         formData,
         {
           headers: {

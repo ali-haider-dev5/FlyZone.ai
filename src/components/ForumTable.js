@@ -57,10 +57,64 @@ export default function ForumTable({ title }) {
             },
         ],
     }
+<<<<<<< HEAD
     const formData = randomData[title] || []
     return (
         <div className="container forum-container mt-4">
             <h1>{title} <span>Forums</span></h1>
+=======
+    setLoading(false);
+  };
+  // useEffect(() => {
+  //   GetTypesData();
+  // }, []);
+
+  // Fetch Subcategory Count for Each Category
+  const fetchSubCategoryLength = async (categoryId) => {
+    try {
+      const response = await GetCategory(categoryId);
+      const subCategoryLength =
+        response?.data?.data?.sub_categories?.length || 0;
+      setSubCategoryCounts((prev) => ({
+        ...prev,
+        [categoryId]: subCategoryLength,
+      }));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // When Types are Fetched, Fetch Subcategory Counts
+  useEffect(() => {
+    if (types.length > 0) {
+      types.forEach((type) => {
+        type.category.forEach((forum) => {
+          fetchSubCategoryLength(forum.id);
+        });
+      });
+    }
+  }, [types]);
+
+  return (
+    <div className="container forum-container mt-4">
+      {loading && (
+        <div className="d-flex justify-content-center align-items-center mt-4 p-5">
+          <div className="spinner-border text-primary" role="status"></div>
+        </div>
+      )}
+
+      {!loading && types?.length === 0 && (
+        <p className="text-center mt-4">No Forum Types found</p>
+      )}
+
+      {!loading &&
+        types?.map((type) => (
+          <div key={type.id}>
+            <h2 className="text-center mb-5">
+              {type.name} <span>Forums</span>
+            </h2>
+
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
             <div className="main-forum-table">
                 {/* Table Header */}
                 <div className="forum-table-head">

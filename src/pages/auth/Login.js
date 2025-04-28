@@ -1,8 +1,12 @@
 import React, { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup"
 import { motion } from "framer-motion";
+<<<<<<< HEAD
 import { Link } from "react-router-dom";
 import { convertToFormData } from '../../utils/helpers'
+=======
+import { Link,useLocation } from "react-router-dom";
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form"
@@ -22,15 +26,21 @@ import "../../assets/css/login.css";
 
 
 export default function Login() {
+  const location = useLocation();
   const schema = getValidationSchema("login");
 
   const {
     register,
     handleSubmit,
     formState: { errors },
+<<<<<<< HEAD
   } = useForm({ resolver: yupResolver(schema) })
 
 
+=======
+  } = useForm({ resolver: yupResolver(schema) });
+  const from = location.state?.from?.pathname || "/";
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
   const [createUser] = useLoginUserMutation();
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false);
@@ -41,7 +51,9 @@ export default function Login() {
 
   const onSubmit = async (data) => {
     setLoading(true);
+  
     try {
+<<<<<<< HEAD
       const formData = convertToFormData(data)
       const response = await createUser(formData).unwrap();
 
@@ -49,28 +61,53 @@ export default function Login() {
         dispatch(setUser({ user: response?.data }));
         localStorage.setItem("authToken", response?.access_token);
         toast.success(response?.messages[0]);
+=======
+      const response = await createUser(data).unwrap();
+  
+      if (response.success) {
+        const { user, token } = response;
+        dispatch(setUser({ user, token }));
+        localStorage.setItem("authToken", token);
+        localStorage.setItem("user", JSON.stringify(user));
+        toast.success("User is Login Successfully");
+  
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
         setTimeout(() => {
-          // Retrieve the last visited route before login
           const redirectPath = localStorage.getItem("redirectPath") || "/";
-
-          // Clear the stored path after use
           localStorage.removeItem("redirectPath");
-
-          if (response?.data?.user_type === "admin") {
-            navigate("/admin-dashboard/registration");
+  
+          const isBurunuRegister = from === "/tournaments/burunu-Boma/register";
+  
+          if (user?.role === "admin") {
+            if (isBurunuRegister) {
+              navigate(from, { replace: true });
+            } else {
+              navigate("/admin-dashboard/registration");
+            }
           } else {
-            navigate(redirectPath);
+            if (isBurunuRegister) {
+              navigate(from, { replace: true });
+            } else {
+              navigate(redirectPath);
+            }
           }
         }, 1000);
+<<<<<<< HEAD
       }
       else {
         toast.error(response?.messages[0]);
+=======
+      } else {
+        toast.error(response?.message);
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
       }
     } catch (error) {
-      toast.error(error.message || "Something went wrong");
+      toast.error(error?.data?.message || "Failed to login.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
+  
 
 
   return (

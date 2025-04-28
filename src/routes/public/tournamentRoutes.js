@@ -1,5 +1,7 @@
 import React, { lazy } from "react";
 import { Route } from "react-router-dom";
+import { getTokenFromLocalStorage } from "../../utils/helpers";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 // Lazy load tournament components
 const WahooOpen = lazy(() =>
@@ -12,6 +14,10 @@ const WahooOpenRules = lazy(() =>
   import("../../pages").then(module => ({ default: module.WahooOpenRules }))
 );
 
+const WahooOpenResortAndMarina = lazy(() =>
+  import("../../pages").then(module => ({ default: module.WahooOpenResortAndMarina }))
+);
+
 const ChampionShip = lazy(() =>
   import("../../pages").then(module => ({ default: module.ChampionShip }))
 );
@@ -20,6 +26,9 @@ const ChampionShipGallery = lazy(() =>
 );
 const ChampionShipRules = lazy(() =>
   import("../../pages").then(module => ({ default: module.ChampionShipRules }))
+);
+const ChampionShipResortAndMarina = lazy(() =>
+  import("../../pages").then(module => ({ default: module.ChampionShipResortAndMarina }))
 );
 
 const ChubClayClassicInformation = lazy(() =>
@@ -70,40 +79,71 @@ const BurunuBomaInformation = lazy(() =>
 const BurunuBomaRules = lazy(() =>
   import("../../pages").then(module => ({ default: module.BurunuBomaRules }))
 );
+const BurunuBomaDetails = lazy(() =>
+  import("../../pages").then(module => ({ default: module.BurunuBomaDetails }))
+);
+const BurunuRegistration = lazy(() =>
+  import("../../pages").then((module) => ({
+    default: module.BurunuRegistration,
+  }))
+);
+
+const PrivateRoute = () => {
+
+  const token = getTokenFromLocalStorage()?.token;
+  const location = useLocation();
+
+  if (!token) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  return <Outlet />;
+
+};
+
 const TournamentRoutes = () => (
   <>
     {/* Wahoo */}
-    <Route path="/tournaments/wahoo-open" element={<WahooOpen />} />
-    <Route path="/tournaments/wahoo-open/gallery" element={<WahooOpenGallery />} />
-    <Route path="/tournaments/wahoo-open/rules" element={<WahooOpenRules />} />
+    <Route path="/tournaments/blue-marlin-cove-wahoo-open" element={<WahooOpen />} />
+    <Route path="/tournaments/blue-marlin-cove-wahoo-open/gallery" element={<WahooOpenGallery />} />
+    <Route path="/tournaments/blue-marlin-cove-wahoo-open/rules" element={<WahooOpenRules />} />
+    <Route path="/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina" element={<WahooOpenResortAndMarina />} />
+
 
     {/* Championship */}
-    <Route path="/tournaments/championship" element={<ChampionShip />} />
-    <Route path="/tournaments/championship/gallery" element={<ChampionShipGallery />} />
-    <Route path="/tournaments/championship/rules" element={<ChampionShipRules />} />
+    <Route path="/tournaments/blue-marlin-cove-championship" element={<ChampionShip />} />
+    <Route path="/tournaments/blue-marlin-cove-championship/gallery" element={<ChampionShipGallery />} />
+    <Route path="/tournaments/blue-marlin-cove-championship/rules" element={<ChampionShipRules />} />
+    <Route path="/tournaments/blue-marlin-cove-championship/resort-and-marina" element={< ChampionShipResortAndMarina />} />
+
 
     {/* Chub Cay Classic */}
-    <Route path="/tournaments/chub-cay-classic" element={<ChubClayClassicInformation />} />
-    <Route path="/tournaments/chub-cay-classic/rules" element={<ChubClayClassicRules />} />
-    <Route path="/tournaments/chub-cay-classic/gallery" element={<ChubClayClassicGallery />} />
+    <Route path="/tournaments/chub-cay-classic-2025" element={<ChubClayClassicInformation />} />
+    <Route path="/tournaments/chub-cay-classic-2025/rules" element={<ChubClayClassicRules />} />
+    <Route path="/tournaments/chub-cay-classic-2025/gallery" element={<ChubClayClassicGallery />} />
 
-    <Route path="/tournaments/chub-cay-open" element={<ChubClayOpenInformation />} />
-    <Route path="/tournaments/chub-cay-open/rules" element={<ChubClayOpenRules />} />
-    <Route path="/tournaments/chub-cay-open/gallery" element={<ChubClayOpenGallery />} />
+    <Route path="/tournaments/chub-cay-open-2025" element={<ChubClayOpenInformation />} />
+    <Route path="/tournaments/chub-cay-open-2025/rules" element={<ChubClayOpenRules />} />
+    <Route path="/tournaments/chub-cay-open-2025/gallery" element={<ChubClayOpenGallery />} />
 
-    
-    <Route path="/tournaments/chub-cay-invitational" element={<ChubClayInvitationalInformation />} />
-    <Route path="/tournaments/chub-cay-invitational/rules" element={<ChubClayInvitationalRules />} />
-    <Route path="/tournaments/chub-cay-invitational/gallery" element={<ChubClayInvitationalGallery />} />
+
+    <Route path="/tournaments/chub-cay-invitational-2025" element={<ChubClayInvitationalInformation />} />
+    <Route path="/tournaments/chub-cay-invitational-2025/rules" element={<ChubClayInvitationalRules />} />
+    <Route path="/tournaments/chub-cay-invitational-2025/gallery" element={<ChubClayInvitationalGallery />} />
 
     {/* West End Madness */}
-    <Route path="/tournaments/west-end-meatfish-mania" element={<WestEndMeatFishManiaInformation/>} />
+    <Route path="/tournaments/west-end-meatfish-mania" element={<WestEndMeatFishManiaInformation />} />
     <Route path="/tournaments/west-end-meatfish-mania/rules" element={<WestEndMeatFishManiaRules />} />
     <Route path="/tournaments/west-end-meatfish-mania/gallery" element={<WestEndMeatFishManiaGallery />} />
     <Route path="/tournaments/west-end-meatfish-mania/optional" element={<WestEndMeatFishManiaOptional />} />
 
-    <Route path="/tournaments/burunu-Boma" element={<BurunuBomaInformation/>} />
-    <Route path="/tournaments/burunu-Boma/rules" element={<BurunuBomaRules />} />
+    <Route path="/tournaments/burunu-boma" element={<BurunuBomaInformation />} />
+
+    <Route path="/tournaments/burunu-boma/rules" element={<BurunuBomaRules />} />
+    <Route path="/tournaments/burunu-boma/details" element={<BurunuBomaDetails />} />
+
+    <Route element={<PrivateRoute />}>
+      <Route path="/tournaments/burunu-boma/register" element={<BurunuRegistration />} />
+    </Route>
 
   </>
 );

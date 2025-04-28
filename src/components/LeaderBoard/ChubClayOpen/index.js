@@ -1,31 +1,52 @@
-import React, { useState, useEffect } from "react";
-import Table from "../../Table";
+import React from "react";
+import { chubClayOpen } from "../../../utils/dummyData";
+import LeaderboardTable from "../LeaderBoardTable";
 
-const ChubClayOpen = ({ chubClayClassic }) => {
-  const [tournamentData, setTournamentData] = useState({
-    day_1: [],
-    day_2: [],
-    over_all: [],
-  });
+const ChubClayOpen = ({ pageType = "full" }) => {
+  const getFishPoints = (type) => {
+    switch (type) {
+      case "Blue Marlin":
+        return 500;
+      case "white Marlins":
+        return 200;
+      case "Sail Fish":
+        return 100;
+      default:
+        return 0;
+    }
+  };
 
+<<<<<<< HEAD
   useEffect(() => {
     leaderBoardDataHandler();
   }, [chubClayClassic]);
 
   const leaderBoardDataHandler = () => {
+=======
+  const transformData = () => {
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
     const transformedData = {
       day_1: [],
       day_2: [],
       over_all: [],
     };
 
+<<<<<<< HEAD
     chubClayClassic.forEach((item) => {
+=======
+    chubClayOpen.forEach((item) => {
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
       let day1Score = 0;
       let day2Score = 0;
-      let lastCatchTime = null; // Track the last catch time
-  
+      let lastCatchTime = null;
+
       item.fish_weights.forEach((fish) => {
         const dayKey = `day_${fish.day_number}`;
+<<<<<<< HEAD
+=======
+        const points = getFishPoints(fish.fish_type);
+        const fishCatchTime = new Date(fish.catch_up_time);
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
 
         if (transformedData[dayKey]) {
           transformedData[dayKey].unshift({
@@ -37,23 +58,19 @@ const ChubClayOpen = ({ chubClayClassic }) => {
             species: fish.fish_type,
             point: "100",
           });
-  
-          // Update total score for each day
-          const fishCatchTime = new Date(fish.catch_up_time);
+
           if (fish.day_number === 1) {
             day1Score += points;
           } else if (fish.day_number === 2) {
             day2Score += points;
           }
-  
-          // Track the last fish catch time for tie-breaking
+
           if (!lastCatchTime || fishCatchTime > lastCatchTime) {
             lastCatchTime = fishCatchTime;
           }
         }
       });
-  
-      // Add to overall leaderboard
+
       if (day1Score > 0 || day2Score > 0) {
         transformedData.over_all.push({
           id: item.id,
@@ -62,35 +79,30 @@ const ChubClayOpen = ({ chubClayClassic }) => {
           day_1_total: day1Score,
           day_2_total: day2Score,
           total_score: day1Score + day2Score,
-          last_catch_time: lastCatchTime ? lastCatchTime.getTime() : Infinity,  // Track the last catch time
+          last_catch_time: lastCatchTime ? lastCatchTime.getTime() : Infinity,
         });
       }
     });
-  
-    // Sorting overall leaderboard by total score and then by last catch time (for tie-breaking)
+
+    // Sort by rules
     transformedData.over_all.sort((a, b) => {
       if (b.total_score !== a.total_score) {
-        return b.total_score - a.total_score; // Higher total score wins
+        return b.total_score - a.total_score;
       }
-  
-      if (a.last_catch_time !== b.last_catch_time) {
-        return a.last_catch_time - b.last_catch_time; // Earliest catch time wins
-      }
-  
-      return 0; // If still tied, keep the order unchanged
+      return a.last_catch_time - b.last_catch_time;
     });
-  
-    // Sorting Day 1 fish catches by release time (catch-up time), latest catch will be at the top
-    transformedData.day_1.sort((a, b) => new Date(b.release) - new Date(a.release));
-  
-    // Sorting Day 2 fish catches by release time (catch-up time), latest catch will be at the top
-    transformedData.day_2.sort((a, b) => new Date(b.release) - new Date(a.release));  // Corrected sort to match Day 1 logic
-  
-    setTournamentData(transformedData);
-  };
-  
-  
 
+    transformedData.day_1.sort(
+      (a, b) => new Date(b.release) - new Date(a.release)
+    );
+    transformedData.day_2.sort(
+      (a, b) => new Date(b.release) - new Date(a.release)
+    );
+
+    return transformedData;
+  };
+
+  const tournamentData = transformData();
 
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
@@ -132,6 +144,7 @@ const ChubClayOpen = ({ chubClayClassic }) => {
   ];
 
   return (
+<<<<<<< HEAD
     <>
       {/* Overall Chub Cay Classic */}
       <div className="table-section">
@@ -184,6 +197,26 @@ const ChubClayOpen = ({ chubClayClassic }) => {
         </div>
       </div>
     </>
+=======
+    <LeaderboardTable
+      tabs={[
+        { label: "Overall Score", key: "overall" },
+        { label: "Day 1 - 28th March 2025", key: "day1" },
+        { label: "Day 2 - 29th March 2025", key: "day2" },
+      ]}
+      columnsMap={{
+        overall: ChubCayOverScore,
+        day1: ChubCayDays,
+        day2: ChubCayDays,
+      }}
+      dataMap={{
+        overall: tournamentData.over_all,
+        day1: tournamentData.day_1,
+        day2: tournamentData.day_2,
+      }}
+      pageType={pageType}
+    />
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
   );
 };
 

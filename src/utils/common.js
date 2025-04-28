@@ -22,7 +22,7 @@ import Start2 from "../assets/images/start-heo-img-2.png";
 };
 
  const baseQuery = fetchBaseQuery({
-  baseUrl: "https://flyzone.ai/flyzone_laravel",
+  baseUrl: process.env.REACT_APP_DEV_URL,
   prepareHeaders: (headers) => {
     const token = localStorage.getItem("authToken");
     if (token) {

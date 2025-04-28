@@ -3,16 +3,23 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
-import GetService from "../../components/GetService";
-import Counter from "../../components/Counter";
-// Images
+
 import HomeMain from "../../assets/images/HomeMain.png";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
+<<<<<<< HEAD
 import Table from "../../components/Table";
 import LeaderBoard from '../../pages/LeaderBoard/index'
+=======
+import LeaderBoard from "../LeaderBoard/index";
+import "../../assets/css/LeaderBoard.css";
+import NextEvents from "../../components/NextEvents";
+import OurPodcast from "../../components/OurPodcast";
+import FlyzoneMemories from "../../components/FlyzoneMemories";
+
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
 export default function Home() {
   const navigate = useNavigate();
   const [tournament, setTournament] = useState("Blue Marline Cove Wahoo Open");
@@ -272,7 +279,12 @@ export default function Home() {
                   <Typewriter text="Setting New Standards" className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
+<<<<<<< HEAD
                   in Sports and Entertainment with AI-Driven Experiences
+=======
+                  in Sports and Entertainment <br></br> with AI-Driven
+                  Experiences
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
                 </h2>
                 <p className="des">
                   Flyzone specializes in delivering IT solutions tailored to the
@@ -365,6 +377,7 @@ export default function Home() {
           </div>
         </div>
       </div>
+<<<<<<< HEAD
       <div className="rating-section">
         <div className="container">
           <div className="d-flex justify-content-between text-center flex-column flex-lg-row">
@@ -398,6 +411,28 @@ export default function Home() {
       <LeaderBoard  show label />
       <GetService />
       <Footer />
+=======
+      <div className="my-5">
+        <UpcomingEvents />
+      </div>
+
+      <div>
+        <NextEvents />
+      </div>
+
+      <div className=" bg-image-section">
+        <div className="container bg-overlay ">
+          <div className="container text-center pt-5">
+            <h1 className="leaderboard-h1 text-white">
+              Events<span> Leaderboard</span>
+            </h1>
+          </div>
+          <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
+        </div>
+      </div>
+      <OurPodcast />
+      <FlyzoneMemories />
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
     </div>
   );
 }

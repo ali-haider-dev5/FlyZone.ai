@@ -9,60 +9,72 @@ const EventsNavbar = ({ links }) => {
 
   const navLinks = {
     wahoo: [
-      { path: "/tournaments/wahoo-open", label: "Information" },
-      ,
-      { path: "/tournaments/wahoo-open/rules", label: "Rules" },
-      {
-        path: "/tournaments/wahoo-open/resort-and-marina",
+      { path: "/tournaments/blue-marlin-cove-wahoo-open", label: "Information" },
+      { path: "/tournaments/blue-marlin-cove-wahoo-open/rules", label: "Rules" },
+      { path: "/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina",
         label: "Resort & Marina",
-      },
-      {
-        path: "/tournaments/wahoo-open/gallery",
+      },{
+        path: "/tournaments/blue-marlin-cove-wahoo-open/gallery",
         label: "Gallery",
       },
 
     ],
     championship: [
-      { path: "/tournaments/championship", label: "Information" },
+      { path: "/tournaments/blue-marlin-cove-championship", label: "Information" },
       {
-        path: "/tournaments/championship/resort-and-marina",
+        path: "/tournaments/blue-marlin-cove-championship/resort-and-marina",
         label: "Resort & Marina",
       },
-      { path: "/tournaments/championship/rules", label: "Rules" },
+      { path: "/tournaments/blue-marlin-cove-championship/rules", label: "Rules" },
 
-      { path: "/tournaments/championship/gallery", label: "Gallery" },
+      { path: "/tournaments/blue-marlin-cove-championship/gallery", label: "Gallery" },
     ],
     chubClayInvitational: [
+<<<<<<< HEAD
       { path: "/tournaments/chub-clay-invitational", label: "Information" },
       ,
       { path: "/tournaments/chub-cay-invitational/rules", label: "Rules" },
       {
         path: "/tournaments/chub-clay-invitational/gallery",
+=======
+      { path: "/tournaments/chub-cay-invitational-2025", label: "Information" },
+      { path: "/tournaments/chub-cay-invitational-2025/rules", label: "Rules" },
+      {
+        path: "/tournaments/chub-cay-invitational-2025/gallery",
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
         label: "Gallery",
       },
       { path: "/forums", label: "Forum" },
     ],
     chubClayOpen: [
-      { path: "/tournaments/chub-cay-open", label: "Information" },
-      { path: "/tournaments/chub-cay-open/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-open-2025", label: "Information" },
+      { path: "/tournaments/chub-cay-open-2025/rules", label: "Rules" },
       {
+<<<<<<< HEAD
         path: "/tournaments/chub-clay-open/gallery",
+=======
+        path: "/tournaments/chub-cay-open-2025/gallery",
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
         label: "Gallery",
       },
       { path: "/forums", label: "Forum" },
     ],
     chubClayClassic: [
-      { path: "/tournaments/chub-cay-classic", label: "Information" },
-      { path: "/tournaments/chub-cay-classic/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-classic-2025", label: "Information" },
+      { path: "/tournaments/chub-cay-classic-2025/rules", label: "Rules" },
       {
+<<<<<<< HEAD
         path: "/tournaments/chub-clay-classic/gallery",
+=======
+        path: "/tournaments/chub-cay-classic-2025/gallery",
+>>>>>>> 2ff50bc ( Node js flyzone migration completed)
         label: "Gallery",
       },
       { path: "/forums", label: "Forum" },
     ],
    
     westEndMeatFishMania: [
-      { path: "/tournaments/west-end-meatfish-mania", label: "Information" },
+      { path: `/tournaments/west-end-meatfish-mania`, label: "Information" },
       { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
       {
         path: "/tournaments/west-end-meatfish-mania/optional",
@@ -75,8 +87,9 @@ const EventsNavbar = ({ links }) => {
       { path: "/forums", label: "Forum" },
     ],
      burunuBoma: [
-      { path: "/tournaments/burunu-Boma", label: "Information" },
-      { path: "/tournaments/burunu-Boma/rules", label: "Rules" },
+      { path: `/tournaments/burunu-boma`, label: "Information" },
+      { path: "/tournaments/burunu-boma/rules", label: "Rules" },
+      { path: `/tournaments/burunu-boma/details`, label: "Details" },
       { path: "/forums", label: "Forum" },
     ],
   };

@@ -151,7 +151,7 @@ const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
 
       if (!record) {
         const response = await axios.post(
-          "https://flyzone.ai/flyzone_laravel/api/create-tournament",
+          `${process.env.REACT_APP_DEV_URL}/create-tournament`,
           requestFormData,
           {
             headers: {
@@ -184,7 +184,7 @@ const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
         }
       } else {
         const response = await axios.post(
-          `https://flyzone.ai/flyzone_laravel/api/update-tournament`,
+          `${process.env.REACT_APP_DEV_URL}/update-tournament`,
           requestFormData,
           {
             headers: {
