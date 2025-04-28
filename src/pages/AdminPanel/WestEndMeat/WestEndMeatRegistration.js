@@ -2,9 +2,7 @@ import React, { useState, useEffect } from "react";
 import Table from "../../../components/admin/table";
 import DeleteModal from "./DeleteTeam";
 import { useGetTournamentEventIdMutation } from "../../../features/registerMeatFish/api";
-import { ToastContainer, toast } from "react-toastify";
-import { RiDeleteBin6Line } from "react-icons/ri";
-import { FaRegEdit } from "react-icons/fa";
+import { ToastContainer } from "react-toastify";
 import "../../../assets/css/dashboard.css";
 import "react-toastify/dist/ReactToastify.css";
 

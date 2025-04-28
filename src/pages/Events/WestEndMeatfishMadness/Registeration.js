@@ -1,22 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Stepper, Step } from "react-form-stepper";
 import { useSelector, useDispatch } from "react-redux";
-import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import Line from "../../../assets/images/line.png";
 import "react-toastify/dist/ReactToastify.css";
-import { useNavigate } from "react-router-dom";
-import Detail_Form_Icon from "../../../assets/images/detail-form.png";
-import Payment_Form_Icon from "../../../assets/images/payment_form.png";
 import PaymentForm from "../../../components/PaymentForm";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { setUser } from "../../../features/user/userSlice";
-import { useUpdateRegisterUserMutation } from '../../../features/registerMeatFish/api'
-import { useEventforPaymentTournamentMutation } from '../../../features/tournaments/api'
+import { useUpdateRegisterUserMutation } from "../../../features/registerMeatFish/api";
+import { useEventforPaymentTournamentMutation } from "../../../features/tournaments/api";
 import { useParams } from "react-router-dom";
-import { useGetEventDetailsMutation } from "../../../features/EventUploads/api";
 import { convertToFormData } from "../../../utils/helpers";
 
 const stripePromise = loadStripe(
@@ -31,7 +26,7 @@ const Registration = () => {
   } = useForm();
   const userInfo = useSelector((state) => state.user?.user);
   const [loading, setLoading] = useState(false);
-  const params = useParams()
+  const params = useParams();
   const dispatch = useDispatch();
   const [formStep, setFormStep] = useState(0);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
@@ -51,7 +46,7 @@ const Registration = () => {
       const dataNew = {
         event_id: params?.event_id || 2,
         email: userInfo?.email || "",
-        name: userInfo?.name || ""
+        name: userInfo?.name || "",
       };
 
       const formData1 = convertToFormData(dataNew);
@@ -76,11 +71,10 @@ const Registration = () => {
     }
   };
 
-
   return (
     <div>
       <ToastContainer />
-      <section className="register-section layout-space">
+      <section className="layout-space register-section">
         <div className="content-center">
           <h1>Registration Form</h1>
           <img className="responsive-line" src={Line} alt="line" />
@@ -88,16 +82,23 @@ const Registration = () => {
 
         <section className="form-section">
           <div className="form-container">
-            <Stepper activeStep={formStep} styleConfig={{
-              activeBgColor: "#007bff",  // Active step background color
-              completedBgColor: "rgb(6 54 107 / 46%)",  // Completed step background color
-              inactiveBgColor: " #004086",  // Inactive step background color
-              activeTextColor: "#ffffff",  // Active step text color
-              completedTextColor: "#ffffff",  // Completed step text color
-              inactiveTextColor: "#fff",
-              fontWeight: 600  // Inactive step text color
-            }}>
-              <Step completedBgColor="#00000" inactiveBgColor label="User Details" />
+            <Stepper
+              activeStep={formStep}
+              styleConfig={{
+                activeBgColor: "#007bff", // Active step background color
+                completedBgColor: "rgb(6 54 107 / 46%)", // Completed step background color
+                inactiveBgColor: " #004086", // Inactive step background color
+                activeTextColor: "#ffffff", // Active step text color
+                completedTextColor: "#ffffff", // Completed step text color
+                inactiveTextColor: "#fff",
+                fontWeight: 600, // Inactive step text color
+              }}
+            >
+              <Step
+                completedBgColor="#00000"
+                inactiveBgColor
+                label="User Details"
+              />
               <Step completedBgColor="#00000" label="Add Payment" />
             </Stepper>
             {formStep === 0 && (
@@ -147,7 +148,7 @@ const Registration = () => {
                   {/* Email Field */}
                   <div className="col-md-12">
                     <div className="mb-3">
-                      <label className="form-label ">Email*</label>
+                      <label className="form-label">Email*</label>
                       <input
                         type="email"
                         className="form-control"
@@ -284,13 +285,9 @@ const Registration = () => {
                   {/* Submit Button */}
                   <div className="container">
                     <div className="get-service space-remove">
-                      <button
-                        className="service-btn"
-                        type="submit"
-                      >
+                      <button className="service-btn" type="submit">
                         {loading ? "Loading...." : "Register Now"}
                       </button>
-
                     </div>
                   </div>
                 </div>
@@ -306,7 +303,6 @@ const Registration = () => {
           </div>
         </section>
       </section>
-
     </div>
   );
 };

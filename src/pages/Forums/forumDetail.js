@@ -63,41 +63,36 @@ export default function ForumDetail() {
                                     <p>02-12-2025 03:07 PM</p>
                                 </div>
 
-                            </div>
-                            <div className="post-section-01">
-                                <p id="post-section-para">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                </p>
-                            </div>
-                            <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row">
-                                <button>
-                                    <img src={LikeBlackImage} />
-                                    Like
-                                </button>
-                                <button>
-                                    <img src={MessageBlackImage} />
-                                    Reply
-                                </button>
-                                <button>
-                                    <img src={ShareBlackImage} />
-                                    Share
-                                </button>
-                            </div>
-                        </div>
-                        <div className="post-right">
-                            <img src={ForumImage} className="commentImage" />
-                        </div>
-                    </div>
-                    <div className="forum-post d-flex flex-column flex-lg-row first-post-detail">
-                        <div className="post-left">
-                            <div className="post-section-0  d-flex flex-column flex-lg-row">
-                                <div className="d-flex justify-content-center post-section-img">
-                                    <img src={ForumImg} alt="forum" />
-                                </div>
-                                <div className="post-sub-section-0 d-flex flex-column align-self-center">
-                                    <h1>Jack Daniels</h1>
-                                    <p>02-12-2025 03:07 PM</p>
-                                </div>
+                  {/* <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row gap-2">
+                                        <button className="d-flex align-items-center justify-content-center">
+                                            <img src={LikeBlackImage} />
+                                            <p className="m-0 text-white">29</p>
+                                        </button>
+                                        <button className="d-flex align-items-center justify-content-center">
+                                            <img src={MessageBlackImage} />
+                                            <p className="m-0 text-white">29</p>
+                                        </button>
+                                        <button className="d-flex align-items-center justify-content-center">R
+                                            <img src={ShareBlackImage} />
+                                        </button>
+                                    </div> */}
+                </div>
+              </div>
+            </div>
+            <div className="">
+              <img src={thread?.image} width="250" alt="thread image" />
+            </div>
+          </div>
+          <div>
+            <div className="px-5">
+              <button
+                className="btn  mb-3 text-capitalize cus-btn"
+                onClick={() => setShowInput(!showInput)}
+              >
+                <MdEdit size={20} />
+                Add Comment
+              </button>
+            </div>
 
                             </div>
                             <div className="post-section-01">

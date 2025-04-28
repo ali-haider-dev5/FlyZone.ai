@@ -3,10 +3,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
-import Footer from "../../components/Footer";
-import MainNavbar from "../../components/MainNavbar";
 import GetService from "../../components/GetService";
-import MiniNavbar from "../../components/MiniNavbar";
 import Counter from "../../components/Counter";
 // Images
 import HomeMain from "../../assets/images/HomeMain.png";
