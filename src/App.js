@@ -62,16 +62,15 @@ import ChubCayDatails from "./pages/AdmainPanel/ChubCayLeaderBoard/ChubCayDetail
 
 // May no 08 --> Meat fish Mania
 function App() {
-
   const [top, setTop] = useState(true);
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar =
       location.pathname.includes("tournaments") ||
       location.pathname.includes("admin-dashboard") ||
-      location.pathname === "/login" || 
-      location.pathname === "/signup"; 
-      
+      location.pathname === "/login" ||
+      location.pathname === "/signup";
+
     const hideFooter = location.pathname.includes("admin-dashboard");
 
     return !hideNavbar ? (
@@ -84,7 +83,10 @@ function App() {
 
   const HideFooter = () => {
     const location = useLocation();
-    const hideFooter = location.pathname.includes("admin-dashboard") ||  location.pathname === "/login" || location.pathname === "/signup"; 
+    const hideFooter =
+      location.pathname.includes("admin-dashboard") ||
+      location.pathname === "/login" ||
+      location.pathname === "/signup";
     return hideFooter ? null : <Footer />;
   };
 
@@ -105,11 +107,11 @@ function App() {
     const [top, setTop] = useState(true);
     const navigate = useNavigate(); // Now safe to use
     const location = useLocation(); // Used for Navbar visibility
-  
+
     useEffect(() => {
       checkIsUserLoggedIn(navigate);
     }, []);
-  
+
     const checkIsUserLoggedIn = async (navigate) => {
       const tokenValidation = await getTokenFromLocalStorage();
       if (!tokenValidation?.token) {
@@ -117,7 +119,7 @@ function App() {
         navigate("/login");
         return;
       }
-  
+
       const isAdmin = await IsAdminLoggedIn();
       if (!isAdmin) {
         navigate("/");
