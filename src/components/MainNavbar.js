@@ -183,6 +183,7 @@ const MainNavbar = () => {
                   </ul>
                 </li>
 <<<<<<< HEAD
+<<<<<<< HEAD
 
                 {/* <Link
                   className={`nav-anchor ${location.pathname === "/forums" && "active-link"
@@ -197,6 +198,15 @@ const MainNavbar = () => {
                 >
                   Forums
                 </Link> */}
+=======
+              {/* <Link
+                className={`nav-anchor ${location.pathname === "/forums" && "active-link"
+                  }`}
+                to="/forums"
+              >
+                Forums
+              </Link> */}
+>>>>>>> aa68c80 (new-api-added)
                 <Link
                   className={`nav-anchor ${
                     location.pathname === "/leaderboard" && "active-link"

@@ -19,16 +19,29 @@ const ChatBox = ({ closeChatBox }) => {
     }
   }, [messages]);
 
+<<<<<<< HEAD
   const handleSendMessage = async () => {
     if (inputText.trim() === "") return;
 
     const userMessage = { type: "outgoing", text: inputText };
+=======
+  const handleSendMessage = async (message = "") => {
+    const safeMessage = typeof message === "string" ? message.trim() : "";
+    const safeInputText = typeof inputText === "string" ? inputText.trim() : "";
+    if (safeMessage === "" && safeInputText === "") return;
+    const token = localStorage.getItem('authToken'); 
+    const outgoingMessage = safeMessage || safeInputText;
+    setIsLoading(true);
+
+    const userMessage = { type: "outgoing", text: outgoingMessage };
+>>>>>>> aa68c80 (new-api-added)
     setMessages((prevMessages) => [...prevMessages, userMessage]);
     setInputText("");
 
     setIsLoading(true);
     try {
       const formData = new FormData();
+<<<<<<< HEAD
       formData.append("query", inputText);
 
       const response = await axios.post(
@@ -38,15 +51,37 @@ const ChatBox = ({ closeChatBox }) => {
         `${process.env.REACT_APP_DEV_URL}/api/chat_form`,
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
         formData,
+=======
+      formData.append("prompt", outgoingMessage);
+      const dataSend={
+        prompt:outgoingMessage
+      }
+
+      const response = await axios.post(
+        `${process.env.REACT_APP_DEV_URL}/chat/ask-chatbot`,
+        dataSend,
+>>>>>>> aa68c80 (new-api-added)
         {
           headers: {
-            "Content-Type": "multipart/form-data",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`, 
           },
         }
       );
-
+  
       if (response.status === 200) {
+<<<<<<< HEAD
         const botMessage = { type: "incoming", text: response.data };
+=======
+        const botMessage = {
+          type: "incoming",
+          text: response.data.data
+            .replace(/\s*\n\s*/g, " ")
+            .replace(/>\s+</g, "><")
+            .replace(/\*\*(.*?)\*\*/g, "<br><b>$1</b><br>"),
+        };
+
+>>>>>>> aa68c80 (new-api-added)
         setMessages((prevMessages) => [...prevMessages, botMessage]);
       } else {
         const errorMessage = {

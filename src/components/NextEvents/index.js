@@ -3,8 +3,11 @@ import { useNavigate } from "react-router-dom";
 import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
 import NextEventImg1 from "../../assets/images/next-event-1.svg";
 import NextEventImg2 from "../../assets/images/next-event-2.svg";
+<<<<<<< HEAD
 import NextEventImg3 from "../../assets/images/next-event-3.svg";
 
+=======
+>>>>>>> aa68c80 (new-api-added)
 import NextEventsWrapper from "./style";
 import { formatDateRange } from "../../utils/helpers";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
@@ -30,6 +33,7 @@ export const EventCard = ({
     <div className="d-flex flex-column justify-content-between h-100">
       <div className="d-flex flex-col justify-content-between align-items-start">
         <div className="text-side">
+<<<<<<< HEAD
           <img
             src={FlyZoneLogo}
             alt="FlyZone"
@@ -39,6 +43,12 @@ export const EventCard = ({
           <h5 className="fw-bold">{event.name}</h5>
           <p className="text-muted mb-3">
             <strong>{formatDateRange(event.startDate, event.endDate)}</strong>
+=======
+          <img src={FlyZoneLogo} alt="FlyZone" className="mb-2" style={{ height: 25 }} />
+          <h5 className="fw-bold event-name">{event.name}</h5>
+          <p className="text-muted text-left-event">
+            {formatDateRange(event.startDate, event.endDate)}
+>>>>>>> aa68c80 (new-api-added)
           </p>
         </div>
         <img
@@ -94,6 +104,7 @@ const NextEvents = () => {
 
   return (
     <NextEventsWrapper>
+<<<<<<< HEAD
       <div className="d-flex gap-2 flex-column flex-lg-row justify-content-center">
         {isLoading ? (
           <Loader />
@@ -108,6 +119,27 @@ const NextEvents = () => {
             />
           ))
         )}
+=======
+      <div className="container-md container-xxl my-5">
+        <h1 className="leaderboard-h1 text-center mb-4">
+          Stay Hooked on <span>What’s Next</span>
+        </h1>
+        <div className="d-flex gap-2 flex-column flex-lg-row justify-content-center">
+          {isLoading ? (
+            <Loader />
+          ) : (
+            upcomingEvents?.map((event, index) => (
+              <EventCard
+                key={event.id || index}
+                event={event}
+                backgroundImage={event.name === "Burunu Boma" ? NextEventImg1 : NextEventImg2}
+                onLearnMore={() => navigate(`/tournaments/${event.slug}`)}
+                onRegister={() => navigate(`/${event.slug}/register/${event.id}`)}
+              />
+            ))
+          )}
+        </div>
+>>>>>>> aa68c80 (new-api-added)
       </div>
     </NextEventsWrapper>
   );

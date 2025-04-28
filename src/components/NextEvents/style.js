@@ -31,12 +31,19 @@ height: 100%;
 
 .event-buttons{
 width:100%;
-margin-top: 4px;
+}
+.event-buttons .btn{
+  padding: 6px 32px;
 }
 .event-image {
   width:150px;
 object-fit: cover;
 }
+.event-name{
+  color:#2C5B91;
+  font-size:22px;
+  font-weight:700;
+  font-style: italic;
 }
 
 @media (max-width: 1000px) {

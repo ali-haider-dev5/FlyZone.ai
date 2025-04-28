@@ -1,34 +1,22 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { useLocation } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import DeleteModal from "./leaderboardDeleteTeam";
-import AddChubCayRecordModal from "./AddChubRecord";
 import Table from "../../../components/admin/table";
-import { FaRegEdit } from "react-icons/fa";
-import { RiDeleteBin6Line } from "react-icons/ri";
+import {
+  useGetScoreUpdateMutation,
+  useGetAllEventScoreTournamentMutation,
+} from "../../../features/FishTypes/api";
 
-const ChubCayDatails = ({}) => {
-  const [isChubModalOpen, setIsChubModalOpen] = useState(false);
-  const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
-  const [deletingRecordId, setDeletingRecordId] = useState(null);
-  const [isEditMode, setIsEditMode] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [isActive, setIsActive] = useState(false);
+const FishDetails = () => {
   const location = useLocation();
-  const { record } = location.state || {};
-  const tableData = record.scoring.scooring;
-  const row = location.state?.record;
-  const [touranmentData, setTournamentData] = useState(row);
-  const [selectedRow, setSelectedRow] = useState(row?.id);
-  const [selectedDay, setSelectedDay] = useState(1);
-
-  const [data, setData] = useState(null);
-  const [fishes, setFishes] = useState(row?.fish_weights || []);
+  const { eventId } = location.state || {};
+  const [UpdateFishTypes] = useGetScoreUpdateMutation();
+  const [GetAllEventScoreTournament] = useGetAllEventScoreTournamentMutation();
+  const [loading, setLoading] = useState(false);
+  const [scoringData, setScoringData] = useState([]);
   const columns = [
     "No",
-    "Boat Name",
     "Fish Type",
     "Size",
     "Video",
@@ -37,162 +25,102 @@ const ChubCayDatails = ({}) => {
     "Day Number",
     "Status",
   ];
-  const addChubCay = async () => {
-    setIsChubModalOpen(true);
-    setIsEditMode(false);
+
+  const getTournamentRecord = async () => {
+    if (!eventId) return;
+    try {
+      const response = await GetAllEventScoreTournament(eventId);
+      if (response?.data?.scorring) {
+        setScoringData(response?.data?.scorring)
+      }
+    } catch (err) {
+    }
   };
 
-  // Open edit modal
-  const handleEditClick = (record) => {
-    setIsChubModalOpen(true);
-    setIsEditMode(true);
-    setData(record);
-  };
-  // Open delete confirmation modal
-  const showDeleteModalHandler = (id) => {
-    setDeletingRecordId(id);
-    setShowConfirmDeleteModal(true);
-  };
+  useEffect(() => {
+    getTournamentRecord();
+  }, []);
 
-  const handleCloseDeleteModal = () => {
-    setShowConfirmDeleteModal(false);
-    setDeletingRecordId(null);
-  };
-
-  // const handleData = async () => {
-  //   setLoading(true)
-  //   try {
-  //     const response = await axios.get(`${process.env.REACT_APP_DEV_URL}/tournaments/${selectedRow}`);
-  //     if (response?.data.length > 0) {
-  //       const filteredFishWeights = response.data[0].fish_weights.filter(
-  //         (fish) => fish.day_number === selectedDay
-  //       );
-  //       setFishes(filteredFishWeights);
-  //       setLoading(false)
-  //     }
-
-  //   } catch (error) {
-  //     console.error("Error fetching record:", error);
-  //   }
-  // };
-
-  // useEffect(() => {
-  //   handleData()
-
-  // }, [selectedRow, selectedDay])
-  const handleToggle = (id) => {
-    console.log(id,"tableData")
+  const handleToggle = async (recordToUpdate) => {
+    const isApprovedData = {
+      index: recordToUpdate.index,
+      scoreId: eventId,
+    };
+    setLoading(true);
+    try {
+      const response = await UpdateFishTypes(isApprovedData);
+      if (response?.data) {
+        const updatedData = scoringData.map((item) =>
+          item.index === recordToUpdate.index
+            ? { ...item, isApproved: !item.isApproved }
+            : item
+        );
+        setScoringData(updatedData);
+        // getTournamentRecord();
+        toast.success("Status updated successfully.");
+      } else {
+        toast.error("Failed to update status.");
+      }
+    } catch (err) {
+      toast.error("Something went wrong while updating.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const renderRow = (record, index) => {
-    return (
-      <tr key={index}>
-        <th scope="row">{index + 1}</th>
-        <td>{record?.boat_name || "N/A"}</td>
-        <td>{record?.species || "N/A"}</td>
-        <td>{record?.size || "N/A"}</td>
-        <td><a href={record.videoURL} target="_blank">Video Here</a></td>
-        <td>{record?.isRelease ? "Is Release" : "N/A"}</td>
-        <td>{record?.isKept ? "Is Kept" : "N/A"}</td>
-        <td>{record?.day || "N/A"}</td>
-        <td>
-          <div className="toggle-container">
-            <label className="switch">
-              <input
-                type="checkbox"
-                checked={record?.isApproved}
-                onChange={() => handleToggle(record)}
-              />
-              <span className="slider"></span>
-            </label>
-            <span
-              className={`status-label ${
-                isActive ? "active-text" : "inactive-text"
-              }`}
-            >
-              {record?.isApproved ? "Active" : "In active"}
-            </span>
-          </div>
-        </td>
-      </tr>
-    );
-  };
-
-  const tournamentDays = {
-    "Chub Cay Classic": [
-      { value: "1", label: "Day 1 - 14th March 2025" },
-      { value: "2", label: "Day 2 - 15th March 2025" },
-    ],
-    "Chub Cay Open": [
-      { value: "1", label: "Day 1 - 28th March 2025" },
-      { value: "2", label: "Day 2 - 29th March 2025" },
-    ],
-    "Chub Cay Invitational": [
-      { value: "1", label: "Day 1 - 12th April 2025" },
-      { value: "2", label: "Day 2 - 13th April 2025" },
-    ],
-  };
+  const renderRow = (record, index) => (
+    <tr key={index}>
+      <th scope="row">{index + 1}</th>
+      <td>{record?.species || "N/A"}</td>
+      <td>{record?.size || "N/A"}</td>
+      <td>
+        <a href={record.videoURL} target="_blank" rel="noopener noreferrer">
+          Video Here
+        </a>
+      </td>
+      <td>{record?.isRelease ? "Is Release" : "No"}</td>
+      <td>{record?.isKept ? "Is Kept" : "No"}</td>
+      <td>{record?.day || "N/A"}</td>
+      <td>
+        <div className="toggle-container">
+          <label className="switch">
+            <input
+              type="checkbox"
+              disabled={loading}
+              checked={record?.isApproved || false}
+              onChange={() => handleToggle(record)}
+            />
+            <span className="slider"></span>
+          </label>
+          <span
+            className={`status-label ${
+              record?.isApproved ? "active-text" : "inactive-text"
+            }`}
+          >
+            {record?.isApproved ? "Active" : "Inactive"}
+          </span>
+        </div>
+      </td>
+    </tr>
+  );
 
   return (
     <>
-      <div className=" content-section">
+      <ToastContainer />
+      <div className="content-section">
         <div className="header-row">
-          <h1>{touranmentData?.tournament_category} Fish Types </h1>
-        </div>
-
-        <div className="d-flex justify-content-end mt-4 gap-4">
-          {/* <div>
-            <select
-              id="dropdown"
-              className="form-select custom-select"
-              name="day"
-              value={selectedDay}
-              onChange={(e) => setSelectedDay(parseInt(e.target.value, 10))}
-            >
-              {touranmentData?.tournament_category &&
-                tournamentDays[touranmentData?.tournament_category]?.map((day) => (
-                  <option key={day.value} value={day.value}>
-                    {day.label}
-                  </option>
-                ))}
-            </select>
-
-          </div> */}
-          {/* <button onClick={() => addChubCay()} className="add-btn">Add Fish Type</button> */}
+          <h1>Fish Types</h1>
         </div>
         <div className="mt-4">
           <Table
             columns={columns}
-            data={tableData}
+            data={scoringData}
             renderRow={renderRow}
-            isLoading={loading}
           />
         </div>
       </div>
-
-      {/* <AddChubCayRecordModal
-        show={isChubModalOpen}
-        day={selectedDay}
-        boatName={touranmentData?.boat_name}
-        captainName={touranmentData?.captain_name}
-        tournament_id={touranmentData?.id}
-        selectedRow={data}
-        isEditMode={isEditMode}
-        onSave={handleData}
-        onClose={() => {
-          setIsEditMode(false);
-          setIsChubModalOpen(false);
-        }}
-      />
-      <DeleteModal
-        show={showConfirmDeleteModal}
-        onClose={handleCloseDeleteModal}
-        data={deletingRecordId}
-        refreshData={handleData}
-      /> */}
-      <ToastContainer />
     </>
   );
 };
 
-export default ChubCayDatails;
+export default FishDetails;

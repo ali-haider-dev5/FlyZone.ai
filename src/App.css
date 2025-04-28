@@ -3675,7 +3675,7 @@ thead.background-row th {
 .switch {
   position: relative;
   display: inline-block;
-  width: 40px;
+  width: 48px;
   height: 20px;
 }
 
@@ -3700,7 +3700,8 @@ thead.background-row th {
   content: "";
   height: 14px;
    width: 14px;
-  left: 4px; bottom: 3px;
+  left: 4px;
+   bottom: 3px;
   background-color: white;
   transition: .4s;
   border-radius: 50%;
@@ -3724,4 +3725,11 @@ input:checked + .slider:before {
 
 .inactive-text {
   color: #999;
+}
+.event-list{
+  min-height: 212px;
+  margin-top: 24px;
+}
+.text-left-event{
+  text-align: left;
 }

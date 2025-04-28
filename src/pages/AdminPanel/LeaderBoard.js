@@ -1,22 +1,21 @@
 import React, { useState, useEffect } from "react";
-
 import "../../assets/css/dashboard.css";
-import Select from '../../components/Select'
-import axios from "axios";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { BiDetail } from "react-icons/bi";
+import Select from "../../components/Select";
 import { IoIosAddCircleOutline } from "react-icons/io";
 import { FaRegEdit } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { BiDetail } from "react-icons/bi";
 import AddRecordModal from "./AddRecord";
-import {useGetAllTournamentEventForAdminMutation} from '../../features/tournaments/api'
+import { useGetAllTournamentEventForAdminMutation } from "../../features/tournaments/api";
 import { useGetAllRegisterTournamentMutation } from "../../features/Registration/api";
 import { registerDummyData } from "../../utils/registerDummyData";
+
 const LeaderBoard = () => {
   const [day, setDay] = useState(1);
- 
+
   const [loading, setLoading] = useState(false);
   const [tournament, setTournament] = useState("Chub Cay Open 2025");
   const [coveChampionshipData, setCoveChampionshiData] = useState(null);
@@ -25,14 +24,15 @@ const LeaderBoard = () => {
   const [dayWahooOpenData, setDayWahooOpenData] = useState(null);
   const [dayChampionshipData, setChampionshipData] = useState(null);
   const [dayChubCay, setDayChubCay] = useState(null);
-  const [registeredTeam,setRegisteredTeam]=useState([])
+  const [registeredTeam, setRegisteredTeam] = useState([]);
   const [dayChubCayOpen, setDayChubCayOpen] = useState(null);
   const [dayChubCayInvitational, setDayChubCayInvitational] = useState(null);
   const [selectedRow, setSelectedRow] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
-  const [GetAllRegisterTournament,{ isLoading: isFetching }] = useGetAllRegisterTournamentMutation();
+  const [GetAllRegisterTournament, { isLoading: isFetching }] =
+    useGetAllRegisterTournamentMutation();
   const fetchTournamentsEvents = async () => {
     try {
       const response = await getTournamentEventAPI();
@@ -40,8 +40,7 @@ const LeaderBoard = () => {
         setShowTournamentEvent(response.data.tournaments);
       } else {
       }
-    } catch (err) {
-    }
+    } catch (err) {}
   };
 
   const navigate = useNavigate();
@@ -51,25 +50,22 @@ const LeaderBoard = () => {
   }, []);
 
   const getTournamentRecord = async (selected) => {
-   const findId=  showTournamentEvent.find((x)=> x?.name === selected.label)
-   if(findId){
-    try {
-      const response = await GetAllRegisterTournament(findId.id);
-      if (response?.data) {
-        setRegisteredTeam(response?.data.registeredTeams)
+    const findId = showTournamentEvent.find((x) => x?.name === selected.label);
+    if (findId) {
+      try {
+        const response = await GetAllRegisterTournament(findId.id);
+        if (response?.data) {
+          setRegisteredTeam(response?.data.registeredTeams);
+        }
+      } catch (err) {
+        // toast.error("Something went wrong while fetching data.");
       }
-    } catch (err) {
-      // toast.error("Something went wrong while fetching data.");
     }
-   }
-
   };
-
 
   // useEffect(() => {
   //   getTournamentRecord();
   // }, []);
-  console.log(tournament,"tournament")
 
   const pageInitialization = async () => {
     await checkIsUserLoggedIn();
@@ -246,11 +242,9 @@ const LeaderBoard = () => {
   const tournamentEvent = showTournamentEvent.map((x) => {
     return {
       value: x.name,
-      label: x.name
+      label: x.name,
     };
   });
-
-console.log(registeredTeam);
 
   return (
     <>
@@ -265,9 +259,18 @@ console.log(registeredTeam);
         {/* Body */}
         <div className="content-section">
           <div className="d-flex justify-content-end filter-row w-100 gap-1">
-            <Select options={tournamentEvent} width="300px"  placeholder="Select Tournament" onChange={getTournamentRecord} value={tournamentEvent.find(option => option.name === tournament)} />
+            <Select
+              options={tournamentEvent}
+              defaultValue={tournamentEvent[5] || "Burna"}
+              width="300px"
+              placeholder="Select Tournament"
+              onChange={getTournamentRecord}
+              value={tournamentEvent.find(
+                (option) => option.name === tournament
+              )}
+            />
             {tournament === "Blue Marline Cove Wahoo Open" ||
-              tournament === "Blue Marline Cove Championship" ? (
+            tournament === "Blue Marline Cove Championship" ? (
               <div className="col-md-auto">
                 <select
                   id="dropdown"
@@ -284,7 +287,7 @@ console.log(registeredTeam);
                 </select>
               </div>
             ) : null}
-{/* 
+            {/* 
             <div className="col-md-auto ms-1">
               <select
                 id="dropdown"
@@ -353,14 +356,14 @@ console.log(registeredTeam);
                     {(tournament === "Blue Marline Cove Wahoo Open"
                       ? dayWahooOpenData
                       : tournament === "Blue Marline Cove Championship"
-                        ? dayChampionshipData
-                        : tournament === "Chub Cay Classic 2025"
-                          ? dayChubCay
-                          : tournament === "Chub Cay Open 2025"
-                            ? dayChubCayOpen
-                            : tournament === "Chub Cay Invitational 2025"
-                              ? dayChubCayInvitational
-                              : []
+                      ? dayChampionshipData
+                      : tournament === "Chub Cay Classic 2025"
+                      ? dayChubCay
+                      : tournament === "Chub Cay Open 2025"
+                      ? dayChubCayOpen
+                      : tournament === "Chub Cay Invitational 2025"
+                      ? dayChubCayInvitational
+                      : []
                     )?.length === 0 ? (
                       <tr>
                         <td colSpan="9" className="text-center  p-4">
@@ -464,23 +467,29 @@ console.log(registeredTeam);
                           ))} */}
 
                         {/* Render Chub Cay tournament data */}
-                        {registeredTeam?.map((record, index) => (
-                          <tr key={index}>
-                            <th scope="row">{index + 1}</th>
-                            <td>{record?.captain?.boatName || 'N/A'} </td>
-                            <td>{record.captain.firstName}</td>
-                            <td className="image-pointer">
-                              <BiDetail
-                                onClick={() =>
-                                  navigate("/admin-dashboard/detail", {
-                                    state: { record },
-                                  })
-                                }
-                                className={`fs-3`}
-                              />
-                            </td>
-                          </tr>
-                        ))}
+                        {registeredTeam?.map((record, index) => {
+                          console.log("Rendering record:", record); // 🔍 Logs each team record
+
+                          return (
+                            <tr key={index}>
+                              <th scope="row">{index + 1}</th>
+                              <td>{record?.captain?.boatName || "N/A"}</td>
+                              <td>{record.captain.firstName}</td>
+                              <td className="image-pointer">
+                                <BiDetail
+                                  onClick={() =>
+                                    navigate("/admin-dashboard/detail", {
+                                      state: {
+                                        eventId: record?.scoring?._id,
+                                      },
+                                    })
+                                  }
+                                  className="fs-3"
+                                />
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </>
                     )}
                   </>
