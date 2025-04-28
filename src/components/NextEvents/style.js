@@ -4,8 +4,8 @@ const NextEventsWrpper = Styled.div`
 width:33.33%;
 
 }
-.event-card {
- background-position: right;
+.event-card-1 {
+  background-position: right;
   background-repeat: no-repeat;
   background-size: cover;
   width: 100%;
@@ -13,21 +13,9 @@ width:33.33%;
   transition: all 0.3s ease-in-out;
   position: relative;
   border: 0.8px solid #CACACA;
-  padding: 10px;
+  padding : 25px;
 }
 
-.fly-logo{
-position: absolute;
-right: 10px;
-bottom: 0px;
-height: 100%;
-padding-block: 14px;
-}
-.fly-logo img{
-object-fit: cover;
-height: 100%;
-
-}
 
 .event-buttons{
 width:100%;
@@ -36,8 +24,8 @@ width:100%;
   padding: 6px 32px;
 }
 .event-image {
-  width:150px;
-object-fit: cover;
+  width: 60%;
+  height : 200px;
 }
 .event-name{
   color:#2C5B91;
@@ -45,23 +33,53 @@ object-fit: cover;
   font-weight:700;
   font-style: italic;
 }
-
-@media (max-width: 1000px) {
-  .event-card {
-   background-position: right;
-  background-repeat: no-repeat;
-  background-size: cover !important;
-    }
+  .event-h5{
+  color: #2C5B91;
+font-style: italic;
+font-weight: 700;
+height : 70px;
   }
 
-  @media (max-width: 550px) {
-  .event-card {
-   background-position: right;
-  background-repeat: no-repeat;
-  background-size: cover !important;
-    }
-  }
- 
+.event-left{
+width : 100%;
+}
+.event-right{
+text-align : center ;
+width : 100%;
+
+}
+.event-img{
+width : 40%;
+}
+
+.event-btn-1 {
+border-radius: 1.733px;
+background: #EEE;
+text-transform: uppercase;
+font-weight: 600;
+font-size : 10px;
+
+}
+#event-btn-2{
+background: black;
+color : white;
+
+}
+.main-event-section{
+display : flex;
+gap : 5px
+}
+@media screen and (max-width: 600px) {
+.event-image{
+width : 100%;
+}
+.main-event-section{
+gap : 10px
+}
+.event-card-1 {
+padding : 12px;
+}
+}
 
 `;
 

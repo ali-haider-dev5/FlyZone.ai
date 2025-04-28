@@ -8,7 +8,6 @@ const WestEndMeatfishMania = ({ event, pageType = "full" }) => {
         over_all: [],
         captainDetails: [],
     });
-    console.log('here the west end meat', event);
 
     useEffect(() => {
         if (event && event.length) {
