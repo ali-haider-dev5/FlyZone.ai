@@ -21,12 +21,12 @@ const values = [
   "$500 - Level 1 - Heaviest Daily Fish Weighed Each Day (Winner Each Day)",
 ];
 
-// const stripePromise = loadStripe(
-//   "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
-// );
 const stripePromise = loadStripe(
-  "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
+  "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
 );
+// const stripePromise = loadStripe(
+//   "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
+// );
 
 const entrySections = [
   {
@@ -120,6 +120,9 @@ const Registration = () => {
   const userInfo = useSelector((state) => state.user?.user);
   const [loading, setLoading] = useState(false);
   const [selectedEntries, setSelectedEntries] = useState([]);
+  const [preSelectedEvents, setPreSelectedEvents] = useState([]);
+
+
   const [selectedEvents, setSelectedEvents] = useState([]);
   const params = useParams();
   const [stepNumber, setStepNumber] = useState(0);
@@ -139,14 +142,22 @@ const Registration = () => {
       try {
         const data = await GetPaymentHistory();
         const storeData = data?.data?.data || [];
+
+        if (storeData.length === 0) {
+          setSelectedEvents([]); // Ensure it's empty when there's no data
+          return;
+        }
+
         const reversed = [...storeData].reverse();
-        const store_events = reversed[0];
-        setSelectedEvents(store_events?.selected_events);
+        const store_events = reversed[0] || {}; // Ensure it's an object
+
+        setSelectedEvents(store_events?.selected_events || []);
+        setPreSelectedEvents(store_events?.selected_events || []);
+
       } catch (error) {
         console.error("Error fetching payment history:", error);
       }
     };
-
     fetchData();
   }, []);
   const onSubmit = async (data) => {
@@ -154,9 +165,7 @@ const Registration = () => {
       toast.error("Form submission failed. Required data is missing.");
       return;
     }
-
     setLoading(true);
-
     try {
       const res = await UpdateRegisterUser(data);
       if (res?.data?.data) {
@@ -171,18 +180,18 @@ const Registration = () => {
     }
   };
 
-  useEffect(() => {}, [formStep]);
+  useEffect(() => { }, [formStep]);
 
   // const handleCheckboxChange = (entry) => {
   //   const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
-  
+
   //   setSelectedEvents((prev) => {
   //     const updated = prev.includes(value)
   //       ? prev.filter((item) => item !== value) // uncheck
   //       : [...prev, value]; // check
   //     return updated;
   //   });
-  
+
   //   setSelectedEntries((prev) => {
   //     const amount = entry.amount;
   //     if (selectedEvents.includes(value)) {
@@ -195,13 +204,13 @@ const Registration = () => {
   const handleCheckboxChange = (entry) => {
     const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
     const amount = entry.amount;
-  
+
     setSelectedEvents((prev) => {
       const isSelected = prev.includes(value);
       const updatedEvents = isSelected
         ? prev.filter((item) => item !== value)
         : [...prev, value];
-  
+
       // Now update selectedEntries based on updatedEvents
       setSelectedEntries((prevEntries) => {
         if (isSelected) {
@@ -210,14 +219,14 @@ const Registration = () => {
           return [...prevEntries, amount];
         }
       });
-  
+
       return updatedEvents;
     });
   };
-  
-  
 
-  
+
+
+
   const totalAmount = selectedEntries.reduce(
     (sum, entry) => sum + entry,
     0
@@ -233,10 +242,11 @@ const Registration = () => {
   useEffect(() => {
     if (formStep === 1) {
       localStorage.setItem("total_amount", totalAmount);
-      // localStorage.setItem("selected_entries", JSON.stringify(selectedEntries));
+      localStorage.setItem("selected_entries", JSON.stringify(selectedEvents));
     }
-  }, [ totalAmount]);
-  console.log(totalAmount)
+  }, [totalAmount]);
+
+
   return (
     <div>
       <ToastContainer />
@@ -256,31 +266,28 @@ const Registration = () => {
                     className="d-flex flex-column align-items-center w-full"
                   >
                     <div
-                      className={`rounded-full w-8 h-8 flex items-center justify-center step-stepper text-white ${
-                        index === formStep
-                          ? "active_step"
-                          : index < formStep
+                      className={`rounded-full w-8 h-8 flex items-center justify-center step-stepper text-white ${index === formStep
+                        ? "active_step"
+                        : index < formStep
                           ? "complete_step"
                           : "in_active"
-                      }`}
+                        }`}
                     >
                       {index + 1}
                     </div>
                     <span
-                      className={`mt-4 fw-bold step-label ${
-                        index === formStep
-                          ? "active_step_label"
-                          : "complete_step_label"
-                      }`}
+                      className={`mt-4 fw-bold step-label ${index === formStep
+                        ? "active_step_label"
+                        : "complete_step_label"
+                        }`}
                     >
                       {label}
                     </span>
                   </div>
                   {index < steps.length - 1 && (
                     <div
-                      className={`step-divider ${
-                        index < formStep ? "divider-completed" : ""
-                      }`}
+                      className={`step-divider ${index < formStep ? "divider-completed" : ""
+                        }`}
                     />
                   )}
                 </>
@@ -498,12 +505,11 @@ const Registration = () => {
                         </p>
                         <ul>
                           {section.options.map((entry, i) => {
-                            const value = entry.label
-                              .replace(/[()]/g, "")
-                              .replace(/\s+/g, "-");
+                            const value = entry.label.replace(/[()]/g, "").replace(/\s+/g, "-");
 
-                            const isChecked = selectedEvents.includes(value);
-                            const isDisabled = isChecked;
+                            const isChecked = selectedEvents?.includes(value);
+                            const isDisabled = preSelectedEvents?.includes(value); // Disable only pre-selected ones
+
                             return (
                               <li key={i}>
                                 <label>
@@ -511,7 +517,7 @@ const Registration = () => {
                                     type="checkbox"
                                     value={value}
                                     checked={isChecked}
-                                    disabled={isDisabled} 
+                                    disabled={isDisabled} // Only disable API-selected options
                                     onChange={() => handleCheckboxChange(entry)}
                                   />
                                   {entry.label}
@@ -519,6 +525,7 @@ const Registration = () => {
                               </li>
                             );
                           })}
+
                         </ul>
                       </div>
                     ))}
