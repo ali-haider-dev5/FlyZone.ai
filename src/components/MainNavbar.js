@@ -7,16 +7,14 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
 import Logo from "../assets/images/logo.png";
-import Avatar from 'react-avatar';
+import Avatar from "react-avatar";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
 import EventsModel from "./EventsModel";
 import ProfileImg from "../assets/images/forum-img.png";
 import NotifyImg from "../assets/images/notify.png";
 import { getTokenFromLocalStorage } from "../utils/helpers";
-import {
-  useGetAllTournamentForAdminMutation,
-} from "../features/tournaments/api";
+import { useGetAllTournamentForAdminMutation } from "../features/tournaments/api";
 import "../assets/css/navbar.css";
 const MainNavbar = () => {
   const navigate = useNavigate();
@@ -104,15 +102,17 @@ const MainNavbar = () => {
             <ul className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
               <div className="nav-links">
                 <Link
-                  className={`nav-anchor ${location.pathname === "/" && "active-link"
-                    }`}
+                  className={`nav-anchor ${
+                    location.pathname === "/" && "active-link"
+                  }`}
                   to="/"
                 >
                   Home
                 </Link>
                 <Link
-                  className={`nav-anchor ${location.pathname === "/our-solutions" && "active-link"
-                    }`}
+                  className={`nav-anchor ${
+                    location.pathname === "/our-solutions" && "active-link"
+                  }`}
                   to="/our-solutions"
                 >
                   Our Solutions
@@ -166,7 +166,10 @@ const MainNavbar = () => {
                     </li>
                   </ul> */}
 
-                  <ul className="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <ul
+                    className="dropdown-menu"
+                    aria-labelledby="navbarDropdown"
+                  >
                     {showTournament.map((tournament, index) => (
                       <li key={index}>
                         <span
@@ -178,34 +181,49 @@ const MainNavbar = () => {
                       </li>
                     ))}
                   </ul>
-
                 </li>
+<<<<<<< HEAD
 
                 {/* <Link
                   className={`nav-anchor ${location.pathname === "/forums" && "active-link"
                     }`}
+=======
+                <Link
+                  className={`nav-anchor ${
+                    location.pathname === "/forums" && "active-link"
+                  }`}
+>>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
                   to="/forums"
                 >
                   Forums
                 </Link> */}
                 <Link
-                  className={`nav-anchor ${location.pathname === "/leaderboard" && "active-link"
-                    }`}
+                  className={`nav-anchor ${
+                    location.pathname === "/leaderboard" && "active-link"
+                  }`}
                   to="/leaderboard"
                 >
                   Leaderboard
                 </Link>
                 <Link
+<<<<<<< HEAD
                   className={`nav-anchor ${location.pathname === "/tournaments/registrations" &&
                     "active-link"
                     }`}
                   to="/tournaments/registrations"
+=======
+                  className={`nav-anchor ${
+                    location.pathname === "/registrations" && "active-link"
+                  }`}
+                  to="/registrations"
+>>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
                 >
                   Registrations
                 </Link>
                 <Link
-                  className={`nav-anchor ${location.pathname === "/about-us" && "active-link"
-                    }`}
+                  className={`nav-anchor ${
+                    location.pathname === "/about-us" && "active-link"
+                  }`}
                   to="/about-us"
                 >
                   About us
@@ -214,6 +232,7 @@ const MainNavbar = () => {
                   Contact
                 </button>
 
+<<<<<<< HEAD
                 {/* {token?.isValid === true ? <>
                   <div className="d-flex gap-2 flex-column flex-lg-row ">
                     <li class="dropdown align-self-center">
@@ -232,6 +251,60 @@ const MainNavbar = () => {
                                 <div className="mt-3">
                                   <p className="mb-0 navbar-para">7 Things to Do be</p>
                                   <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
+=======
+                <Link
+                  className={`nav-anchor ${
+                    location.pathname === "/contact-us" && "active-link"
+                  }`}
+                  to="/contact-us"
+                >
+                  Contact us
+                </Link>
+
+                {token?.isValid === true ? (
+                  <>
+                    {/* <button className="nav-btn">
+                      <Link
+                        className={`nav-anchor  text-white ${location.pathname === "/logout" && "active-link"
+                          }`}
+                        to="/"
+                        onClick={logoutHandler}
+                      >
+                        Logout
+                      </Link>
+                    </button> */}
+                    <div className="d-flex gap-2 flex-column flex-lg-row ">
+                      {/* <li class="dropdown align-self-center">
+                        <a
+                          class="nav-anchor "
+                          href="#"
+                          id="navbarDropdown"
+                          data-bs-toggle="dropdown"
+                        >
+                          <img src={NotifyImg} alt="profile" width={40} />
+                        </a>
+                        <ul
+                          class="dropdown-menu dropdown-menu-end"
+                          aria-labelledby="navbarDropdown"
+                        >
+                          <li>
+                            <a className="nav-anchor dropdown-item" href="#">
+                              <div className="d-flex align-items-center justify-content-between gap-4">
+                                <div className="d-flex align-items-center justify-content-between gap-2">
+                                  <img
+                                    src={ProfileImg}
+                                    alt="profile"
+                                    width={40}
+                                  />
+                                  <div className="mt-3">
+                                    <p className="mb-0 navbar-para">
+                                      7 Things to Do be
+                                    </p>
+                                    <p style={{ fontWeight: "lighter" }}>
+                                      Lorem Ipsum is siimply dummy
+                                    </p>
+                                  </div>
+>>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
                                 </div>
                               </div>
                               <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
@@ -286,7 +359,12 @@ const MainNavbar = () => {
                           data-bs-toggle="dropdown"
                         >
                           {/* <UserAvatar name={user?.name} size={42} /> */}
-                          <Avatar src={user?.imageUrl} size="30" name={user?.firstName} round={true} />
+                          <Avatar
+                            src={user?.imageUrl}
+                            size="30"
+                            name={user?.firstName}
+                            round={true}
+                          />
                         </a>
                         <ul
                           className="dropdown-menu dropdown-menu-end"
@@ -299,8 +377,12 @@ const MainNavbar = () => {
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
                                 <p className="mb-0">My Profile</p>
-                                <Avatar src={user?.imageUrl} size="20" name={user?.firstName} round={true} />
-
+                                <Avatar
+                                  src={user?.imageUrl}
+                                  size="20"
+                                  name={user?.firstName}
+                                  round={true}
+                                />
                               </div>
                             </a>
                           </li>
@@ -328,15 +410,12 @@ const MainNavbar = () => {
                 ) : (
                   <>
                     <Link
-                      className={`nav-anchor  text-white ${location.pathname === "/sign-in" && "active-link"
-                        }`}
+                      className={`nav-anchor  text-white ${
+                        location.pathname === "/sign-in" && "active-link"
+                      }`}
                       to="/login"
                     >
-                      <button className="nav-btn">
-
-                        Sign In
-
-                      </button>
+                      <button className="nav-btn">Sign In</button>
                     </Link>
                   </>
                 )}

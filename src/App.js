@@ -19,14 +19,16 @@ import AppRoutes from "./routes/app/admin/appRoutes";
 import AuthRoutes from "./routes/public/publicRoutes";
 import { Provider } from "react-redux";
 import "./App.css";
-import "./assets/css/home.css";;
+import "./assets/css/home.css";
 
 // May no 08 --> Meat fish Mania
 function App() {
   const [top, setTop] = useState(true);
-  const Loader = () => <div className="loader-container">
-    <span className="loader"></span>
-  </div>
+  const Loader = () => (
+    <div className="loader-container">
+      <span className="loader"></span>
+    </div>
+  );
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar =
@@ -34,7 +36,6 @@ function App() {
       location.pathname.includes("admin-dashboard") ||
       location.pathname === "/login" ||
       location.pathname === "/signup";
-
 
     return !hideNavbar ? (
       <div className={`${top ? "" : "add-box-shadow"} fixed-navbar`}>
@@ -57,17 +58,17 @@ function App() {
       <ThemeProvider theme={theme}>
         <GlobalStyles />
         <Suspense fallback={<Loader />}>
-        <Router>
-          <NavbarWrapper />
-          <ScrollToTop />
-          <ChatBotIcon />
-          <Routes>
-            {AuthRoutes()}
-            {AppRoutes()}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <HideFooter />
-        </Router>
+          <Router>
+            <NavbarWrapper />
+            <ScrollToTop />
+            <ChatBotIcon />
+            <Routes>
+              {AuthRoutes()}
+              {AppRoutes()}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <HideFooter />
+          </Router>
         </Suspense>
       </ThemeProvider>
     </Provider>

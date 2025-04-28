@@ -15,7 +15,7 @@ import LeaderBoard from '../../pages/LeaderBoard/index'
 =======
 import LeaderBoard from "../LeaderBoard/index";
 import "../../assets/css/LeaderBoard.css";
-import NextEvents from "../../components/NextEvents";
+import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
 import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
 
@@ -417,7 +417,7 @@ export default function Home() {
       </div>
 
       <div>
-        <NextEvents />
+        <StayHookedOnNextEvents />
       </div>
 
       <div className=" bg-image-section">
@@ -433,6 +433,7 @@ export default function Home() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       <OurPodcast />
       <FlyzoneMemories />
 >>>>>>> 2ff50bc ( Node js flyzone migration completed)
@@ -444,6 +445,9 @@ export default function Home() {
 =======
       {/* <OurPodcast /> */}
 >>>>>>> 9422459 (invitational done)
+=======
+      <OurPodcast />
+>>>>>>> e2aa5a9 (Add Podcasts video to podcast Component, Developed My Profile and Tournaments for User and Captain)
       {/* <FlyzoneMemories /> */}
 >>>>>>> 3ef7510 (Hide the static content on homepage)
     </div>
