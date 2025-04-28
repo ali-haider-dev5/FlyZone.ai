@@ -244,7 +244,7 @@ const MainNavbar = () => {
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
                                 <p className="mb-0">My Profile</p>
-                                <Avatar  size="20"  name={user?.name} round={true} />
+                                <Avatar src={user?.profile_image} size="20"  name={user?.name} round={true} />
       
                               </div>
                             </a>

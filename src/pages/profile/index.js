@@ -12,6 +12,8 @@ import ChubClayOpenImage from "../../assets/images/Chub-Cay-Open.png";
 import WestEndMadnessImage from "../../assets/images/West_End_Meatfish_Madness_Compressed__1___1_-removebg.png";
 import WestEndMeatfishImage from "../../assets/images/West-End-Meatfish-Mania_large.png";
 import { UserAvatar } from "../../components/userAvater";
+import Avatar from 'react-avatar';
+
 import { CiCamera } from "react-icons/ci";
 import { RiShip2Line } from "react-icons/ri";
 import { IoLocationOutline } from "react-icons/io5";
@@ -46,14 +48,14 @@ export default function Profile() {
   const [showModel, setShowModel] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-  const [loading,setLoading] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [image, setImage] = useState(null);
 
   const openModal = (src) => {
     setModalImage(src);
     setShowModel(true);
   };
-  console.log(userData,"userData")
+  console.log(userData, "userData")
   const navLinks = {
     West: [
       {
@@ -82,24 +84,10 @@ export default function Profile() {
         <div className="d-flex flex-column justify-content-center text-center">
           <div className="d-flex justify-content-center w-full">
             <div className="d-flex justify-content-center w-full flex-column align-items-center">
-              {userData.profile_image ? (
-                <img
-                  src={userData?.profile_image}
-                  alt="Profile preview"
-                  className="rounded-circle rounded-image"
-                  width="150px"
-                  height="150px"
-                />
-              ) : (
-                <div className="rounded-circle bg-secondary d-flex align-items-center justify-content-center">
-                  <UserAvatar
-                    name={userData?.name || "User"}
-                    size={150}
-                    topMargin={-84}
-                  />
-                </div>
-              )}
+            <Avatar size="120" name={userData?.name} src={userData?.profile_image} round={true} />
+            
             </div>
+
           </div>
           <h5 className="mt-2">{userData?.name || "Guest User"}</h5>
           <p>{userData?.email}</p>
@@ -114,11 +102,11 @@ export default function Profile() {
                 <p className="mb-0">{userData?.boat_name}</p>
               </div>
               <div className="d-flex flex-grow-1 flex-row align-items-center">
-              <span class="info-check"><MdPhone /> </span>
+                <span class="info-check"><MdPhone /> </span>
                 <p className="mb-0">{userData?.phone}</p>
               </div>
               <div className="d-flex flex-grow-1 align-items-center">
-              <span class="info-check"><IoLocationOutline /> </span>
+                <span class="info-check"><IoLocationOutline /> </span>
                 <p className="mb-0">{userData?.address}</p>
               </div>
             </div>

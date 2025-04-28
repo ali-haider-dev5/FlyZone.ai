@@ -1,18 +1,20 @@
 import React from "react";
 import { toast } from "react-toastify";
-import { useDeleteTournamentMutation } from "../../../features/registerMeatFish/api";
+import { useDeleteRegTournamentMutation } from "../../../features/tournaments/api";
 import Modal from '../../../components/Modal';
 
 
 const DeleteTeamModal = ({ show, onClose, data, refreshData }) => {
-  const [deleteTournament, { isLoading }] = useDeleteTournamentMutation();
+  const [deleteTournament, { isLoading }] = useDeleteRegTournamentMutation();
 
   // Handle delete action
   const handleDelete = async () => {
     if (isLoading) return; 
 
     try {
+      console.log(data);
       const response = await deleteTournament(data).unwrap();
+      console.log(response);
 
       if (response?.success) {
         toast.success(response?.messages?.[0] || "Record deleted successfully!");

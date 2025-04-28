@@ -915,6 +915,7 @@ body {
   justify-content: center;
   align-items: center;
   margin: 40px 0px;
+  flex-direction: column;
 
   h1 {
     font-weight: bold;
