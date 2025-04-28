@@ -515,4 +515,3 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
 };
 
 export default LeaderBoard;
-
