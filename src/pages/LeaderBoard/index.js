@@ -15,6 +15,8 @@ import ChubClayOpen from "../../components/LeaderBoard/ChubClayOpen";
 import ChubClayInvitational from "../../components/LeaderBoard/ChubClayInvitational";
 import Select from "../../components/Select";
 import Button from "../../components/Button";
+import { TournamentProvider } from "../../components/TourementContext/tourmentContext";
+import TournamentSelect from "../../components/TourementContext/tourmentSelect";
 //images
 import BannerBg from "../../assets/images/banner-background.svg";
 import MeatFishMania from "../../assets/images/west-end-meatfish-mania_large.svg";
@@ -31,8 +33,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
   const [tournament, setTournament] = useState("Chub Cay Open");
   const [selectedOption, setSelectedOption] = useState(null);
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
-    useState([]);
+  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] = useState([]);
   const [chubClayClassic, setChubClayClassic] = useState([]);
   const [chubClayOpen, setChubClayOpen] = useState([]);
   const [chubClayInvitational, setChubClayInvitational] = useState([]);
@@ -164,7 +165,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
                 onClick={(e) => {
                   e.stopPropagation();
                   if (isRegistrationOpen) {
-                    navigate(`/west-end-meat/register/${eventId}`);
+                    navigate(`/west-end-meat-fish/register/${eventId}`);
                   }
                 }}
                 disabled={!isRegistrationOpen}
@@ -253,7 +254,7 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
 
   const handleReplySubmit = async () => {
     if (!selectedOption?.value || !message.trim()) return;
-    setIsSending(true); 
+    setIsSending(true);
     const newReply = {
       message: message,
       thread_id: selectedOption.value,
@@ -287,25 +288,21 @@ const LeaderBoard = ({ show, label, chatBox, defaultChatState = false }) => {
             <div>
               <div className="d-flex align-items-center justify-content-end filter-row gap-4 my-2">
                 <div>
-                  <select
-                    id="dropdown"
-                    className="form-select custom-select"
-                    onChange={handleDropdownChange}
-                    name="touranment"
-                    value={tournament}
-                  >
-                    <option value="Chub Cay Classic">Chub Cay Classic</option>
-                    <option value="Chub Cay Open">Chub Cay Open</option>
-                    <option value="Chub Cay Invitational">
-                      Chub Cay Invitational
-                    </option>
-                    {/* <option value="Blue Marline Cove Wahoo Open">
-                        Blue Marline Cove Wahoo Open
+                  <TournamentProvider>
+                    <TournamentSelect
+                      value={tournament}
+                      onChange={handleDropdownChange}
+                    >
+                      <option value="Chub Cay Classic">Chub Cay Classic</option>
+                      <option value="Chub Cay Open">Chub Cay Open</option>
+                      <option value="Chub Cay Invitational">
+                        Chub Cay Invitational
                       </option>
-                      <option value="Blue Marline Cove Championship">
-                        Blue Marline Cove Championship
-                      </option> */}
-                  </select>
+                      {/* <option value="Blue Marline Cove Wahoo Open">Blue Marline Cove Wahoo Open</option>
+                            <option value="Blue Marline Cove Championship">Blue Marline Cove Championship</option> */}
+                    </TournamentSelect>
+                    {/* You can access tournament anywhere inside this provider */}
+                  </TournamentProvider>
                 </div>
                 <div>
                   {chatBox ? (

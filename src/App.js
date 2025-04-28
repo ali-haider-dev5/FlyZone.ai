@@ -28,7 +28,7 @@ import "./assets/css/home.css";;
 // May no 08 --> Meat fish Mania
 function App() {
   const [top, setTop] = useState(true);
-  const Loader = () =>  <span class="loader"></span>;
+  const Loader = () =>  <span className="loader"></span>;
   const NavbarWrapper = () => {
     const location = useLocation();
     const hideNavbar =
