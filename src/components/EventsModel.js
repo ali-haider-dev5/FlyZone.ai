@@ -12,7 +12,7 @@ import WestEndMeatfishImage from "../assets/images/West-End-Meatfish-Mania_large
 
 const navLinks = {
     Wahoo: [
-        { path: "/tournaments/wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%", register: false },
+        { path: "/tournaments/wahoo-open", title: "January 16th to 18th 2025", image: BlueMarlin, width: "100%", register: false, name: "Wahoo Events" },
         { path: "/tournaments/championship", title: "February 13th to 15th 2025", image: Camp, width: "53%", register: false },
     ],
     Chub: [
@@ -31,7 +31,6 @@ export default function EventsModal({ event, onClose }) {
     const [isModalVisible, setModalVisible] = useState(true);
     const modalRef = useRef(null);
     const eventData = navLinks[event];
-
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (modalRef.current && !modalRef.current.contains(e.target)) {
@@ -55,7 +54,7 @@ export default function EventsModal({ event, onClose }) {
         <div className="modal-backdrop">
             <div className="modal-container3" ref={modalRef}>
                 <h4 className="textHeading-1">
-                    {eventData.title}
+                    {eventData[0].name}
                 </h4>
                 <div className="modal-body event-model-container">
                     {eventData.map((event, index) => (
@@ -73,6 +72,7 @@ export default function EventsModal({ event, onClose }) {
                                     Register
                                 </a>}
                              
+
 
                                 <a href={event.path} className="btn-learn-more">Learn More</a>
                             </div>

@@ -86,7 +86,8 @@ const EventsNavbar = ({ links }) => {
   };
 
   const selectedLinks = navLinks[links] || [];
-
+  console.log(selectedLinks);
+  console.log(links);
   return (
     <div className="container events-navbar">
       <div className="nav">
@@ -128,18 +129,20 @@ const EventsNavbar = ({ links }) => {
                 ))}
                 {links !== "wahoo" && links !== "championship" && (
                   <a
-                    className={`nav-btn ${location.pathname.includes("masnia")
-                        ? "disabled-button"
-                        : ""
-                      }`}
+                    className={`nav-btn ${location.pathname.includes("masnia") ? "disabled-button" : ""}`}
                     href={
-                      location.pathname.includes("west-end")
-                        ? "/west-end-meat/register"
-                        : "/register"
+                      links === "westEndMeatFishMania"
+                        ? "/west-end-meat/register/3"
+                        : links === "westEndMeatFishMadness"
+                          ? "/west-end-meat/register/2"
+                          : location.pathname.includes("west-end")
+                            ? "/west-end-meat/register?event_id=defaultWestEnd"
+                            : "/register?event_id=default"
                     }
                   >
                     Register
                   </a>
+
                 )}
               </div>
             </ul>

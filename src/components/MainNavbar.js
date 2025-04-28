@@ -189,60 +189,78 @@ const MainNavbar = () => {
                                   <p className="mb-0 navbar-para">7 Things to Do be</p>
                                   <p style={{ fontWeight: 'lighter' }}>Lorem Ipsum is siimply dummy</p>
                                 </div>
+                                <p
+                                  className="mb-0 "
+                                  style={{ fontWeight: "lighter" }}
+                                >
+                                  45 min Ago
+                                </p>
                               </div>
-                              <p className="mb-0 " style={{ fontWeight: 'lighter' }}>45 min Ago</p>
-                            </div>
-                          </a>
-                        </li>
-                      </ul>
-                    </li>
-                    <li class="dropdown">
-                      <a class="nav-anchor " href="#" id="navbarDropdown" data-bs-toggle="dropdown">
-                        <img src={ProfileImg} alt="profile" width={50} />
-                      </a>
-                      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        <li>
-                          <a
-                            className="nav-anchor dropdown-item"
-                            href="/profile/detail"
+                            </a>
+                          </li>
+                        </ul>
+                      </li> */}
+                      <li class="dropdown">
+                        <a
+                          class="nav-anchor "
+                          href="#"
+                          id="navbarDropdown"
+                          data-bs-toggle="dropdown"
+                        >
+                          <UserAvatar name={user?.name} size={42} />
+                        </a>
+                        <ul
+                          class="dropdown-menu dropdown-menu-end"
+                          aria-labelledby="navbarDropdown"
+                        >
+                          <li>
+                            <a
+                              className="nav-anchor dropdown-item"
+                              href="/profile/detail"
+                            >
+                              <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
+                                <p className="mb-0">My Profile</p>
+                                <UserAvatar name={user?.name} size={20} />
 
-                          >
-                            <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
-                              <p className="mb-0">My Profile</p>
-                              <img src={ProfileImg} alt="profile" width={30} />
-                            </div>
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            className="nav-anchor dropdown-item pt-2"
-                            href="/"
-                          >
-                            Settings
-                          </a>
-                        </li>
-                        <li>
-                          <a
-                            className="nav-anchor dropdown-item pt-2"
-                            href="/"
-                            onClick={handleLogout}
-                          >
-                            Log out
-                          </a>
-                        </li>
-                      </ul>
-                    </li>
-                  </div>
-                </> : <>
-                  <button className="nav-btn">
-                    <Link className={`nav-anchor  text-white ${location.pathname === "/sign-in" && "active-link"
-                      }`} to="/login">
-                      Sign In
+                              </div>
+                            </a>
+                          </li>
+                          <li>
+                            <a
+                              className="nav-anchor dropdown-item pt-2"
+                              href="/profile/update"
+                            >
+                             Edit Profile
+                            </a>
+                          </li>
+                          <li>
+                            <a
+                              className="nav-anchor dropdown-item pt-2"
+                              href="/"
+                              onClick={logoutHandler}
+                            >
+                              Log out
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                  <Link
+                        className={`nav-anchor  text-white ${location.pathname === "/sign-in" && "active-link"
+                          }`}
+                        to="/login"
+                      >
+                    <button className="nav-btn">
+                      
+                        Sign In
+                     
+                    </button>
                     </Link>
-                  </button>
-                </>} */}
-
-
+                  </>
+                )}
               </div>
             </ul>
           </div>

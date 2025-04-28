@@ -105,7 +105,16 @@ const LeaderBoard = ({ footer, show,label }) => {
     },
   ];
 
-  const TournamentCard = ({ image, date, link, isRegistrationOpen }) => {
+  const TournamentCard = ({ image, date, link, isRegistrationOpen, tournamentType }) => {
+
+    const getEventId = () => {
+      if (tournamentType === "meatfish-mania") return 3;
+      if (tournamentType === "meatfish-madness") return 2;
+      return "defaultWestEnd";
+    };
+
+    const eventId = getEventId();
+
     return (
       <div className="col-lg-6 col-md-12">
         <div className="first-banner" onClick={(e) => {
@@ -122,8 +131,8 @@ const LeaderBoard = ({ footer, show,label }) => {
               <button
                 className="btn btn-white mt-2"
                 onClick={(e) => {
-                  e.stopPropagation(); // Prevent parent div click
-                  navigate(link);
+                  e.stopPropagation();
+                  navigate(`${link}`);
                 }}
               >
                 Learn More
@@ -131,14 +140,14 @@ const LeaderBoard = ({ footer, show,label }) => {
               <button
                 className="btn btn-black mt-2"
                 onClick={(e) => {
-                  e.stopPropagation(); // Prevent parent div click
+                  e.stopPropagation();
                   if (isRegistrationOpen) {
-                    navigate(link);
+                    navigate(`/west-end-meat/register/${eventId}`);
                   }
                 }}
                 disabled={!isRegistrationOpen}
               >
-                {isRegistrationOpen ? "Register Now" : "Registration "}
+                {isRegistrationOpen ? "Register Now" : "Registration Closed"}
               </button>
             </span>
           </div>
