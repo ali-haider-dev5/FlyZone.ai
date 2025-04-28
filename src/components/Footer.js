@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import Logo from "../assets/images/logo-light.png";
 import Home from "../assets/images/home-icon.svg";
 import Mail from "../assets/images/mail-icon.svg";
@@ -10,8 +11,12 @@ import Instagram from "../assets/images/instagram-icon.svg";
 import Tiktok from "../assets/icons/icon-tiktok.svg";
 import Youtube from "../assets/images/youtube-icon.svg";
 import { Link } from "react-router-dom";
+import '../i18n';
+import LanguageSelector from '../components/languageSelector';
+
 
 const Footer = () => {
+  const { t } = useTranslation(); 
   const socialLinks = [
     {
       href: "https://www.facebook.com/flynavarro/",
@@ -42,6 +47,7 @@ const Footer = () => {
   ];
   return (
     <footer className="footer">
+                  <LanguageSelector />
       <div className="container">
         <div className="footer-row ">
           <div className="logo">
@@ -57,7 +63,7 @@ const Footer = () => {
               rel="noreferrer"
               className="email-link mx-2"
             >
-              Florida Office 2875 S Ocean Blvd, Ste. 200 Palm Beach, FL 33480
+              {t('address')}
             </a>
           </div>
           <div className="footer-row-box">
@@ -81,7 +87,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="footer-b">
-          <div>© 2025 Copyrights by CyberGen. All Rights Reserved.</div>
+          <div>© {t('copyRight')}</div>
         </div>
       </div>
     </footer>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -11,6 +12,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
 
 export default function SignUp() {
+  const { t } = useTranslation(); 
   const schema = getValidationSchema("register");
 
   const {
@@ -59,26 +61,21 @@ export default function SignUp() {
             </Link>
 
             <h1 className="mt-3">
-              Setting New Standards in Sports and Entertainment with AI-Driven
-              Experiences
+            {t('aiDrivenExperienceAr.title')}
             </h1>
             <p className="mt-3 form-para">
-              Flyzone specializes in delivering IT solutions tailored to the
-              unique needs of the sports and entertainment industry. Our
-              AI-driven solutions enable businesses to improve audience
-              engagement, streamline operations, and strengthen security.
-            </p>
+            {t('aiDrivenExperienceAr.description')}</p>
           </div>
           <div className="login-right">
             <div className="login-wrapper">
               <form onSubmit={handleSubmit(onSubmit)}>
-                <h1 className="mb-4 text-center fw-bold">Sign Up</h1>
+                <h1 className="mb-4 text-center fw-bold">{t('signUp')}</h1>
 
                 <div className="row">
                   {/* Full Name */}
                   <div className="col-md-6">
                     <label>
-                      First Name <span className="text-danger">*</span>
+                      {t('firstName')} <span className="text-danger">*</span>
                     </label>
                     <input
                       type="text"
@@ -95,7 +92,7 @@ export default function SignUp() {
                   {/* Last Name */}
                   <div className="col-md-6">
                     <label>
-                      Last Name <span className="text-danger">*</span>
+                    {t('lastName')}  <span className="text-danger">*</span>
                     </label>
                     <input
                       type="text"
@@ -116,7 +113,7 @@ export default function SignUp() {
                   {/* Email */}
                   <div className="col-md-12">
                     <label>
-                      Email <span className="text-danger">*</span>
+                    {t('email')}  <span className="text-danger">*</span>
                     </label>
                     <input
                       type="email"
@@ -135,7 +132,7 @@ export default function SignUp() {
                   <div className="col-md-6">
                     <div className="password-container">
                       <label>
-                        Password <span className="text-danger">*</span>
+                      {t('password')}  <span className="text-danger">*</span>
                       </label>
                       <input
                         type={showPassword ? "text" : "password"}
@@ -162,7 +159,7 @@ export default function SignUp() {
                   {/* Confirm Password */}
                   <div className="col-md-6">
                     <div className="password-container">
-                      <label>Confirm Password</label>
+                      <label>  {t('confirmPassword')}</label>
                       <input
                         type={showConfirmPassword ? "text" : "password"}
                         className={`login-input ${
@@ -190,7 +187,7 @@ export default function SignUp() {
                 <div className="row mt-3">
                   {/* Boat Name */}
                   <div className="col-md-6">
-                    <label>Boat Name</label>
+                    <label> {t('boatName')}</label>
                     <input
                       type="text"
                       className={`login-input ${
@@ -208,7 +205,7 @@ export default function SignUp() {
                   {/* Phone */}
                   <div className="col-md-6">
                     <label>
-                      Phone <span className="text-danger">*</span>
+                    {t('phone')} <span className="text-danger">*</span>
                     </label>
                     <input
                       type="text"
@@ -225,7 +222,7 @@ export default function SignUp() {
                 <div className="row mt-3">
                   {/* Address */}
                   <div className="col-md-12">
-                    <label>Address</label>
+                    <label>   {t('signUpAddress')}</label>
                     <input
                       type="text"
                       className={`login-input ${
@@ -242,7 +239,7 @@ export default function SignUp() {
                 </div>
                 <div className="row mt-3">
                   <div className="col-md-12">
-                    <label>City</label>
+                    <label> {t('city')}</label>
                     <input
                       type="text"
                       className={`login-input ${
@@ -261,7 +258,7 @@ export default function SignUp() {
 
                   {/* State */}
                   <div className="col-md-6">
-                    <label>State</label>
+                    <label>{t('state')}</label>
                     <input
                       type="text"
                       className={`login-input ${
@@ -274,7 +271,7 @@ export default function SignUp() {
                     )}
                   </div>
                   <div className="col-md-6">
-                    <label>Zip Code</label>
+                    <label>{t('zipCode')}</label>
                     <input
                       type="text"
                       className={`login-input ${
@@ -290,10 +287,10 @@ export default function SignUp() {
 
                 {/* Already have an account? */}
                 <div className="text-center form-para text-muted mt-4">
-                  Already have an account?
+                {t('alreadyHaveAccount')}
                   <Link to="/login" className="text-decoration-none fw-bold">
                     {" "}
-                    Log In here
+                    {t('logInHere')}
                   </Link>
                 </div>
 
@@ -310,7 +307,7 @@ export default function SignUp() {
                         role="status"
                       ></div>
                     ) : (
-                      "Sign Up"
+                      t('signUp')
                     )}
                   </button>
                 </div>

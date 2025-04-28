@@ -54,22 +54,23 @@ const EventDetails = () => {
       console.log("Something went wrong while fetching tournaments.");
     }
   };
-  console.log(event,"event?.id")
   const fetchScoreData = async () => {
-    try {
-      const response = await axios.get(
-        `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/score/${event?.id}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      console.log(response,"response")
-      if (response.data.success) {
-        setSpeciesData(response.data.scorring);
-      } else {
-        toast.warning(response.data.message || "Failed to fetch score.");
+    if(event?.id){
+      try {
+        const response = await axios.get(
+          `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/score/${event?.id}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (response.data.success) {
+          setSpeciesData(response.data.scorring);
+        } else {
+          toast.warning(response.data.message || "Failed to fetch score.");
+        }
+      } catch (error) {
+        console.error("Error fetching score:", error);
       }
-    } catch (error) {
-      console.error("Error fetching score:", error);
     }
+   
 
   };
 

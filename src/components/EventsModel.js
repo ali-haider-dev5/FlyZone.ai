@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import Modal from "../components/Modal";
-import { useCreateTournamentCategoryForAdminMutation } from '../features/tournaments/api'
-import { formatDateRange } from '../utils/helpers'
+import { useTranslation } from "react-i18next";
+import { useCreateTournamentCategoryForAdminMutation } from "../features/tournaments/api";
+import { formatDateRange } from "../utils/helpers";
 import { Link } from "react-router-dom";
 import "../assets/css/eventModel.css";
 
 const modalSizeMap = {
-  "wahoo": "md",
+  wahoo: "md",
   "chub-cay": "lg",
   "west-end-meat": "sm",
   "burunu-boma": "sm",
@@ -34,15 +35,15 @@ const eventAssets = {
   "burunu-boma": {
     width: "61%",
   },
-}
+};
 export default function EventsModal({ event, onClose }) {
-  const [eventdata, setEventData] = useState(null)
+  const { t } = useTranslation();
+  const [eventdata, setEventData] = useState(null);
   const [getEvents] = useCreateTournamentCategoryForAdminMutation();
   const fetchEvents = async () => {
     try {
       const response = await getEvents(event.id);
       if (response?.data?.events) {
-        
         setEventData(response.data.events);
       }
     } catch (err) {
@@ -51,8 +52,8 @@ export default function EventsModal({ event, onClose }) {
   };
 
   useEffect(() => {
-    fetchEvents()
-  }, [event])
+    fetchEvents();
+  }, [event]);
   const [isModalVisible, setModalVisible] = useState(true);
   const modalRef = useRef(null);
   const modalSize = modalSizeMap[event.slug] || "lg";
@@ -97,21 +98,22 @@ export default function EventsModal({ event, onClose }) {
                           ? `/west-end-meat-fish/register/${event.id}`
                           : "/register"
                       }
-                      className={`${new Date(event.endDate) < new Date()
-                        ? "disabled-new"
-                        : "btn-register"
-                        }`}
+                      className={`${
+                        new Date(event.endDate) < new Date()
+                          ? "disabled-new"
+                          : "btn-register"
+                      }`}
                     >
                       {new Date(event.endDate) < new Date()
-                        ? "Event Closed"
-                        : "Register"}
+                        ? `${t("event")} ${t("closed")}`
+                        : t("register")}
                     </a>
                   )}
                   <Link
                     to={`/tournaments/${event.slug}`}
                     className="btn-learn-more"
                   >
-                    Learn More
+                    {t("learnMore")}
                   </Link>
                 </div>
               </div>
@@ -120,6 +122,5 @@ export default function EventsModal({ event, onClose }) {
         </div>
       </div>
     </Modal>
-
   );
 }

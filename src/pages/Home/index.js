@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
-
+import { useTranslation } from "react-i18next";
 import HomeMain from "../../assets/images/HomeMain.png";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
@@ -16,7 +16,9 @@ import FlyzoneMemories from "../../components/FlyzoneMemories";
 
 export default function Home() {
   const navigate = useNavigate();
-
+  const { t } = useTranslation(); 
+  const line1 = t("detail.line1");
+  const line2 = t("detail.line2");
   return (
     <div>
       {/* Main Section */}
@@ -26,24 +28,16 @@ export default function Home() {
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter text="Setting New Standards" className="mb-0" />
+                  <Typewriter text={t("welcome")} className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-                  in Sports and Entertainment <br></br> with AI-Driven
-                  Experiences
+                  {line1}<br></br> {line2}
                 </h2>
                 <p className="des">
-                  Flyzone specializes in delivering IT solutions tailored to the
-                  unique needs of the sports and entertainment industry. Our
-                  AI-driven solutions enable businesses to improve audience
-                  engagement, streamline operations, and strengthen security. By
-                  integrating advanced systems and innovative strategies, we
-                  help organizations overcome challenges, adapt to change, and
-                  achieve growth opportunities in a highly competitive
-                  landscape.
+                 {t("description")}
                 </p>
                 <button className="btn" onClick={() => navigate("/contact-us")}>
-                  <span className="me-3">Get Started</span>
+                  <span className="me-3"> {t("getStarted")}</span>
                   <img src={GetStartedButtonArrowImage} alt="" />
                 </button>
               </div>
@@ -135,7 +129,7 @@ export default function Home() {
         <div className="container bg-overlay ">
           <div className="container text-center pt-5">
             <h1 className="leaderboard-h1 text-white">
-              Events<span> Leaderboard</span>
+              {t('event')}<span> {t('leaderboard')}</span>
             </h1>
           </div>
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />

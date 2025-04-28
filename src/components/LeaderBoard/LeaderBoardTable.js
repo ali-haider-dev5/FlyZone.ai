@@ -40,10 +40,11 @@ const LeaderboardTable = ({ tabs, columnsMap, dataMap, pageType = "full" }) => {
           heightClassName={pageType === "home" ? "manual-height" : ""}
 
         />
-        {currentData.length === 0 && (
-          <div className="text-center my-3">No Data Found</div>
-        )}
+       
       </div>
+      {/* {currentData.length === 0 && (
+          <div className="text-center my-3">No Data Found</div>
+        )} */}
     </div>
   );
 };

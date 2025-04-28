@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
 import GetService from "../../components/GetService";
 import Counter from "../../components/Counter";
+import { useTranslation } from "react-i18next";
 // Images
 import HomeMain from "../../assets/images/HomeMain.png";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
@@ -24,11 +25,11 @@ export default function Home() {
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter text="Setting New Standards" className="mb-0" />
+                  <Typewriter text={t("greeting")} className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-                  in Sports and Entertainment <br></br> with AI-Driven
-                  Experiences
+                    {t("greeting")} <br></br> with AI-Driven
+                  Experiencessss
                 </h2>
                 <p className="des">
                   Flyzone specializes in delivering IT solutions tailored to the
