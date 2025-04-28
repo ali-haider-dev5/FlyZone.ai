@@ -802,13 +802,8 @@
 /*Main Hero Section */
 .main-h1,
 .about-h1 {
-  font-size: 48px;
-
-  font-weight: 700;
-}
-
-.about-h1 {
-  font-size: 30px;
+  font-size: 2rem;
+  font-weight: 600;
 }
 
 .main-h1 span {
@@ -832,6 +827,7 @@
 .main-p {
   color: #535353;
   padding-top: 1rem;
+  margin-bottom:2rem;
 }
 
 .main-left {
