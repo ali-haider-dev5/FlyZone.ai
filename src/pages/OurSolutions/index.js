@@ -146,7 +146,7 @@ const ServiceCard = () => {
             <div className="row">
               {services.map((service, index) => (
                 <div
-                  className="col-12 d-flex flex-column flex-md-row align-items-center gap-4 mb-5"
+                  className="col-12 d-flex flex-column flex-md-row  gap-4 mb-5"
                   key={index}
                 >
                   {/* IMAGE */}
@@ -159,7 +159,7 @@ const ServiceCard = () => {
                       <img
                         src={service.image}
                         alt={service.title}
-                        className="img-fluid service-image"
+                        className="service-image "
                       />
                     </div>
                   </div>
