@@ -388,11 +388,15 @@ const MainNavbar = () => {
                     </Link>
                   </>
                 )}
+
               </div>
             </ul>
           </div>
+
         </nav>
+        
       </div>
+
 
       {showModal && (
         <EventsModel

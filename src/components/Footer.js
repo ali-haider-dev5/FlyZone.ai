@@ -47,7 +47,7 @@ const Footer = () => {
   ];
   return (
     <footer className="footer">
-                  <LanguageSelector />
+
       <div className="container">
         <div className="footer-row ">
           <div className="logo">
