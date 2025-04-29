@@ -10,14 +10,33 @@ const languageOptions = [
 
 ];
 
+const countryToLang = {
+  SA: "ar",
+  JP: "ja",
+  US: "en",
+};
+
 const LanguageSelector = () => {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = useState(localStorage.getItem("language") || "en");
+  const [language, setLanguage] = useState(localStorage.getItem("language") || "");
 
   useEffect(() => {
-    i18next.changeLanguage(language);
-    document.body.dir = i18n.dir(language);
-    localStorage.setItem("language", language);
+    if (language) {
+      i18next.changeLanguage(language);
+      document.body.dir = i18n.dir(language);
+      localStorage.setItem("language", language);
+    } else {
+      fetch("http://ip-api.com/json")
+        .then((res) => res.json())
+        .then((data) => {
+          const countryCode = data.countryCode;
+          const detectedLang = countryToLang[countryCode] || "en";
+          setLanguage(detectedLang);
+        })
+        .catch(() => {
+          setLanguage("en");
+        });
+    }
   }, [language, i18n]);
 
   const handleLanguageChange = (selected) => {
