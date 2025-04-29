@@ -5,8 +5,9 @@ import Select from "../Select";
 
 const languageOptions = [
   { label: "English", value: "en" },
-  { label: "Arabic", value: "ar" },
-  { label: "Japanese", value: "ja" },
+  { label: "العربية", value: "ar" },
+{ label: "日本語", value: "ja" },
+
 ];
 
 const LanguageSelector = () => {
@@ -24,11 +25,14 @@ const LanguageSelector = () => {
   };
 
   return (
-    <Select
-      value={languageOptions.find((opt) => opt.value === language)}
-      onChange={handleLanguageChange}
-      options={languageOptions}
-    />
+    <div className="me-4">
+
+      <Select
+        value={languageOptions.find((opt) => opt.value === language)}
+        onChange={handleLanguageChange}
+        options={languageOptions}
+      />
+    </div>
   );
 };
 
