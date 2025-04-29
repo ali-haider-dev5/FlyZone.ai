@@ -9,37 +9,34 @@ import ITImg from "../../assets/images/IT.svg";
 import VAImg from "../../assets/images/VA.svg";
 import AutoImg from "../../assets/images/auto.svg";
 import WhatNext from "../../components/NextEvents/StayHookedOnNextEvents";
-
+import { useTranslation } from "react-i18next";
 const ServiceCard = () => {
+  const { t } = useTranslation();
   const services = [
     {
-      title: "Marketing",
-      description:
-        "We help you grow your presence through focused marketing. From managing campaign coordination to assisting with audience outreach and brand partnerships, our services help you connect with fans, sponsors, and partners more effectively.",
+      title: t("serviceInfo.marketingTitle"),
+      description: t("serviceInfo.marketingDescription"),
       icon: Marketing,
       image: MarketingImg,
       link: "/marketing",
     },
     {
-      title: "Managed IT Services",
-      description:
-        "Reliable technology is crucial for smooth operations. Our managed IT services keep your systems running securely and efficiently, offering support with network management, cloud solutions, cybersecurity, and event technology.",
+      title: t("serviceInfo.itTitle"),
+      description: t("serviceInfo.itDescription"),
       icon: IT,
       image: ITImg,
       link: "/managed-it",
     },
     {
-      title: "Automation",
-      description:
-        "Our automation solutions simplify complex processes, helping sports & entertainment organizations reduce manual work. From streamlining ticketing operations to automating event workflows, we design smart systems that make everyday operations easier.",
+      title: t("serviceInfo.automationTitle"),
+      description: t("serviceInfo.automationDescription"),
       icon: Auto,
       image: AutoImg,
       link: "/automation",
     },
     {
-      title: "Virtual Assistants",
-      description:
-        "Flyzone’s VAs provide the dependable support you need to manage schedules, communication, and operational tasks. Trained to understand the specific demands of the sports and entertainment world, our VAs handle essential background work.",
+      title: t("serviceInfo.vaTitle"),
+      description: t("serviceInfo.vaDescription"),
       icon: VA,
       image: VAImg,
       link: "/virtual-assistant",
@@ -49,30 +46,24 @@ const ServiceCard = () => {
   return (
     <div className="service-page-section">
       <div className="container-fluid py-5 service-page">
-        <div className="container text-center  mt-5">
+      <div className="container text-center  mt-5">
           <h2 className="fw-light">
-            Advancing <span className="fw-bold">Sports & Entertainment</span>
+            {t("services.advancing")}
+            <span className="fw-bold">{t("services.sportsEntertainment")}</span>
             <br />
-            Industry Through Intelligent Solutions
+            {t("services.intelligent")}
           </h2>
           <p className="mt-4 va-text" style={{}}>
-            Flyzone delivers tailored IT solutions that help sports and
-            entertainment businesses run more efficiently, engage audiences, and
-            stay secure. With a focus on automating workflows, we empower
-            organizations to lead with confidence in a fast-moving industry.
+            {t("services.serviceIntro")}
           </p>
-        </div>
+        </div>
       </div>
       <section className="services-section py-5">
         <div className="container">
-          <div className="text-center mb-5">
-            <h2 className="section-title">Services We Offer</h2>
-            <p className="section-subtitle">
-              At Flyzone, we deliver smart solutions that help sports and
-              entertainment businesses simplify operations, strengthen
-              connections, and drive growth.
-            </p>
-          </div>
+        <div className="text-center mb-5">
+            <h2 className="section-title"> {t("services.serviceInfo")}</h2>
+            <p className="section-subtitle">{t("services.description")}</p>
+          </div>
 
           <div className="container">
             <div className="row">
@@ -114,7 +105,7 @@ const ServiceCard = () => {
                       </p>
                       <Link to={service.link}>
                         <button className="btn btn-outline-primary learn-more-btnn mt-3">
-                          Learn More
+                          {t("learnMore")}
                         </button>
                       </Link>
                     </div>
