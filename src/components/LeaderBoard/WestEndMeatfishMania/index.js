@@ -10,13 +10,13 @@ const WestEndMeatfishMania = ({ event, pageType = "full" }) => {
     });
 
     useEffect(() => {
-        if (event && event.length) {
+        if (event && event?.length) {
             let day1 = [];
             let day2 = [];
             let overall = [];
             let captainDetails = {};
 
-            event.forEach((evt) => {
+            event?.forEach((evt) => {
                 const scooringData = evt?.scoring?.scooring || [];
 
                 if (!captainDetails[evt?.captain?.id]) {
