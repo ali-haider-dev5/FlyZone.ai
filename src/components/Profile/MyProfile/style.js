@@ -13,30 +13,76 @@ export const MyProfileWrapper = styled.div`
     color: #0584fa;
     font-size: 16px;
     font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .edit-profile button:hover {
+    background-color: #0584fa;
+    color: #ffffff;
+    transform: scale(1.05);
+  }
+
+  .update-profile {
+    padding: 12px 4px;
+  }
+  .update-profile button {
+    width: 100%;
+    border: 1px solid #0584fa;
+    border-radius: 8px;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    color: #0584fa;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .update-profile button:hover {
+    background-color: #0584fa;
+    color: #ffffff;
+    transform: scale(1.02);
   }
 
   .form-data {
     gap: 10px;
+    align-items: stretch;
   }
 
   .profile-data {
     width: 30%;
+    height: 100%;
+    min-height: 550px;
     background-color: #ffffff;
     border-radius: 12px;
-    padding: 10px 10px 112px;
     position: relative;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1130px) {
+      width: 40%;
+      height: 100%;
+    }
+
+    @media (max-width: 996px) {
       width: 100%;
+      height: 100%;
     }
   }
 
   .profile-form {
     width: 70%;
+    height: 100%;
+    min-height: 550px;
     border-radius: 12px;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1050px) {
+      width: 60%;
+      height: 100%;
+    }
+
+    @media (max-width: 996px) {
       width: 100%;
+      height: 100%;
     }
   }
 
@@ -63,6 +109,10 @@ export const MyProfileWrapper = styled.div`
     border-bottom: 1px solid #e6e6ea;
     padding-inline: 15px;
     padding-block: 20px;
+
+    @media (max-width: 1282px) {
+      font-size: 12px;
+    }
   }
 
   .info-last-item {
@@ -78,6 +128,10 @@ export const MyProfileWrapper = styled.div`
   align-items: center;
   position: relative;
 
+  .profile-form form {
+    min-height: 550px;
+  }
+
   .profile-form-section {
     display: flex;
     justify-content: center;
@@ -88,8 +142,9 @@ export const MyProfileWrapper = styled.div`
   .profile-form-section .profile-form-container {
     border-radius: 20px;
     background: #f7f9fb;
+    border: 2px solid red;
     max-width: 900px;
-    padding: 0px 40px 20px;
+    padding: 0px 40px;
     width: 100%;
   }
 

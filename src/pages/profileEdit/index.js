@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import Line from "../../assets/images/line.png";
 import { useSelector, useDispatch } from "react-redux";
 import { CiCamera } from "react-icons/ci";
@@ -10,6 +11,7 @@ import "../../assets/css/profile.css";
 import Avatar from "react-avatar";
 
 export default function ProfileEdit() {
+  const { t } = useTranslation(); 
   let userData = useSelector((state) => state.user?.user);
   const token = localStorage.getItem("authToken");
   const [UpdateRegisterUser] = useUpdateUserMutation();
@@ -99,7 +101,7 @@ export default function ProfileEdit() {
     <div className="container layout-space">
       <section className="register-section">
         <h1 className="text-center leaderboard-h1">
-          Profile <span>Update</span>
+          {t("profile")} <span>        {t("update")} </span>
         </h1>
         <div className="text-center">
           <img className="responsive-line" src={Line} alt="line" />
@@ -139,7 +141,7 @@ export default function ProfileEdit() {
                 {/* First Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">First Name*</label>
+                    <label className="form-label">{t('firstName')}*</label>
                     <input
                       type="text"
                       className="form-control"
@@ -158,7 +160,7 @@ export default function ProfileEdit() {
                 {/* Last Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">Last Name*</label>
+                    <label className="form-label">{t('lastName')}*</label>
                     <input
                       type="text"
                       className="form-control"
@@ -177,7 +179,7 @@ export default function ProfileEdit() {
                 {/* Email */}
                 <div className="col-md-12">
                   <div className="mb-3">
-                    <label className="form-label">Email*</label>
+                    <label className="form-label">{t('email')}*</label>
                     <input
                       type="email"
                       className="form-control"
@@ -195,7 +197,7 @@ export default function ProfileEdit() {
                 {/* Address */}
                 <div className="col-md-12">
                   <div className="mb-3">
-                    <label className="form-label">Address</label>
+                    <label className="form-label">{t('signUpAddress')}</label>
                     <input
                       type="text"
                       className="form-control"
@@ -207,7 +209,7 @@ export default function ProfileEdit() {
                 {/* City */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">City</label>
+                    <label className="form-label">{t('city')}</label>
                     <input
                       type="text"
                       className="form-control"
@@ -219,7 +221,7 @@ export default function ProfileEdit() {
                 {/* State */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">State</label>
+                    <label className="form-label">{t('state')}</label>
                     <input
                       type="text"
                       className="form-control"
@@ -231,7 +233,7 @@ export default function ProfileEdit() {
                 {/* Zip Code */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">Zip</label>
+                    <label className="form-label">{t('zipCode')}</label>
                     <input
                       type="text"
                       className="form-control"
@@ -243,7 +245,7 @@ export default function ProfileEdit() {
                 {/* Phone */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">Phone</label>
+                    <label className="form-label">{t('phone')}</label>
                     <input
                       type="number"
                       className="form-control"
@@ -255,7 +257,7 @@ export default function ProfileEdit() {
                 {/* Boat Name */}
                 <div className="col-md-6 col-sm-12">
                   <div className="mb-3">
-                    <label className="form-label">Boat Name</label>
+                    <label className="form-label">{t('boatName')}</label>
                     <input
                       type="text"
                       className="form-control"
@@ -272,7 +274,8 @@ export default function ProfileEdit() {
                       type="submit"
                       disabled={loading}
                     >
-                      {loading ? "Loading...." : "Update Profile"}
+          {loading ? "Loading..." : `${t("profile")} ${t("update")}`}
+
                     </button>
                   </div>
                 </div>

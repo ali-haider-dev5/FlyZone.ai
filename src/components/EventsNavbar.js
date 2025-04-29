@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
 import Menu from "../assets/images/menu.png";
 import Close from "../assets/images/close.png";
 import { useGetOneUserMutation } from "../features/user/api";
 const EventsNavbar = ({ links }) => {
+  const { t } = useTranslation();
   const location = useLocation();
   const [GetUserProfile] = useGetOneUserMutation();
   const [userProfile, setUserProfile] = useState(null);
@@ -39,8 +41,8 @@ const EventsNavbar = ({ links }) => {
 
   const navLinks = {
     wahoo: [
-      { path: "/tournaments/blue-marlin-cove-wahoo-open", label: "Information" },
-      { path: "/tournaments/blue-marlin-cove-wahoo-open/rules", label: "Rules" },
+      { path: "/tournaments/blue-marlin-cove-wahoo-open", label:t('information') },
+      { path: "/tournaments/blue-marlin-cove-wahoo-open/rules", label: t('rules') },
       {
         path: "/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina",
         label: "Resort & Marina",
@@ -50,63 +52,63 @@ const EventsNavbar = ({ links }) => {
       },
     ],
     championship: [
-      { path: "/tournaments/blue-marlin-cove-championship", label: "Information" },
+      { path: "/tournaments/blue-marlin-cove-championship", label: t('information') },
       {
         path: "/tournaments/blue-marlin-cove-championship/resort-and-marina",
         label: "Resort & Marina",
       },
-      { path: "/tournaments/blue-marlin-cove-championship/rules", label: "Rules" },
+      { path: "/tournaments/blue-marlin-cove-championship/rules", label: t('rules') },
 
-      { path: "/tournaments/blue-marlin-cove-championship/gallery", label: "Gallery" },
+      { path: "/tournaments/blue-marlin-cove-championship/gallery", label: t('gallery')  },
     ],
     chubClayInvitational: [
-      { path: "/tournaments/chub-cay-invitational-2025", label: "Information" },
-      { path: "/tournaments/chub-cay-invitational-2025/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-invitational-2025", label: t('information') },
+      { path: "/tournaments/chub-cay-invitational-2025/rules", label: t('rules') },
       {
         path: "/tournaments/chub-cay-invitational-2025/gallery",
-        label: "Gallery",
+        label: t('gallery') ,
       },
-      { path: "/forums", label: "Forum" },
+      // { path: "/forums", label: "Forum" },
     ],
     chubClayOpen: [
-      { path: "/tournaments/chub-cay-open-2025", label: "Information" },
-      { path: "/tournaments/chub-cay-open-2025/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-open-2025", label: t('information') },
+      { path: "/tournaments/chub-cay-open-2025/rules", label:t('rules') },
       {
         path: "/tournaments/chub-cay-open-2025/gallery",
-        label: "Gallery",
+        label: t('gallery') ,
       },
-      { path: "/forums", label: "Forum" },
+      // { path: "/forums", label: "Forum" },
     ],
     chubClayClassic: [
-      { path: "/tournaments/chub-cay-classic-2025", label: "Information" },
-      { path: "/tournaments/chub-cay-classic-2025/rules", label: "Rules" },
+      { path: "/tournaments/chub-cay-classic-2025", label: t('information') },
+      { path: "/tournaments/chub-cay-classic-2025/rules", label: t('rules') },
       {
         path: "/tournaments/chub-cay-classic-2025/gallery",
-        label: "Gallery",
+        label: t('gallery') ,
       },
-      { path: "/forums", label: "Forum" },
+      // { path: "/forums", label: "Forum" },
     ],
 
     westEndMeatFishMania: [
-      { path: `/tournaments/west-end-meatfish-mania`, label: "Information" },
-      { path: "/tournaments/west-end-meatfish-mania/rules", label: "Rules" },
+      { path: `/tournaments/west-end-meatfish-mania`, label: t('information') },
+      { path: "/tournaments/west-end-meatfish-mania/rules", label: t('rules') },
       {
         path: "/tournaments/west-end-meatfish-mania/optional",
-        label: "Optional",
+        label: t('optional'),
       },
       {
         path: "/tournaments/west-end-meatfish-mania/gallery",
-        label: "Gallery",
+        label: t('gallery') ,
       },
-      { path: "/forums", label: "Forum" },
+      // { path: "/forums", label: "Forum" },
     ],
     burunuBoma: [
-      { path: `/tournaments/burunu-boma`, label: "Information" },
-      { path: "/tournaments/burunu-boma/rules", label: "Rules" },
+      { path: `/tournaments/burunu-boma`, label: t('information') },
+      { path: "/tournaments/burunu-boma/rules", label: t('rules')},
       ...(isBurunuRegistered
-        ? [{ path: `/tournaments/burunu-boma/details`, label: "Details" }]
+        ? [{ path: `/tournaments/burunu-boma/details`, label: t('details') }]
         : []),
-      { path: "/forums", label: "Forum" },
+      // { path: "/forums", label: "Forum" },
     ],
   };
   const selectedLinks = navLinks[links] || [];
@@ -163,7 +165,7 @@ const EventsNavbar = ({ links }) => {
                         : "/register"
                     }
                   >
-                    Register
+                    {t('register')}
                   </a>
                 )}
               </div>

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
@@ -16,6 +17,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
 
 export default function Login() {
+  const { t } = useTranslation(); 
   const location = useLocation();
   const schema = getValidationSchema("login");
 
@@ -90,21 +92,17 @@ export default function Login() {
               />
             </Link>
             <h1 className="mt-3">
-              Setting New Standards in Sports and Entertainment with AI-Driven
-              Experiences
+              {t('aiDrivenExperienceAr.title')}
             </h1>
             <p className="mt-3 form-para">
-              Flyzone specializes in delivering IT solutions tailored to the
-              unique needs of the sports and entertainment industry. Our
-              AI-driven solutions enable businesses to improve audience
-              engagement, streamline operations, and strengthen security
+            {t('aiDrivenExperienceAr.description')}
             </p>
           </div>
           <div className="login-right">
             <div className="login-wrapper">
               <form onSubmit={handleSubmit(onSubmit)}>
-                <h1 className="mb-4 text-center fw-bold">Sign In</h1>
-                <label>Email</label>
+                <h1 className="mb-4 text-center fw-bold">           {t('header.signin')}</h1>
+                <label>{t('email')}</label>
                 <input
                   type="text"
                   className={`login-input ${errors.email ? "input-error" : ""}`}
@@ -114,7 +112,7 @@ export default function Login() {
                   <span className="error-text">{errors.email.message}</span>
                 )}
                 <div className="password-container">
-                  <label className="mt-3">Password</label>
+                  <label className="mt-3">{t('Password')}</label>
                   <input
                     type={showPassword ? "text" : "password"}
                     className={`login-input ${errors.password ? "input-error" : ""
@@ -138,15 +136,15 @@ export default function Login() {
                     className="checkbox-large"
                   />
                   <label htmlFor="remember-me" className="text-muted">
-                    Remember me
+                    {t('rememberMe')}
                   </label>
                 </div>
                 <hr />
                 <div className="text-center form-para text-muted mt-4">
-                  Don’t have an account?
+                {t('dontHaveAccount')}
                   <Link to="/signup" className="text-decoration-none fw-bold">
                     {" "}
-                    Sign Up here
+                    {t('signUpHere')}
                   </Link>
                 </div>
                 <div className="text-center mt-4">
@@ -163,7 +161,7 @@ export default function Login() {
                         ></div>
                       </>
                     ) : (
-                      "Sign In"
+                      t('header.signin')
                     )}
                   </button>
                 </div>

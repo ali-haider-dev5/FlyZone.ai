@@ -5,6 +5,7 @@ import {
   useAddCommentMutation,
 } from "../../features/podcasts/api";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 // Assets
 import CommmentProfile from "../../assets/images/comment-profile.png";
@@ -17,6 +18,7 @@ import LinkIcon from "../../assets/icons/link-icon.svg";
 import SmileIcon from "../../assets/icons/smile-icon.svg";
 
 const OurPodcast = () => {
+  const { t } = useTranslation(); 
   const [getData] = useGetPodcastsMutation();
   const [podcasts, setPodcasts] = useState([]);
   const [selectedPodcast, setSelectedPodcast] = useState(null);
@@ -43,16 +45,15 @@ const OurPodcast = () => {
   }, [fetchPodcasts]);
 
   useEffect(() => {
-    if (!podcasts.length) return;
-
-    if (!selectedPodcast) {
-      const latestFour = podcasts.slice(-4);
-      setSelectedPodcast(latestFour[latestFour.length - 1]);
-      return;
+    if (podcasts.length && selectedPodcast === null) {
+      setSelectedPodcast(podcasts[podcasts.length - 1]);
     }
+  }, [podcasts, selectedPodcast]);
 
+  useEffect(() => {
+    if (!selectedPodcast) return;
     const updated = podcasts.find((p) => p.id === selectedPodcast.id);
-    if (updated) {
+    if (updated && updated !== selectedPodcast) {
       setSelectedPodcast(updated);
     }
   }, [podcasts, selectedPodcast]);
@@ -61,6 +62,11 @@ const OurPodcast = () => {
   const otherPodcasts = latestFour
     .filter((p) => p.id !== selectedPodcast?.id)
     .reverse();
+
+  useEffect(() => {
+    const intervalId = setInterval(fetchPodcasts, 60 * 1000);
+    return () => clearInterval(intervalId);
+  }, [fetchPodcasts]);
 
   const handleSendComment = async () => {
     if (!commentText.trim()) return;
@@ -85,12 +91,10 @@ const OurPodcast = () => {
       <div className="our-podcast-main text-center d-flex flex-column justify-content-center align-items-center">
         <div className="container">
           <h1 className="leaderboard-h1 mb-4">
-            Tune Into <span>Our Podcast</span>
+            {t('turnIntro')} <span>{t('ourPodcast')}</span>
           </h1>
           <p>
-            Every great performance starts with the right foundation. At
-            Flyzone, we provide the technology that powers excellence in sports
-            and entertainment...
+            {t('prodcastPara')}
           </p>
         </div>
 
@@ -115,10 +119,9 @@ const OurPodcast = () => {
           <div className="comment-main d-flex flex-column">
             <div className="comment-header d-flex flex-row">
               <div className="comment-title-main ">
-                <div className="comment-title">Comments</div>
+                <div className="comment-title">{t('comments')}</div>
                 <div className="comment-paragraph">
-                  {selectedPodcast?.commentCount || 0} Comment
-                  {selectedPodcast?.commentCount === 1 ? "" : "s"}
+                  {selectedPodcast?.commentCount || 0} {t('comments')}
                 </div>
               </div>
             </div>
@@ -150,7 +153,7 @@ const OurPodcast = () => {
                 ))
               ) : (
                 <div className=" no-comments text-center p-4">
-                  Be the first one to comment.
+                  {t('firstcomment')}
                 </div>
               )}
             </div>
@@ -158,7 +161,7 @@ const OurPodcast = () => {
             <div className="comment-text-field d-flex flex-column justify-content-center">
               <textarea
                 className="add-comment"
-                placeholder="Type your comment here"
+                placeholder={t('typecomment')}
                 rows={2}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
@@ -166,7 +169,7 @@ const OurPodcast = () => {
               <div className="comment-banner d-flex flex-row justify-content-end">
                 <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
                   <button className="w-100" onClick={handleSendComment}>
-                    <span className="ms-auto">Send</span>
+                    <span className="ms-auto">{t('send')}</span>
                   </button>
                 </div>
               </div>
@@ -179,20 +182,16 @@ const OurPodcast = () => {
             {otherPodcasts.map((tile) => (
               <div
                 key={tile.id}
-                className=" tile"
-                style={{ cursor: "pointer" }}
+                className="tile position-relative"
                 onClick={() => setSelectedPodcast(tile)}
+                style={{ cursor: "pointer" }}
               >
-                {/* <video controls>
-                  <source src={tile.podcastUrl} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video> */}
                 <iframe
                   src={tile.podcastUrl}
-                  frameborder="0"
-                  // allow="autoplay; encrypted-media"
-                  allowfullscreen
+                  frameBorder="0"
+                  allowFullScreen
                   title={tile.title}
+                  style={{ pointerEvents: "none" }}
                 />
               </div>
             ))}

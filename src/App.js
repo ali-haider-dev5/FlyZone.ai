@@ -20,6 +20,8 @@ import AuthRoutes from "./routes/public/publicRoutes";
 import { Provider } from "react-redux";
 import "./App.css";
 import "./assets/css/home.css";
+import './i18n';
+import LanguageSelector from "../src/components/languageSelector";
 
 function App() {
   const [top, setTop] = useState(true);
@@ -58,9 +60,11 @@ function App() {
         <GlobalStyles />
         <Suspense fallback={<Loader />}>
           <Router>
+          
             <NavbarWrapper />
             <ScrollToTop />
             <ChatBotIcon />
+
             <Routes>
               {AuthRoutes()}
               {AppRoutes()}

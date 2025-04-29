@@ -37,7 +37,7 @@ const ChubClayOpen = () => {
         <div className="container add-z-index">
           <div className="row g-4">
             <p id="chub-classic-para">
-              <span>Secure your spot today</span> and make memories that will
+              <span>{t('secureYourSpotToday')}</span> and make memories that will
               last a lifetime.{" "}
               <b>Let's make this Chub Cay Open a real adventure!</b>
             </p>

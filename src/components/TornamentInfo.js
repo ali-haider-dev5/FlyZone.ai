@@ -5,8 +5,6 @@ import FlyZoneLogo from "../assets/images/Fly-Zone-Logo.png";
 import BurunuBomaLogo from "../assets/images/BurunuBomaImg.png";
 
 const TournamentInfo = ({ title, imgSrc, altText, description, date }) => {
-  const title_new = title?.props?.children;
-
   return (
     <div className="container mt-4 add-z-index overflow-hidden">
       <div className="row">
@@ -22,7 +20,7 @@ const TournamentInfo = ({ title, imgSrc, altText, description, date }) => {
         </div>
         <div className="col-sm-12 col-md-12 col-lg-6 d-flex  flex-column gap-4 justify-content-center">
           <div className="d-flex justify-content-center mb-4">
-            {title_new == "Burunu Boma" ? (
+            {title == "Burunu Boma" ? (
               <>
                 <img src={BurunuBomaLogo} alt={altText} width="300" />
               </>

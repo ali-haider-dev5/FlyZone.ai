@@ -1,4 +1,5 @@
-import GetService from "../../components/GetService";
+import React from "react";
+import { useTranslation } from "react-i18next";
 import Phone from "../../assets/images/phone.png";
 import IconMessage from "../../assets/icons/icon-message.svg";
 import Map from "../../assets/images/map.png";
@@ -6,62 +7,60 @@ import Location from "../../assets/images/location.png";
 import Bag from "../../assets/images/bag.png";
 import Earth from "../../assets/images/earth.png";
 import Earth01 from "../../assets/images/earth01.png";
+import GetService from "../../components/GetService";
 
 export default function ContactUs() {
+  const { t } = useTranslation();
+
+  // Contact details
   const contactDetails = [
     { imgSrc: Phone, text: "+1-800-561-2713" },
     {
       imgSrc: Location,
-      text: "Florida Office 2875 S Ocean Blvd, Ste. 200 Palm Beach, FL 33480",
+      text: t('address'),
     },
     { imgSrc: IconMessage, text: "info@cybergen.com" },
   ];
+
+  // Experience details
   const experienceDetails = [
-    { imgSrc: Bag, text: "Over a Decade of Experience", imgWidth: 70 },
-    { imgSrc: Earth, text: "Spanning Across 5 Continents", imgWidth: 60 },
-    { imgSrc: Earth01, text: "Global Footprint in 9+ Countries", imgWidth: 60 },
+    { imgSrc: Bag, text: t('experience'), imgWidth: 70 },
+    { imgSrc: Earth, text: t('continents'), imgWidth: 60 },
+    { imgSrc: Earth01, text: t('Countries'), imgWidth: 60 },
   ];
+
   return (
     <div>
-      {/* Our Contact */}
+      {/* Our Contact Section */}
       <div className="container layout-space">
         <div className="text-center">
-          <div className="main-h1">Lets Start a Conversation</div>
+          <div className="main-h1">{t('letStart')}</div>
           <div className="w-10 d-flex justify-content-center">
-            <p className="main-p w-75">
-              You will find yourself working in a true partnership that results
-              in an incredibleexperience and deliver the best possible end
-              product.
-            </p>
+            <p className="main-p w-75">{t('startDescription')}</p>
           </div>
           <div>
-            <h1 className="main-h1 contact-h1">Connect With Us </h1>
-            {/* Form */}
+            <h1 className="main-h1 contact-h1">{t('connectWithUs')}</h1>
+
+            {/* Contact Form */}
             <form className="form-container">
               <div className="row">
                 <div className="col-12 col-lg-6 col-md-6 text-start">
-                  <label className="mb-2">Name</label>
+                  <label className="mb-2">{t('name')}</label>
                   <input type="text" className="form-control" />
                 </div>
                 <div className="col-12 col-lg-6 col-md-6 text-start">
-                  <label className="mb-2">Email</label>
+                  <label className="mb-2">{t('email')}</label>
                   <input type="email" className="form-control" />
                 </div>
                 <div className="col-12 mt-4">
                   <input type="text" className="form-control text-check" />
                 </div>
-                {/* <div className="text-start d-flex gap-2  mt-4">
-                  <input
-                    type="checkbox"
-                    className="form-check-input"
-                    id="exampleCheck1"
-                  />
-                  <label>I agree to our friendly privacy policy</label>
-                </div> */}
               </div>
-              <button className="contact-button">Send Request</button>
+              <button className="contact-button">{t('sendRequest')}</button>
             </form>
           </div>
+
+          {/* Contact Details */}
           <div className="row mb-5">
             {contactDetails.map((item, index) => (
               <div key={index} className="col-md-4">
@@ -72,6 +71,8 @@ export default function ContactUs() {
               </div>
             ))}
           </div>
+
+          {/* Experience Details */}
           <div className="row">
             {experienceDetails.map((item, index) => (
               <div key={index} className="col-md-4">
@@ -79,22 +80,20 @@ export default function ContactUs() {
                   <img
                     src={item.imgSrc}
                     width={item.imgWidth}
-                    alt="Experience Icon"
+                    alt={`Experience Icon ${item.text}`} // Improved alt text for accessibility
                   />
-                  <p
-                    dangerouslySetInnerHTML={{
-                      __html: item.text.replace(" ", "<br>"),
-                    }}
-                  />
+                  <p>{item.text}</p> {/* Directly displaying text without 'dangerouslySetInnerHTML' */}
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Global Footprints */}
           <h1 id="footprint-h1">
-            Global&nbsp;<span>Footprints</span>{" "}
+            Global&nbsp;<span>Footprints</span>
           </h1>
           <div>
-            <img src={Map} className="map-image" width="1200" alt="no-map" />
+            <img src={Map} className="map-image" width="1200" alt="World Map" />
           </div>
         </div>
         <GetService />
