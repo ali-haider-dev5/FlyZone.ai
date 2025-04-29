@@ -3686,3 +3686,101 @@ input:checked + .slider:before {
 .text-left-event{
   text-align: left;
 }
+
+
+
+
+.service-page-section {
+  background-image: url("./assets/images/BG-IMG.svg");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+}
+.service-page {
+  margin-top: 108px;
+  position: relative;
+
+}
+.service-page h2{
+  font-size:40px;
+  font-weight:400;
+  color:#000;
+}
+.va-text{
+  max-width: 600px;
+   margin: 0 auto;
+    color: #555;
+}
+.service-card{
+  border-radius: 16px;
+  border:1px solid #C4C4C4;
+}
+.service-card-body{
+  padding: 32px 24px;
+}
+.service-card-title{
+text-align: center;
+font-family: Poppins;
+font-size: 26px;
+font-style: normal;
+font-weight: 500;
+line-height: 110%; 
+text-transform: capitalize;
+}
+.va-cards{
+border-radius: 16px !important;
+}
+
+
+
+
+
+
+
+.section-title {
+  font-weight: 700;
+  font-size: 2rem;
+  color: #1d4ed8;
+}
+
+.section-subtitle {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #555;
+}
+
+
+
+
+
+.services-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  padding:1.5rem;
+  border:1px solid #C4C4C4;
+}
+
+
+.service-title {
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: capitalize;
+}
+
+.service-description {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.learn-more-btnn {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 20px;
+  border-radius: 6px;
+}
