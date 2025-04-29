@@ -1,47 +1,34 @@
 import { useEffect, useState } from "react";
 import i18next from "i18next";
 import { useTranslation } from "react-i18next";
+import Select from "../Select";
 
 const languageOptions = [
-  { language: "English", code: "en" },
-  { language: "Arabic", code: "ar" },
-  { language: "Japanese", code: "ja" },
+  { label: "English", value: "en" },
+  { label: "Arabic", value: "ar" },
+  { label: "Japanese", value: "ja" },
 ];
 
 const LanguageSelector = () => {
   const { i18n } = useTranslation();
-
-  const savedLanguage = localStorage.getItem("language") || "en";
-  const [language, setLanguage] = useState(savedLanguage);
+  const [language, setLanguage] = useState(localStorage.getItem("language") || "en");
 
   useEffect(() => {
-    i18next.changeLanguage(savedLanguage);
-  }, [savedLanguage]);
+    i18next.changeLanguage(language);
+    document.body.dir = i18n.dir(language);
+    localStorage.setItem("language", language);
+  }, [language, i18n]);
 
-  const handleLanguageChange = (e) => {
-    const selectedLanguage = e.target.value;
-    setLanguage(selectedLanguage);
-    i18next.changeLanguage(selectedLanguage);
-    localStorage.setItem("language", selectedLanguage);
+  const handleLanguageChange = (selected) => {
+    setLanguage(selected.value);
   };
 
-  useEffect(() => {
-    document.body.dir = i18n.dir();
-  }, [i18n.language]);
-
   return (
-    <select
-      id="language"
-      value={language}
+    <Select
+      value={languageOptions.find((opt) => opt.value === language)}
       onChange={handleLanguageChange}
-      className="p-2 border border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-indigo-400 dark:focus:ring-indigo-700 dark:focus:ring-opacity-50"
-    >
-      {languageOptions.map(({ language, code }, key) => (
-        <option value={code} key={key}>
-          {language}
-        </option>
-      ))}
-    </select>
+      options={languageOptions}
+    />
   );
 };
 

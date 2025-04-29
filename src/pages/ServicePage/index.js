@@ -52,7 +52,7 @@ const ServiceCard = () => {
       <div className="container-fluid py-5 service-page">
         <div className="container text-center  mt-5">
           <h2 className="fw-light">
-            Providing Reliable{" "}
+            Providing Reliable
             <span className="fw-bold">Operational Support</span>
             <br />
             Through Expert Virtual Assistants
