@@ -11,6 +11,11 @@ import {
   ContactUs,
   LeaderBoard,
 } from "../../pages";
+import VirtualAssistant from "../../pages/ServicePage/virtualAssistantPage";
+import Marketing from "../../pages/ServicePage/marketingPage";
+import Automation from "../../pages/ServicePage/automationPage";
+import Managed from "../../pages/ServicePage/managedItPage";
+
 
 const PublicRoutes = () => (
   <>
@@ -20,6 +25,10 @@ const PublicRoutes = () => (
     <Route path="/about-us" element={<AboutUs />} />
     <Route path="/contact-us" element={<ContactUs />} />
     <Route path="/leaderboard" element={<LeaderBoard />} />
+    <Route path="/virtual-assistant" element={<VirtualAssistant />} />
+    <Route path="/marketing" element={<Marketing />} />
+    <Route path="/automation" element={<Automation/>} />
+    <Route path="/managed-it" element={<Managed/>} />
     {AuthRoutes()}
     {ForumRoutes()}
     {TournamentRoutes()}
