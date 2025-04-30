@@ -136,7 +136,6 @@ const EventDetails = () => {
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
       onDrop,
       accept: "video/*",  // Only accept video files
-      maxSize: 5 * 1024 * 1024, // Max size 5MB
     });
 
     return (
@@ -156,9 +155,6 @@ const EventDetails = () => {
               </>
             }
           </div>
-        </div>
-        <div className="d-flex justify-content-between mt-2">
-          <p className="text-gray-500 text-sm">Maximum size: 5MB</p>
         </div>
         {videoFile && !loadingVideoFile && (
           <small className="text-muted mt-1 d-block">
