@@ -5,6 +5,7 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
     const [tournamentData, setTournamentData] = useState({
         day_1: [],
         day_2: [],
+        day_3: [],
         over_all: [],
         captainDetails: [],
     });
@@ -13,6 +14,7 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
         if (event && event.length) {
             let day1 = [];
             let day2 = [];
+            let day3 = [];
             let overall = [];
             let captainDetails = {};
     
@@ -26,44 +28,28 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
                         captain: evt.captain,
                         day1Total: 0,
                         day2Total: 0,
+                        day3Total: 0,
                         overallTotal: 0,
                         latestApprovedAt: null,
                     };
                 }
     
                 scooringData.forEach((item) => {
-                    if (!item.isApproved) return;
-    
-                    const score = item.score || 0;
-    
+                    const captainId = evt?.captain?.id;
+
                     if (item.day === 1) {
-                        day1.push({
-                            ...item,
-                            captain: evt.captain,
-                        });
-                        captainDetails[captainId].day1Total += score;
+                        day1.push({ ...item, captain: evt.captain });
+                        captainDetails[captainId].day1Total += item.score;
                     } else if (item.day === 2) {
-                        day2.push({
-                            ...item,
-                            captain: evt.captain,
-                        });
-                        captainDetails[captainId].day2Total += score;
+                        day2.push({ ...item, captain: evt.captain });
+                        captainDetails[captainId].day2Total += item.score;
+                    } else if (item.day === 3) {
+                        day3.push({ ...item, captain: evt.captain });
+                        captainDetails[captainId].day3Total += item.score;
                     }
-    
-                    overall.push({
-                        ...item,
-                        captain: evt.captain,
-                    });
-    
-                    captainDetails[captainId].overallTotal += score;
-    
-                    const updatedAt = new Date(evt.scoring.updatedAt);
-                    if (
-                        !captainDetails[captainId].latestApprovedAt ||
-                        updatedAt > captainDetails[captainId].latestApprovedAt
-                    ) {
-                        captainDetails[captainId].latestApprovedAt = updatedAt;
-                    }
+
+                    overall.push({ ...item, captain: evt.captain });
+                    captainDetails[captainId].overallTotal += item.score;
                 });
             });
     
@@ -77,6 +63,7 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
             setTournamentData({
                 day_1: day1,
                 day_2: day2,
+                day_3: day3,
                 over_all: overall,
                 captainDetails: captainsArray,
             });
@@ -116,7 +103,7 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
     ];
 
     const renderTableData = (dayData) => {
-        return dayData.map((data, index) => ({
+        return dayData.map((data) => ({
             boat_name: data.captain?.boatName,
             captain_name: data.captain?.firstName || "Unknown",
             isKept: data.isKept,
@@ -128,22 +115,24 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
 
     const day1Data = renderTableData(tournamentData.day_1);
     const day2Data = renderTableData(tournamentData.day_2);
+    const day3Data = renderTableData(tournamentData.day_3);
 
     const ChubCayOverScore = [
         { Header: "Boat Name", accessor: "captainboatName" },
         { Header: "Captain Name", accessor: "captainName" },
         { Header: "Day 1", accessor: "day1Total" },
         { Header: "Day 2", accessor: "day2Total" },
+        { Header: "Day 3", accessor: "day3Total" },
         { Header: "Total score", accessor: "overallTotal" },
     ];
 
     const formattedCaptainDetails = tournamentData.captainDetails?.map(
         (captainDetail) => ({
             captainboatName: captainDetail.captain?.boatName || "",
-            captainName: `${captainDetail.captain?.firstName || ""} ${captainDetail.captain?.lastName || ""
-                }`,
+            captainName: `${captainDetail.captain?.firstName || ""} ${captainDetail.captain?.lastName || ""}`,
             day1Total: captainDetail.day1Total,
             day2Total: captainDetail.day2Total,
+            day3Total: captainDetail.day3Total,
             overallTotal: captainDetail.overallTotal,
         })
     );
@@ -154,16 +143,19 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
                 { label: "Overall Score", key: "overall" },
                 { label: "Day 1 - 3rd May, 2025", key: "day1" },
                 { label: "Day 2 - 4th May, 2025", key: "day2" },
+                { label: "Day 3 - 5th May, 2025", key: "day3" }, {/* New Day 3 Tab */}
             ]}
             columnsMap={{
                 overall: ChubCayOverScore,
                 day1: ChubCayDays,
                 day2: ChubCayDays,
+                day3: ChubCayDays,
             }}
             dataMap={{
                 overall: formattedCaptainDetails,
                 day1: day1Data,
                 day2: day2Data,
+                day3: day3Data,
             }}
             pageType={pageType}
         />
