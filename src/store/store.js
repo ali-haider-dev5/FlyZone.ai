@@ -14,8 +14,10 @@ import { RegistrationApi } from "../features/Registration/api";
 import RegisterReducer from "../features/Registration/registerFormSlice";
 import { podcastApi } from "../features/podcasts/api";
 import podcastReducer from "../features/podcasts/podcastSlice";
-import FishTypesReducer from '../features/FishTypes/FishTypesSlice';
-import {FishTypeApi} from '../features/FishTypes/api'
+import FishTypesReducer from "../features/FishTypes/FishTypesSlice";
+import { FishTypeApi } from "../features/FishTypes/api";
+import { SocialEventsApi } from "../features/FlyzoneMemories/api";
+import SocialEventsReducer from "../features/FlyzoneMemories/FlyzoneMemories";
 
 const rootReducer = combineReducers({
   user: userReducer,
@@ -24,7 +26,8 @@ const rootReducer = combineReducers({
   Register: RegisterReducer,
   registerMeatFish: registerMeatFishReducer,
   podcast: podcastReducer,
-  FishTypes:FishTypesReducer,
+  FishTypes: FishTypesReducer,
+  SocialEvents: SocialEventsReducer,
   [userApi.reducerPath]: userApi.reducer,
   [TournamentApi.reducerPath]: TournamentApi.reducer,
   [ForumApi.reducerPath]: ForumApi.reducer,
@@ -33,7 +36,8 @@ const rootReducer = combineReducers({
   [RegisterMeatFishApi.reducerPath]: RegisterMeatFishApi.reducer,
   [RegistrationApi.reducerPath]: RegistrationApi.reducer,
   [podcastApi.reducerPath]: podcastApi.reducer,
-  [FishTypeApi.reducerPath]:FishTypeApi.reducer,
+  [SocialEventsApi.reducerPath]: SocialEventsApi.reducer,
+  [FishTypeApi.reducerPath]: FishTypeApi.reducer,
 });
 
 const persistConfig = {
