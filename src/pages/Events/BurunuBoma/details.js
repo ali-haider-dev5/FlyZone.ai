@@ -23,7 +23,7 @@ const EventDetails = () => {
   const [selectDays, setSelectDays] = useState(null);
   const [size, setSize] = useState("");
   const [isRelease, setIsRelease] = useState(false);
-  const [isKept, setIsKept] = useState(false);
+  const isKept = !isRelease;
   const [uploadedVideoUrl, setUploadedVideoUrl] = useState("");
   const [videoFile, setVideoFile] = useState(null);
   const [loadingVideoFile, setLoadingVideoFile] = useState(false);
@@ -187,14 +187,12 @@ const EventDetails = () => {
     setSelectDays(null);
     setSize("");
     setIsRelease(false);
-    setIsKept(false);
+
     setVideoFile(null);
     setSpeciesLimitError("");
     setUploadedVideoUrl("");
     setInputSize("")
   };
-
-  
   const handleSpeciesChange = (selected) => {
     setSpeciesLimitError("");
     setSelectSpecies(selected);
@@ -417,8 +415,9 @@ const EventDetails = () => {
                       checked={isRelease}
                       onChange={(e) => setIsRelease(e.target.checked)}
                     />
-                    <label className="form-check-label">Is Release</label>
+                    <label className="form-check-label"> {isRelease ? "Is Release" : "Is Kept"}</label>
                   </div>
+
 
                   <div className="form-check mt-3 detail-checkbox">
                     {/* <input
@@ -438,7 +437,7 @@ const EventDetails = () => {
                         have to release the {selectSpecies?.label}.
                       </div>
                     )}
-                  </div>
+                  </div> 
                 </>
               )}
             </div>
