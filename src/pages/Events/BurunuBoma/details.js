@@ -415,7 +415,7 @@ const EventDetails = () => {
                       checked={isRelease}
                       onChange={(e) => setIsRelease(e.target.checked)}
                     />
-                    <label className="form-check-label"> {isRelease ? "Is Release" : "Is Kept"}</label>
+                    <label className="form-check-label">Is Release</label>
                   </div>
 
 
