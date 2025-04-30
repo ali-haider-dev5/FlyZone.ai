@@ -6,6 +6,7 @@ import {
 } from "../../features/podcasts/api";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import Avatar from "react-avatar";
 
 // Assets
 import CommmentProfile from "../../assets/images/comment-profile.png";
@@ -18,10 +19,11 @@ import LinkIcon from "../../assets/icons/link-icon.svg";
 import SmileIcon from "../../assets/icons/smile-icon.svg";
 
 const OurPodcast = () => {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const [getData] = useGetPodcastsMutation();
   const [podcasts, setPodcasts] = useState([]);
   const [selectedPodcast, setSelectedPodcast] = useState(null);
+  const [isSending, setIsSending] = useState(false);
   const [addComment] = useAddCommentMutation();
   const [commentText, setCommentText] = useState("");
   const userData = useSelector((state) => state.user?.user);
@@ -69,7 +71,7 @@ const OurPodcast = () => {
   }, [fetchPodcasts]);
 
   const handleSendComment = async () => {
-    if (!commentText.trim()) return;
+    if (!commentText.trim() || isSending) return;
 
     const newComment = {
       podcastId: selectedPodcast.id,
@@ -77,12 +79,16 @@ const OurPodcast = () => {
       comment: commentText.trim(),
     };
 
+    setIsSending(true);
+
     try {
       await addComment(newComment).unwrap();
       setCommentText("");
       fetchPodcasts();
     } catch (error) {
       console.error("Failed to add comment:", error);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -91,11 +97,9 @@ const OurPodcast = () => {
       <div className="our-podcast-main text-center d-flex flex-column justify-content-center align-items-center">
         <div className="container">
           <h1 className="leaderboard-h1 mb-4">
-            {t('turnIntro')} <span>{t('ourPodcast')}</span>
+            {t("turnIntro")} <span>{t("ourPodcast")}</span>
           </h1>
-          <p>
-            {t('prodcastPara')}
-          </p>
+          <p>{t("prodcastPara")}</p>
         </div>
 
         <div className="podcast-container container-lg d-flex flex-column flex-xl-row">
@@ -119,9 +123,9 @@ const OurPodcast = () => {
           <div className="comment-main d-flex flex-column">
             <div className="comment-header d-flex flex-row">
               <div className="comment-title-main ">
-                <div className="comment-title">{t('comments')}</div>
+                <div className="comment-title">{t("comments")}</div>
                 <div className="comment-paragraph">
-                  {selectedPodcast?.commentCount || 0} {t('comments')}
+                  {selectedPodcast?.commentCount || 0} {t("comments")}
                 </div>
               </div>
             </div>
@@ -132,9 +136,11 @@ const OurPodcast = () => {
                 selectedPodcast.comments.map((comment, idx) => (
                   <div key={idx} className="single-comment d-flex flex-column">
                     <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                      <img
-                        src={comment.user?.imageUrl || CommmentProfile}
-                        alt={`${comment.user?.firstName || "User"}'s profile`}
+                      <Avatar
+                        size="30"
+                        name={comment.user?.firstName}
+                        src={comment.user?.imageUrl}
+                        round={true}
                       />
                       <div className="profile-name">
                         {comment.user?.firstName} {comment.user?.lastName}
@@ -153,7 +159,7 @@ const OurPodcast = () => {
                 ))
               ) : (
                 <div className=" no-comments text-center p-4">
-                  {t('firstcomment')}
+                  {t("firstcomment")}
                 </div>
               )}
             </div>
@@ -161,15 +167,19 @@ const OurPodcast = () => {
             <div className="comment-text-field d-flex flex-column justify-content-center">
               <textarea
                 className="add-comment"
-                placeholder={t('typecomment')}
+                placeholder={t("typecomment")}
                 rows={2}
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
               />
               <div className="comment-banner d-flex flex-row justify-content-end">
                 <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
-                  <button className="w-100" onClick={handleSendComment}>
-                    <span className="ms-auto">{t('send')}</span>
+                  <button
+                    className="w-100"
+                    onClick={handleSendComment}
+                    disabled={isSending}
+                  >
+                    <span className="ms-auto">{t("send")}</span>
                   </button>
                 </div>
               </div>

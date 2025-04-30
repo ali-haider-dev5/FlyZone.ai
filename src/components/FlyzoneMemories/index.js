@@ -1,56 +1,31 @@
-import React, { useState, useEffect } from "react";
-import FlyzoneMemoriesWrpper from "./style";
+import React, { useState, useEffect, useCallback } from "react";
+import { FlyzoneMemoriesWrpper, CommentWrpper } from "./style";
 import Select from "../../components/Select";
-
-import { FaRegHeart, FaRegComment } from "react-icons/fa";
-import { PiShareFatBold } from "react-icons/pi";
-
-import MemoriesImage1 from "../../assets/images/memories-img-1.jpg";
-import MemoriesImage2 from "../../assets/images/flyzone-memories-2.jpg";
-import MemoriesImage3 from "../../assets/images/flyzone-memories-3.jpg";
-import MemoriesImage4 from "../../assets/images/flyzone-memories-4.jpg";
-import MemoriesImage5 from "../../assets/images/flyzone-memories-5.jpg";
-import MemoriesImage6 from "../../assets/images/flyzone-memories-6.jpg";
-import MemoriesImage7 from "../../assets/images/flyzone-memories-7.png";
-import MemoriesImage8 from "../../assets/images/flyzone-memories-8.jpg";
-import MemoriesImage9 from "../../assets/images/flyzone-memories-9.jpg";
-
-// Reusable card component
-const MemoryCard = ({ image, likes = 123, comments = 123, shares = 80 }) => (
-  <div className="memories-card d-flex flex-column justify-content-center align-items-center">
-    <div className="memories-image">
-      <img src={image} alt="Memory" />
-    </div>
-    <div className="post-content d-flex flex-row justify-content-end align-items-center">
-      <div className="px-2 d-flex flex-column justify-content-center align-items-center">
-        <FaRegHeart color="black" size={24} />
-        <div>{likes}</div>
-      </div>
-      <div className="px-2 d-flex flex-column justify-content-center align-items-center">
-        <FaRegComment color="black" size={24} />
-        <div>{comments}</div>
-      </div>
-      <div className="px-2 d-flex flex-column justify-content-center align-items-center">
-        <PiShareFatBold color="black" size={24} />
-        <div>{shares}</div>
-      </div>
-    </div>
-  </div>
-);
+import {
+  useGetSocialEventsMutation,
+  useUpdateSocialEventMutation,
+} from "../../features/FlyzoneMemories/api";
+import { Modal, Button } from "react-bootstrap";
+import { MemoryCard } from "./MemoryCard";
+import Avatar from "react-avatar";
+import { IoCloseCircleOutline } from "react-icons/io5";
 
 export default function FlyzoneMemories() {
+  const [getData] = useGetSocialEventsMutation();
+  const [memories, setMemories] = useState([]);
+  const [updateSocialEvent] = useUpdateSocialEventMutation();
+  const [activeCommentEvent, setActiveCommentEvent] = useState(null);
+  const [showCommentModal, setShowCommentModal] = useState(false);
+
   const [optionsData, setOptionData] = useState([
-    { name: "Blue Marlin Cove Wahoo Open" },
-    { name: "Blue Marlin Cove Championship" },
-    { name: "Chub Cay Classic 2025" },
+    // { name: "Chub Cay Classic 2025" },
     { name: "Chub Cay Open 2025" },
     { name: "Chub Cay Invitational 2025" },
-    { name: "West End Meatfish Mania" },
   ]);
 
   const [selectedOption, setSelectedOption] = useState({
-    value: "Chub Cay Classic 2025",
-    label: "Chub Cay Classic 2025",
+    value: "Chub Cay Open 2025",
+    label: "Chub Cay Open 2025",
   });
 
   const optionsDataEvents = optionsData.map((x) => ({
@@ -62,9 +37,19 @@ export default function FlyzoneMemories() {
     setSelectedOption(selected);
   };
 
+  const handleOpenCommentModal = (event) => {
+    setActiveCommentEvent(event);
+    setShowCommentModal(true);
+  };
+
+  const handleCloseCommentModal = () => {
+    setActiveCommentEvent(null);
+    setShowCommentModal(false);
+  };
+
   useEffect(() => {
     const defaultOption = optionsData.find(
-      (item) => item.name === "Chub Cay Classic 2025"
+      (item) => item.name === "Chub Cay Open 2025"
     );
     if (defaultOption) {
       setSelectedOption({
@@ -74,17 +59,48 @@ export default function FlyzoneMemories() {
     }
   }, [optionsData]);
 
-  const memoryImages = [
-    MemoriesImage1,
-    MemoriesImage2,
-    MemoriesImage3,
-    MemoriesImage4,
-    MemoriesImage5,
-    MemoriesImage6,
-    MemoriesImage7,
-    MemoriesImage8,
-    MemoriesImage9,
-  ];
+  const fetchSocialEvents = useCallback(async () => {
+    try {
+      const response = await getData();
+      const data = response?.data?.socialEvents;
+      if (Array.isArray(data)) {
+        setMemories(data);
+      } else {
+        setMemories([]);
+      }
+    } catch (error) {
+      console.error("Failed to fetch podcasts:", error);
+    }
+  }, [getData]);
+
+  useEffect(() => {
+    fetchSocialEvents();
+  }, [fetchSocialEvents]);
+
+  const handleInteractionUpdate = async (eventId, type) => {
+    const updatedMemories = memories.map((event) => {
+      if (event.id === eventId) {
+        const updatedEvent = { ...event };
+
+        const updatedData = {
+          likes: type === "like" ? event.likes + 1 : event.likes,
+          comment: type === "comment" ? event.comments + 1 : event.comments,
+          share: type === "share" ? event.shares + 1 : event.shares,
+        };
+
+        updateSocialEvent({
+          id: eventId,
+          data: updatedData,
+        });
+        fetchSocialEvents();
+
+        return updatedEvent;
+      }
+      return event;
+    });
+
+    setMemories(updatedMemories);
+  };
 
   return (
     <FlyzoneMemoriesWrpper>
@@ -112,9 +128,94 @@ export default function FlyzoneMemories() {
           </div>
 
           <div className="memories-grid">
-            {memoryImages.map((img, i) => (
-              <MemoryCard key={i} image={img} />
-            ))}
+            {memories
+              ?.filter((event) => event.eventName === selectedOption.value)
+              .map((event) => (
+                <MemoryCard
+                  key={event.id}
+                  image={event.imageURL}
+                  likes={event.likes}
+                  comments={event.comments}
+                  shares={event.shares}
+                  onInteract={(type) => handleInteractionUpdate(event.id, type)}
+                  fetchSocialEvents={fetchSocialEvents}
+                  onCommentClick={() => handleOpenCommentModal(event)}
+                />
+              ))}
+            <Modal
+              show={showCommentModal}
+              onHide={handleCloseCommentModal}
+              size="xl"
+              centered
+              dialogClassName="comment-modal"
+            >
+              <Modal.Body className="d-flex flex-column  p-3 position-relative">
+                <div
+                  className="d-flex justify-content-end mb-2"
+                  style={{ cursor: "pointer" }}
+                  onClick={handleCloseCommentModal}
+                >
+                  <IoCloseCircleOutline size={24} color="#0771EF" />
+                </div>
+                <CommentWrpper>
+                  <div className="h-100  d-flex flex-column flex-lg-row gap-2">
+                    <div className="comment-image flex-fill">
+                      <img
+                        src={activeCommentEvent?.imageURL}
+                        alt="Event"
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    </div>
+                    <div className=" comment-main d-flex flex-column">
+                      <div className="comment-header d-flex flex-row">
+                        <div className="comment-title-main ">
+                          <div className="comment-title">comments</div>
+                          <div className="comment-paragraph">0 comments</div>
+                        </div>
+                      </div>
+
+                      <div className="all-comments">
+                        {/* <div className="single-comment d-flex flex-column">
+                          <div className="d-flex flex-row justify-content-start align-items-center gap-3">
+                            <Avatar
+                              size="30"
+                              name={"sameen"}
+                              src={null}
+                              round={true}
+                            />
+                            <div className="profile-name">Sameen Mubashar</div>
+                            <div className="comment-time"></div>
+                          </div>
+                          <div className="comment-text text-start">Hey</div>
+                        </div> */}
+                        <div className="text-center">
+                          Be the first one to comment
+                        </div>
+                      </div>
+
+                      <div className="comment-text-field d-flex flex-column justify-content-center">
+                        <textarea
+                          className="add-comment"
+                          placeholder="Type your comment here"
+                          rows={2}
+                        />
+                        <div className="comment-banner d-flex flex-row justify-content-end">
+                          <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
+                            <button className="w-100">
+                              <span className="ms-auto">send</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CommentWrpper>
+              </Modal.Body>
+            </Modal>
           </div>
         </div>
       </div>
