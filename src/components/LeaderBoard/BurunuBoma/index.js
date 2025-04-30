@@ -15,47 +15,65 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
             let day2 = [];
             let overall = [];
             let captainDetails = {};
-
+    
             event.forEach((evt) => {
                 const scooringData = evt?.scoring?.scooring || [];
-
-                if (!captainDetails[evt?.captain?.id]) {
-                    captainDetails[evt?.captain?.id] = {
+    
+                const captainId = evt?.captain?.id;
+    
+                if (!captainDetails[captainId]) {
+                    captainDetails[captainId] = {
                         captain: evt.captain,
                         day1Total: 0,
                         day2Total: 0,
                         overallTotal: 0,
+                        latestApprovedAt: null,
                     };
                 }
-
+    
                 scooringData.forEach((item) => {
+                    if (!item.isApproved) return;
+    
+                    const score = item.score || 0;
+    
                     if (item.day === 1) {
                         day1.push({
                             ...item,
                             captain: evt.captain,
                         });
-
-                        captainDetails[evt?.captain?.id].day1Total += item.score;
+                        captainDetails[captainId].day1Total += score;
                     } else if (item.day === 2) {
                         day2.push({
                             ...item,
                             captain: evt.captain,
                         });
-
-                        captainDetails[evt?.captain?.id].day2Total += item.score;
+                        captainDetails[captainId].day2Total += score;
                     }
-
+    
                     overall.push({
                         ...item,
                         captain: evt.captain,
                     });
-
-                    captainDetails[evt?.captain?.id].overallTotal += item.score;
+    
+                    captainDetails[captainId].overallTotal += score;
+    
+                    const updatedAt = new Date(evt.scoring.updatedAt);
+                    if (
+                        !captainDetails[captainId].latestApprovedAt ||
+                        updatedAt > captainDetails[captainId].latestApprovedAt
+                    ) {
+                        captainDetails[captainId].latestApprovedAt = updatedAt;
+                    }
                 });
             });
-
-            const captainsArray = Object.values(captainDetails);
-
+    
+            const captainsArray = Object.values(captainDetails).sort((a, b) => {
+                if (b.overallTotal !== a.overallTotal) {
+                    return b.overallTotal - a.overallTotal;
+                }
+                return new Date(b.latestApprovedAt) - new Date(a.latestApprovedAt); // More recent approved score comes first
+            });
+    
             setTournamentData({
                 day_1: day1,
                 day_2: day2,
@@ -64,6 +82,8 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
             });
         }
     }, [event]);
+    
+    
     const ChubCayDays = [
         { Header: "Boat Name", accessor: "boat_name" },
         { Header: "Captain Name", accessor: "captain_name" },

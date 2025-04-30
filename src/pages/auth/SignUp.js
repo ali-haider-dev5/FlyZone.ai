@@ -159,7 +159,7 @@ export default function SignUp() {
                   {/* Confirm Password */}
                   <div className="col-md-6">
                     <div className="password-container">
-                      <label>  {t('confirmPassword')}</label>
+                      <label>  {t('confirmPassword')} <span className="text-danger">*</span></label>
                       <input
                         type={showConfirmPassword ? "text" : "password"}
                         className={`login-input ${

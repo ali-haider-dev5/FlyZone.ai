@@ -13,7 +13,7 @@ import { getTokenFromLocalStorage } from "../utils/helpers";
 import { useGetAllTournamentForAdminMutation } from "../features/tournaments/api";
 import "../assets/css/navbar.css";
 const MainNavbar = () => {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
   const [showModal, setShowModal] = useState(false);
@@ -104,14 +104,60 @@ const MainNavbar = () => {
                 >
                   {home}
                 </Link>
-                <Link
+                {/* <Link
                   className={`nav-anchor ${
                     location.pathname === "/our-solutions" && "active-link"
                   }`}
                   to="/our-solutions"
                 >
                   {solution}
-                </Link>
+                </Link> */}
+              <li className="dropdown nav-anchor text-decoration-none position-relative">
+  <span
+    className={`nav-anchor dropdown-toggle ${location.pathname === "/our-solutions" ? "active-link" : ""}`}
+    role="button"
+    onClick={() => navigate("/our-solutions")}
+    onMouseEnter={(e) => {
+      const dropdown = e.currentTarget.nextElementSibling;
+      if (dropdown) dropdown.classList.add("show");
+    }}
+    onMouseLeave={(e) => {
+      const dropdown = e.currentTarget.nextElementSibling;
+      if (dropdown) dropdown.classList.remove("show");
+    }}
+  >
+    {solution}
+  </span>
+
+  <ul
+    className="dropdown-menu"
+    onMouseEnter={(e) => e.currentTarget.classList.add("show")}
+    onMouseLeave={(e) => e.currentTarget.classList.remove("show")}
+  >
+    <li>
+      <Link className="dropdown-item nav-anchor" to="/marketing">
+        Marketing
+      </Link>
+    </li>
+    <li>
+      <Link className="dropdown-item nav-anchor" to="/managed-it">
+        Managed IT
+      </Link>
+    </li>
+    <li>
+      <Link className="dropdown-item nav-anchor" to="/automation">
+        Automation
+      </Link>
+    </li>
+    <li>
+      <Link className="dropdown-item nav-anchor" to="/virtual-assistant">
+        Virtual Assistance
+      </Link>
+    </li>
+  </ul>
+</li>
+
+
                 {/* Dropdown */}
                 <li className="dropdown nav-anchor">
                   <span
@@ -173,7 +219,7 @@ const MainNavbar = () => {
                   </ul>
                 </li>
 
-              {/* <Link
+                {/* <Link
                 className={`nav-anchor ${location.pathname === "/forums" && "active-link"
                   }`}
                 to="/forums"
@@ -345,7 +391,9 @@ const MainNavbar = () => {
                               href="/profile/detail"
                             >
                               <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
-                                <p className="mb-0">{t('my')} {t('profile')} </p>
+                                <p className="mb-0">
+                                  {t("my")} {t("profile")}{" "}
+                                </p>
                                 <Avatar
                                   src={user?.imageUrl}
                                   size="20"
@@ -360,7 +408,7 @@ const MainNavbar = () => {
                               className="nav-anchor dropdown-item pt-2"
                               href="/profile/update"
                             >
-                             {t('edit')} {t('profile')} 
+                              {t("edit")} {t("profile")}
                             </a>
                           </li>
                           <li>
@@ -369,7 +417,7 @@ const MainNavbar = () => {
                               href="/"
                               onClick={logoutHandler}
                             >
-                                   {t('logout')}
+                              {t("logout")}
                             </a>
                           </li>
                         </ul>
