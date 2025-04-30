@@ -23,7 +23,7 @@ const EventDetails = () => {
   const [selectDays, setSelectDays] = useState(null);
   const [size, setSize] = useState("");
   const [isRelease, setIsRelease] = useState(false);
-  const [isKept, setIsKept] = useState(false);
+  const isKept = !isRelease;
   const [uploadedVideoUrl, setUploadedVideoUrl] = useState("");
   const [videoFile, setVideoFile] = useState(null);
   const [loadingVideoFile, setLoadingVideoFile] = useState(false);
@@ -141,7 +141,11 @@ const EventDetails = () => {
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
       onDrop,
-      accept: "video/*", // Only accept video files
+      accept: {
+        "video/mp4": [],
+        "video/mpeg": [],
+        "video/quicktime": [], // Optional: add more MIME types if needed
+      },
     });
 
     return (
@@ -160,7 +164,10 @@ const EventDetails = () => {
               <>
                 <img src={UploadIcon} alt="upload-icon" />
                 Drag and Drop Files here or{" "}
-                <span className="choose-file">choose file</span>
+                <span className="choose-file">Choose file</span>
+                <p className="text-sm text-gray-500 mt-2">
+                  Accepted formats: MP4, MPEG, MOV
+                </p>
               </>
             )}
           </div>
@@ -179,11 +186,13 @@ const EventDetails = () => {
     setSelectDays(null);
     setSize("");
     setIsRelease(false);
-    setIsKept(false);
+
     setVideoFile(null);
     setSpeciesLimitError("");
     setUploadedVideoUrl("");
   };
+
+
   const handleSpeciesChange = (selected) => {
     setSpeciesLimitError("");
     setSelectSpecies(selected);
@@ -255,7 +264,7 @@ const EventDetails = () => {
       day: selectDays.value,
       size,
       isRelease,
-      isKept,
+      isKept: !isRelease,
       userId: user?.id,
       video: uploadedVideoUrl,
     };
@@ -332,6 +341,7 @@ const EventDetails = () => {
             <Input
               onChange={(e) => setSize(e.target.value)}
               value={size}
+              type="number"
               label="Add Size in Ft"
               disabled={[
                 "blue_black_marlin",
@@ -359,10 +369,10 @@ const EventDetails = () => {
                       checked={isRelease}
                       onChange={(e) => setIsRelease(e.target.checked)}
                     />
-                    <label className="form-check-label">Is Release</label>
+                    <label className="form-check-label"> {isRelease ? "Is Release" : "Is Kept"}</label>
                   </div>
 
-                  <div className="form-check mt-3 detail-checkbox">
+                  {/* <div className="form-check mt-3 detail-checkbox">
                     <input
                       className="form-check-input"
                       type="checkbox"
@@ -371,7 +381,16 @@ const EventDetails = () => {
                       disabled={isKeptDisabled}
                     />
                     <label className="form-check-label">Is Kept</label>
-                  </div>
+                    {isKeptDisabled && (
+                      <div
+                        className="text-danger mt-1"
+                        style={{ fontSize: "0.9rem" }}
+                      >
+                        Keep limit reached for {selectSpecies?.label}. You
+                        have to release the {selectSpecies?.label}.
+                      </div>
+                    )}
+                  </div> */}
                 </>
               )}
             </div>

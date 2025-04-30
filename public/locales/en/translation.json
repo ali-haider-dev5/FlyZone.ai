@@ -22,7 +22,7 @@
   "prodcastPara": "  Every great performance starts with the right foundation. At Flyzone, we provide the technology that powers excellence in sports and entertainment",
   "header": {
     "home": "Home",
-    "solution": "Our Solution",
+    "solution": "Our Solutions",
     "tournament": "Tournaments",
     "leaderboard": "LeaderBoard",
     "registrations": "Registrations",
@@ -46,8 +46,8 @@
   "aiDrivenExperienceAr": {
     "title": "Setting a New Standard in Sports and Entertainment with AI-Driven Experiences",
     "description": "Flyzone specializes in providing IT solutions tailored to the unique needs of the sports and entertainment industries. Our AI-driven solutions help businesses enhance audience engagement, streamline operations, and strengthen security."
-  },
-
+  }, 
+"getStarted":"Get Started",
   "achieveYourGoal": "Achieve Your Goals Through",
   "intelligent": "Intelligent IT Solutions with Flyzone",
   "bookMeeting": "Book a Meeting Now",
@@ -136,7 +136,7 @@
   "makeMemories": "and make memories that will last a lifetime. Let's make this",
   "lockSpot": "Lock in your spot now",
   "experienceFishing": "and experience the thrill of fishing in the Maldives. Let’s make",
-  "highlightOfYear": "Brunu Boma the highlight of your year!",
+  "highlightOfYear": " Brunu Boma the highlight of your year!",
 
   "services": {
     "advancing": "Advancing",
