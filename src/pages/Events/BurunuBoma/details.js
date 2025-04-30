@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useLocation } from "react-router-dom";
 import Select from "../../../components/Select/index";
 import Button from "../../../components/Button/index";
-import { AddEventWrapper } from '../../AdminPanel/Tournaments/AddEvent/style';
+import { AddEventWrapper } from "../../AdminPanel/Tournaments/AddEvent/style";
 import Input from "../../../components/Input/index";
 import EventsNavbar from "../../../components/EventsNavbar";
 import Line from "../../../assets/images/line.png";
@@ -11,7 +11,7 @@ import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import { burunuBomaDetails } from "../../../utils/dummyData";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
-import { useDropzone } from 'react-dropzone';
+import { useDropzone } from "react-dropzone";
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 
 const EventDetails = () => {
@@ -24,9 +24,12 @@ const EventDetails = () => {
   const [size, setSize] = useState("");
   const [isRelease, setIsRelease] = useState(false);
   const [isKept, setIsKept] = useState(false);
-  const [uploadedVideoUrl, setUploadedVideoUrl] = useState('');
+  const [uploadedVideoUrl, setUploadedVideoUrl] = useState("");
   const [videoFile, setVideoFile] = useState(null);
   const [loadingVideoFile, setLoadingVideoFile] = useState(false);
+  const [isKeptDisabled, setIsKeptDisabled] = useState(false);
+
+  const location = useLocation();
 
   const speciesOptions = burunuBomaDetails.species.map((x) => ({
     value: x.value,
@@ -36,13 +39,13 @@ const EventDetails = () => {
   const dayOptions = [
     { value: 1, label: "Day 1" },
     { value: 2, label: "Day 2" },
+    { value: 3, label: "Day 3" },
   ];
 
-  const location = useLocation();
   const parts = location.pathname.split("/");
   const slug = parts[2];
   const [EventDetail] = useGetEventBySlugMutation();
-  const [event, setEvent] = useState(null)
+  const [event, setEvent] = useState(null);
 
   const fetchEvents = async () => {
     try {
@@ -55,7 +58,7 @@ const EventDetails = () => {
     }
   };
   const fetchScoreData = async () => {
-    if(event?.id){
+    if (event?.id) {
       try {
         const response = await axios.get(
           `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/score/${event?.id}`,
@@ -70,8 +73,6 @@ const EventDetails = () => {
         console.error("Error fetching score:", error);
       }
     }
-   
-
   };
 
   useEffect(() => {
@@ -84,14 +85,19 @@ const EventDetails = () => {
     }
   }, [event?.id]);
 
-
   const selectedSpeciesData = burunuBomaDetails.species.find(
     (x) => x.value === selectSpecies?.value
   );
 
   const catchLimit = selectedSpeciesData?.catchLimit || 0;
+  const keepLimit = selectedSpeciesData?.keepLimit || 0;
+
   const alreadySubmitted = speciesData.filter(
     (x) => x.species === selectSpecies?.value
+  ).length;
+
+  const isKeptLimitReached = speciesData.filter(
+    (entry) => entry.species === selectSpecies?.value && entry.isKept === true
   ).length;
 
   const baseScore = selectedSpeciesData?.scoreFactor || 0;
@@ -126,7 +132,7 @@ const EventDetails = () => {
       console.error("Video upload error:", err);
     }
   };
-  const Loader = () => <span className="loader"></span>
+  const Loader = () => <span className="loader"></span>;
 
   const FileUpload = () => {
     const onDrop = useCallback((acceptedFiles) => {
@@ -135,25 +141,28 @@ const EventDetails = () => {
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
       onDrop,
-      accept: "video/*",  // Only accept video files
+      accept: "video/*", // Only accept video files
     });
 
     return (
       <div className="upload-img">
         <div
           {...getRootProps()}
-          className={`w-full h-40 flex flex-col items-center justify-center cursor-pointer ${isDragActive ? "bg-gray-100" : "bg-white"
-            }`}
+          className={`w-full h-40 flex flex-col items-center justify-center cursor-pointer ${
+            isDragActive ? "bg-gray-100" : "bg-white"
+          }`}
         >
           <input {...getInputProps()} />
           <div className="upload-box mt-4">
-            {loadingVideoFile ? <Loader /> :
+            {loadingVideoFile ? (
+              <Loader />
+            ) : (
               <>
                 <img src={UploadIcon} alt="upload-icon" />
                 Drag and Drop Files here or{" "}
                 <span className="choose-file">choose file</span>
               </>
-            }
+            )}
           </div>
         </div>
         {videoFile && !loadingVideoFile && (
@@ -173,20 +182,28 @@ const EventDetails = () => {
     setIsKept(false);
     setVideoFile(null);
     setSpeciesLimitError("");
-    setUploadedVideoUrl('');
+    setUploadedVideoUrl("");
   };
-  console.log(speciesData,"speciesData")
   const handleSpeciesChange = (selected) => {
+    setSpeciesLimitError("");
     setSelectSpecies(selected);
+
     const selectedData = burunuBomaDetails.species.find(
       (s) => s.value === selected?.value
     );
-  
+
     const excludedSpecies = ["blue_black_marlin", "swordfish"];
     const limit = selectedData?.catchLimit;
-    const count = speciesData.filter((s) => s.species === selected?.value).length;
-  
-    // If species is not excluded and catchLimit is defined, check limit
+    const keepLimit = selectedData?.keepLimit || 0;
+
+    const count = speciesData.filter(
+      (s) => s.species === selected?.value
+    ).length;
+
+    const isKeptLimitCount = speciesData.filter(
+      (entry) => entry.species === selected?.value && entry.isKept === true
+    ).length;
+
     if (
       !excludedSpecies.includes(selected?.value) &&
       limit !== null &&
@@ -196,17 +213,20 @@ const EventDetails = () => {
       setSpeciesLimitError(
         `Catch limit reached for ${selected.label}. You cannot submit more entries for this species.`
       );
+    } else if (
+      excludedSpecies.includes(selected?.value) &&
+      keepLimit <= isKeptLimitCount
+    ) {
+      setIsKeptDisabled(true);
     } else {
       setSpeciesLimitError("");
     }
   };
-  
 
   const handleRegisterEvent = async () => {
     if (!selectSpecies || !selectDays || !uploadedVideoUrl) {
       return toast.warning("Please fill all required fields.");
     }
-  
     const excludedSpecies = ["blue_black_marlin", "swordfish"];
     if (
       !excludedSpecies.includes(selectSpecies?.value) &&
@@ -218,7 +238,17 @@ const EventDetails = () => {
         `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
       );
     }
-  
+    if (isKept) {
+      if (
+        excludedSpecies.includes(selectSpecies?.value) &&
+        keepLimit <= isKeptLimitReached
+      ) {
+        return toast.warning(
+          `Keep limit reached for ${selectSpecies.label}. You cannot keep more entries.`
+        );
+      }
+    }
+
     const formData = {
       species: selectSpecies.value,
       score: scoreData,
@@ -229,7 +259,7 @@ const EventDetails = () => {
       userId: user?.id,
       video: uploadedVideoUrl,
     };
-  
+
     try {
       const response = await axios.put(
         `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/update`,
@@ -241,7 +271,7 @@ const EventDetails = () => {
           },
         }
       );
-  
+
       if (response.data.success) {
         toast.success("Successfully registered for the tournament!");
         resetForm();
@@ -255,8 +285,7 @@ const EventDetails = () => {
       toast.error(errorMessage);
     }
   };
-  
-  console.log(speciesData,"speciesData")
+
   return (
     <div>
       <ToastContainer />
@@ -281,7 +310,10 @@ const EventDetails = () => {
                 maxWidth="100%"
               />
               {speciesLimitError && (
-                <div className="text-danger mt-1" style={{ fontSize: "0.9rem" }}>
+                <div
+                  className="text-danger mt-1"
+                  style={{ fontSize: "0.9rem" }}
+                >
                   {speciesLimitError}
                 </div>
               )}
@@ -301,11 +333,11 @@ const EventDetails = () => {
               onChange={(e) => setSize(e.target.value)}
               value={size}
               label="Add Size in Ft"
-              disabled={
-                ["blue_black_marlin", "swordfish", "soil_fish"].includes(
-                  selectSpecies?.value
-                )
-              }
+              disabled={[
+                "blue_black_marlin",
+                "swordfish",
+                "soil_fish",
+              ].includes(selectSpecies?.value)}
             />
 
             <div className="mb-3">
@@ -316,36 +348,34 @@ const EventDetails = () => {
             </div>
 
             <div className="d-flex gap-5">
-              <div className="form-check mt-3 detail-checkbox">
-                <input
-                  className="form-check-input"
-                  type="checkbox"
-                  checked={isRelease}
-                  onChange={(e) => setIsRelease(e.target.checked)}
-                  disabled={
-                    !["blue_black_marlin", "swordfish"].includes(
-                      selectSpecies?.value
-                    )
-                  }
-                />
-                <label className="form-check-label">Is Release</label>
-              </div>
+              {["blue_black_marlin", "swordfish"].includes(
+                selectSpecies?.value
+              ) && (
+                <>
+                  <div className="form-check mt-3 detail-checkbox">
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      checked={isRelease}
+                      onChange={(e) => setIsRelease(e.target.checked)}
+                    />
+                    <label className="form-check-label">Is Release</label>
+                  </div>
 
-              <div className="form-check mt-3 detail-checkbox">
-                <input
-                  className="form-check-input"
-                  type="checkbox"
-                  checked={isKept}
-                  onChange={(e) => setIsKept(e.target.checked)}
-                  disabled={
-                    !["blue_black_marlin", "swordfish"].includes(
-                      selectSpecies?.value
-                    )
-                  }
-                />
-                <label className="form-check-label">Is Kept</label>
-              </div>
+                  <div className="form-check mt-3 detail-checkbox">
+                    <input
+                      className="form-check-input"
+                      type="checkbox"
+                      checked={isKept}
+                      onChange={(e) => setIsKept(e.target.checked)}
+                      disabled={isKeptDisabled}
+                    />
+                    <label className="form-check-label">Is Kept</label>
+                  </div>
+                </>
+              )}
             </div>
+
             <div className="my-4">
               <Button
                 disabled={loadingVideoFile}

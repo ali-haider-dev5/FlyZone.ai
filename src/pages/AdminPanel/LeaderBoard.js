@@ -102,7 +102,24 @@ const LeaderBoard = () => {
         ) {
           setRegisteredTeam([]);
         } else if (response?.data?.registeredTeams) {
-          setRegisteredTeam(response.data.registeredTeams);
+          const enrichedTeams = response.data.registeredTeams.map((team) => {
+            const scoringArray = team?.scoring?.scooring || [];
+
+            const approvedCount = scoringArray.filter(
+              (entry) => entry.isApproved === true
+            ).length;
+            const disapprovedCount = scoringArray.filter(
+              (entry) => entry.isApproved === false
+            ).length;
+
+            return {
+              ...team,
+              approvedCount,
+              disapprovedCount,
+            };
+          });
+
+          setRegisteredTeam(enrichedTeams);
         } else {
           setRegisteredTeam([]);
         }
@@ -155,6 +172,7 @@ const LeaderBoard = () => {
     await checkIsUserLoggedIn();
   };
 
+  console.log(registeredTeam);
   // const handleDropdownChange = (e) => {
   //   const value = e.target.options[e.target.selectedIndex].value;
   //   const name = e.target.name;
@@ -342,6 +360,13 @@ const LeaderBoard = () => {
                       <th scope="col">Fish Weight 5 (lbs)</th>
                     </>
                   )} */}
+                  
+                  {["Burunu Boma"].includes(selectedOption?.label) && (
+                    <>
+                      <th scope="col">Approved</th>
+                      <th scope="col">Disapproved</th>
+                    </>
+                  )}
                   <th scope="col">Action</th>
                 </tr>
               </thead>
@@ -388,6 +413,8 @@ const LeaderBoard = () => {
                                 <>
                                   <td>{record?.captain?.boatName || "N/A"}</td>
                                   <td>{record?.captain?.firstName || "N/A"}</td>
+                                  <td>{record?.approvedCount || 0 }</td>
+                                  <td>{record?.disapprovedCount ||  0 }</td>
                                   <td className="image-pointer">
                                     <BiDetail
                                       onClick={() =>
@@ -400,6 +427,7 @@ const LeaderBoard = () => {
                                       className="fs-3"
                                     />
                                   </td>
+                                 
                                 </>
                               )}
                             </tr>
