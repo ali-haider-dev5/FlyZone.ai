@@ -11,63 +11,82 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
     });
 
     useEffect(() => {
-        if (event && event.length) {
-            let day1 = [];
-            let day2 = [];
-            let day3 = [];
-            let overall = [];
-            let captainDetails = {};
+      if (event && event.length) {
+        let day1 = [];
+        let day2 = [];
+        let day3 = [];
+        let overall = [];
+        let captainDetails = {};
     
-            event.forEach((evt) => {
-                const scooringData = evt?.scoring?.scooring || [];
+        event.forEach((evt) => {
+          const scoringData = evt?.scoring?.scooring || [];
+          const captainId = evt?.captain?.id;
     
-                const captainId = evt?.captain?.id;
+          if (!captainDetails[captainId]) {
+            captainDetails[captainId] = {
+              captain: evt.captain,
+              day1Total: 0,
+              day2Total: 0,
+              day3Total: 0,
+              overallTotal: 0,
+              latestCatchUpTime: null, // ✅ this will store latest (most recent) catchUpTime
+            };
+          }
     
-                if (!captainDetails[captainId]) {
-                    captainDetails[captainId] = {
-                        captain: evt.captain,
-                        day1Total: 0,
-                        day2Total: 0,
-                        day3Total: 0,
-                        overallTotal: 0,
-                        latestApprovedAt: null,
-                    };
-                }
+          scoringData.forEach((item) => {
+            const catchTime = new Date(item.catchUpTime);
+            const cap = captainDetails[captainId];
     
-                scooringData.forEach((item) => {
-                    const captainId = evt?.captain?.id;
-
-                    if (item.day === 1) {
-                        day1.push({ ...item, captain: evt.captain });
-                        captainDetails[captainId].day1Total += item.score;
-                    } else if (item.day === 2) {
-                        day2.push({ ...item, captain: evt.captain });
-                        captainDetails[captainId].day2Total += item.score;
-                    } else if (item.day === 3) {
-                        day3.push({ ...item, captain: evt.captain });
-                        captainDetails[captainId].day3Total += item.score;
-                    }
-
-                    overall.push({ ...item, captain: evt.captain });
-                    captainDetails[captainId].overallTotal += item.score;
-                });
-            });
+            // ✅ Track the most recent catchUpTime (even unapproved ones)
+            if (
+              !cap.latestCatchUpTime ||
+              catchTime > new Date(cap.latestCatchUpTime)
+            ) {
+              cap.latestCatchUpTime = catchTime.toISOString();
+            }
     
-            const captainsArray = Object.values(captainDetails).sort((a, b) => {
-                if (b.overallTotal !== a.overallTotal) {
-                    return b.overallTotal - a.overallTotal;
-                }
-                return new Date(b.latestApprovedAt) - new Date(a.latestApprovedAt); // More recent approved score comes first
-            });
+            if (item.isApproved) {
+              if (item.day === 1) {
+                day1.push({ ...item, captain: evt.captain });
+                cap.day1Total += item.score;
+              } else if (item.day === 2) {
+                day2.push({ ...item, captain: evt.captain });
+                cap.day2Total += item.score;
+              } else if (item.day === 3) {
+                day3.push({ ...item, captain: evt.captain });
+                cap.day3Total += item.score;
+              }
     
-            setTournamentData({
-                day_1: day1,
-                day_2: day2,
-                day_3: day3,
-                over_all: overall,
-                captainDetails: captainsArray,
-            });
-        }
+              overall.push({ ...item, captain: evt.captain });
+              cap.overallTotal += item.score;
+            }
+          });
+        });
+    
+        // ✅ Sort captains by total score DESC, then latest catchUpTime DESC
+        const captainsArray = Object.values(captainDetails).sort((a, b) => {
+          if (b.overallTotal !== a.overallTotal) {
+            return b.overallTotal - a.overallTotal;
+          }
+    
+          const aTime = a.latestCatchUpTime
+            ? new Date(a.latestCatchUpTime).getTime()
+            : -Infinity;
+          const bTime = b.latestCatchUpTime
+            ? new Date(b.latestCatchUpTime).getTime()
+            : -Infinity;
+    
+          return bTime - aTime; // ✅ latest time comes first
+        });
+    
+        setTournamentData({
+          day_1: day1,
+          day_2: day2,
+          day_3: day3,
+          over_all: overall,
+          captainDetails: captainsArray,
+        });
+      }
     }, [event]);
     
     
