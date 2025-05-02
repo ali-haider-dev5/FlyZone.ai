@@ -1,6 +1,7 @@
 import React from "react";
 import MyProfile from "./MyProfile";
 import Tournaments from "./Tournaments";
+import MyTeam from "./MyTeam";
 
 const MainContent = ({ profileType, activeTab }) => {
   switch (activeTab) {
@@ -9,7 +10,7 @@ const MainContent = ({ profileType, activeTab }) => {
     case "Tournaments":
       return <Tournaments profileType={profileType} />;
     case "My Team":
-      return <div>My Team Content</div>;
+      return <MyTeam />;
     case "Approval Request":
       return <div>Approval Request Content</div>;
     case "Charter Your Boat":

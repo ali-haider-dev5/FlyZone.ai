@@ -104,15 +104,8 @@ const MainNavbar = () => {
                 >
                   {home}
                 </Link>
-                {/* <Link
-                  className={`nav-anchor ${
-                    location.pathname === "/our-solutions" && "active-link"
-                  }`}
-                  to="/our-solutions"
-                >
-                  {solution}
-                </Link> */}
-              <li className="dropdown nav-anchor text-decoration-none position-relative">
+
+                {/* <li className="dropdown nav-anchor text-decoration-none position-relative">
   <span
     className={`nav-anchor dropdown-toggle ${location.pathname === "/our-solutions" ? "active-link" : ""}`}
     role="button"
@@ -155,8 +148,7 @@ const MainNavbar = () => {
       </Link>
     </li>
   </ul>
-</li>
-
+</li> */}
 
                 {/* Dropdown */}
                 <li className="dropdown nav-anchor">
@@ -250,6 +242,14 @@ const MainNavbar = () => {
                   to="/about-us"
                 >
                   {aboutUs}
+                </Link>
+                <Link
+                  className={`nav-anchor ${
+                    location.pathname === "/our-solutions" && "active-link"
+                  }`}
+                  to="/our-solutions"
+                >
+                  {solution}
                 </Link>
 
                 <Link

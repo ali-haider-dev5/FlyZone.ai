@@ -10,12 +10,12 @@ const ProfileLayout = ({ profileType }) => {
     <PageWrapper>
       <LayoutWrapper>
         <Sidebar
-          profileType={profileType}
+          profileType={"captain"}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
         />
         <ContentArea>
-          <MainContent activeTab={activeTab} profileType={profileType} />
+          <MainContent activeTab={activeTab} profileType={"captain"} />
         </ContentArea>
       </LayoutWrapper>
     </PageWrapper>

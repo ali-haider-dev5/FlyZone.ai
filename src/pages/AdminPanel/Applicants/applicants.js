@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
-import Table from '../../../components/admin/table';
+import Table from "../../../components/admin/table";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import ReactPaginate from "react-paginate";
 import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/pagination.css";
-import {ApplicantsData} from '../../../utils/dummyData'
+import { ApplicantsData } from "../../../utils/dummyData";
 
 const Applicants = () => {
   const [showRecords, setShowRecords] = useState([]);
@@ -47,16 +47,28 @@ const Applicants = () => {
   // }, []);
 
   // Pagination Logic
-  const filteredParticipants = ApplicantsData[0]?.data?.tournaments.filter( (p) => p.chub_cay_classic || p.chub_cay_invitational || p.chub_cay_open);
+  const filteredParticipants = ApplicantsData[0]?.data?.tournaments.filter(
+    (p) => p.chub_cay_classic || p.chub_cay_invitational || p.chub_cay_open
+  );
   const offset = currentPage * recordsPerPage;
-  const currentRecords = filteredParticipants.slice(offset, offset + recordsPerPage);
+  const currentRecords = filteredParticipants.slice(
+    offset,
+    offset + recordsPerPage
+  );
   const totalPages = Math.ceil(filteredParticipants.length / recordsPerPage);
 
   const handlePageClick = ({ selected }) => {
     setCurrentPage(selected);
   };
 
-  const columns = ["No", "Name", "Email", "Chub Cay Classic", "Chub Cay Open", "Chub Cay Invitational"];
+  const columns = [
+    "No",
+    "Name",
+    "Email",
+    "Chub Cay Classic",
+    "Chub Cay Open",
+    "Chub Cay Invitational",
+  ];
 
   const renderRow = (applicant, index) => (
     <tr key={index}>
@@ -81,7 +93,12 @@ const Applicants = () => {
         </div>
 
         {/* Table with Paginated Data */}
-        <Table columns={columns} data={currentRecords} renderRow={renderRow} loading={loading} />
+        <Table
+          columns={columns}
+          data={currentRecords}
+          renderRow={renderRow}
+          loading={loading}
+        />
 
         {/* Pagination */}
         {totalPages > 1 && (
