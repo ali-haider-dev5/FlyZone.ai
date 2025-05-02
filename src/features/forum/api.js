@@ -14,13 +14,13 @@ export const ForumApi = createApi({
     }),
     GetTypes: builder.mutation({
       query: () => ({
-        url: `/forum-types`,
+        url: `/forum/type/all`,
         method: "GET",
       }),
     }),
     GetByIdCategory: builder.mutation({
       query: (id) => ({
-        url: `/forum-categories/${id}`,
+        url: `/forum/category/${id}`,
         method: "GET",
       }),
     }),
@@ -44,7 +44,7 @@ export const ForumApi = createApi({
     }),
     CreateTypes: builder.mutation({
       query: (data) => ({
-        url: `/forum-types`,
+        url: `/forum/type/create`,
         method: "POST",
         body: data,
       }),
@@ -102,6 +102,12 @@ export const ForumApi = createApi({
         method: "DELETE",
       }),
     }),
+    GetForumsTypes: builder.mutation({
+      query: (id) => ({
+        url: `/forum/id/${id}`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -120,5 +126,6 @@ export const {
   useGetByIdTypesMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
-  useGetSubCategoryMutation
+  useGetSubCategoryMutation,
+  useGetForumsTypesMutation,
 } = ForumApi;

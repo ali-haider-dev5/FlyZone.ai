@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import ForumImage from "../../assets/forumImage.jpg";
 import FlyZoneLogo from "../../assets/images/Fly-Zone-Logo.png";
@@ -6,18 +7,16 @@ import ForumTable from "../../components/ForumTable";
 import "../../assets/css/forumTable.css";
 
 export default function Forum() {
+  const { t } = useTranslation();
   return (
     <>
       <div className="container layout-space overflow-hidden">
         <div className="row">
           <div className="col-sm-12 col-md-12 col-lg-6  mt-4">
             <div className="info-des-container">
-              <h1 className=""> Join the Conversation and Have your Say!</h1>
+              <h1 className=""> {t('forumsHeading')}</h1>
               <p>
-                Got something on your mind? Connect with a community of curious
-                minds, share your unique viewpoints or start a new topic by
-                creating your thread and keep the buzz alive with all other
-                sparking angulars.
+              {t('forumsParagraph')}
               </p>
             </div>
           </div>
