@@ -37,34 +37,39 @@ const Table = ({
       <div className="table-responsive">
         <table className="table custom-table text-center" {...getTableProps()}>
           <thead className="thead-dark">
-            {headerGroups.map((headerGroup) => (
-              <tr {...headerGroup.getHeaderGroupProps()}>
-                {headerGroup.headers
-                  .filter(
-                    (c) => c.id !== "profile_image" && c.id !== "user_detail"
-                  )
-                  .map((column) => (
-                    <th
-                      key={column.id}
-                      {...column.getHeaderProps(
+            {headerGroups.map((headerGroup) => {
+              const { key, ...restHeaderGroupProps } =
+                headerGroup.getHeaderGroupProps();
+              return (
+                <tr key={key} {...restHeaderGroupProps}>
+                  {headerGroup.headers
+                    .filter(
+                      (c) => c.id !== "profile_image" && c.id !== "user_detail"
+                    )
+                    .map((column) => {
+                      const headerProps = column.getHeaderProps(
                         column.id === "total_weight"
                           ? column.getSortByToggleProps()
                           : {}
-                      )}
-                    >
-                      {column.render("Header")}
-                      {column.id === "total_weight" && (
-                        <img
-                          src={sortIcon}
-                          alt="sort icon"
-                          className="ms-2"
-                          style={{ width: "10px", height: "10px" }}
-                        />
-                      )}
-                    </th>
-                  ))}
-              </tr>
-            ))}
+                      );
+                      const { key, ...rest } = headerProps;
+                      return (
+                        <th key={key} {...rest}>
+                          {column.render("Header")}
+                          {column.id === "total_weight" && (
+                            <img
+                              src={sortIcon}
+                              alt="sort icon"
+                              className="ms-2"
+                              style={{ width: "10px", height: "10px" }}
+                            />
+                          )}
+                        </th>
+                      );
+                    })}
+                </tr>
+              );
+            })}
           </thead>
 
           <tbody {...getTableBodyProps()}>
@@ -115,9 +120,12 @@ const Table = ({
                   </div>
                 );
 
+                const { key: rowKey, ...rowProps } = row.getRowProps();
+
                 return (
                   <tr
-                    {...row.getRowProps()}
+                    key={rowKey}
+                    {...rowProps}
                     onClick={(e) => handleRowClick(e, rowIndex)}
                     className="position-relative"
                     style={{ cursor: "pointer" }}
@@ -128,18 +136,22 @@ const Table = ({
                           cell.column.id !== "profile_image" &&
                           cell.column.id !== "user_detail"
                       )
-                      .map((cell, cellIndex) => (
-                        <td
-                          key={cellIndex}
-                          {...cell.getCellProps()}
-                          className="position-relative align-middle p-3"
-                        >
-                          {cell.render("Cell")}
-                          {popoverRow === rowIndex && cellIndex === 0 && (
-                            <div className="tooltip-text">{tooltip}</div>
-                          )}
-                        </td>
-                      ))}
+                      .map((cell, cellIndex) => {
+                        const { key: cellKey, ...cellProps } =
+                          cell.getCellProps();
+                        return (
+                          <td
+                            key={cellKey}
+                            {...cellProps}
+                            className="position-relative align-middle p-3"
+                          >
+                            {cell.render("Cell")}
+                            {popoverRow === rowIndex && cellIndex === 0 && (
+                              <div className="tooltip-text">{tooltip}</div>
+                            )}
+                          </td>
+                        );
+                      })}
                   </tr>
                 );
               })

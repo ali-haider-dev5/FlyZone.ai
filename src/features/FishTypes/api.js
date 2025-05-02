@@ -13,6 +13,13 @@ export const FishTypeApi = createApi({
         body: data,
       }),
     }),
+    CatchUpUpdate: builder.mutation({
+      query: (data) => ({
+        url: `/registration/burunu-buma/catch-up-time`,
+        method: "PUT",
+        body: data,
+      }),
+    }),
 
     GetAllEventScoreTournament: builder.mutation({
       query: (eventId) => ({
@@ -31,4 +38,4 @@ export const FishTypeApi = createApi({
   }),
 });
 
-export const { useGetScoreUpdateMutation, useGetAllEventScoreTournamentMutation } = FishTypeApi;
+export const { useGetScoreUpdateMutation, useGetAllEventScoreTournamentMutation , useCatchUpUpdateMutation } = FishTypeApi;

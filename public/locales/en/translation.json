@@ -22,7 +22,7 @@
   "prodcastPara": "  Every great performance starts with the right foundation. At Flyzone, we provide the technology that powers excellence in sports and entertainment",
   "header": {
     "home": "Home",
-    "solution": "Our Solution",
+    "solution": "Our Solutions",
     "tournament": "Tournaments",
     "leaderboard": "LeaderBoard",
     "registrations": "Registrations",
@@ -43,7 +43,11 @@
   "rememberMe": "Remember Me",
   "dontHaveAccount": "Don’t have an account?",
   "signUpHere": " Sign Up here",
-
+  "aiDrivenExperienceAr": {
+    "title": "Setting a New Standard in Sports and Entertainment with AI-Driven Experiences",
+    "description": "Flyzone specializes in providing IT solutions tailored to the unique needs of the sports and entertainment industries. Our AI-driven solutions help businesses enhance audience engagement, streamline operations, and strengthen security."
+  }, 
+"getStarted":"Get Started",
   "achieveYourGoal": "Achieve Your Goals Through",
   "intelligent": "Intelligent IT Solutions with Flyzone",
   "bookMeeting": "Book a Meeting Now",
@@ -132,25 +136,25 @@
   "makeMemories": "and make memories that will last a lifetime. Let's make this",
   "lockSpot": "Lock in your spot now",
   "experienceFishing": "and experience the thrill of fishing in the Maldives. Let’s make",
-  "highlightOfYear": "Brunu Boma the highlight of your year!",
+  "highlightOfYear": " Brunu Boma the highlight of your year!",
 
   "services": {
     "advancing": "Advancing",
-    "sportsEntertainment":"Sports & Entertainment",
-    "intelligent":"Industry Through Intelligent Solutions",
+    "sportsEntertainment": "Sports & Entertainment",
+    "intelligent": "Industry Through Intelligent Solutions",
     "serviceIntro": "At Flyzone, we deliver smart solutions that help sports and entertainment businesses simplify operations, strengthen connections, and drive growth.",
-    "serviceInfo":"Services We Offer",
-    "description":"At Flyzone, we deliver smart solutions that help sports and entertainment businesses simplify operations, strengthen connections, and drive growth."
+    "serviceInfo": "Services We Offer",
+    "description": "At Flyzone, we deliver smart solutions that help sports and entertainment businesses simplify operations, strengthen connections, and drive growth."
   },
-  "serviceInfo":{
-      "marketingTitle": "Marketing",
-      "marketingDescription": "We help you grow your presence through focused marketing. From managing campaign coordination to assisting with audience outreach and brand partnerships, our services help you connect with fans, sponsors, and partners more effectively.",
-      "itTitle": "Managed IT Services",
-      "itDescription": "Reliable technology is crucial for smooth operations. Our managed IT services keep your systems running securely and efficiently, offering support with network management, cloud solutions, cybersecurity, and event technology.",
-      "automationTitle": "Automation",
-      "automationDescription": "Our automation solutions simplify complex processes, helping sports & entertainment organizations reduce manual work. From streamlining ticketing operations to automating event workflows, we design smart systems that make everyday operations easier.",
-      "vaTitle": "Virtual Assistants",
-      "vaDescription": "Flyzone’s VAs provide the dependable support you need to manage schedules, communication, and operational tasks. Trained to understand the specific demands of the sports and entertainment world, our VAs handle essential background work."
+  "serviceInfo": {
+    "marketingTitle": "Marketing",
+    "marketingDescription": "We help you grow your presence through focused marketing. From managing campaign coordination to assisting with audience outreach and brand partnerships, our services help you connect with fans, sponsors, and partners more effectively.",
+    "itTitle": "Managed IT Services",
+    "itDescription": "Reliable technology is crucial for smooth operations. Our managed IT services keep your systems running securely and efficiently, offering support with network management, cloud solutions, cybersecurity, and event technology.",
+    "automationTitle": "Automation",
+    "automationDescription": "Our automation solutions simplify complex processes, helping sports & entertainment organizations reduce manual work. From streamlining ticketing operations to automating event workflows, we design smart systems that make everyday operations easier.",
+    "vaTitle": "Virtual Assistants",
+    "vaDescription": "Flyzone’s VAs provide the dependable support you need to manage schedules, communication, and operational tasks. Trained to understand the specific demands of the sports and entertainment world, our VAs handle essential background work."
   },
   "serviceMarketing": {
     "socialText": "Social Media and Digital Presence Management",
@@ -175,7 +179,6 @@
     "sectionParagraph": "Flyzone’s marketing support is built around the unique needs of your business. We help you stay connected to fans and partners while maintaining a strong online presence."
   },
 
-
   "serviceManaged": {
     "socialText": "Network Management and Support",
     "socialDescription": "Reliable connectivity is essential for every event, broadcast, and internal operation. We help manage, monitor, and maintain your networks to ensure consistent performance when it matters most.",
@@ -199,8 +202,6 @@
     "sectionParagraph": "Flyzone provides end-to-end IT support specifically tailored to the demands of sports and entertainment organizations. We help keep your systems secure and available 24/7."
   },
 
-
-
   "serviceAutomation": {
     "socialText": "Workflow Automation",
     "socialDescription": "Managing event planning, registrations, and operational tasks manually can slow down performance. We build automation systems that handle repetitive tasks, ensuring processes move efficiently.",
@@ -223,8 +224,6 @@
     "sectionHeading": "Our Offerings",
     "sectionParagraph": "Flyzone’s automation solutions are built to support the complexity of sports & entertainment operations. We help you reduce manual workload across your operations.."
   },
-
-
 
   "serviceVirtualAssistant": {
     "socialText": "Administrative Support",
