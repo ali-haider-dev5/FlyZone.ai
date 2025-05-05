@@ -1,5 +1,5 @@
-import Styled from "styled-components";
-const FlyzoneMemoriesWrpper = Styled.div`
+import Styled, { styled } from "styled-components";
+export const FlyzoneMemoriesWrpper = Styled.div`
  .flyzone-memories{
   padding: 40px;
  }
@@ -78,9 +78,127 @@ const FlyzoneMemoriesWrpper = Styled.div`
   object-fit: cover;
   border-radius: 12px;
 }
-
-
     
 `;
 
-export default FlyzoneMemoriesWrpper;
+export const CommentWrpper = styled.div`
+  height: 80vh;
+
+  @media (max-width: 992px) {
+    height: 100vh;
+  }
+
+  .comment-image {
+    width: 60%;
+
+    @media (max-width: 992px) {
+      width: 100%;
+    }
+  }
+
+  .comment-main {
+    width: 40%;
+    border-radius: 9.74px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #e5e7eb;
+    overflow-y: auto;
+
+    @media (max-width: 992px) {
+      width: 100%;
+    }
+  }
+
+  .comment-header {
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  .comment-icon {
+    width: 10%;
+  }
+
+  .comment-title-main {
+    width: 100%;
+    padding-block: 10px;
+    padding-inline: 20px;
+    text-align: start;
+
+    .comment-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+  .comment-paragraph {
+    font-size: 12px;
+    font-weight: 400;
+    color: #111827;
+  }
+
+  .all-comments {
+    height: 400px;
+    overflow-y: auto;
+    margin-block: 20px;
+    margin-inline: 8px;
+  }
+  .single-comment {
+    padding: 6px;
+    .profile-name {
+      font-size: 17.05px;
+      font-weight: 500;
+    }
+
+    .comment-time {
+      font-size: 14.61px;
+      font-weight: 400;
+      color: #b4bbc6;
+    }
+
+    .comment-text {
+      font-size: 14.61px;
+      font-weight: 400;
+      color: #272727;
+      padding-top: 10px;
+    }
+  }
+
+  .single-comment img {
+    width: 41px;
+    height: 41px;
+    border-radius: 50%;
+  }
+
+  .comment-text-field {
+    border-radius: 6.77px;
+    border: 2px solid #b4bbc680;
+    padding: 10px;
+    margin: 8px;
+  }
+
+  .comment-text-field textarea {
+    font-size: 17.42px;
+    font-weight: 400;
+    color: #000000;
+    border: none;
+    outline: none;
+  }
+
+  .comment-banner {
+    // background-color: #F8F8F8;
+    border-radius: 4.84px;
+    padding: 10px;
+  }
+
+  .comment-banner button {
+    background-color: #bdbdbd;
+    border-radius: 3.87px;
+    font-size: 15.48px;
+    font-weight: 500;
+    border: none;
+    padding: 10px;
+    color: #ffffff;
+  }
+
+  .comment-banner button:hover {
+    background-color: #0493fb;
+  }
+`;
