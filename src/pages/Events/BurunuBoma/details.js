@@ -203,6 +203,7 @@ const EventDetails = () => {
     );
 
     const excludedSpecies = ["blue_black_marlin", "swordfish"];
+    const excludedSpecie = [];
     const limit = selectedData?.catchLimit;
     const keepLimit = selectedData?.keepLimit || 0;
 
@@ -215,7 +216,7 @@ const EventDetails = () => {
     ).length;
 
     if (
-      !excludedSpecies.includes(selected?.value) &&
+      excludedSpecie.includes(selected?.value) &&
       limit !== null &&
       limit !== undefined &&
       limit <= count
@@ -243,7 +244,7 @@ const EventDetails = () => {
       return toast.warning("Please fill all required fields.");
     }
 
-    const excludedSpecies = ["blue_black_marlin", "swordfish"];
+    const excludedSpecies = [];
     // const isSizeRequired = excludedSpecies.includes(selectSpecies?.value);
 
     // if (isSizeRequired) {
@@ -253,17 +254,20 @@ const EventDetails = () => {
     //     );
     //   }
     // }
-
+      
+   
     if (
-      !excludedSpecies.includes(selectSpecies?.value) &&
+      excludedSpecies.includes(selectSpecies?.value) &&
       catchLimit !== null &&
       catchLimit !== undefined &&
       catchLimit <= alreadySubmitted
     ) {
+      console.warn(`Blocked submission for species: ${selectSpecies?.label}`);
       return toast.warning(
         `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
       );
     }
+    
 
     // if (isKept) {
     //   if (
