@@ -122,15 +122,25 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
     ];
 
     const renderTableData = (dayData) => {
-        return dayData.map((data) => ({
-            boat_name: data.captain?.boatName,
-            captain_name: data.captain?.firstName || "Unknown",
-            isKept: data.isKept,
-            isRelease: data.isRelease,
-            species: data.species,
-            score: data.score,
-        }));
+      return dayData.map((data) => {
+        const formattedSpecies = data.species
+        ? data.species
+            .split("_")
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ")
+        : "";
+    
+        return {
+          boat_name: data.captain?.boatName,
+          captain_name: data.captain?.firstName || "Unknown",
+          isKept: data.isKept,
+          isRelease: data.isRelease,
+          species: formattedSpecies,
+          score: data.score,
+        };
+      });
     };
+    
 
     const day1Data = renderTableData(tournamentData.day_1);
     const day2Data = renderTableData(tournamentData.day_2);
@@ -160,9 +170,9 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
         <LeaderboardTable
             tabs={[
                 { label: "Overall Score", key: "overall" },
-                { label: "Day 1 - 3rd May, 2025", key: "day1" },
-                { label: "Day 2 - 4th May, 2025", key: "day2" },
-                { label: "Day 3 - 5th May, 2025", key: "day3" }, {/* New Day 3 Tab */}
+                { label: "Day 1 - 2nd May, 2025", key: "day1" },
+                { label: "Day 2 - 3rd May, 2025", key: "day2" },
+                { label: "Day 3 - 4th May, 2025", key: "day3" }, {/* New Day 3 Tab */}
             ]}
             columnsMap={{
                 overall: ChubCayOverScore,
