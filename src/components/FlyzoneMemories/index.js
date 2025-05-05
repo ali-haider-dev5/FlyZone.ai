@@ -137,6 +137,7 @@ export default function FlyzoneMemories() {
                   likes={event.likes}
                   comments={event.comments}
                   shares={event.shares}
+                  
                   onInteract={(type) => handleInteractionUpdate(event.id, type)}
                   fetchSocialEvents={fetchSocialEvents}
                   onCommentClick={() => handleOpenCommentModal(event)}
@@ -167,31 +168,19 @@ export default function FlyzoneMemories() {
                           width: "100%",
                           height: "100%",
                           objectFit: "cover",
+                          
                         }}
                       />
                     </div>
                     <div className=" comment-main d-flex flex-column">
                       <div className="comment-header d-flex flex-row">
                         <div className="comment-title-main ">
-                          <div className="comment-title">comments</div>
+                          <div className="comment-title">Comments</div>
                           <div className="comment-paragraph">0 comments</div>
                         </div>
                       </div>
 
                       <div className="all-comments">
-                        {/* <div className="single-comment d-flex flex-column">
-                          <div className="d-flex flex-row justify-content-start align-items-center gap-3">
-                            <Avatar
-                              size="30"
-                              name={"sameen"}
-                              src={null}
-                              round={true}
-                            />
-                            <div className="profile-name">Sameen Mubashar</div>
-                            <div className="comment-time"></div>
-                          </div>
-                          <div className="comment-text text-start">Hey</div>
-                        </div> */}
                         <div className="text-center">
                           Be the first one to comment
                         </div>
@@ -206,7 +195,7 @@ export default function FlyzoneMemories() {
                         <div className="comment-banner d-flex flex-row justify-content-end">
                           <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
                             <button className="w-100">
-                              <span className="ms-auto">send</span>
+                              <span className="ms-auto">Send</span>
                             </button>
                           </div>
                         </div>

@@ -7,6 +7,7 @@
   "description": "Flyzone specializes in delivering IT solutions tailored to the unique needs of the  sports and entertainment industry. Our AI-driven solutions enable businesses to improve audience engagement, streamline operations, and strengthen security. By integrating advanced systems and innovative strategies, we help organizations overcome challenges, adapt to change, and achieve growth opportunities in a highly competitive landscape.",
   "upcoming": "Upcoming",
   "event": "Event",
+  "leaderboard":"LeaderBoard",
   "stayHooked": "Stay Hooked on",
   "whatNext": "what's Next",
   "turnIntro": "Tune Into",
@@ -31,7 +32,7 @@
     "signin": "Sign In"
   },
   "letStart": "Lets Start a Conversation",
-  "startDescription": "You will find yourself working in a true partnership that results in an incredibleexperience and deliver the best possible end product.",
+  "startDescription": "You will find yourself working in a true partnership that results in an incredible experience and deliver the best possible end product.",
   "connectWithUs": "Connect With Us",
   "name": "Name",
   "email": "Email",
