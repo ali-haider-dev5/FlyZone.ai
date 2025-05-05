@@ -1,13 +1,15 @@
 {
   "welcome": "Setting New Standards",
+
   "detail": {
     "line1": "in Sports and Entertainment",
     "line2": "with AI-Driven Experiences"
   },
+  
   "description": "Flyzone specializes in delivering IT solutions tailored to the unique needs of the  sports and entertainment industry. Our AI-driven solutions enable businesses to improve audience engagement, streamline operations, and strengthen security. By integrating advanced systems and innovative strategies, we help organizations overcome challenges, adapt to change, and achieve growth opportunities in a highly competitive landscape.",
   "upcoming": "Upcoming",
   "event": "Event",
-  "leaderboard":"LeaderBoard",
+  "leaderboard": "LeaderBoard",
   "stayHooked": "Stay Hooked on",
   "whatNext": "what's Next",
   "turnIntro": "Tune Into",
@@ -21,6 +23,7 @@
   "register": "Register",
   "address": " Florida Office 2875 S Ocean Blvd, Ste. 200 Palm Beach, FL 33480",
   "prodcastPara": "  Every great performance starts with the right foundation. At Flyzone, we provide the technology that powers excellence in sports and entertainment",
+
   "header": {
     "home": "Home",
     "solution": "Our Solutions",
@@ -44,11 +47,13 @@
   "rememberMe": "Remember Me",
   "dontHaveAccount": "Don’t have an account?",
   "signUpHere": " Sign Up here",
+
   "aiDrivenExperienceAr": {
     "title": "Setting a New Standard in Sports and Entertainment with AI-Driven Experiences",
     "description": "Flyzone specializes in providing IT solutions tailored to the unique needs of the sports and entertainment industries. Our AI-driven solutions help businesses enhance audience engagement, streamline operations, and strengthen security."
-  }, 
-"getStarted":"Get Started",
+  },
+
+  "getStarted": "Get Started",
   "achieveYourGoal": "Achieve Your Goals Through",
   "intelligent": "Intelligent IT Solutions with Flyzone",
   "bookMeeting": "Book a Meeting Now",
@@ -67,6 +72,7 @@
     "challengeText": "Whether it’s streamlining venue operations, enhancing security, or elevating audience experiences, Mike has a unique ability to tackle challenges directly and turn obstacles into opportunities. He believes in creating solutions that not only work but leave a lasting impression.",
     "partnershipText": "However, the story of FlyZone is more than just about technology—it’s about a partnership built to endure. For over 45 years, Mike and Robert Fly have shared a friendship that serves as the core of the company. Their collaboration is based on trust, a shared vision, and the creation of a legacy that will stand the test of time."
   },
+
   "aboutUsHeading": "About Us",
   "aboutOurCompany": "About Our Company",
   "operationalOptimization": "Operational Optimization",
@@ -240,6 +246,7 @@
     "audienceText": "Coordination With Relevant Teams",
     "audienceDescription": "Our VAs help stay consistent by supporting content scheduling, publishing, and maintaining timelines for social media & web updates and coordinating and assigning tasks to the relevant teams."
   },
+
   "serviceVirtualAssistantCard": {
     "topHeading": "Providing Reliable",
     "topSubheading": "Operational Support",
