@@ -241,7 +241,11 @@ const EventDetails = () => {
   };
 
   const handleRegisterEvent = async () => {
+<<<<<<< Updated upstream
     if (!selectSpecies || !selectDays || !uploadedVideoUrl) {
+=======
+    if (!selectSpecies || !selectDays || !uploadedVideoUrl ) {
+>>>>>>> Stashed changes
       return toast.warning("Please fill all required fields.");
     }
 
