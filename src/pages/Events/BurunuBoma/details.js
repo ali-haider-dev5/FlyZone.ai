@@ -31,7 +31,7 @@ const EventDetails = () => {
   const [isKeptDisabled, setIsKeptDisabled] = useState(false);
   const [inputSize, setInputSize] = useState("");
   const [error, setError] = useState("");
-  const [isKept, setIsKept] = useState(isRelease);
+  const [isKept, setIsKept] = useState(!isRelease);
 
   const location = useLocation();
 
@@ -194,6 +194,47 @@ const EventDetails = () => {
     setUploadedVideoUrl("");
     setInputSize("");
   };
+  const handleSetSelectDays = (selected) => {
+    if (!selectSpecies) {
+      toast.warning("Please select species first.");
+      return;
+    }
+  
+    setSelectDays(selected);
+  
+    const excludedSpecies = ["blue_black_marlin", "swordfish",'sail_fish'];
+    const selectedSpeciesValue = selectSpecies?.value;
+  
+    // If species is excluded, skip limit check and clear any previous error
+    if (excludedSpecies.includes(selectedSpeciesValue)) {
+      setSpeciesLimitError("");
+      return;
+    }
+  
+    const selectedSpeciesData = burunuBomaDetails.species.find(
+      (s) => s.value === selectedSpeciesValue
+    );
+  
+    const catchLimit = selectedSpeciesData?.catchLimit || 0;
+  
+    // Filter entries matching selected species + day
+    const dayCatchCount = speciesData.filter(
+      (entry) =>
+        entry.species === selectedSpeciesValue && entry.day === selected.value
+    ).length;
+  
+  
+    if (dayCatchCount >= catchLimit) {
+      setSpeciesLimitError(
+        `Catch limit reached for ${selectSpecies.label} on ${selected.label}.`
+      );
+    } else {
+      setSpeciesLimitError("");
+    }
+  };
+  
+  
+  
   const handleSpeciesChange = (selected) => {
     setSpeciesLimitError("");
     setSelectSpecies(selected);
@@ -214,6 +255,7 @@ const EventDetails = () => {
     const isKeptLimitCount = speciesData.filter(
       (entry) => entry.species === selected?.value && entry.isKept === true
     ).length;
+<<<<<<< Updated upstream
 
     if (
       excludedSpecie.includes(selected?.value) &&
@@ -237,10 +279,15 @@ const EventDetails = () => {
       setIsKept(true);
       setIsRelease(false);
     }
+=======
+>>>>>>> Stashed changes
   };
 
   const handleRegisterEvent = async () => {
-    if (!selectSpecies || !selectDays || !uploadedVideoUrl ) {
+    if(speciesLimitError){
+      return ;
+    }
+    if (!selectSpecies || !selectDays || !uploadedVideoUrl   ) {
       return toast.warning("Please fill all required fields.");
     }
 
@@ -254,6 +301,7 @@ const EventDetails = () => {
     //     );
     //   }
     // }
+<<<<<<< Updated upstream
       
    
     if (
@@ -268,6 +316,19 @@ const EventDetails = () => {
       );
     }
     
+=======
+
+    // if (
+    //   !excludedSpecies.includes(selectSpecies?.value) &&
+    //   catchLimit !== null &&
+    //   catchLimit !== undefined &&
+    //   catchLimit <= alreadySubmitted
+    // ) {
+    //   return toast.warning(
+    //     `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
+    //   );
+    // }
+>>>>>>> Stashed changes
 
     // if (isKept) {
     //   if (
@@ -332,8 +393,9 @@ const EventDetails = () => {
       toast.error(errorMessage);
     }
   };
-  
 
+  
+  
   return (
     <div>
       <ToastContainer />
@@ -371,7 +433,7 @@ const EventDetails = () => {
               <Select
                 options={dayOptions}
                 value={selectDays}
-                onChange={setSelectDays}
+                onChange={handleSetSelectDays}
                 label="Select Day"
                 maxWidth="100%"
               />
