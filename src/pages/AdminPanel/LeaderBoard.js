@@ -480,7 +480,7 @@ const LeaderBoard = () => {
                                 {record.fish_weights.length > 0 ? (
                                   <FaRegEdit
                                     onClick={() =>
-                                      editTournamentScoreHanlder(record)
+                                      edpamentScoreHanlder(record)
                                     }
                                     className="fs-3 text-success"
                                   />
