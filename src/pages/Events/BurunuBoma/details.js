@@ -255,32 +255,6 @@ const EventDetails = () => {
     const isKeptLimitCount = speciesData.filter(
       (entry) => entry.species === selected?.value && entry.isKept === true
     ).length;
-<<<<<<< Updated upstream
-
-    if (
-      excludedSpecie.includes(selected?.value) &&
-      limit !== null &&
-      limit !== undefined &&
-      limit <= count
-    ) {
-      setSpeciesLimitError(
-        `Catch limit reached for ${selected.label}. You cannot submit more entries for this species.`
-      );
-    } else if (
-      excludedSpecies.includes(selected?.value) &&
-      keepLimit <= isKeptLimitCount
-    ) {
-      setIsKeptDisabled(true);
-      setIsKept(false);
-      setIsRelease(true);
-    } else {
-      setSpeciesLimitError("");
-      setIsKeptDisabled(false);
-      setIsKept(true);
-      setIsRelease(false);
-    }
-=======
->>>>>>> Stashed changes
   };
 
   const handleRegisterEvent = async () => {
@@ -301,22 +275,6 @@ const EventDetails = () => {
     //     );
     //   }
     // }
-<<<<<<< Updated upstream
-      
-   
-    if (
-      excludedSpecies.includes(selectSpecies?.value) &&
-      catchLimit !== null &&
-      catchLimit !== undefined &&
-      catchLimit <= alreadySubmitted
-    ) {
-      console.warn(`Blocked submission for species: ${selectSpecies?.label}`);
-      return toast.warning(
-        `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
-      );
-    }
-    
-=======
 
     // if (
     //   !excludedSpecies.includes(selectSpecies?.value) &&
@@ -328,7 +286,6 @@ const EventDetails = () => {
     //     `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
     //   );
     // }
->>>>>>> Stashed changes
 
     // if (isKept) {
     //   if (
