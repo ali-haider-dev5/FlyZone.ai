@@ -188,7 +188,7 @@ const EventDetails = () => {
     setSelectDays(null);
     setSize("");
     setIsRelease(false);
-
+    setIsKept(false);
     setVideoFile(null);
     setSpeciesLimitError("");
     setUploadedVideoUrl("");
