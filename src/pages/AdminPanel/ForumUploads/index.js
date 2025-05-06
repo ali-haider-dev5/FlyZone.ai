@@ -175,12 +175,14 @@ const Index = () => {
 
   // Add Topics
   const handleTopic = async () => {
+    console.log("hello")
     if (newForumType.trim() !== "") {
+      console.log(newForumType,"newForumType")
       try {
-        const response = await CreateTypes({ name: newForumType }).unwrap();
+        const response = await CreateTypes({ title: newForumType }).unwrap();
         if (response?.success) {
           toast.success(response?.message);
-          setForumType([...forumType, { name: newForumType }]);
+          setForumType([...forumType, { title: newForumType }]);
           GetTypeData();
           setAddTopic("");
         } else {
@@ -206,6 +208,7 @@ const Index = () => {
       console.log(error);
     }
   };
+  console.log(forumType,"forumType")
 
   return (
     <>

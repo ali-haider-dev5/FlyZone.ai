@@ -8,7 +8,8 @@ import { BiPlus } from "react-icons/bi";
 import {
     useGetByIdTypesMutation,
     useCreateThreadMutation,
-    useGetOneThreadCommentsMutation
+    useGetOneThreadCommentsMutation,
+    useGetForumsTypesMutation
 } from "../../features/forum/api";
 import { convertToFormData, getTokenFromLocalStorage } from "../../utils/helpers";
 import Button from "../../components/Button";
@@ -29,7 +30,7 @@ export default function SubCategoryTable() {
     const [GetComments] = useGetOneThreadCommentsMutation();
     const [CommentsCounts, setCommentsCounts] = useState({});
     const [loading, setLoading] = useState(true);
-    const [GetCategoryById, { isLoading }] = useGetByIdTypesMutation();
+    const [GetFormsTypesId, { isLoading }] = useGetForumsTypesMutation();
     const [imagePreview, setImagePreview] = useState(null);
     const [videoPreview, setVideoPreview] = useState(null);
     const [videoType, setVideoType] = useState(null);
@@ -95,7 +96,8 @@ export default function SubCategoryTable() {
     const GetCategoryData = async () => {
         setLoading(true)
         try {
-            const response = await GetCategoryById(id);
+            const response = await GetFormsTypesId(id);
+            console.log(response,"jjj")
             const categoryData = response?.data?.data || {};
             setCategories(categoryData);
             if (categoryData?.threads?.length > 0) {
@@ -108,7 +110,7 @@ export default function SubCategoryTable() {
     };
     useEffect(() => {
         GetCategoryData();
-    }, [id, GetCategoryById]);
+    }, [id, GetFormsTypesId]);
 
     const fetchCommentsCounts = async (subCategories) => {
         let threadData = {};
@@ -168,7 +170,6 @@ export default function SubCategoryTable() {
                                     </div>
                                 </div>
 
-                                {/* Check if there are threads */}
                                 {categories?.threads?.length === 0 ? (
                                     <p className="text-center mt-4">No subcategories available</p>
                                 ) : (

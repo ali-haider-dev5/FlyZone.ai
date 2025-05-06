@@ -32,6 +32,7 @@
     "registrations": "Registrations",
     "aboutUs": "About Us",
     "contact": "Contact Us",
+    "forums":"Forums",
     "signin": "Sign In"
   },
   "letStart": "Lets Start a Conversation",
@@ -254,5 +255,7 @@
     "topParagraph": "Running operations in sports and entertainment requires coordination and speed. Flyzone’s Virtual Assistants handle daily tasks, helping you stay organized and focused on delivering better experiences.",
     "sectionHeading": "What Our Virtual Assistants Offer",
     "sectionParagraph": "Flyzone’s VAs understand the needs of the sports and entertainment industry, handling the background work that keeps events, partnerships, and audience engagement running smoothly."
-  }
+  },
+  "forumsHeading":"Join the Conversation and Have your Say!",
+  "forumsParagraph":"Got something on your mind? Connect with a community of curious minds, share your unique viewpoints or start a new topic by creating your thread and keep the buzz alive with all other sparking angulars."
 }

@@ -2914,7 +2914,7 @@ thead.background-row th {
   font-size: 24px;
 }
 .layout-space {
-  margin-top: 140px;
+  margin-top: 173px;
 }
 .add-z-index {
   position: relative;
@@ -3771,4 +3771,14 @@ input:checked + .slider:before {
   font-size: 0.9rem;
   padding: 8px 20px;
   border-radius: 6px;
+}
+.btn-text{
+  color: #0584fa;
+  font-size: 14px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+.btn-text:hover{
+  box-shadow: none;
+  transform:0
 }
