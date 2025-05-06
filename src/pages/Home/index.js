@@ -121,7 +121,7 @@ export default function Home() {
       </div> */}
 
       <div>
-        {/* <StayHookedOnNextEvents /> */}
+        <StayHookedOnNextEvents />
       </div>
 
       {/* <div className=" bg-image-section"> */}
@@ -137,7 +137,7 @@ export default function Home() {
         </div>
       </div>
       <OurPodcast />
-      {/* <FlyzoneMemories /> */}
+      <FlyzoneMemories />
     </div>
   );
 }

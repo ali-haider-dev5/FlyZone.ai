@@ -5,7 +5,7 @@
     "line1": "in Sports and Entertainment",
     "line2": "with AI-Driven Experiences"
   },
-  
+
   "description": "Flyzone specializes in delivering IT solutions tailored to the unique needs of the  sports and entertainment industry. Our AI-driven solutions enable businesses to improve audience engagement, streamline operations, and strengthen security. By integrating advanced systems and innovative strategies, we help organizations overcome challenges, adapt to change, and achieve growth opportunities in a highly competitive landscape.",
   "upcoming": "Upcoming",
   "event": "Event",
@@ -26,13 +26,13 @@
 
   "header": {
     "home": "Home",
-    "solution": "Our Solutions",
+    "solution": "Solutions",
     "tournament": "Tournaments",
     "leaderboard": "LeaderBoard",
     "registrations": "Registrations",
     "aboutUs": "About Us",
     "contact": "Contact Us",
-    "forums":"Forums",
+    "forums": "Forums",
     "signin": "Sign In"
   },
   "letStart": "Lets Start a Conversation",
@@ -256,6 +256,6 @@
     "sectionHeading": "What Our Virtual Assistants Offer",
     "sectionParagraph": "Flyzone’s VAs understand the needs of the sports and entertainment industry, handling the background work that keeps events, partnerships, and audience engagement running smoothly."
   },
-  "forumsHeading":"Join the Conversation and Have your Say!",
-  "forumsParagraph":"Got something on your mind? Connect with a community of curious minds, share your unique viewpoints or start a new topic by creating your thread and keep the buzz alive with all other sparking angulars."
+  "forumsHeading": "Join the Conversation and Have your Say!",
+  "forumsParagraph": "Got something on your mind? Connect with a community of curious minds, share your unique viewpoints or start a new topic by creating your thread and keep the buzz alive with all other sparking angulars."
 }

@@ -21,7 +21,10 @@ export default function FlyzoneMemories() {
   const [showCommentModal, setShowCommentModal] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
   const [activeImage, setActiveImage] = useState(null);
-  const userId = useSelector((state) => state?.user?.user.id);
+  const user =  JSON.parse(localStorage.getItem("user"))
+  const userId = user?.id
+
+  console.log(userId);
   const [newComment, setNewComment] = useState("");
   const [submittingComment, setSubmittingComment] = useState(false);
   const currentUser = useSelector((state) => state.user.user);
