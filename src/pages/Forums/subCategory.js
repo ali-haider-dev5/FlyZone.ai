@@ -6,16 +6,10 @@ import * as yup from "yup";
 import { ToastContainer, toast } from "react-toastify";
 import { BiPlus } from "react-icons/bi";
 import {
-<<<<<<< Updated upstream
-    useGetByIdTypesMutation,
-    useCreateThreadMutation,
-    useGetOneThreadCommentsMutation
-=======
   useGetByIdTypesMutation,
   useCreateThreadMutation,
   useGetOneThreadCommentsMutation,
   useGetForumsTypesMutation,
->>>>>>> Stashed changes
 } from "../../features/forum/api";
 import {
   convertToFormData,
@@ -33,23 +27,6 @@ const schema = yup.object().shape({
 });
 
 export default function SubCategoryTable() {
-<<<<<<< Updated upstream
-    const { id } = useParams();
-    const [addThread, setAddThread] = useState(false);
-    const [categories, setCategories] = useState([]);
-    const [createThread, { isLoading: isCreating }] = useCreateThreadMutation();
-    const [GetComments] = useGetOneThreadCommentsMutation();
-    const [CommentsCounts, setCommentsCounts] = useState({});
-    const [loading, setLoading] = useState(true);
-    const [GetCategoryById, { isLoading }] = useGetByIdTypesMutation();
-    const [imagePreview, setImagePreview] = useState(null);
-    const [videoPreview, setVideoPreview] = useState(null);
-    const [videoType, setVideoType] = useState(null);
-    const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
-    const [image, setImage] = useState(null);
-    const [video, setVideo] = useState(null);
-    const navigate = useNavigate()
-=======
   const { id } = useParams();
   const [addThread, setAddThread] = useState(false);
   const [categories, setCategories] = useState([]);
@@ -78,7 +55,6 @@ export default function SubCategoryTable() {
       setLoadingImageFile(true);
       const imageFormData = new FormData();
       imageFormData.append("file", file);
->>>>>>> Stashed changes
 
       try {
         const uploadRes = await axios.post(
@@ -138,51 +114,6 @@ export default function SubCategoryTable() {
       // const formData = convertToFormData(payload);
       const response = await createThread(payload).unwrap();
 
-<<<<<<< Updated upstream
-    const onSubmit = async (data) => {
-        try {
-            const payload = {
-                name: data.name,
-                description: data.description,
-                forum_sub_category_id: id,
-                image: image,
-            };
-
-            const formData = convertToFormData(payload);
-            const response = await createThread(formData).unwrap();
-
-            if (response?.success) {
-                toast.success(response?.message);
-                reset();
-                GetCategoryData();
-                setAddThread(false);
-            } else {
-                toast.error(response?.message);
-            }
-        } catch (error) {
-            console.error("Error:", error);
-        }
-    };
-
-
-    const GetCategoryData = async () => {
-        setLoading(true)
-        try {
-            const response = await GetCategoryById(id);
-            const categoryData = response?.data?.data || {};
-            setCategories(categoryData);
-            if (categoryData?.threads?.length > 0) {
-                fetchCommentsCounts(categoryData?.threads);
-            }
-        } catch (error) {
-            console.error("Fetch Error:", error);
-        }
-        setLoading(false)
-    };
-    useEffect(() => {
-        GetCategoryData();
-    }, [id, GetCategoryById]);
-=======
       if (response?.success) {
         toast.success(response?.message);
         reset();
@@ -195,7 +126,6 @@ export default function SubCategoryTable() {
       console.error("Error:", error);
     }
   };
->>>>>>> Stashed changes
 
   const GetCategoryData = async () => {
     setLoading(true);
@@ -298,40 +228,8 @@ export default function SubCategoryTable() {
                             {new Date(forum?.createdDate).toLocaleDateString()}
                           </h2>
 
-<<<<<<< Updated upstream
-                                {/* Check if there are threads */}
-                                {categories?.threads?.length === 0 ? (
-                                    <p className="text-center mt-4">No subcategories available</p>
-                                ) : (
-                                    categories?.threads?.map((forum, index) => (
-                                        <Link
-                                            to={`/forum/detail/${forum.id}`}
-                                            key={forum.id}
-                                            className="text-decoration-none text-black"
-                                        >
-                                            <div
-                                                className={`forum-table-body ${index === categories?.threads?.length - 1
-                                                    ? "last-item"
-                                                    : ""
-                                                    }`}
-                                            >
-                                                <div className="forum-column-1">
-                                                    <h2>{forum.name}</h2>
-                                                    <p>
-                                                        {forum.description.length > 70
-                                                            ? forum.description.slice(0, 50) + "..."
-                                                            : forum.description}
-                                                    </p>
-                                                </div>
-                                                <div className="forum-column-2">
-                                                    <h2>{new Date(forum?.created_at).toLocaleDateString()}</h2>
-
-                                                    <div className="forum-column-img">
-                                                        {/* <p>By</p>
-=======
                           <div className="forum-column-img">
                             {/* <p>By</p>
->>>>>>> Stashed changes
                                                         <div className="forum-img">
                                                             <img src={ForumImg} alt="forum-image" width={20} />
                                                         </div> */}

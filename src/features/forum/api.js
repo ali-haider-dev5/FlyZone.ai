@@ -127,11 +127,7 @@ export const {
   useGetByIdTypesMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
-<<<<<<< Updated upstream
-  useGetSubCategoryMutation
-=======
   useGetSubCategoryMutation,
   useGetForumsTypesMutation,
   useGetThreadRepliesCommentsMutation
->>>>>>> Stashed changes
 } = ForumApi;

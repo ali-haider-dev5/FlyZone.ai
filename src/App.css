@@ -3772,8 +3772,6 @@ input:checked + .slider:before {
   padding: 8px 20px;
   border-radius: 6px;
 }
-<<<<<<< Updated upstream
-=======
 .btn-text{
   color: #0584fa;
   font-size: 14px;
@@ -3874,4 +3872,3 @@ input:checked + .slider:before {
   cursor: pointer;
 
 }
->>>>>>> Stashed changes
