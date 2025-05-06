@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaRegHeart, FaHeart, FaRegComment } from "react-icons/fa";
 import { PiShareFatBold } from "react-icons/pi";
 import {
@@ -11,29 +11,29 @@ import {
 export const MemoryCard = ({
   image,
   likes = 0,
-  comments = 0,
-  shares = 0,
   onInteract,
-  fetchSocialEvents,
   onCommentClick,
-  onImageClick,
+  likedByUser = false,
 }) => {
-  const [liked, setLiked] = useState(false);
+  const [liked, setLiked] = useState(likedByUser);
   const [showComment, setShowComment] = useState(false);
   const [showPlatforms, setShowPlatforms] = useState(false);
-  
-  const handleLikeClick = () => {
-    if (!liked) {
-      onInteract("like");
-      setLiked(true);
-    }
-  };
+  const [likeCount, setLikeCount] = useState(likes);
 
+  const handleLikeClick = () => {
+    onInteract("like", liked);
+    setLiked((prev) => !prev);
+    setLikeCount((prev) => (liked ? prev - 1 : prev + 1));
+  };
   const handleCommentClick = () => {
-    onInteract("comment");
     setShowComment(!showComment);
+    setShowComment((prev) => !prev);
     onCommentClick();
   };
+
+  useEffect(() => {
+    setLiked(likedByUser);
+  }, [likedByUser]);
 
   const handleShareClick = (platform) => {
     onInteract("share");
@@ -70,15 +70,13 @@ export const MemoryCard = ({
       window.open(shareUrl, "_blank", "noopener,noreferrer");
     }
 
-    setShowPlatforms(false); // Hide icons after clicking
+    setShowPlatforms(false);
   };
 
   return (
     <div className="memories-card d-flex flex-column justify-content-center align-items-center">
-
       <div className="memories-image" onClick={onCommentClick}>
         <img src={image} alt="Memory" loading="lazy" />
-
       </div>
       <div className="post-content d-flex flex-row justify-content-end align-items-center">
         <div
@@ -92,7 +90,7 @@ export const MemoryCard = ({
           ) : (
             <FaRegHeart color="black" size={24} />
           )}
-          <div>{likes}</div>
+          <div>{likeCount}</div>
         </div>
         <div
           className="px-2 d-flex flex-row justify-content-center align-items-center gap-1"
@@ -158,7 +156,6 @@ export const MemoryCard = ({
               >
                 <FaWhatsappSquare size={24} color="#25D366" />
               </div>
-              
             </div>
           )}
         </div>

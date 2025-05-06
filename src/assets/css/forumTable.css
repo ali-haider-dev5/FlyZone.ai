@@ -2,11 +2,11 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100vh;
+  /* height: 100vh; */
 }
 
 .main-forum-table {
-  max-height: 500px; /* Adjust height as needed */
+  max-height: 1000px; /* Adjust height as needed */
   overflow-y: auto;
   display: block;
 }
@@ -42,7 +42,7 @@
 }
 
 .forum-table-head {
-  background: linear-gradient(to bottom, #0c3df2 0%, #01b5ff 100%);
+  background: linear-gradient(180deg, #0771EF 0%, #15AAFC 100%);
   color: white;
   border-radius: 25px;
   font-weight: bold;

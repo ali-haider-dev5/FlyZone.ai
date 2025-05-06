@@ -116,9 +116,9 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="my-5">
+      {/* <div className="my-5">
         <UpcomingEvents />
-      </div>
+      </div> */}
 
       <div>
         {/* <StayHookedOnNextEvents /> */}
