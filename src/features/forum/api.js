@@ -26,7 +26,7 @@ export const ForumApi = createApi({
     }),
     GetByIdThreads: builder.mutation({
       query: (id) => ({
-        url: `/threads/${id}`,
+        url: `/thread/${id}`,
         method: "GET",
       }),
     }),
@@ -58,7 +58,14 @@ export const ForumApi = createApi({
     }),
     GetOneThreadComments: builder.mutation({
       query: (id) => ({
-        url: `/chat/messages/${id}`,
+        url: `/thread/${id}`,
+        method: "GET",
+      }),
+    }),
+
+    GetThreadRepliesComments: builder.mutation({
+      query: (id) => ({
+        url: `/thread/comments/${id}`,
         method: "GET",
       }),
     }),
@@ -71,14 +78,14 @@ export const ForumApi = createApi({
     }),
     CreateThread: builder.mutation({
       query: (data) => ({
-        url: `/threads`,
+        url: `/thread/create`,
         method: "POST",
         body: data,
       }),
     }),
     CreateComment: builder.mutation({
-      query: (data) => ({
-        url: `/chat/send`,
+      query: ({id,data}) => ({
+        url: `/thread/comment/create/${id}`,
         method: "POST",
         body: data,
       }),
@@ -120,5 +127,11 @@ export const {
   useGetByIdTypesMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
+<<<<<<< Updated upstream
   useGetSubCategoryMutation
+=======
+  useGetSubCategoryMutation,
+  useGetForumsTypesMutation,
+  useGetThreadRepliesCommentsMutation
+>>>>>>> Stashed changes
 } = ForumApi;
