@@ -26,7 +26,6 @@ import "../../assets/css/profile.css";
 export default function Profile() {
   const userId = useSelector((state) => state?.user?.user.id);
   const token = useSelector((state) => state?.user?.token);
-  console.log(token);
   const [copied, setCopied] = useState(false);
   const [userProfile, setUserProfile] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);

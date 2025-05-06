@@ -11,6 +11,7 @@ const Table = ({
   isEditable = false,
   isDeletable = false,
   heightClassName,
+  disableContainer
 }) => {
   const [popoverRow, setPopoverRow] = useState(null);
 
@@ -30,7 +31,7 @@ const Table = ({
 
   return (
     <div
-      className={`container-xxl p-0 bg-white ${
+      className={`${!disableContainer ? "container-xxl" : ""} p-0 bg-white ${
         heightClassName ? heightClassName : "custom-table-responsive"
       }`}
     >

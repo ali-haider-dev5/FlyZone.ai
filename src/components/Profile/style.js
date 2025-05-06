@@ -57,6 +57,7 @@ export const SidebarWrapper = styled.div`
   display: flex;
   flex-direction: column;
   gap: 15px;
+  margin-top:1rem;
 
   @media (min-width: 769px) {
     position: relative;
