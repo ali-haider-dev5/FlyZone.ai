@@ -127,11 +127,75 @@ export default function FlyzoneMemories() {
                   likes={event.likes}
                   comments={event.comments}
                   shares={event.shares}
+                  
                   onInteract={(type) => handleInteractionUpdate(event.id, type)}
                   onCommentClick={() => handleOpenCommentModal(event)}
                   onImageClick={() => openImageModal(event.imageURL)}
                 />
               ))}
+
+            <Modal
+              show={showCommentModal}
+              onHide={handleCloseCommentModal}
+              size="xl"
+              centered
+              dialogClassName="comment-modal"
+            >
+              <Modal.Body className="d-flex flex-column  p-3 position-relative">
+                <div
+                  className="d-flex justify-content-end mb-2"
+                  style={{ cursor: "pointer" }}
+                  onClick={handleCloseCommentModal}
+                >
+                  <IoCloseCircleOutline size={24} color="#0771EF" />
+                </div>
+                <CommentWrpper>
+                  <div className="h-100  d-flex flex-column flex-lg-row gap-2">
+                    <div className="comment-image flex-fill">
+                      <img
+                        src={activeCommentEvent?.imageURL}
+                        alt="Event"
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          
+                        }}
+                      />
+                    </div>
+                    <div className=" comment-main d-flex flex-column">
+                      <div className="comment-header d-flex flex-row">
+                        <div className="comment-title-main ">
+                          <div className="comment-title">Comments</div>
+                          <div className="comment-paragraph">0 comments</div>
+                        </div>
+                      </div>
+
+                      <div className="all-comments">
+                        <div className="text-center">
+                          Be the first one to comment
+                        </div>
+                      </div>
+
+                      <div className="comment-text-field d-flex flex-column justify-content-center">
+                        <textarea
+                          className="add-comment"
+                          placeholder="Type your comment here"
+                          rows={2}
+                        />
+                        <div className="comment-banner d-flex flex-row justify-content-end">
+                          <div className="d-flex flex-row align-items-center gap-2 gap-lg-4">
+                            <button className="w-100">
+                              <span className="ms-auto">Send</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CommentWrpper>
+              </Modal.Body>
+            </Modal>
           </div>
         </div>
       </div>

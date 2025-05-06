@@ -194,6 +194,47 @@ const EventDetails = () => {
     setUploadedVideoUrl("");
     setInputSize("");
   };
+  const handleSetSelectDays = (selected) => {
+    if (!selectSpecies) {
+      toast.warning("Please select species first.");
+      return;
+    }
+  
+    setSelectDays(selected);
+  
+    const excludedSpecies = ["blue_black_marlin", "swordfish",'sail_fish'];
+    const selectedSpeciesValue = selectSpecies?.value;
+  
+    // If species is excluded, skip limit check and clear any previous error
+    if (excludedSpecies.includes(selectedSpeciesValue)) {
+      setSpeciesLimitError("");
+      return;
+    }
+  
+    const selectedSpeciesData = burunuBomaDetails.species.find(
+      (s) => s.value === selectedSpeciesValue
+    );
+  
+    const catchLimit = selectedSpeciesData?.catchLimit || 0;
+  
+    // Filter entries matching selected species + day
+    const dayCatchCount = speciesData.filter(
+      (entry) =>
+        entry.species === selectedSpeciesValue && entry.day === selected.value
+    ).length;
+  
+  
+    if (dayCatchCount >= catchLimit) {
+      setSpeciesLimitError(
+        `Catch limit reached for ${selectSpecies.label} on ${selected.label}.`
+      );
+    } else {
+      setSpeciesLimitError("");
+    }
+  };
+  
+  
+  
   const handleSpeciesChange = (selected) => {
     setSpeciesLimitError("");
     setSelectSpecies(selected);
@@ -203,6 +244,7 @@ const EventDetails = () => {
     );
 
     const excludedSpecies = ["blue_black_marlin", "swordfish"];
+    const excludedSpecie = [];
     const limit = selectedData?.catchLimit;
     const keepLimit = selectedData?.keepLimit || 0;
 
@@ -213,70 +255,48 @@ const EventDetails = () => {
     const isKeptLimitCount = speciesData.filter(
       (entry) => entry.species === selected?.value && entry.isKept === true
     ).length;
-
-    console.log("isKeptLimitCount : ", isKeptLimitCount);
-
-    if (
-      !excludedSpecies.includes(selected?.value) &&
-      limit !== null &&
-      limit !== undefined &&
-      limit <= count
-    ) {
-      setSpeciesLimitError(
-        `Catch limit reached for ${selected.label}. You cannot submit more entries for this species.`
-      );
-    } else if (
-      excludedSpecies.includes(selected?.value) &&
-      keepLimit <= isKeptLimitCount
-    ) {
-      setIsKeptDisabled(true);
-      setIsKept(false);
-      setIsRelease(true);
-    } else {
-      setSpeciesLimitError("");
-      setIsKeptDisabled(false);
-      setIsKept(true);
-      setIsRelease(false);
-    }
   };
 
   const handleRegisterEvent = async () => {
-    if (!selectSpecies || !selectDays || !uploadedVideoUrl) {
+    if(speciesLimitError){
+      return ;
+    }
+    if (!selectSpecies || !selectDays || !uploadedVideoUrl   ) {
       return toast.warning("Please fill all required fields.");
     }
 
-    const excludedSpecies = ["blue_black_marlin", "swordfish"];
-    const isSizeRequired = !excludedSpecies.includes(selectSpecies?.value);
+    const excludedSpecies = [];
+    // const isSizeRequired = excludedSpecies.includes(selectSpecies?.value);
 
-    if (isSizeRequired) {
-      if (inputSize === "" || error) {
-        return toast.warning(
-          "Please add a valid size greater than 1.2 meters."
-        );
-      }
-    }
+    // if (isSizeRequired) {
+    //   if (inputSize === "" || error) {
+    //     return toast.warning(
+    //       "Please add a valid size greater than 1.2 meters."
+    //     );
+    //   }
+    // }
 
-    if (
-      !excludedSpecies.includes(selectSpecies?.value) &&
-      catchLimit !== null &&
-      catchLimit !== undefined &&
-      catchLimit <= alreadySubmitted
-    ) {
-      return toast.warning(
-        `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
-      );
-    }
+    // if (
+    //   !excludedSpecies.includes(selectSpecies?.value) &&
+    //   catchLimit !== null &&
+    //   catchLimit !== undefined &&
+    //   catchLimit <= alreadySubmitted
+    // ) {
+    //   return toast.warning(
+    //     `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
+    //   );
+    // }
 
-    if (isKept) {
-      if (
-        excludedSpecies.includes(selectSpecies?.value) &&
-        keepLimit <= isKeptLimitReached
-      ) {
-        return toast.warning(
-          `Keep limit reached for ${selectSpecies.label}. You cannot keep more entries.`
-        );
-      }
-    }
+    // if (isKept) {
+    //   if (
+    //     excludedSpecies.includes(selectSpecies?.value) &&
+    //     keepLimit <= isKeptLimitReached
+    //   ) {
+    //     return toast.warning(
+    //       `Keep limit reached for ${selectSpecies.label}. You cannot keep more entries.`
+    //     );
+    //   }
+    // }
 
     const formData1 = {
       species: selectSpecies.value,
@@ -284,6 +304,7 @@ const EventDetails = () => {
       day: selectDays.value,
       isRelease: isRelease,
       isKept: isKept,
+      size: null,
       userId: user?.id,
       video: uploadedVideoUrl,
     };
@@ -292,9 +313,9 @@ const EventDetails = () => {
       species: selectSpecies.value,
       score: scoreData,
       day: selectDays.value,
-      size: isSizeRequired ? parseFloat(inputSize) : "", // Only send size if required
       isRelease: false,
       isKept: false,
+      size: null,
       userId: user?.id,
       video: uploadedVideoUrl,
     };
@@ -302,26 +323,25 @@ const EventDetails = () => {
     const formData = excludedSpecies.includes(selectSpecies?.value)
       ? formData1
       : formData2;
-
     try {
-      const response = await axios.put(
-        `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/update`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (response.data.success) {
-        toast.success(
-          "Successfully submitted video waiting approval from admin"
-        );
-        resetForm();
-        fetchScoreData();
+    const response = await axios.put(
+      `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/update`,
+      formData,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       }
+    );
+
+    if (response.data.success) {
+      toast.success(
+        "Successfully submitted video waiting approval from admin"
+      );
+      resetForm();
+      fetchScoreData();
+    }
     } catch (err) {
       const errorMessage =
         err?.response?.data?.message ||
@@ -331,30 +351,8 @@ const EventDetails = () => {
     }
   };
 
-  const isReleaseAndIsKeptHandler = (e) => {
-    console.log(e.target.name);
-  };
-
-  const handleSizeChange = (e) => {
-    const value = e.target.value;
-    const numericValue = parseFloat(value);
-    if (value === "") {
-      setInputSize("");
-      setError("");
-      return;
-    }
-
-    if (isNaN(numericValue)) {
-      setError("Please enter a valid number.");
-    } else if (numericValue < 1.2) {
-      setError("Size must be greater than 1.2 meters.");
-    } else {
-      setError("");
-    }
-
-    setInputSize(value);
-  };
-
+  
+  
   return (
     <div>
       <ToastContainer />
@@ -392,25 +390,29 @@ const EventDetails = () => {
               <Select
                 options={dayOptions}
                 value={selectDays}
-                onChange={setSelectDays}
+                onChange={handleSetSelectDays}
                 label="Select Day"
                 maxWidth="100%"
               />
             </div>
 
-            <Input
-              onChange={handleSizeChange}
+            {/* <Input
+             onChange={(e) => {
+              const value = e.target.value;
+              setInputSize(value);
+            }}
               value={inputSize}
               type="number"
               step="0.1"
-              label="Add Size in (meter)"
-              disabled={[
-                "blue_black_marlin",
-                "swordfish",
-                "soil_fish",
-              ].includes(selectSpecies?.value)}
+              label="Add Size in (inches)"
+              disabled={
+                !["blue_black_marlin", "swordfish"].includes(
+                  selectSpecies?.value
+                )
+              }
             />
-            {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>}
+
+            {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>} */}
 
             <div className="mb-3">
               <label className="form-label d-block">Upload Video</label>
@@ -433,7 +435,7 @@ const EventDetails = () => {
                         setIsRelease(e.target.checked);
                         setIsKept(!e.target.checked);
                       }}
-                      disabled={isKeptDisabled}
+                      // disabled={isKeptDisabled}
                     />
                     <label className="form-check-label">Is Release</label>
                   </div>
@@ -447,12 +449,12 @@ const EventDetails = () => {
                         setIsKept(e.target.checked);
                         setIsRelease(!e.target.checked);
                       }}
-                      disabled={isKeptDisabled}
+                      // disabled={isKeptDisabled}
                     />
                     <label className="form-check-label">Is Kept</label>
                   </div>
 
-                  <div className="form-check mt-3 detail-checkbox">
+                  {/* <div className="form-check mt-3 detail-checkbox">
                     {isKeptDisabled && (
                       <div
                         className="text-danger mt-1"
@@ -462,7 +464,7 @@ const EventDetails = () => {
                         to release the {selectSpecies?.label}.
                       </div>
                     )}
-                  </div>
+                  </div> */}
                 </>
               )}
             </div>

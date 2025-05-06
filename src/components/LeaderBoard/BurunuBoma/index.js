@@ -151,6 +151,7 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
         day2: day2Data,
         day3: day3Data,
       }
+
     : {
         overall: formattedCaptainDetails.slice(0, 5),
         day1: day1Data.slice(0, 5),

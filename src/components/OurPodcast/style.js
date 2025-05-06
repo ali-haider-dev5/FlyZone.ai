@@ -124,7 +124,7 @@ const OurPodcastWrpper = Styled.div`
     }
 
       .comment-banner button{
-      background-color: #BDBDBD;
+       background-color: #0493FB;
       border-radius: 3.87px;
       font-size: 15.48px;
       font-weight: 500;
@@ -134,7 +134,7 @@ const OurPodcastWrpper = Styled.div`
       }
 
        .comment-banner button:hover{
-      background-color: #0493FB;
+      background-color:rgb(157, 158, 159);
       }
 
     .podcast-tiles{
