@@ -5,7 +5,14 @@ export const FlyzoneMemoriesWrpper = Styled.div`
  }
 
  .memories-heading{
- width: 80%;
+ width: 70%;
+ cursor: pointer;
+
+ p {
+ color: #535353;
+ font-weight: 400;
+ font-size: 16px;
+ }
 
  @media (max-width: 1024px) {
     width: 100%;
@@ -189,7 +196,7 @@ export const CommentWrpper = styled.div`
   }
 
   .comment-banner button {
-    background-color: #bdbdbd;
+    background-color: #0493fb !important;
     border-radius: 3.87px;
     font-size: 15.48px;
     font-weight: 500;
@@ -199,6 +206,6 @@ export const CommentWrpper = styled.div`
   }
 
   .comment-banner button:hover {
-    background-color: #0493fb;
+    background-color: #bdbdbd;
   }
 `;

@@ -2,7 +2,8 @@ import styled from "styled-components";
 
 export const MyProfileWrapper = styled.div`
   .edit-profile {
-    margin-left: auto;
+    display: flex;
+    justify-content: end;
     padding: 4px 4px 10px;
   }
   .edit-profile button {

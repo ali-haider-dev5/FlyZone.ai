@@ -46,3 +46,5 @@ export { default as BurunuBomaInformation } from "./Events/BurunuBoma/Informatio
 export { default as BurunuBomaRules } from "./Events/BurunuBoma/Rules";
 export { default as BurunuBomaDetails } from "./Events/BurunuBoma/details";
 export { default as BurunuRegistration } from "./Events/BurunuBoma/Registerion";
+
+export { default as TeamDetails } from "../components/Profile/MyTeam/TeamDetails";

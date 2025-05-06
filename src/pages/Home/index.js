@@ -116,22 +116,23 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="my-5">
+      {/* <div className="my-5">
         <UpcomingEvents />
-      </div>
+      </div> */}
 
       <div>
         <StayHookedOnNextEvents />
       </div>
 
-      <div className=" bg-image-section">
-        <div className="container bg-overlay ">
-          <div className="container text-center pt-5">
-            <h1 className="leaderboard-h1 text-white">
-              {t("event")}
-              <span> {t("leaderboard")}</span>
-            </h1>
-          </div>
+      {/* <div className=" bg-image-section"> */}
+      {/* <div className=" bg-image-section"> */}
+      <div className="container bg-overlay  ">
+        <div className="container text-center pt-5">
+          <h1 className="leaderboard-h1 ">
+            {t("event")}
+            <span> {t("leaderboard")}</span>
+          </h1>
+          {/* </div> */}
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
