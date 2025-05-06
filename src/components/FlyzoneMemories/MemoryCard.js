@@ -16,6 +16,7 @@ export const MemoryCard = ({
   onInteract,
   fetchSocialEvents,
   onCommentClick,
+  onImageClick,
 }) => {
   const [liked, setLiked] = useState(false);
   const [showComment, setShowComment] = useState(false);
@@ -24,21 +25,18 @@ export const MemoryCard = ({
   const handleLikeClick = () => {
     if (!liked) {
       onInteract("like");
-      fetchSocialEvents();
       setLiked(true);
     }
   };
 
   const handleCommentClick = () => {
     onInteract("comment");
-    fetchSocialEvents();
     setShowComment(!showComment);
     onCommentClick();
   };
 
   const handleShareClick = (platform) => {
     onInteract("share");
-    fetchSocialEvents();
 
     const encodedUrl = encodeURIComponent(image);
     let shareUrl = "";
@@ -77,8 +75,10 @@ export const MemoryCard = ({
 
   return (
     <div className="memories-card d-flex flex-column justify-content-center align-items-center">
+
       <div className="memories-image" onClick={onCommentClick}>
         <img src={image} alt="Memory" loading="lazy" />
+
       </div>
       <div className="post-content d-flex flex-row justify-content-end align-items-center">
         <div

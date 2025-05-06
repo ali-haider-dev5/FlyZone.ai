@@ -5,7 +5,14 @@ export const FlyzoneMemoriesWrpper = Styled.div`
  }
 
  .memories-heading{
- width: 80%;
+ width: 70%;
+ cursor: pointer;
+
+ p {
+ color: #535353;
+ font-weight: 400;
+ font-size: 16px;
+ }
 
  @media (max-width: 1024px) {
     width: 100%;

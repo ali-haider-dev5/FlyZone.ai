@@ -1,71 +1,104 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { Modal } from "react-bootstrap";
 import EventsNavbar from "../../EventsNavbar";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import Line from "../../../assets/images/line.png";
+import { useGetSocialEventsMutation } from "../../../features/FlyzoneMemories/api";
 
-// Image imports
-import Gallery01 from "../../../assets/images/new/gallery-01.png";
-import Gallery02 from "../../../assets/images/new/gallery-02.png";
-import Gallery03 from "../../../assets/images/new/gallery-03.png";
-import Gallery04 from "../../../assets/images/new/gallery-04.png";
-import Gallery05 from "../../../assets/images/new/gallery-05.png";
-import Gallery06 from "../../../assets/images/new/gallery-06.png";
-import Gallery07 from "../../../assets/images/new/gallery-07.png";
-import Gallery08 from "../../../assets/images/new/gallery-08.png";
-import Image8 from "../../../assets/images/new/image8.png";
-import Image9 from "../../../assets/images/new/image9.png";
-import Image10 from "../../../assets/images/new/10.png";
-import Image12 from "../../../assets/images/new/12.png";
-import Image13 from "../../../assets/images/new/13.png";
-import Image14 from "../../../assets/images/new/14.png";
-import Image16 from "../../../assets/images/new/16.png";
-import Image17 from "../../../assets/images/new/17.png";
-import Image18 from "../../../assets/images/new/18.png";
-
-// Image data
-const leftImages = [
-  { src: Gallery01, className: "image-1" },
-  { src: Gallery05, className: "image-2" },
-  { src: Gallery04, className: "image-3" },
-  { src: Gallery06, className: "image-5" },
-  { src: Image12, className: "image-5" },
-  { src: Image16, className: "image-5" },
-  { src: Image17, className: "image-5" },
-  { src: Image18, className: "image-5" },
-];
-
-const rightImages = [
-  { src: Gallery02, className: "image-6" },
-  { src: Gallery03, className: "image-2" },
-  { src: Image8, className: "image-8" },
-  { src: Image9, className: "image-5" },
-  { src: Gallery08, className: "image-5" },
-  { src: Image10, className: "image-5" },
-  { src: Gallery07, className: "image-5" },
-  { src: Image13, className: "image-5" },
-  { src: Image14, className: "image-5" },
-];
-
-// Reusable Image component
-const GalleryImage = ({ src, className, onClick }) => (
-  <img src={src} alt="gallery" className={className} onClick={onClick} />
+const Loader = () => (
+  <div className="loader-container">
+    <span className="loader"></span>
+  </div>
 );
 
-const GalleryComponent = ({ basePath, links }) => {
+export default function GalleryComponent({ links }) {
+  const { pathname } = useLocation();
+  const slug = pathname.split("/")[2] || "";
+
+  const [getData] = useGetSocialEventsMutation();
+  const [memories, setMemories] = useState([]);
+  const [images, setImages] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [modalImage, setModalImage] = useState(null);
   const [showModal, setShowModal] = useState(false);
+
+  const containerRef = useRef(null);
+
+  const eventName = slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+  const fetchSocialEvents = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data } = await getData();
+      const events = Array.isArray(data?.socialEvents) ? data.socialEvents : [];
+      setMemories(events);
+    } catch (err) {
+      console.error(err);
+      setMemories([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [getData]);
+
+  useEffect(() => {
+    fetchSocialEvents();
+  }, [fetchSocialEvents]);
+
+  useEffect(() => {
+    const matched = memories
+      .filter(
+        (evt) =>
+          evt.eventName?.trim().toLowerCase() === eventName.trim().toLowerCase()
+      )
+      .map((evt) => evt.imageURL)
+      .filter(Boolean);
+    setImages(matched);
+  }, [memories, eventName]);
+
+  const basicMasonry = useCallback(() => {
+    if (!containerRef.current) return;
+    const numCols = 3;
+    const colHeights = Array(numCols).fill(0);
+    const container = containerRef.current;
+
+    Array.from(container.children).forEach((child, i) => {
+      const order = i % numCols;
+      child.style.order = `${order}`;
+      colHeights[order] += child.clientHeight;
+    });
+
+    container.style.height = Math.max(...colHeights) + "px";
+  }, []);
+
+  useEffect(() => {
+    if (!loading && images.length) {
+      setTimeout(() => basicMasonry(), 100);
+    }
+  }, [basicMasonry, images, loading]);
 
   const openModal = (src) => {
     setModalImage(src);
     setShowModal(true);
+  };
+  const closeModal = () => {
+    setShowModal(false);
+    setModalImage(null);
   };
 
   return (
     <div>
       <section className="gallery-section">
         <img className="gallery-bg" src={EventInformationBg} alt="Background" />
-        {basePath && links && <EventsNavbar basePath={basePath} links={links} />}
+        {links && (
+          <EventsNavbar
+            basePath={`/tournaments/${slug}/gallery`}
+            links={links}
+          />
+        )}
         <div className="container">
           <h1 className="title mt-3">Photo Gallery</h1>
           <div className="d-flex justify-content-center my-3">
@@ -74,38 +107,63 @@ const GalleryComponent = ({ basePath, links }) => {
         </div>
       </section>
 
-      <div className="container d-flex justify-content-center">
-        <div className="left-body">
-          <div className="gallery-container">
-            {leftImages.map((img, i) => (
-              <GalleryImage key={i} {...img} onClick={() => openModal(img.src)} />
+      <div className="container mb-4">
+        {loading ? (
+          <Loader />
+        ) : images.length > 0 ? (
+          <div
+            className="masonry-with-columns"
+            id="masonry-with-columns"
+            ref={containerRef}
+            style={{ display: "flex", flexWrap: "wrap" }}
+          >
+            {images.map((src, idx) => (
+              <div
+                key={idx}
+                style={{
+                  width: `calc(33.333% - 10px)`,
+                  margin: "5px",
+                  cursor: "pointer",
+                }}
+                onClick={() => openModal(src)}
+              >
+                <img
+                  src={src}
+                  alt={`gallery-${idx}`}
+                  className="img-fluid"
+                  style={{
+                    width: "100%",
+                    display: "block",
+                    borderRadius: "4px",
+                  }}
+                />
+              </div>
             ))}
           </div>
-        </div>
-
-        <div className="right-body">
-          <div className="gallery-container">
-            {rightImages.map((img, i) => (
-              <GalleryImage key={i} {...img} onClick={() => openModal(img.src)} />
-            ))}
-          </div>
-        </div>
+        ) : (
+          <p className="text-center mt-4">
+            No images available for {eventName}.
+          </p>
+        )}
       </div>
 
-      {modalImage && (
-        <Modal
-          show={showModal}
-          onHide={() => setShowModal(false)}
-          centered
-          style={{ maxWidth: "100%", backgroundColor: "transparent", border: "none" }}
-        >
-          <Modal.Body className="text-center">
-            <img src={modalImage} alt="Modal Content" className="img-fluid" style={{ borderRadius: "4px" }} />
-          </Modal.Body>
-        </Modal>
-      )}
+      <Modal
+        show={showModal}
+        onHide={closeModal}
+        centered
+        dialogClassName="gallery-modal"
+      >
+        <Modal.Body className="text-center p-0">
+          {modalImage && (
+            <img
+              src={modalImage}
+              alt="Modal Content"
+              className="img-fluid"
+              style={{ borderRadius: "4px" }}
+            />
+          )}
+        </Modal.Body>
+      </Modal>
     </div>
   );
-};
-
-export default GalleryComponent;
+}

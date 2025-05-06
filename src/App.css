@@ -2337,8 +2337,12 @@ body {
 }
 
 .leader-board-header {
-  border: 1px solid #e0e0e0;
+  border: 1px solid #007bff;
   border-radius: 10.99px;
+}
+
+.table-responsive{
+  overflow-x: visible;
 }
 
 .table-body {

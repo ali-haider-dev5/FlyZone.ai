@@ -16,6 +16,9 @@ width:33.33%;
   padding : 25px;
 }
 
+.event-date {
+font-size: 36px;
+}
 
 .event-buttons{
 width:100%;
@@ -23,9 +26,18 @@ width:100%;
 .event-buttons .btn{
   padding: 6px 32px;
 }
+
+.event-button{
+padding-block: 15px;
+font-size: 23px !important;
+}
+
+
 .event-image {
-  width: 60%;
-  height : 200px;
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+  // height : 200px;
 }
 .event-name{
   color:#2C5B91;
@@ -37,15 +49,20 @@ width:100%;
   color: #2C5B91;
 font-style: italic;
 font-weight: 700;
-height : 70px;
+font-size: 65px;
+// height : 70px;
   }
 
 .event-left{
 width : 100%;
 }
+
+
 .event-right{
-text-align : center ;
-width : 100%;
+// text-align : center ;
+// width : 100%;
+width: 73vw;
+height: 422px;
 
 }
 .event-img{

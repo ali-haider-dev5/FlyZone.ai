@@ -14,14 +14,12 @@ export const TabButton = styled.button`
   cursor: pointer;
   font-weight: 600;
   font-size: 16px;
-  position: sticky;
-  top: 30px;
 `;
 
 export const LayoutWrapper = styled.div`
   display: flex;
   margin-top: 130px;
-  height: calc(100vh - 80px);
+  min-height: calc(100vh - 80px);
   background-color: #f7f8fc;
   overflow-y: auto;
 `;
@@ -34,7 +32,7 @@ export const CollapseButton = styled.button`
   background: transparent;
   border: none;
   z-index: 1000;
-  color: #0584FA;
+  color: #0584fa;
 
   @media (max-width: 768px) {
     display: block;
@@ -54,7 +52,7 @@ export const CloseButton = styled.button`
 `;
 
 export const SidebarWrapper = styled.div`
-  width: 20%;
+  min-width: 21%;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -66,7 +64,6 @@ export const SidebarWrapper = styled.div`
     transition: none;
   }
 
-  /* tablet/mobile: slide in/out */
   @media (max-width: 768px) {
     position: fixed;
     top: 110px;
@@ -100,6 +97,6 @@ export const ContentArea = styled.div`
   padding: 30px;
   background-color: #f7f8fc;
   overflow: hidden;
-  width: calc(vw-20%);
+  min-width: calc(vw-21%);
   overflow-y: auto;
 `;

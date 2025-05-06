@@ -3,6 +3,7 @@ import { Route } from "react-router-dom";
 import AuthRoutes from "./authRoutes";
 import ForumRoutes from "./formRoutes";
 import TournamentRoutes from "./tournamentRoutes";
+
 import {
   Home,
   OurSolution,

@@ -20,19 +20,20 @@ const ServiceCard = () => {
       image: MarketingImg,
       link: "/marketing",
     },
-    {
-      title: t("serviceInfo.itTitle"),
-      description: t("serviceInfo.itDescription"),
-      icon: IT,
-      image: ITImg,
-      link: "/managed-it",
-    },
+
     {
       title: t("serviceInfo.automationTitle"),
       description: t("serviceInfo.automationDescription"),
       icon: Auto,
       image: AutoImg,
       link: "/automation",
+    },
+    {
+      title: t("serviceInfo.itTitle"),
+      description: t("serviceInfo.itDescription"),
+      icon: IT,
+      image: ITImg,
+      link: "/managed-it",
     },
     {
       title: t("serviceInfo.vaTitle"),
@@ -46,7 +47,7 @@ const ServiceCard = () => {
   return (
     <div className="service-page-section">
       <div className="container-fluid py-5 service-page">
-      <div className="container text-center  mt-5">
+        <div className="container text-center  mt-5">
           <h2 className="fw-light">
             {t("services.advancing")}
             <span className="fw-bold">{t("services.sportsEntertainment")}</span>
@@ -56,14 +57,16 @@ const ServiceCard = () => {
           <p className="mt-4 va-text" style={{}}>
             {t("services.serviceIntro")}
           </p>
-        </div>
+                  
+        </div>
       </div>
       <section className="services-section py-5">
         <div className="container">
-        <div className="text-center mb-5">
+          <div className="text-center mb-5">
             <h2 className="section-title"> {t("services.serviceInfo")}</h2>
             <p className="section-subtitle">{t("services.description")}</p>
-          </div>
+                      
+          </div>
 
           <div className="container">
             <div className="row">
@@ -116,7 +119,7 @@ const ServiceCard = () => {
           </div>
         </div>
       </section>
-      <WhatNext/>    
+      <WhatNext />
     </div>
   );
 };
