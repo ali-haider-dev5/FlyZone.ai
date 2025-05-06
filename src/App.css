@@ -2342,7 +2342,7 @@ body {
 }
 
 .table-responsive{
-  overflow-x: visible;
+  overflow-x: auto;
 }
 
 .table-body {

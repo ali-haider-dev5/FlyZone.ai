@@ -24,12 +24,17 @@ export const EventCard = ({
   backgroundImage,
   onRegister,
   onLearnMore,
+  variant = "main",
 }) => {
   const { t } = useTranslation();
 
+  const isMain = variant === "main";
+
   return (
     <div
-      className="event-card-1"
+      className={`overflow-x-hidden d-flex flex-column ${
+        isMain ? "event-card-1" : "event-card-2"
+      }`}
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
       <div className="d-flex flex-column justify-content-between">
@@ -43,23 +48,31 @@ export const EventCard = ({
                   className="mb-2 event-img"
                 />
               </div>
-              <h3 className="event-h5">{event.name}</h3>
-              <p className="event-date mb-3">
-                {formatDateRange(event.startDate, event.endDate)}
+              <h3 className={isMain ? "event-h5" : "sub-event-heading"}>
+                {event.name}
+              </h3>
+              <p className={isMain ? "event-date mb-3" : "sub-event-date mb-3"}>
+                {event.comingSoon
+                  ? t("comingSoon")
+                  : formatDateRange(event.startDate, event.endDate)}
               </p>
             </div>
-            <div className="d-flex flex-column flex-lg-row gap-2 ">
+            <div className="d-flex flex-column flex-sm-row gap-2 ">
               <button
-                className="btn event-btn-1 w-50 event-button"
+                className={`btn event-btn-1 w-50 ${
+                  isMain ? "event-button" : "sub-event-button"
+                }`}
                 onClick={onLearnMore}
               >
                 {t("learnMore")}
               </button>
               {!event.comingSoon && (
                 <button
-                  className="btn event-btn-1 w-50 event-button"
+                  className={`btn event-btn-1 w-50 ${
+                    isMain ? "event-button" : "sub-event-button"
+                  }`}
                   id="event-btn-2"
-                  disabled={event.name?.includes("Burunu Boma")}
+                  disabled={new Date(event.endDate) < new Date()}
                   onClick={onRegister}
                 >
                   {t("register")}
@@ -67,7 +80,7 @@ export const EventCard = ({
               )}
             </div>
           </div>
-          <div className="event-right">
+          <div className={isMain ? "event-right" : "sub-event-right"}>
             <img
               src={event?.imageURL}
               alt={event?.name}
@@ -101,35 +114,64 @@ const NextEvents = () => {
   }, [getEvents]);
 
   const today = new Date();
-  const upcomingEvents = eventData
-    .filter((event) => new Date(event.endDate) > today)
-    .sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
+
+  const sortedEvents = [...eventData].sort(
+    (a, b) => new Date(a.startDate) - new Date(b.startDate)
+  );
+
+  const nextEventIndex = sortedEvents.findIndex(
+    (event) => new Date(event.endDate) > today
+  );
+  const nextEvent = nextEventIndex !== -1 ? sortedEvents[nextEventIndex] : null;
+
+  const remainingEvents = sortedEvents
+    .filter((_, i) => i !== nextEventIndex)
+    .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+
+  const renderEventCard = (event, index, variant = "sub") => (
+    <EventCard
+      key={event.id || index}
+      event={event}
+      backgroundImage={nextEventImages[index % nextEventImages.length]}
+      onLearnMore={() => navigate(`/tournaments/${event.slug}`)}
+      onRegister={() => navigate(`/${event.slug}/register/${event.id}`)}
+      variant={variant}
+    />
+  );
+
+  const getEventRows = (events) => {
+    const rows = [];
+    for (let i = 0; i < events.length; i += 2) {
+      rows.push(events.slice(i, i + 2));
+    }
+    return rows;
+  };
 
   return (
     <NextEventsWrapper>
-      <div className=" d-flex gap-2 flex-column flex-lg-row justify-content-center">
-        {isLoading ? (
-          <Loader />
-        ) : (
-          upcomingEvents
-            .slice(0, 1)
-            .map((event, index) => (
-              <EventCard
-                key={event.id || index}
-                event={event}
-                backgroundImage={
-                  nextEventImages[index % nextEventImages.length]
-                }
-                onLearnMore={() => navigate(`/tournaments/${event.slug}`)}
-                onRegister={() =>
-                  navigate(`/${event.slug}/register/${event.id}`)
-                }
-              />
-            ))
-        )}
-      </div>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <>
+          {nextEvent && (
+            <div className="d-flex justify-content-center mb-4">
+              {renderEventCard(nextEvent, 0, "main")}
+            </div>
+          )}
+
+          {getEventRows(remainingEvents).map((row, rowIndex) => (
+            <div
+              key={`row-${rowIndex}`}
+              className="d-flex flex-column flex-lg-row gap-3 mb-3"
+            >
+              {row.map((event, index) =>
+                renderEventCard(event, rowIndex * 2 + index + 1, "sub")
+              )}
+            </div>
+          ))}
+        </>
+      )}
     </NextEventsWrapper>
   );
 };
-
 export default NextEvents;
