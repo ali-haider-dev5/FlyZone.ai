@@ -101,7 +101,7 @@ export const TeamDetailsTabsWrapper = styled.div`
   }
 
   .nav-item {
-    width: 25%;
+    width: 33.33%;
     @media (max-width: 576px) {
       width: 100%;
     }
