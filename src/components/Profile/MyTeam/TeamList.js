@@ -94,6 +94,7 @@ function TeamList({ onSelectTeam }) {
       const profileRes = await GetUserProfile({ token, id: userId });
       if (profileRes?.data?.user) {
         setUserProfile(profileRes.data.user);
+     
       }
     } catch (error) {
       console.error(error);
@@ -102,6 +103,7 @@ function TeamList({ onSelectTeam }) {
   useEffect(() => {
     fetchData();
   }, [userId]);
+
   return (
     <MyTeamWrapper>
       <div className="team-headings team-main d-flex flex-row align-items-center justify-content-between">
