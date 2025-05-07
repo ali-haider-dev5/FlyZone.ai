@@ -1,19 +1,21 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Table from "../../Table";
-import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 import { MyTeamWrapper } from "./style";
 import Select from "../../../components/Select";
 import { useGetOneUserMutation } from "../../../features/user/api";
 import { useSelector } from "react-redux";
-
+import { setUser } from "../../../features/user/userSlice";
+import { useTeam } from "./TeamContext";
 const OPTIONS = [
   { value: "captain", label: "Captain" },
   { value: "member", label: "Team Member" },
 ];
 
 function TeamList({ onSelectTeam }) {
-  const userId = useSelector((state) => state?.user?.user.id);
+  const userId = useSelector((state) => state?.user?.user?.id);
   const token = useSelector((state) => state?.user?.token);
+  const { selectTeam } = useTeam();
+
   const [selectedOption, setSelectedOption] = useState({
     value: "captain",
     label: "Captain",
@@ -37,7 +39,12 @@ function TeamList({ onSelectTeam }) {
               padding: 0,
               cursor: "pointer",
             }}
-            onClick={() => onSelectTeam(row.original.id)}
+            onClick={() => {
+              onSelectTeam(row.original.id)
+              selectTeam(row.original)
+            }
+            }
+
           >
             {row.original.team}
           </button>
@@ -58,12 +65,18 @@ function TeamList({ onSelectTeam }) {
     if (!selectedEvents || selectedEvents.length === 0) return [];
 
     return selectedEvents.map((event, index) => ({
-      id: event.id || index.toString(),
+      ...event,
+      id: event.eventId,
       sr: index + 1,
       team: event.eventName,
       tournament: event.startDate,
       image: event.imageUrl,
     }));
+
+
+
+
+    
   }, [userProfile, selectedOption]);
 
   const teamsToShow = availableTeams;
@@ -81,6 +94,7 @@ function TeamList({ onSelectTeam }) {
       const profileRes = await GetUserProfile({ token, id: userId });
       if (profileRes?.data?.user) {
         setUserProfile(profileRes.data.user);
+     
       }
     } catch (error) {
       console.error(error);
@@ -89,6 +103,7 @@ function TeamList({ onSelectTeam }) {
   useEffect(() => {
     fetchData();
   }, [userId]);
+
   return (
     <MyTeamWrapper>
       <div className="team-headings team-main d-flex flex-row align-items-center justify-content-between">

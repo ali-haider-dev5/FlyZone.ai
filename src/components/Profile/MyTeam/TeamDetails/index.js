@@ -10,8 +10,11 @@ import { FaArrowLeftLong } from "react-icons/fa6";
 import BannerImg from "../../../../assets/images/TeamDetailsBanner.png";
 import LogoImg from "../../../../assets/images/TeamDetailsLogo.png";
 import TeamDetailsTabs from "./TeamDetailsTabs";
-
+import { useTeam } from "../TeamContext";
 function TeamDetails({ teamId, onBack }) {
+const { selectedTeamData, removeMemberFromTeam } = useTeam();
+console.log('team', selectedTeamData )
+
   return (
     <TeamDetailsWrapper>
       <div className="team-details-main">
