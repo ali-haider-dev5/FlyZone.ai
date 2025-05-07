@@ -69,7 +69,7 @@ function TeamList({ initialType, onSelectTeam }) {
 
   return (
     <MyTeamWrapper>
-      <div className="team-headings d-flex flex-row align-items-center justify-content-between">
+      <div className=" team-headings d-flex flex-row align-items-center justify-content-between">
         <div>
           <div className="team-title">My Teams</div>
           <div className="team-content">

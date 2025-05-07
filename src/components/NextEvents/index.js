@@ -66,13 +66,12 @@ export const EventCard = ({
               >
                 {t("learnMore")}
               </button>
-              {!event.comingSoon && (
+              {!event.comingSoon && new Date(event.endDate) > new Date() && (
                 <button
                   className={`btn event-btn-1 w-50 ${
                     isMain ? "event-button" : "sub-event-button"
                   }`}
                   id="event-btn-2"
-                  disabled={new Date(event.endDate) < new Date()}
                   onClick={onRegister}
                 >
                   {t("register")}

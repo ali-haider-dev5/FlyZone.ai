@@ -5,6 +5,7 @@ export { default as TournamentRegistrationsRecords } from "./TournamentRegistrat
 export { default as AboutUs } from "./AboutUs";
 export { default as ContactUs } from "./ContactUs";
 export { default as LeaderBoard } from "./LeaderBoard";
+export { default as PodcastPage } from "./Podcast";
 
 // Waho Open
 export { default as WahooOpen } from "./Events/WahoOpen/WahooOpen";

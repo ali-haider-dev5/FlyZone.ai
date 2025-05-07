@@ -39,6 +39,8 @@ export const MemoryCard = ({
     onInteract("share");
 
     const encodedUrl = encodeURIComponent(image);
+
+    console.log(encodedUrl);
     let shareUrl = "";
 
     switch (platform) {
@@ -128,20 +130,20 @@ export const MemoryCard = ({
               >
                 <FaFacebookSquare size={24} color="#4267B2" />
               </div>
-              <div
+              {/* <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("twitter")}
                 title="Twitter"
               >
                 <FaTwitterSquare size={24} color="#1DA1F2" />
-              </div>
-              <div
+              </div> */}
+              {/* <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("linkedin")}
                 title="LinkedIn"
               >
                 <FaLinkedin size={24} color="#0077B5" />
-              </div>
+              </div> */}
               <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("pinterest")}
@@ -149,13 +151,13 @@ export const MemoryCard = ({
               >
                 <FaPinterestSquare size={24} color="#E60023" />
               </div>
-              <div
+              {/* <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("whatsapp")}
                 title="WhatsApp"
               >
                 <FaWhatsappSquare size={24} color="#25D366" />
-              </div>
+              </div> */}
             </div>
           )}
         </div>

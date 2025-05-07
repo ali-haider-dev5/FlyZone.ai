@@ -16,11 +16,13 @@ function MyTeam({ profileType: initialType = "captain" }) {
 
   return (
     <MyTeamWrapper>
-      {selectedTeamId ? (
-        <TeamDetails teamId={selectedTeamId} onBack={handleBack} />
-      ) : (
-        <TeamList initialType={initialType} onSelectTeam={handleSelectTeam} />
-      )}
+      <div className="team-banner">
+        {selectedTeamId ? (
+          <TeamDetails teamId={selectedTeamId} onBack={handleBack} />
+        ) : (
+          <TeamList initialType={initialType} onSelectTeam={handleSelectTeam} />
+        )}
+      </div>
     </MyTeamWrapper>
   );
 }
