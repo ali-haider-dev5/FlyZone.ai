@@ -191,6 +191,12 @@ export default function FlyzoneMemories() {
                 />
               ))}
           </div>
+          <button
+            className="btn btn-outline-primary see-all-btn"
+            onClick={handleNavigate}
+          >
+            See All
+          </button>
         </div>
       </div>
 

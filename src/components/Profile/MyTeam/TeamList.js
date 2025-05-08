@@ -108,6 +108,7 @@ function TeamList({ initialType, onSelectTeam }) {
               columns={columns}
               data={teamsToShow}
               heightClassName="custom-table-responsive"
+              tableType="TeamMembers"
             />
           ) : (
             <div className="team-empty m-auto d-flex flex-column align-items-center justify-content-center">
