@@ -129,9 +129,17 @@ function TeamList({ onSelectTeam }) {
             data={teamsToShow}
             heightClassName="custom-table-responsive"
             disableContainer={true}
+            tableType="TeamMembers"
           />
           {/* {teamsToShow.length > 0 ? (
           
+          {teamsToShow.length > 0 ? (
+            <Table
+              columns={columns}
+              data={teamsToShow}
+              heightClassName="custom-table-responsive"
+             
+            />
           ) : (
             <div className="team-empty m-auto d-flex flex-column align-items-center justify-content-center">
               <div className="team-img w-100">

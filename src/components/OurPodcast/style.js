@@ -59,7 +59,7 @@ const OurPodcastWrpper = Styled.div`
   }
 
 .podcast-video {
-  width: 70%;
+  min-width: 70%;
   display: flex;
 }
 .podcast-sub-heading{
@@ -88,7 +88,7 @@ margin-inline:auto;
 
 .comment-main {
   background-color: #FFFFFF;
-  width: 30%;
+  min-width: 30%;
   border-radius: 9.74px;
   height: 100%; /* NEW */
   display: flex; /* NEW */
@@ -202,15 +202,16 @@ margin-inline:auto;
 
     .podcast-tiles{
     width: 100%;
-    margin: 3rem 0rem 
+    margin: 1rem 0rem 
     }
 
     .podcast-page-tiles{
-    width: 100%;
+    width:100%;
+    margin: 0 3rem;
     }
 
     .tile{
-    width: 100%;
+    // width: 100%;
     height: 300px;
     padding-inline: 10px;
     }
