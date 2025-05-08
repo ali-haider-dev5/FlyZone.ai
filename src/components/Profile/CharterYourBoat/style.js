@@ -88,4 +88,12 @@ export const CharterYourBoatWrapper = styled.div`
     color: #ffffff;
     transform: scale(1.05);
   }
+  .check-bg-color{
+    background-color:rgb(249, 249, 249);
+    padding: 1rem;
+    margin-block: 1rem;
+    margin-inline: 5px;
+
+    border-radius: 5px;
+  }
 `;

@@ -196,6 +196,7 @@ function ApprovalRequest({ profileType: initialType = "captain" }) {
           data={requests}
           heightClassName="custom-table-responsive"
           tableType="ApprovalTeam"
+          disableContainer={true}
         />
 
         <Modal
