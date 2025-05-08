@@ -31,16 +31,12 @@ const SearchBar = ({ value, onChange, onSearch, placeholder }) => (
 );
 
 const PodcastVideo = ({ url, title }) => {
-  const autoplayUrl = url.includes("?")
-    ? `${url}&autoplay=1`
-    : `${url}?autoplay=1`;
   return (
     <div className="podcast-video">
       <iframe
-        src={autoplayUrl}
-        key={autoplayUrl}
+        src={url}
+        key={url}
         frameBorder="0"
-        allow="autoplay; encrypted-media"
         allowFullScreen
         title={title}
       />
@@ -107,7 +103,7 @@ const PodcastTiles = ({ items, onSelect, tileClass }) => (
     {items.map((p) => (
       <div
         key={p.id}
-        className="position-relative tile"
+        className="col-12 col-sm-6 col-md-4 position-relative tile"
         onClick={() => onSelect(p)}
         style={{ cursor: "pointer" }}
       >
@@ -242,7 +238,7 @@ const OurPodcast = () => {
                   <PodcastTiles
                     items={searchResults}
                     onSelect={handleSearchSelect}
-                    tileClass="d-flex container-lg flex-column flex-md-row justify-content-around align-items-center podcast-page-tiles  mb-5"
+                    tileClass="row container-lg podcast-page-tiles   mb-5"
                   />
                 </>
               )}
@@ -288,15 +284,26 @@ const OurPodcast = () => {
         </div>
 
         {!isPage && others.length > 0 && (
-          <div className="d-flex container-lg flex-column flex-md-row justify-content-around align-items-center podcast-tiles">
-            <PodcastTiles
-              items={others}
-              onSelect={setSelected}
-              tileClass={
-                " podcast-page-tiles d-flex flex-column flex-md-row justify-content-between "
-              }
-            />
-          </div>
+          <>
+            <div className="d-flex container-lg flex-column flex-md-row justify-content-around align-items-center podcast-tiles">
+              <PodcastTiles
+                items={others}
+                onSelect={setSelected}
+                tileClass={
+                  "podcast-tiles d-flex flex-column flex-md-row justify-content-between"
+                }
+              />
+            </div>
+
+            <div className="d-flex justify-content-center ">
+              <button
+                className="btn btn-outline-primary see-all-btn"
+                onClick={() => navigate("/podcasts")}
+              >
+                See All
+              </button>
+            </div>
+          </>
         )}
 
         {isPage && (
@@ -307,7 +314,7 @@ const OurPodcast = () => {
             <PodcastTiles
               items={watch}
               onSelect={setSelected}
-              tileClass="d-flex container-lg flex-column flex-md-row justify-content-around align-items-center podcast-page-tiles "
+              tileClass=" row container-lg podcast-page-tiles "
             />
             <h1 className="podcast-sub-heading container-lg">
               {t("Popular")} <span>{t("Podcast")}</span>
@@ -315,7 +322,7 @@ const OurPodcast = () => {
             <PodcastTiles
               items={popular}
               onSelect={setSelected}
-              tileClass="d-flex container-lg flex-column flex-md-row justify-content-around align-items-center podcast-page-tiles mb-5"
+              tileClass=" row container-lg podcast-page-tiles mb-5"
             />
           </>
         )}

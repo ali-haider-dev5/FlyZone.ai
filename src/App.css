@@ -2343,6 +2343,7 @@ body {
 
 .table-responsive{
   overflow-x: auto;
+  height: 100%;
 }
 
 .table-body {
