@@ -20,6 +20,7 @@ import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
 import ThreadPic from "../../assets/images/thread-pic.svg";
 import LikeSvg from "../../assets/images/like-svg.svg";
+import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 import CommentSvg from "../../assets/images/comment-svg.svg";
 import Avatar from "react-avatar";
 
@@ -180,6 +181,7 @@ export default function ForumDetail() {
     };
     checkLoginStatus();
   }, []);
+
   return (
     <>
       <div className="container layout-space ">
@@ -205,25 +207,49 @@ export default function ForumDetail() {
                                 </div> */}
                 <div className="post-sub-section-0 d-flex flex-column align-self-start">
                   <div className="d-flex gap-2">
-                    <Avatar
-                      size="30"
-                      name={thread?.user?.name}
-                      src={thread?.user?.profile_image}
-                      round={true}
-                    />
+                    {thread?.user?.profile_image ? (
+                      <>
+                        <img src={thread?.user?.profile_image} />
+                        <h3>{comments?.user?.firstName}</h3>
+                        <p>
+                          {comments?.createdDate
+                            ? new Date(comments.createdDate).toLocaleString(
+                                [],
+                                {
+                                  year: "numeric",
+                                  month: "2-digit",
+                                  day: "2-digit",
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                }
+                              )
+                            : "Loading..."}
+                        </p>
+                      </>
+                    ) : (
+                      <div className="d-flex flex-column justify-content-center align-items-center">
+                        <button className="chatbot-img">
+                          <img src={ChatBot_Image} />
+                        </button>
+                        <h6 className="mb-0">{comments?.user?.firstName}</h6>
+                        <p>
+                          {comments?.createdDate
+                            ? new Date(comments.createdDate).toLocaleString(
+                                [],
+                                {
+                                  year: "numeric",
+                                  month: "2-digit",
+                                  day: "2-digit",
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                }
+                              )
+                            : "Loading..."}
+                        </p>
+                      </div>
+                    )}
+
                     <div>
-                      <h3>{comments?.user?.firstName}</h3>
-                      <p>
-                        {comments?.createdDate
-                          ? new Date(comments.createdDate).toLocaleString([], {
-                              year: "numeric",
-                              month: "2-digit",
-                              day: "2-digit",
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })
-                          : "Loading..."}
-                      </p>
                       <p>{comments?.description}</p>
                     </div>
                   </div>
@@ -309,19 +335,31 @@ export default function ForumDetail() {
                   <div className="forum-post d-flex gap-2 flex-column">
                     <div className="post-sub-section-0 box-shadow-added d-flex flex-column align-self-center w-100">
                       <div className="d-flex gap-2">
-                        <Avatar
-                          size="30"
-                          name={cmt?.user?.firstName}
-                          src={cmt?.user?.profile_image}
-                          round={true}
-                        />
-
-                        <div className="w-100">
-                          <div className="d-flex gap-3">
-                            <h1>{cmt?.user?.firstName}</h1>
-                            <p className="m-0">
+                        {cmt?.user?.profile_image ? (
+                          <>
+                            <img src={cmt?.user?.profile_image} />
+                            <h3>{cmt?.user?.firstName}</h3>
+                            <p className="white-space">
                               {cmt?.createdAt
-                                ? new Date(cmt?.createdAt).toLocaleString([], {
+                                ? new Date(cmt.createdAt).toLocaleString([], {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })
+                                : "Loading..."}
+                            </p>
+                          </>
+                        ) : (
+                          <div className="d-flex flex-column justify-content-center align-items-center">
+                            <button className="chatbot-img">
+                              <img src={ChatBot_Image} />
+                            </button>
+                            <h6 className="mb-0">{cmt?.user?.firstName}</h6>
+                            <p className="white-space">
+                              {cmt?.createdAt
+                                ? new Date(cmt.createdAt).toLocaleString([], {
                                     year: "numeric",
                                     month: "2-digit",
                                     day: "2-digit",
@@ -331,6 +369,9 @@ export default function ForumDetail() {
                                 : "Loading..."}
                             </p>
                           </div>
+                        )}
+
+                        <div className="w-100">
                           <div className="d-flex">
                             <p className="m-0">{cmt?.content}</p>
                           </div>
@@ -417,14 +458,51 @@ export default function ForumDetail() {
                             >
                               <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
                                 <div className="d-flex gap-2">
-                                  <Avatar
-                                    size="30"
-                                    name={reply?.user?.name}
-                                    src={reply?.user?.profile_image}
-                                    round={true}
-                                  />
+                                {reply?.user?.profile_image ? (
+                          <>
+                            <img src={reply?.user?.profile_image} />
+                            <h3>{reply?.user?.firstName}</h3>
+                            <p className="white-space">
+                              {reply?.createdAt
+                                ? new Date(cmt.createdAt).toLocaleString([], {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })
+                                : "Loading..."}
+                            </p>
+                          </>
+                        ) : (
+                          <div className="d-flex flex-column justify-content-center align-items-center">
+                            <button className="chatbot-img reply">
+                              <img src={ChatBot_Image} />
+                            </button>
+                            <h6 className="mb-0">{reply?.user?.firstName}</h6>
+                            <p className="white-space">
+                              {reply?.createdAt
+                                ? new Date(reply.createdAt).toLocaleString([], {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })
+                                : "Loading..."}
+                            </p>
+                          </div>
+                        )}
+                                  {/* {reply?.user?.profile_image ? (
+                                    <img src={reply?.user?.profile_image} />
+                                  ) : (
+                                    <button className="chatbot-img">
+                                      <img src={ChatBot_Image} />
+                                    </button>
+                                  )} */}
+
                                   <div>
-                                    <div className="d-flex flex-column">
+                                    {/* <div className="d-flex flex-column">
                                       <h1 className="m-0">
                                         {reply.user?.firstName}
                                       </h1>
@@ -441,7 +519,7 @@ export default function ForumDetail() {
                                             })
                                           : "Loading..."}
                                       </p>
-                                    </div>
+                                    </div> */}
                                     <p>{reply.content}</p>
                                   </div>
                                 </div>

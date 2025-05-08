@@ -3042,6 +3042,11 @@ thead.background-row th {
   color: #fff !important;
   cursor: pointer;
 }
+.edit-button {
+  background-color: #007bff9c !important;
+  color: #fff !important;
+  cursor: pointer;
+}
 .add-list {
   /* border:1px solid #ccc; */
   /* border-radius: 8px; */
@@ -3872,6 +3877,9 @@ input:checked + .slider:before {
   justify-content: center;
   cursor: pointer;
 
+}
+.white-space{
+  white-space: nowrap;
 }
 
 /* Load More Button */
