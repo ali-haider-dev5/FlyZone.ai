@@ -16,7 +16,7 @@ import FlyzoneMemories from "../../components/FlyzoneMemories";
 
 export default function Home() {
   const navigate = useNavigate();
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const line1 = t("detail.line1");
   const line2 = t("detail.line2");
   return (
@@ -31,11 +31,10 @@ export default function Home() {
                   <Typewriter text={t("welcome")} className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-                  {line1}<br></br> {line2}
+                  {line1}
+                  <br></br> {line2}
                 </h2>
-                <p className="des">
-                 {t("description")}
-                </p>
+                <p className="des">{t("description")}</p>
                 <button className="btn" onClick={() => navigate("/contact-us")}>
                   <span className="me-3"> {t("getStarted")}</span>
                   <img src={GetStartedButtonArrowImage} alt="" />
@@ -117,26 +116,28 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="my-5">
+      {/* <div className="my-5">
         <UpcomingEvents />
-      </div>
+      </div> */}
 
       <div>
         <StayHookedOnNextEvents />
       </div>
 
-      <div className=" bg-image-section">
-        <div className="container bg-overlay ">
-          <div className="container text-center pt-5">
-            <h1 className="leaderboard-h1 text-white">
-              {t('event')}<span> {t('leaderboard')}</span>
-            </h1>
-          </div>
+      {/* <div className=" bg-image-section"> */}
+      {/* <div className=" bg-image-section"> */}
+      <div className="container bg-overlay  ">
+        <div className="container text-center pt-5">
+          <h1 className="leaderboard-h1 ">
+            {t("event")}
+            <span> {t("leaderboard")}</span>
+          </h1>
+          {/* </div> */}
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
       <OurPodcast />
-      {/* <FlyzoneMemories /> */}
+      <FlyzoneMemories />
     </div>
   );
 }

@@ -6,9 +6,9 @@ import {
 } from "../features/forum/api";
 import "../assets/css/forumTable.css";
 
-
 export default function ForumTable() {
   const [loading, setLoading] = useState(true);
+  const [showAll, setShowAll] = useState(false);
   const [GetTypes] = useGetTypesMutation();
   const [GetCategory] = useGetByIdCategoryMutation();
   const [types, setTypes] = useState([]);
@@ -19,15 +19,15 @@ export default function ForumTable() {
     setLoading(true);
     try {
       const response = await GetTypes();
-      setTypes(response?.data?.data || []);
+      setTypes(response?.data?.forumTypes || []);
     } catch (error) {
       console.log(error);
     }
     setLoading(false);
   };
-  // useEffect(() => {
-  //   GetTypesData();
-  // }, []);
+  useEffect(() => {
+    GetTypesData();
+  }, []);
 
   // Fetch Subcategory Count for Each Category
   const fetchSubCategoryLength = async (categoryId) => {
@@ -45,16 +45,16 @@ export default function ForumTable() {
   };
 
   // When Types are Fetched, Fetch Subcategory Counts
-  useEffect(() => {
-    if (types.length > 0) {
-      types.forEach((type) => {
-        type.category.forEach((forum) => {
-          fetchSubCategoryLength(forum.id);
-        });
-      });
-    }
-  }, [types]);
-
+  // useEffect(() => {
+  //   if (types.length > 0) {
+  //     types.forEach((type) => {
+  //       type.category.forEach((forum) => {
+  //         fetchSubCategoryLength(forum.id);
+  //       });
+  //     });
+  //   }
+  // }, [types]);
+  console.log(types[0]?.categories?.length, "ccc");
   return (
     <div className="container forum-container mt-4">
       {loading && (
@@ -67,71 +67,76 @@ export default function ForumTable() {
         <p className="text-center mt-4">No Forum Types found</p>
       )}
 
-      {!loading &&
-        types?.map((type) => (
-          <div key={type.id}>
-            <h2 className="text-center mb-5">
-              {type.name} <span>Forums</span>
-            </h2>
+{!loading &&
+  types?.map((type) => (
+    <div key={type.id}>
+      <h2 className="text-center mb-5">
+        {type.title} <span>Forums</span>
+      </h2>
 
-            <div className="main-forum-table">
-              <div className="forum-table-head">
-                <div className="head">
-                  <p>Forum</p>
-                </div>
-                <div className="head">
-                  <p>Posted On</p>
-                </div>
-                <div className="text-center">
-                  <p>Posts</p>
-                </div>
-              </div>
-
-              {type?.category?.length === 0 ? (
-                <p className="text-center mt-4">No subcategories available</p>
-              ) : (
-                type?.category?.slice(0, 5).map((forum, index) => (
-                  <Link
-                    to={`/forum/category/${forum?.id}`}
-                    key={forum.id}
-                    className="text-decoration-none text-black"
-                  >
-                    <div
-                      className={`forum-table-body ${
-                        index === type?.category?.length - 1 ? "last-item" : ""
-                      }`}
-                    >
-                      <div className="forum-column-1">
-                        <h2>{forum.name}</h2>
-                        <p>
-                          {forum.description?.length > 70
-                            ? forum.description.slice(0, 70) + "..."
-                            : forum.description}
-                        </p>
-                      </div>
-                      <div className="forum-column-2">
-                        <h2>
-                          {new Date(forum?.created_at).toLocaleDateString()}
-                        </h2>
-                        <div className="forum-column-img">
-                          {/* <p>By</p>
-                                                    <div className="forum-img">
-                                                        <img src={ForumImg} alt="forum-image" width={20} />
-                                                    </div> */}
-                          {/* <p>{new Date(forum?.created_at).toLocaleDateString()}</p> */}
-                        </div>
-                      </div>
-                      {/* Display Subcategory Length */}
-                      <h2 className="text-center">
-                        {subCategoryCounts[forum.id] || 0}
-                      </h2>
-                    </div>
-                  </Link>
-                ))
-              )}
-            </div>
+      <div className="main-forum-table">
+        <div className="forum-table-head">
+          <div className="head">
+            <p>Forum</p>
           </div>
-        ))}
+          <div className="head">
+            <p>Posted On</p>
+          </div>
+          <div className="text-center">
+            <p>Posts</p>
+          </div>
+        </div>
+
+        {type?.categories?.length === 0 ? (
+          <p className="text-center mt-4">No subcategories available</p>
+        ) : (
+          <>
+            {(showAll ? type.categories : type.categories.slice(0, 5)).map(
+              (forum, index) => (
+                <Link
+                  to={`/forum/category/${forum.id}`}
+                  key={forum.id}
+                  className="text-decoration-none text-black"
+                >
+                  <div
+                    className={`forum-table-body ${
+                      index === type.categories.length - 1 ? "last-item" : ""
+                    }`}
+                  >
+                    <div className="forum-column-1">
+                      <h2>{forum.title}</h2>
+                      <p>
+                        {forum.description?.length > 70
+                          ? forum.description.slice(0, 70) + "..."
+                          : forum.description}
+                      </p>
+                    </div>
+                    <div className="forum-column-2">
+                      <h2>{new Date(forum.createdDate).toLocaleDateString()}</h2>
+                    </div>
+                    <h2 className="text-center">
+                      {subCategoryCounts[forum.id] || 0}
+                    </h2>
+                  </div>
+                </Link>
+              )
+            )}
+            {type.categories.length > 4 && (
+              <div className="text-center mt-3">
+                <button
+                  className="btn btn-text"
+                  onClick={() => setShowAll(!showAll)}
+                >
+                  {showAll ? "Show Less" : "Show More"}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
+  ))}
+  </div>
+
   );
 }

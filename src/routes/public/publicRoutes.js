@@ -3,6 +3,7 @@ import { Route } from "react-router-dom";
 import AuthRoutes from "./authRoutes";
 import ForumRoutes from "./formRoutes";
 import TournamentRoutes from "./tournamentRoutes";
+
 import {
   Home,
   OurSolution,
@@ -15,7 +16,7 @@ import VirtualAssistant from "../../pages/ServicePage/virtualAssistantPage";
 import Marketing from "../../pages/ServicePage/marketingPage";
 import Automation from "../../pages/ServicePage/automationPage";
 import Managed from "../../pages/ServicePage/managedItPage";
-
+import PodcastPage from "../../pages/Podcast";
 
 const PublicRoutes = () => (
   <>
@@ -27,8 +28,9 @@ const PublicRoutes = () => (
     <Route path="/leaderboard" element={<LeaderBoard />} />
     <Route path="/virtual-assistant" element={<VirtualAssistant />} />
     <Route path="/marketing" element={<Marketing />} />
-    <Route path="/automation" element={<Automation/>} />
-    <Route path="/managed-it" element={<Managed/>} />
+    <Route path="/automation" element={<Automation />} />
+    <Route path="/managed-it" element={<Managed />} />
+    <Route path="/podcasts" element={<PodcastPage />} />
     {AuthRoutes()}
     {ForumRoutes()}
     {TournamentRoutes()}

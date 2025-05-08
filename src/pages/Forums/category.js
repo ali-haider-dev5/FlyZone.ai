@@ -19,7 +19,8 @@ export default function Category() {
     setLoading(true);
     try {
       const response = await GetCategoryById(id);
-      const categoryData = response?.data?.data || {};
+      console.log(response,"response")
+      const categoryData = response?.data || {};
       setCategories(categoryData);
       if (categoryData?.sub_categories?.length > 0) {
         fetchThreadCounts(categoryData?.sub_categories);
@@ -30,7 +31,6 @@ export default function Category() {
     setLoading(false);
   };
 
-  // Fetch thread count for each subcategory
   const fetchThreadCounts = async (subCategories) => {
     let threadData = {};
     for (const subCategory of subCategories) {
@@ -53,7 +53,6 @@ export default function Category() {
     <>
       <div className="container layout-space forum-container">
         <div className="mt-4">
-          {/* Show Loader When Loading */}
           {loading ? (
             <div className="d-flex justify-content-center align-items-center mt-4">
               <div className="spinner-border text-primary" role="status"></div>
@@ -61,7 +60,7 @@ export default function Category() {
           ) : (
             <>
               <h2 className="text-center mb-5">
-                {categories.name} <span>Forums</span>
+                Popular <span>Forums</span>
               </h2>
 
               <div className="main-forum-table">
@@ -76,14 +75,12 @@ export default function Category() {
                     <p>Threads</p>
                   </div>
                 </div>
-
-                {/* If No Subcategories Exist */}
-                {categories?.sub_categories?.length === 0 ? (
-                  <p className="text-center mt-4">No subcategories available</p>
+                {categories?.forums?.length === 0 ? (
+                  <p className="text-center mt-4">No forums available</p>
                 ) : (
-                  categories?.sub_categories?.map((forum, index) => (
+                  categories?.forums?.map((forum, index) => (
                     <Link
-                      to={`/forum/subcategory/${forum.id}`}
+                      to={`/forum/type/${forum.id}`}
                       key={forum.id}
                       className="text-decoration-none text-black"
                     >
@@ -95,7 +92,7 @@ export default function Category() {
                         }`}
                       >
                         <div className="forum-column-1">
-                          <h2>{forum.name}</h2>
+                          <h2>{forum.title}</h2>
                           <p>
                             {forum.description.length > 70
                               ? forum.description.slice(0, 70) + "..."
@@ -104,7 +101,7 @@ export default function Category() {
                         </div>
                         <div className="forum-column-2">
                           <h2>
-                            {new Date(forum?.created_at).toLocaleDateString()}
+                            {new Date(forum?.createdDate).toLocaleDateString()}
                           </h2>
                         </div>
                         <h2 className="text-center">

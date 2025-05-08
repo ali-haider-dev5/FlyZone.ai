@@ -6,15 +6,26 @@ import Table from "../../../components/admin/table";
 import {
   useGetScoreUpdateMutation,
   useGetAllEventScoreTournamentMutation,
+  useCatchUpUpdateMutation,
 } from "../../../features/FishTypes/api";
+import { BsClipboard2Plus } from "react-icons/bs";
+import Button from "../../../components/Button";
+import { BiSolidEdit } from "react-icons/bi";
+import Modal from "../../../components/Modal";
 
 const FishDetails = () => {
   const location = useLocation();
   const { eventId } = location.state || {};
   const [UpdateFishTypes] = useGetScoreUpdateMutation();
   const [GetAllEventScoreTournament] = useGetAllEventScoreTournamentMutation();
+  const [UpdateCatchUp] = useCatchUpUpdateMutation();
+
   const [loading, setLoading] = useState(false);
   const [scoringData, setScoringData] = useState([]);
+  const [isModalVisible, setIsModalVisible] = useState(false); // This controls the Modal visibility
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [catchUpTime, setCatchUpTime] = useState("");
+
   const columns = [
     "No",
     "Fish Type",
@@ -24,6 +35,7 @@ const FishDetails = () => {
     "Is Kept",
     "Day Number",
     "Status",
+    "Catch Up Time",
   ];
 
   const getTournamentRecord = async () => {
@@ -31,10 +43,9 @@ const FishDetails = () => {
     try {
       const response = await GetAllEventScoreTournament(eventId);
       if (response?.data?.scorring) {
-        setScoringData(response?.data?.scorring)
+        setScoringData(response?.data?.scorring);
       }
-    } catch (err) {
-    }
+    } catch (err) {}
   };
 
   useEffect(() => {
@@ -65,6 +76,44 @@ const FishDetails = () => {
       toast.error("Something went wrong while updating.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const formatToDatetimeLocal = (dateStr) => {
+    const date = new Date(dateStr);
+    const offset = date.getTimezoneOffset();
+    const localDate = new Date(date.getTime() - offset * 60000);
+    return localDate.toISOString().slice(0, 16);
+  };
+
+  const openModal = (record) => {
+    setSelectedRecord(record);
+
+    // Format catchUpTime for datetime-local input
+    const formattedTime = record.catchUpTime
+      ? formatToDatetimeLocal(record.catchUpTime)
+      : "";
+
+    setCatchUpTime(formattedTime);
+    setIsModalVisible(true);
+  };
+
+  const handleCatchUpUpdate = async (data) => {
+    try {
+      const update_body = {
+        catchUpTime: catchUpTime,
+        index: data.index,
+        scoreId: eventId,
+      };
+      const response = await UpdateCatchUp(update_body);
+      
+      if (response?.data) {
+        toast.success("Catch up time updated!");
+        await getTournamentRecord();
+        setIsModalVisible(false);
+      }
+    } catch (err) {
+      toast.error("Something went wrong while updating.");
     }
   };
 
@@ -101,6 +150,24 @@ const FishDetails = () => {
           </span>
         </div>
       </td>
+      <td>
+        {record?.catchUpTime
+          ? new Date(record.catchUpTime).toLocaleString("en-US", {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })
+          : "N/A"}
+
+        <BiSolidEdit
+          className=" text-muted cursor-pointer"
+          style={{ fontSize: "0.9rem" }}
+          onClick={() => openModal(record)}
+        />
+      </td>
     </tr>
   );
 
@@ -112,11 +179,36 @@ const FishDetails = () => {
           <h1>Fish Types</h1>
         </div>
         <div className="mt-4">
-          <Table
-            columns={columns}
-            data={scoringData}
-            renderRow={renderRow}
-          />
+          <Table columns={columns} data={scoringData} renderRow={renderRow} />
+          <Modal
+            show={isModalVisible}
+            onHide={() => setIsModalVisible(false)}
+            centered
+            size="sm"
+            handleClose={() => setIsModalVisible(false)}
+          >
+            <div>
+              <div key={selectedRecord?.id}>
+                <h5>Update Catch Up Time</h5>
+                <input
+                  type="datetime-local"
+                  name="catch_up_time"
+                  value={catchUpTime}
+                  onChange={(e) => setCatchUpTime(e.target.value)}
+                  className="w-full p-3 border border-gray-300 rounded-lg shadow-sm"
+                />
+
+                <div className="d-flex justify-content-center mt-3 gap-3">
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => handleCatchUpUpdate(selectedRecord)}
+                  >
+                    Update
+                  </button>
+                </div>
+              </div>
+            </div>
+          </Modal>
         </div>
       </div>
     </>

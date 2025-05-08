@@ -5,6 +5,7 @@ export { default as TournamentRegistrationsRecords } from "./TournamentRegistrat
 export { default as AboutUs } from "./AboutUs";
 export { default as ContactUs } from "./ContactUs";
 export { default as LeaderBoard } from "./LeaderBoard";
+export { default as PodcastPage } from "./Podcast";
 
 // Waho Open
 export { default as WahooOpen } from "./Events/WahoOpen/WahooOpen";
@@ -46,3 +47,5 @@ export { default as BurunuBomaInformation } from "./Events/BurunuBoma/Informatio
 export { default as BurunuBomaRules } from "./Events/BurunuBoma/Rules";
 export { default as BurunuBomaDetails } from "./Events/BurunuBoma/details";
 export { default as BurunuRegistration } from "./Events/BurunuBoma/Registerion";
+
+export { default as TeamDetails } from "../components/Profile/MyTeam/TeamDetails";

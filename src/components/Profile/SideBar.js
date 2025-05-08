@@ -1,4 +1,3 @@
-// Sidebar.jsx
 import React, { useState, useEffect } from "react";
 import {
   SidebarWrapper,
@@ -12,7 +11,6 @@ import { IoClose } from "react-icons/io5";
 const Sidebar = ({ profileType, activeTab, setActiveTab }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // auto-close sidebar if window resizes above mobile
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth > 768 && isOpen) {
@@ -36,7 +34,6 @@ const Sidebar = ({ profileType, activeTab, setActiveTab }) => {
 
   const handleTabClick = (tab) => {
     setActiveTab(tab);
-    // on mobile, close the menu after selecting
     if (window.innerWidth <= 768) {
       setIsOpen(false);
     }
@@ -44,7 +41,6 @@ const Sidebar = ({ profileType, activeTab, setActiveTab }) => {
 
   return (
     <>
-      {/* only shows on mobile when closed */}
       {!isOpen && (
         <CollapseButton onClick={() => setIsOpen(true)}>
           <RiSideBarFill size={24} />
@@ -52,7 +48,6 @@ const Sidebar = ({ profileType, activeTab, setActiveTab }) => {
       )}
 
       <SidebarWrapper className={isOpen ? "open" : ""}>
-        {/* only show the “X” when open */}
         {isOpen && (
           <CloseButton onClick={() => setIsOpen(false)}>
             <IoClose size={24} />

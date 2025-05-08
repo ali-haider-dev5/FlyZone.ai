@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { MdEdit } from "react-icons/md";
 import { IoSend } from "react-icons/io5";
+import { CiTrash } from "react-icons/ci";
 import Pusher from "pusher-js";
 import {
   getTokenFromLocalStorage,
@@ -13,9 +14,13 @@ import {
   useGetByIdThreadsMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
+  useGetThreadRepliesCommentsMutation,
 } from "../../features/forum/api";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
+import ThreadPic from "../../assets/images/thread-pic.svg";
+import LikeSvg from "../../assets/images/like-svg.svg";
+import CommentSvg from "../../assets/images/comment-svg.svg";
 import Avatar from "react-avatar";
 
 export default function ForumDetail() {
@@ -26,9 +31,11 @@ export default function ForumDetail() {
   const [showReplyInput, setShowReplyInput] = useState(false);
   const [comment, setComment] = useState("");
   const [comments, setComments] = useState([]);
+  const [newComments, setNewComments] = useState([]);
   const [reply, setReply] = useState("");
   const [GetThreadById] = useGetByIdThreadsMutation();
   const [GetComments] = useGetOneThreadCommentsMutation();
+  const [GetAllComments] = useGetThreadRepliesCommentsMutation();
   const [createComment] = useCreateCommentMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
@@ -40,47 +47,59 @@ export default function ForumDetail() {
   };
 
   const startIndex = currentPage * commentsPerPage;
-  const paginatedComments = comments
+  const paginatedComments = newComments
     .slice()
     .reverse()
     .slice(startIndex, startIndex + commentsPerPage);
   const handleReplyClick = (index) => {
     setActiveReplyIndex(activeReplyIndex === index ? null : index);
   };
-
   const handleCommentSubmit = async () => {
     if (comment.trim()) {
-      const newComment = { message: comment, thread_id: id };
+      const newComment = { content: comment, commentId: null, reply: false };
       setComment("");
       setShowReplyInput(false);
-      const formData = convertToFormData(newComment);
+      const formData = convertToFormData(id, newComment);
       try {
-        const response = await createComment(formData);
+        const response = await createComment({ id, data: newComment });
         if (response?.data) {
-          await handleGetAllComments();
+          console.log("hello");
+          await handleGetComments();
         }
       } catch (error) {
         console.error("Error adding comment:", error);
       }
-
     }
   };
 
   const handleGetAllComments = async () => {
-    if(id){
+    if (id) {
       try {
         const response = await GetComments(id);
-        if (response?.data?.messages) {
-          setComments(response?.data?.messages);
+        if (response?.data) {
+          setComments(response?.data);
         }
       } catch (error) {
         console.error("Error fetching comments:", error);
       }
     }
-
+  };
+  const handleGetComments = async () => {
+    if (id) {
+      try {
+        const response = await GetAllComments(id);
+        if (response?.data) {
+          console.log(response, "response");
+          setNewComments(response?.data.threadComments);
+        }
+      } catch (error) {
+        console.error("Error fetching comments:", error);
+      }
+    }
   };
   useEffect(() => {
     handleGetAllComments();
+    handleGetComments();
 
     const pusher = new Pusher("e043156dd8c59ea21bfe", {
       cluster: "us2",
@@ -95,22 +114,22 @@ export default function ForumDetail() {
       const reply = parseInt(data?.reply_of);
 
       // Override created_at with the current local time
-      const newData = {
-        ...data,
-        created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
-      };
+      // const newData = {
+      //   ...data,
+      //   created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
+      // };
 
-      if (reply) {
-        setComments((prevComments) =>
-          prevComments.map((comment) =>
-            comment.id === reply
-              ? { ...comment, replies: [...(comment.replies || []), newData] }
-              : comment
-          )
-        );
-      } else {
-        setComments((prevComments) => [newData, ...prevComments]);
-      }
+      // if (reply) {
+      //   setComments((prevComments) =>
+      //     prevComments.map((comment) =>
+      //       comment.id === reply
+      //         ? { ...comment, replies: [...(comment.replies || []), newData] }
+      //         : comment
+      //     )
+      //   );
+      // } else {
+      //   setComments((prevComments) => [newData, ...prevComments]);
+      // }
     });
 
     return () => {
@@ -122,23 +141,23 @@ export default function ForumDetail() {
   const handleReplySubmit = async () => {
     if (reply.trim()) {
       const newReply = {
-        message: reply,
-        thread_id: id,
-        message_id: activeReplyIndex,
+        content: reply,
+        commentId: activeReplyIndex,
+        isReply: true,
       };
+      console.log(newReply, "newReply");
       setReply("");
       setShowReplyInput(false);
-      const formData = convertToFormData(newReply);
+      // const formData = convertToFormData(newReply);
 
       try {
-        const response = await createComment(formData);
+        const response = await createComment({ id, data: newReply });
         if (response?.data) {
-          await handleGetAllComments();
+          await handleGetComments();
         }
       } catch (error) {
         console.error("Error adding reply:", error);
       }
-
     }
   };
 
@@ -161,15 +180,13 @@ export default function ForumDetail() {
     };
     checkLoginStatus();
   }, []);
-
-
   return (
     <>
       <div className="container layout-space ">
         <div className="main-forum-detail ">
           <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
             <div className="detail-head d-flex align-items-center">
-              <p>{thread?.name}</p>
+              <p>{comments?.title}</p>
             </div>
             <div className="d-flex flex-column flex-lg-row flex-md-row flex-sm-row  gap-lg-5  gap-md-5 gap-sm-5 gap-2">
               <div className="detail-head d-flex align-items-center">
@@ -180,7 +197,7 @@ export default function ForumDetail() {
               </div>
             </div>
           </div>
-          <div className="forum-post d-flex flex-column  justify-content-lg-between   flex-lg-row gap-lg-5">
+          <div className="forum-post d-flex flex-column  justify-content-lg-between   flex-lg-row gap-lg-5 mt-5">
             <div>
               <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
                 {/* <div className="post-section-img ">
@@ -188,21 +205,26 @@ export default function ForumDetail() {
                                 </div> */}
                 <div className="post-sub-section-0 d-flex flex-column align-self-start">
                   <div className="d-flex gap-2">
-                    <Avatar size="30" name={thread?.user?.name} src={thread?.user?.profile_image} round={true} />
+                    <Avatar
+                      size="30"
+                      name={thread?.user?.name}
+                      src={thread?.user?.profile_image}
+                      round={true}
+                    />
                     <div>
-                      <h3>{thread?.user?.name}</h3>
+                      <h3>{comments?.user?.firstName}</h3>
                       <p>
-                        {thread?.created_at
-                          ? new Date(thread.created_at).toLocaleString([], {
-                            year: "numeric",
-                            month: "2-digit",
-                            day: "2-digit",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
+                        {comments?.createdDate
+                          ? new Date(comments.createdDate).toLocaleString([], {
+                              year: "numeric",
+                              month: "2-digit",
+                              day: "2-digit",
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })
                           : "Loading..."}
                       </p>
-                      <p>{thread?.description}</p>
+                      <p>{comments?.description}</p>
                     </div>
                   </div>
 
@@ -223,26 +245,33 @@ export default function ForumDetail() {
               </div>
             </div>
             <div className="">
-              <img src={thread?.image} width="250" alt="thread image" />
+              <img src={ThreadPic} width="250" alt="thread image" />
             </div>
           </div>
           <div>
-            <div className="px-5">
+            <div className="d-flex align-items-center gap-2">
+              <button className="btn like-button">
+                <div className="white-box">
+                  <img src={LikeSvg} />
+                </div>
+                like
+              </button>
               <button
-                className="btn  mb-3 text-capitalize cus-btn"
+                className="btn comment-button"
                 onClick={() => setShowInput(!showInput)}
               >
-                <MdEdit size={20} />
-                Add Comment
+                <div className="white-box">
+                  <img src={CommentSvg} />
+                </div>
+                Comment
               </button>
             </div>
 
             {/* Input field and send button */}
             {showInput && (
-              <div className="mt-lg-0 mt-2 px-3" data-label="Quote">
-                <div className="input-group">
-                  <input
-                    type="text"
+              <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
+                <div className="comment-section">
+                  <textarea
                     className="form-control"
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
@@ -256,149 +285,176 @@ export default function ForumDetail() {
                     }}
                     placeholder="Write a reply..."
                   />
-                  <button
-                    className="btn btn-black"
-                    onClick={handleCommentSubmit}
-                    disabled={!isUserLoggedIn || !comment.trim()}
-                  >
-
-                    <IoSend />
-                  </button>
+                  <span className="mt-2 d-flex justify-content-end">
+                    <button
+                      className="reply-button"
+                      onClick={handleCommentSubmit}
+                      disabled={!isUserLoggedIn || !comment.trim()}
+                    >
+                      Reply
+                    </button>
+                  </span>
                 </div>
               </div>
-
             )}
           </div>
-
-          {/* When we reply then after this show */}
         </div>
-        <div className="forum-post post-section-0 main-forum-detail">
+        <div className="post-section-0 main-forum-detail">
           <h2>Comments</h2>
           <hr></hr>
           <div>
-            {/* Display Comments */}
             {paginatedComments.length > 0 &&
               paginatedComments.map((cmt, index) => (
                 <div key={index}>
-                  <div className="forum-post d-flex gap-2">
-                    <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                  <div className="forum-post d-flex gap-2 flex-column">
+                    <div className="post-sub-section-0 box-shadow-added d-flex flex-column align-self-center w-100">
                       <div className="d-flex gap-2">
-                        <Avatar size="30" name={cmt?.user?.name} src={cmt?.user?.profile_image} round={true} />
+                        <Avatar
+                          size="30"
+                          name={cmt?.user?.firstName}
+                          src={cmt?.user?.profile_image}
+                          round={true}
+                        />
 
-                        <div>
-                          <h1>{cmt?.user?.name}</h1>
-                          <p className="m-0">{cmt?.message}</p>
-                          <div className="d-flex justify-content-start gap-2">
+                        <div className="w-100">
+                          <div className="d-flex gap-3">
+                            <h1>{cmt?.user?.firstName}</h1>
+                            <p className="m-0">
+                              {cmt?.createdAt
+                                ? new Date(cmt?.createdAt).toLocaleString([], {
+                                    year: "numeric",
+                                    month: "2-digit",
+                                    day: "2-digit",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })
+                                : "Loading..."}
+                            </p>
+                          </div>
+                          <div className="d-flex">
+                            <p className="m-0">{cmt?.content}</p>
+                          </div>
+                          <div className="d-flex justify-content-end gap-2 mt-2">
                             <div
-                              className={`d-flex align-items-center justify-content-center ${activeReplyIndex === cmt?.id
-                                ? "active-reply"
-                                : ""
-                                }`}
+                              className={`d-flex align-items-center justify-content-center ${
+                                activeReplyIndex === cmt?.id
+                                  ? "active-reply"
+                                  : ""
+                              }`}
                               onClick={() => handleReplyClick(cmt?.id)}
                             >
-                              <p
-                                className="mt-2 m-0"
-                                style={{
-                                  color:
-                                    activeReplyIndex === cmt?.id
-                                      ? "#0e8ff6"
-                                      : "black",
-                                  cursor: "pointer",
-                                }}
+                              <span
+                                className="reply-button"
+                                // style={{
+                                //   color:
+                                //     activeReplyIndex === cmt?.id
+                                //       ? "#0e8ff6"
+                                //       : "#000"
+                                // }}
                               >
                                 Reply
-                              </p>
+                              </span>
                             </div>
                           </div>
                         </div>
-
-                        <p className="m-0">
-                          {new Date(cmt?.created_at).toLocaleTimeString([], {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })}
-                        </p>
                       </div>
-
-                      {/* Show reply input only for the active comment */}
-                      {activeReplyIndex === cmt?.id && (
-                        <div className="mt-2 d-flex align-items-center justify-content-between reply-box mx-5">
-                          {isUserLoggedIn ? (
-                            <>
-                              <input
-                                type="text"
-                                className="reply-input flex-grow-1 p-1"
-                                value={reply}
-                                onChange={(e) => setReply(e.target.value)}
-                                onKeyDown={(e) => {
-                                  if (e.key === "Enter" && !e.shiftKey) {
-                                    e.preventDefault();
-                                    if (reply.trim()) {
-                                      handleReplySubmit();
-                                    }
+                      {/* <div className="delete-comment">
+                        <CiTrash />
+                      </div> */}
+                    </div>
+                    {activeReplyIndex === cmt?.id && (
+                      <div>
+                        {isUserLoggedIn ? (
+                          <div className="comment-section w-100 d-flex flex-column gap-2">
+                            <textarea
+                              className="reply-input flex-grow-1 p-1"
+                              value={reply}
+                              onChange={(e) => setReply(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" && !e.shiftKey) {
+                                  e.preventDefault();
+                                  if (reply.trim()) {
+                                    handleReplySubmit();
                                   }
-                                }}
-                                placeholder="Write a reply..."
-                              />
+                                }
+                              }}
+                              placeholder="Write a reply..."
+                            />
+                            <div className="d-flex justify-content-end">
                               <button
-                                className="btn btn-black ms-2 w-25 p-1"
+                                className="reply-button"
                                 onClick={handleReplySubmit}
                                 disabled={!isUserLoggedIn || !reply.trim()}
                               >
-                                <IoSend />
-                              </button>
-                            </>
-                          ) : (
-                            <div className="text-center w-100 p-2 bg-light text-danger">
-                              <p>You need to log in to reply.</p>
-                              <button
-                                className="btn btn-primary w-100"
-                                onClick={() => navigate("/login")}
-                              >
-                                Login Now
+                                Add Reply
                               </button>
                             </div>
-                          )}
-                        </div>
-                      )}
+                          </div>
+                        ) : (
+                          <div className="text-center w-100 p-2 bg-light text-danger">
+                            <p>You need to log in to reply.</p>
+                            <button
+                              className="btn btn-primary w-100"
+                              onClick={() => navigate("/login")}
+                            >
+                              Login Now
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
 
-                      {/* Display Replies */}
-                      {cmt?.replies && cmt?.replies.length > 0 && (
-                        <div className="mt-3">
-                          {cmt.replies.map((reply, replyIndex) => (
+                    {cmt?.replies && cmt.replies.length > 0 && (
+                      <div className="mt-3 reply-comment">
+                        {cmt.replies.map((reply, replyIndex) => {
+                          const isNotLast = replyIndex < cmt.replies.length - 1;
+                          return (
                             <div
                               key={replyIndex}
-                              className="d-flex gap-2 mt-2 reply-comment p-3 pt-0 pb-0"
+                              className={`d-flex gap-2 mt-3 ${
+                                isNotLast ? "divider-here" : ""
+                              } p-3 pt-0 pb-0 mb-2`}
                             >
-                              <div className="post-sub-section-0 d-flex flex-column align-self-center">
+                              <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
                                 <div className="d-flex gap-2">
-
-                                  <Avatar size="30" name={reply?.user?.name} src={reply?.user?.profile_image} round={true} />
-
+                                  <Avatar
+                                    size="30"
+                                    name={reply?.user?.name}
+                                    src={reply?.user?.profile_image}
+                                    round={true}
+                                  />
                                   <div>
-                                    <h1>{reply.user?.name}</h1>
-                                    <p>{reply.message}</p>
+                                    <div className="d-flex flex-column">
+                                      <h1 className="m-0">
+                                        {reply.user?.firstName}
+                                      </h1>
+                                      <p className="mb-2">
+                                        {reply?.createdAt
+                                          ? new Date(
+                                              reply.createdAt
+                                            ).toLocaleString([], {
+                                              year: "numeric",
+                                              month: "2-digit",
+                                              day: "2-digit",
+                                              hour: "2-digit",
+                                              minute: "2-digit",
+                                            })
+                                          : "Loading..."}
+                                      </p>
+                                    </div>
+                                    <p>{reply.content}</p>
                                   </div>
-                                  <p className="m-0">
-                                    {new Date(
-                                      cmt?.created_at
-                                    ).toLocaleTimeString([], {
-                                      hour: "2-digit",
-                                      minute: "2-digit",
-                                    })}
-                                  </p>
                                 </div>
                               </div>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
 
-            {/* Pagination */}
             {comments.length > commentsPerPage && (
               <ReactPaginate
                 previousLabel={<FaAngleLeft />}

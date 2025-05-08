@@ -11,6 +11,11 @@
   max-height: 400px;
   overflow-y: auto;
 }
+
+.load-manual-height{
+  min-height: 330px;
+}
+
 .manual-height{
   overflow: auto;
   height: 435px

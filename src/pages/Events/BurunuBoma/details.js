@@ -13,6 +13,7 @@ import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import { useDropzone } from "react-dropzone";
 import { useGetEventBySlugMutation } from "../../../features/user/api";
+import { set } from "react-hook-form";
 
 const EventDetails = () => {
   const token = localStorage.getItem("authToken");
@@ -23,11 +24,14 @@ const EventDetails = () => {
   const [selectDays, setSelectDays] = useState(null);
   const [size, setSize] = useState("");
   const [isRelease, setIsRelease] = useState(false);
-  const [isKept, setIsKept] = useState(false);
+  // const isKept = !isRelease;
   const [uploadedVideoUrl, setUploadedVideoUrl] = useState("");
   const [videoFile, setVideoFile] = useState(null);
   const [loadingVideoFile, setLoadingVideoFile] = useState(false);
   const [isKeptDisabled, setIsKeptDisabled] = useState(false);
+  const [inputSize, setInputSize] = useState("");
+  const [error, setError] = useState("");
+  const [isKept, setIsKept] = useState(!isRelease);
 
   const location = useLocation();
 
@@ -53,9 +57,7 @@ const EventDetails = () => {
       if (response?.data?.success) {
         setEvent(response?.data?.tournament);
       }
-    } catch (err) {
-      console.log("Something went wrong while fetching tournaments.");
-    }
+    } catch (err) {}
   };
   const fetchScoreData = async () => {
     if (event?.id) {
@@ -186,12 +188,52 @@ const EventDetails = () => {
     setSelectDays(null);
     setSize("");
     setIsRelease(false);
-    setIsKept(false);
+
     setVideoFile(null);
     setSpeciesLimitError("");
     setUploadedVideoUrl("");
+    setInputSize("");
   };
-
+  const handleSetSelectDays = (selected) => {
+    if (!selectSpecies) {
+      toast.warning("Please select species first.");
+      return;
+    }
+  
+    setSelectDays(selected);
+  
+    const excludedSpecies = ["blue_black_marlin", "swordfish",'sail_fish'];
+    const selectedSpeciesValue = selectSpecies?.value;
+  
+    // If species is excluded, skip limit check and clear any previous error
+    if (excludedSpecies.includes(selectedSpeciesValue)) {
+      setSpeciesLimitError("");
+      return;
+    }
+  
+    const selectedSpeciesData = burunuBomaDetails.species.find(
+      (s) => s.value === selectedSpeciesValue
+    );
+  
+    const catchLimit = selectedSpeciesData?.catchLimit || 0;
+  
+    // Filter entries matching selected species + day
+    const dayCatchCount = speciesData.filter(
+      (entry) =>
+        entry.species === selectedSpeciesValue && entry.day === selected.value
+    ).length;
+  
+  
+    if (dayCatchCount >= catchLimit) {
+      setSpeciesLimitError(
+        `Catch limit reached for ${selectSpecies.label} on ${selected.label}.`
+      );
+    } else {
+      setSpeciesLimitError("");
+    }
+  };
+  
+  
   
   const handleSpeciesChange = (selected) => {
     setSpeciesLimitError("");
@@ -202,6 +244,7 @@ const EventDetails = () => {
     );
 
     const excludedSpecies = ["blue_black_marlin", "swordfish"];
+    const excludedSpecie = [];
     const limit = selectedData?.catchLimit;
     const keepLimit = selectedData?.keepLimit || 0;
 
@@ -212,80 +255,93 @@ const EventDetails = () => {
     const isKeptLimitCount = speciesData.filter(
       (entry) => entry.species === selected?.value && entry.isKept === true
     ).length;
-
-    if (
-      !excludedSpecies.includes(selected?.value) &&
-      limit !== null &&
-      limit !== undefined &&
-      limit <= count
-    ) {
-      setSpeciesLimitError(
-        `Catch limit reached for ${selected.label}. You cannot submit more entries for this species.`
-      );
-    } else if (
-      excludedSpecies.includes(selected?.value) &&
-      keepLimit <= isKeptLimitCount
-    ) {
-      setIsKeptDisabled(true);
-    } else {
-      setSpeciesLimitError("");
-    }
   };
 
   const handleRegisterEvent = async () => {
-    if (!selectSpecies || !selectDays || !uploadedVideoUrl) {
+    if(speciesLimitError){
+      return ;
+    }
+    if (!selectSpecies || !selectDays || !uploadedVideoUrl   ) {
       return toast.warning("Please fill all required fields.");
     }
-    const excludedSpecies = ["blue_black_marlin", "swordfish"];
-    if (
-      !excludedSpecies.includes(selectSpecies?.value) &&
-      catchLimit !== null &&
-      catchLimit !== undefined &&
-      catchLimit <= alreadySubmitted
-    ) {
-      return toast.warning(
-        `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
-      );
-    }
-    if (isKept) {
-      if (
-        excludedSpecies.includes(selectSpecies?.value) &&
-        keepLimit <= isKeptLimitReached
-      ) {
-        return toast.warning(
-          `Keep limit reached for ${selectSpecies.label}. You cannot keep more entries.`
-        );
-      }
-    }
 
-    const formData = {
+    const excludedSpecies = [];
+    // const isSizeRequired = excludedSpecies.includes(selectSpecies?.value);
+
+    // if (isSizeRequired) {
+    //   if (inputSize === "" || error) {
+    //     return toast.warning(
+    //       "Please add a valid size greater than 1.2 meters."
+    //     );
+    //   }
+    // }
+
+    // if (
+    //   !excludedSpecies.includes(selectSpecies?.value) &&
+    //   catchLimit !== null &&
+    //   catchLimit !== undefined &&
+    //   catchLimit <= alreadySubmitted
+    // ) {
+    //   return toast.warning(
+    //     `Catch limit reached for ${selectSpecies.label}. You cannot submit more entries.`
+    //   );
+    // }
+
+    // if (isKept) {
+    //   if (
+    //     excludedSpecies.includes(selectSpecies?.value) &&
+    //     keepLimit <= isKeptLimitReached
+    //   ) {
+    //     return toast.warning(
+    //       `Keep limit reached for ${selectSpecies.label}. You cannot keep more entries.`
+    //     );
+    //   }
+    // }
+
+    const formData1 = {
       species: selectSpecies.value,
       score: scoreData,
       day: selectDays.value,
-      size,
-      isRelease,
-      isKept,
+      isRelease: isRelease,
+      isKept: isKept,
+      size: null,
       userId: user?.id,
       video: uploadedVideoUrl,
     };
 
-    try {
-      const response = await axios.put(
-        `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/update`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+    const formData2 = {
+      species: selectSpecies.value,
+      score: scoreData,
+      day: selectDays.value,
+      isRelease: false,
+      isKept: false,
+      size: null,
+      userId: user?.id,
+      video: uploadedVideoUrl,
+    };
 
-      if (response.data.success) {
-        toast.success("Successfully registered for the tournament!");
-        resetForm();
-        fetchScoreData();
+    const formData = excludedSpecies.includes(selectSpecies?.value)
+      ? formData1
+      : formData2;
+    try {
+    const response = await axios.put(
+      `${process.env.REACT_APP_DEV_URL}/registration/burunu-buma/update`,
+      formData,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
       }
+    );
+
+    if (response.data.success) {
+      toast.success(
+        "Successfully submitted video waiting approval from admin"
+      );
+      resetForm();
+      fetchScoreData();
+    }
     } catch (err) {
       const errorMessage =
         err?.response?.data?.message ||
@@ -295,6 +351,8 @@ const EventDetails = () => {
     }
   };
 
+  
+  
   return (
     <div>
       <ToastContainer />
@@ -332,23 +390,29 @@ const EventDetails = () => {
               <Select
                 options={dayOptions}
                 value={selectDays}
-                onChange={setSelectDays}
+                onChange={handleSetSelectDays}
                 label="Select Day"
                 maxWidth="100%"
               />
             </div>
 
-            <Input
-              onChange={(e) => setSize(e.target.value)}
-              value={size}
+            {/* <Input
+             onChange={(e) => {
+              const value = e.target.value;
+              setInputSize(value);
+            }}
+              value={inputSize}
               type="number"
-              label="Add Size in Ft"
-              disabled={[
-                "blue_black_marlin",
-                "swordfish",
-                "soil_fish",
-              ].includes(selectSpecies?.value)}
+              step="0.1"
+              label="Add Size in (inches)"
+              disabled={
+                !["blue_black_marlin", "swordfish"].includes(
+                  selectSpecies?.value
+                )
+              }
             />
+
+            {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>} */}
 
             <div className="mb-3">
               <label className="form-label d-block">Upload Video</label>
@@ -367,7 +431,11 @@ const EventDetails = () => {
                       className="form-check-input"
                       type="checkbox"
                       checked={isRelease}
-                      onChange={(e) => setIsRelease(e.target.checked)}
+                      onChange={(e) => {
+                        setIsRelease(e.target.checked);
+                        setIsKept(!e.target.checked);
+                      }}
+                      // disabled={isKeptDisabled}
                     />
                     <label className="form-check-label">Is Release</label>
                   </div>
@@ -377,20 +445,26 @@ const EventDetails = () => {
                       className="form-check-input"
                       type="checkbox"
                       checked={isKept}
-                      onChange={(e) => setIsKept(e.target.checked)}
-                      disabled={isKeptDisabled}
+                      onChange={(e) => {
+                        setIsKept(e.target.checked);
+                        setIsRelease(!e.target.checked);
+                      }}
+                      // disabled={isKeptDisabled}
                     />
                     <label className="form-check-label">Is Kept</label>
+                  </div>
+
+                  {/* <div className="form-check mt-3 detail-checkbox">
                     {isKeptDisabled && (
                       <div
                         className="text-danger mt-1"
                         style={{ fontSize: "0.9rem" }}
                       >
-                        Keep limit reached for {selectSpecies?.label}. You
-                        have to release the {selectSpecies?.label}.
+                        Keep limit reached for {selectSpecies?.label}. You have
+                        to release the {selectSpecies?.label}.
                       </div>
                     )}
-                  </div>
+                  </div> */}
                 </>
               )}
             </div>

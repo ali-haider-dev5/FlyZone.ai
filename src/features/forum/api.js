@@ -14,19 +14,19 @@ export const ForumApi = createApi({
     }),
     GetTypes: builder.mutation({
       query: () => ({
-        url: `/forum-types`,
+        url: `/forum/type/all`,
         method: "GET",
       }),
     }),
     GetByIdCategory: builder.mutation({
       query: (id) => ({
-        url: `/forum-categories/${id}`,
+        url: `/forum/category/${id}`,
         method: "GET",
       }),
     }),
     GetByIdThreads: builder.mutation({
       query: (id) => ({
-        url: `/threads/${id}`,
+        url: `/thread/${id}`,
         method: "GET",
       }),
     }),
@@ -44,7 +44,7 @@ export const ForumApi = createApi({
     }),
     CreateTypes: builder.mutation({
       query: (data) => ({
-        url: `/forum-types`,
+        url: `/forum/type/create`,
         method: "POST",
         body: data,
       }),
@@ -58,7 +58,14 @@ export const ForumApi = createApi({
     }),
     GetOneThreadComments: builder.mutation({
       query: (id) => ({
-        url: `/chat/messages/${id}`,
+        url: `/thread/${id}`,
+        method: "GET",
+      }),
+    }),
+
+    GetThreadRepliesComments: builder.mutation({
+      query: (id) => ({
+        url: `/thread/comments/${id}`,
         method: "GET",
       }),
     }),
@@ -71,14 +78,14 @@ export const ForumApi = createApi({
     }),
     CreateThread: builder.mutation({
       query: (data) => ({
-        url: `/threads`,
+        url: `/thread/create`,
         method: "POST",
         body: data,
       }),
     }),
     CreateComment: builder.mutation({
-      query: (data) => ({
-        url: `/chat/send`,
+      query: ({id,data}) => ({
+        url: `/thread/comment/create/${id}`,
         method: "POST",
         body: data,
       }),
@@ -102,6 +109,12 @@ export const ForumApi = createApi({
         method: "DELETE",
       }),
     }),
+    GetForumsTypes: builder.mutation({
+      query: (id) => ({
+        url: `/forum/id/${id}`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -120,5 +133,7 @@ export const {
   useGetByIdTypesMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
-  useGetSubCategoryMutation
+  useGetSubCategoryMutation,
+  useGetForumsTypesMutation,
+  useGetThreadRepliesCommentsMutation
 } = ForumApi;
