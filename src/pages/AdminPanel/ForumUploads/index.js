@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { BiPlus, BiListPlus} from "react-icons/bi";
+import { BiPlus, BiListPlus } from "react-icons/bi";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
   useCreateCategoryMutation,
@@ -10,13 +10,17 @@ import {
   useCreateSubCategoryMutation,
   useCreateTypesMutation,
   useGetTypesMutation,
+  useEditForumsTypesMutation,
+  useEditCategoryTypesMutation,
 } from "../../../features/forum/api";
 import {
   getTokenFromLocalStorage,
   IsAdminLoggedIn,
 } from "../../../utils/helpers";
+import { BiSolidTrash } from "react-icons/bi";
 import { getValidationSchema } from "../../../utils/validationSchema";
 import { useNavigate } from "react-router-dom";
+import { TbEdit } from "react-icons/tb";
 import { ToastContainer, toast } from "react-toastify";
 import Select from "react-select";
 import Button from "../../../components/Button";
@@ -28,8 +32,13 @@ import FormWrapper from "./style";
 const Index = () => {
   const [addCategory, setAddCategory] = useState(false);
   const [addTopic, setAddTopic] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  // const [selectedForumTypes, setSelectedForumTypes] = useState(null);
+  const [editId, setEditId] = useState(null);
   const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState("");
+  const [EditForumsType] = useEditForumsTypesMutation();
+  const [EditCategoryType] = useEditCategoryTypesMutation();
   const [forumType, setForumType] = useState([]);
   const [selectedForumTypes, setSelectedForumTypes] = useState("");
   const [newForumType, setNewForumType] = useState("");
@@ -53,11 +62,10 @@ const Index = () => {
     formState: { errors },
   } = useForm({ resolver: yupResolver(validationSchema) });
 
-  // Get Category
   const GetCategoryData = async () => {
     try {
       const response = await GetCategory();
-      setItems(response?.data?.data || []);
+      setItems(response?.data?.forumCategories || []);
     } catch (error) {
       console.log(error);
     }
@@ -66,7 +74,7 @@ const Index = () => {
   const GetTypeData = async () => {
     try {
       const response = await GetTypes();
-      setForumType(response?.data?.data || []);
+      setForumType(response?.data?.forumTypes || []);
     } catch (error) {
       console.log(error);
     }
@@ -76,7 +84,6 @@ const Index = () => {
     pageInitialization();
   }, []);
 
-  // For Logout
   const pageInitialization = async () => {
     GetCategoryData();
     GetTypeData();
@@ -95,14 +102,12 @@ const Index = () => {
       navigate("/");
     }
   };
-
-  // Add Sub Category
   const onSubmit = async (data) => {
     try {
       const formatData = {
-        name: data.title,
-        description: data.description,
-        forum_category_id: data.event?.value,
+        title: data.title,
+        description: data.description,  
+        forumCategory: data.event.value,
       };
       const response = await CreateSubCategory(formatData).unwrap();
       if (response.success) {
@@ -120,41 +125,84 @@ const Index = () => {
     }
   };
 
+  // const addItem = async () => {
+  //   if (newItem.trim() !== "" && selectedForumTypes) {
+  //     try {
+  //       const payload = {
+  //         title: newItem,
+  //         forumType: selectedForumTypes.value,
+  //       };
+
+  //       const response = await CreateCategory(payload).unwrap();
+
+  //       if (response?.success) {
+  //         toast.success(response?.message);
+
+  //         setItems([
+  //           ...items,
+  //           {
+  //             id: response?.data?.id,
+  //             name: response?.data?.name,
+  //             forum_type: selectedForumTypes.label,
+  //           },
+  //         ]);
+
+  //         GetCategoryData();
+  //         setNewItem("");
+  //       } else {
+  //         toast.error(response?.message);
+  //       }
+  //     } catch (error) {
+  //       console.log(error);
+  //       toast.error("Failed to add category.");
+  //     }
+  //   } else {
+  //     toast.error("Please enter a category name and select a topic.");
+  //   }
+  // };
   const addItem = async () => {
-    if (newItem.trim() !== "" && selectedForumTypes) {
+    if (!newItem.trim()) return;
+
+    if (isEditing) {
       try {
-        console.log("Adding category", selectedForumTypes);
-
         const payload = {
-          name: newItem,
-          forum_type_id: selectedForumTypes.value,
+          id:editId,
+          title: newItem,
+          forumType: selectedForumTypes.value,
         };
+        const response = await EditCategoryType(payload).unwrap();
 
+        if (response?.success) {
+          toast.success(response.message);
+          GetCategoryData();
+          setIsEditing(false);
+          setEditId(null);
+          setSelectedForumTypes("")
+          setNewItem("");
+        } else {
+          toast.error(response.message);
+        }
+      } catch (error) {
+        toast.error("Failed to edit category");
+      }
+    } else {
+      try {
+        const payload = {
+          title: newForumType,
+          forumType: selectedForumTypes.value,
+        }
         const response = await CreateCategory(payload).unwrap();
 
         if (response?.success) {
-          toast.success(response?.message);
-
-          setItems([
-            ...items,
-            {
-              id: response?.data?.id,
-              name: response?.data?.name,
-              forum_type: selectedForumTypes.label,
-            },
-          ]);
-
+          toast.success(response.message);
           GetCategoryData();
           setNewItem("");
         } else {
-          toast.error(response?.message);
+          toast.error(response.message);
         }
       } catch (error) {
-        console.log(error);
-        toast.error("Failed to add category.");
+        toast.error("Failed to create category");
       }
-    } else {
-      toast.error("Please enter a category name and select a topic.");
     }
   };
 
@@ -173,28 +221,44 @@ const Index = () => {
     }
   };
 
-  // Add Topics
   const handleTopic = async () => {
-    console.log("hello")
-    if (newForumType.trim() !== "") {
-      console.log(newForumType,"newForumType")
+    if (!newForumType.trim()) return; // Skip empty input
+
+    if (isEditing) {
       try {
-        const response = await CreateTypes({ title: newForumType }).unwrap();
+        const response = await EditForumsType({
+          id: editId,
+          title: newForumType,
+        }).unwrap();
         if (response?.success) {
           toast.success(response?.message);
-          setForumType([...forumType, { title: newForumType }]);
           GetTypeData();
-          setAddTopic("");
+          setIsEditing(false);
+          setEditId(null);
+          setNewForumType("");
         } else {
           toast.error(response?.message);
         }
       } catch (error) {
-        console.log(error);
+        toast.error("Failed to update forum type");
+      }
+    } else {
+      try {
+        const response = await CreateTypes({ title: newForumType }).unwrap();
+        if (response?.success) {
+          toast.success(response?.message);
+          GetTypeData();
+          setNewForumType("");
+          setAddTopic(false);
+        } else {
+          toast.error(response?.message);
+        }
+      } catch (error) {
+        toast.error("Failed to create forum type");
       }
     }
   };
 
-  // Remove Category
   const removeTypes = async (index) => {
     try {
       const response = await DeleteTypes(index).unwrap();
@@ -208,12 +272,11 @@ const Index = () => {
       console.log(error);
     }
   };
-  console.log(forumType,"forumType")
-
   return (
     <>
       <div className="header-row">
         <h1>Forums Upload</h1>
+
       </div>
       <div className="my-4 d-flex justify-content-end gap-4">
         <Button
@@ -256,7 +319,7 @@ const Index = () => {
             <div className="col-lg-4">
               <label className="mb-2">Select Event</label>
               <Controller
-                name="event"
+                name="event1"
                 control={control}
                 render={({ field }) => (
                   <>
@@ -264,13 +327,13 @@ const Index = () => {
                       {...field}
                       options={items.map((item) => ({
                         value: item.id,
-                        label: item.name,
+                        label: item.title,
                       }))}
                       isSearchable
                       placeholder="Select category..."
-                      onChange={(selectedOption) =>
-                        field.onChange(selectedOption)
-                      }
+                      onChange={(selectedOption) => {
+                        field.onChange(selectedOption);
+                      }}
                     />
                     {errors.event && (
                       <span className="text-danger">
@@ -346,7 +409,7 @@ const Index = () => {
                       {...field}
                       options={forumType.map((item) => ({
                         value: item.id,
-                        label: item.name,
+                        label: item.title,
                       }))}
                       isSearchable
                       placeholder="Select Topic..."
@@ -354,6 +417,7 @@ const Index = () => {
                         field.onChange(selectedOption);
                         setSelectedForumTypes(selectedOption);
                       }}
+                      value={selectedForumTypes || null}
                     />
                     {errors.event && (
                       <span className="text-danger">
@@ -399,14 +463,38 @@ const Index = () => {
                       alignItems: "center",
                     }}
                   >
-                    {item.name}
-                    {/* <button
-                      onClick={() => removeItem(item.id)}
-                      className="btn trash-button"
-                      disabled
-                    >
-                      <BiSolidTrash />
-                    </button> */}
+                    {item.title}
+                    <div className="d-flex gap-2">
+                      <button
+                        onClick={() => {
+                          setIsEditing(true);
+                          setEditId(item.id);
+                          setNewItem(item.title);
+
+                          const selectedType = forumType.find(
+                            (x) => x.id === item?.forumsType?.id
+                          );
+                          setSelectedForumTypes(
+                            selectedType
+                              ? {
+                                  value: selectedType.id,
+                                  label: selectedType.title,
+                                }
+                              : null
+                          );
+                        }}
+                        className="btn edit-button"
+                      >
+                        <TbEdit />
+                      </button>
+
+                      <button
+                        onClick={() => removeItem(item.id)}
+                        className="btn trash-button"
+                      >
+                        <BiSolidTrash />
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -463,7 +551,6 @@ const Index = () => {
             </div>
           ) : forumType.length > 0 ? (
             <div className="mt-4">
-              <span className="font-bold">Forum Types</span>
               <ul className="add-list">
                 {forumType.map((item, index) => (
                   <li
@@ -474,14 +561,25 @@ const Index = () => {
                       alignItems: "center",
                     }}
                   >
-                    {item.name}
-                    {/* <button
-                      onClick={() => removeTypes(item.id)}
-                      className="btn trash-button"
-                      disabled
-                    >
-                      <BiSolidTrash />
-                    </button> */}
+                    {item.title}
+                    <div className="d-flex gap-2">
+                      <button
+                        onClick={() => {
+                          setIsEditing(true);
+                          setEditId(item.id);
+                          setNewForumType(item.title); // Pre-fill the input
+                        }}
+                        className="btn edit-button"
+                      >
+                        <TbEdit />
+                      </button>
+                      <button
+                        onClick={() => removeTypes(item.id)}
+                        className="btn trash-button"
+                      >
+                        <BiSolidTrash />
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -494,7 +592,7 @@ const Index = () => {
           <Button
             width="180px"
             text="Close"
-            onClick={() => setAddCategory(false)}
+            onClick={() => setAddTopic(false)}
           />
         </div>
       </Modal>

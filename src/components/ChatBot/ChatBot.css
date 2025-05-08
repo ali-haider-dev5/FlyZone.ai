@@ -19,6 +19,26 @@
   transition: all 0.2s ease;
   z-index: 10000;
 }
+.chatbot-img{
+  outline: none;
+  border: none;
+  height: 90px;
+  width:90px;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 181, 255, 1) 0%,
+    rgba(0, 43, 203, 1) 100%
+  );
+}
+.chatbot-img.reply{
+  height: 50px;
+  width:50px;
+}
 
 .chatbot {
   position: fixed;
