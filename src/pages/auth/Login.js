@@ -15,9 +15,9 @@ import FlyZoneWhiteLogo from "../../assets/images/flyzone-white.svg";
 import { getValidationSchema } from "../../utils/validationSchema";
 import "react-toastify/dist/ReactToastify.css";
 import "../../assets/css/login.css";
-
+import { Helmet } from "react-helmet";
 export default function Login() {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation();
   const location = useLocation();
   const schema = getValidationSchema("login");
 
@@ -28,7 +28,7 @@ export default function Login() {
   } = useForm({ resolver: yupResolver(schema) });
   const from = location.state?.from?.pathname || "/";
   const [createUser] = useLoginUserMutation();
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const dispatch = useDispatch();
@@ -77,9 +77,22 @@ export default function Login() {
     }
   };
 
-
   return (
     <>
+      <Helmet>
+        <title>Access Your Account Securely | FlyZone Login</title>
+        <meta
+          name="description"
+          content="Reach out to FlyZone for tailored AI and IT solutions in sports and entertainment. Connect with our team to discuss your project needs and get expert support."
+        />
+        <link rel="canonical" href="https://flyzone.ai/marketing" />
+        <meta
+          name="keywords"
+          content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience"
+        />
+        <meta property="og:url" content="https://flyzone.ai/contact-us" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center ">
         <div className="container d-flex gap-5 flex-column flex-lg-row ">
@@ -91,18 +104,19 @@ export default function Login() {
                 className="flyzone-login-img"
               />
             </Link>
-            <h1 className="mt-3">
-              {t('aiDrivenExperienceAr.title')}
-            </h1>
+            <h1 className="mt-3">{t("aiDrivenExperienceAr.title")}</h1>
             <p className="mt-3 form-para">
-            {t('aiDrivenExperienceAr.description')}
+              {t("aiDrivenExperienceAr.description")}
             </p>
           </div>
           <div className="login-right">
             <div className="login-wrapper">
               <form onSubmit={handleSubmit(onSubmit)}>
-                <h1 className="mb-4 text-center fw-bold">           {t('header.signin')}</h1>
-                <label>{t('email')}</label>
+                <h1 className="mb-4 text-center fw-bold">
+                  {" "}
+                  {t("header.signin")}
+                </h1>
+                <label>{t("email")}</label>
                 <input
                   type="text"
                   className={`login-input ${errors.email ? "input-error" : ""}`}
@@ -112,11 +126,12 @@ export default function Login() {
                   <span className="error-text">{errors.email.message}</span>
                 )}
                 <div className="password-container">
-                  <label className="mt-3">{t('Password')}</label>
+                  <label className="mt-3">{t("Password")}</label>
                   <input
                     type={showPassword ? "text" : "password"}
-                    className={`login-input ${errors.password ? "input-error" : ""
-                      }`}
+                    className={`login-input ${
+                      errors.password ? "input-error" : ""
+                    }`}
                     {...register("password")}
                   />
                   <span
@@ -136,15 +151,15 @@ export default function Login() {
                     className="checkbox-large"
                   />
                   <label htmlFor="remember-me" className="text-muted">
-                    {t('rememberMe')}
+                    {t("rememberMe")}
                   </label>
                 </div>
                 <hr />
                 <div className="text-center form-para text-muted mt-4">
-                {t('dontHaveAccount')}
+                  {t("dontHaveAccount")}
                   <Link to="/signup" className="text-decoration-none fw-bold">
                     {" "}
-                    {t('signUpHere')}
+                    {t("signUpHere")}
                   </Link>
                 </div>
                 <div className="text-center mt-4">
@@ -161,7 +176,7 @@ export default function Login() {
                         ></div>
                       </>
                     ) : (
-                      t('header.signin')
+                      t("header.signin")
                     )}
                   </button>
                 </div>

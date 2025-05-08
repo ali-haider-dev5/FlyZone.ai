@@ -14,6 +14,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { useDropzone } from "react-dropzone";
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 import { set } from "react-hook-form";
+import { Helmet } from "react-helmet";
 
 const EventDetails = () => {
   const token = localStorage.getItem("authToken");
@@ -355,6 +356,18 @@ const EventDetails = () => {
   
   return (
     <div>
+           <Helmet>
+            <title> Event Details | Burunu Boma Tournament | FlyZone
+            </title>
+            <meta
+              name="description"
+              content="FlyZone powers sports and businesses with tailored IT, AI, and data solutions—enhancing operations, engagement, security, and long-term competitive growth."
+            />
+            <link rel="canonical" href="https://flyzone.ai/marketing" />
+            <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+            <meta property="og:url" content="https://flyzone.ai/about-us" />
+            <meta property="og:type" content="website" />
+          </Helmet>
       <ToastContainer />
       <section className="rules-section">
         <img className="rules-bg" src={EventInformationBg} alt="fish" />

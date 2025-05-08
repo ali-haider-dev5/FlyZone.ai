@@ -12,12 +12,24 @@ import Start1 from "../../assets/images/start-heo-img-1.png";
 import Start2 from "../../assets/images/start-heo-img-2.png";
 import UpcomingEvents from "../../components/UpcomingEvents";
 import LeaderBoard from "../LeaderBoard";
-
+import { Helmet } from "react-helmet";
 export default function Home() {
   const navigate = useNavigate();
 
   return (
     <div>
+            <Helmet>
+              <title>FlyZone | AI Powered IT Solutions for Sports & Entertainment Industry 
+              </title>
+              <meta
+                name="description"
+                content=" Discover FlyZone's AI-driven IT solutions tailored for the sports and entertainment industry, enhancing engagement, operations, security, and fan experience."
+              />
+              <link rel="canonical" href="https://flyzone.ai/" />
+              <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+              <meta property="og:url" content="https://flyzone.ai/" />
+              <meta property="og:type" content="website" />
+            </Helmet>
       {/* Main Section */}
       <div className="main-hero-section layout-space ">
         <div className="container ">

@@ -6,6 +6,7 @@ import DaySchedule from "../../../components/DaySchedule";
 import { formatDateRange } from '../../../utils/helpers'
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 import { useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet";
 const Information = () => {
   const { t } = useTranslation();
   const location = useLocation();
@@ -30,6 +31,17 @@ const Information = () => {
 
   return (
     <div>
+           <Helmet>
+            <title> Information | Burunu Boma Tournament | FlyZone</title>
+            <meta
+              name="description"
+              content="FlyZone powers sports and businesses with tailored IT, AI, and data solutions—enhancing operations, engagement, security, and long-term competitive growth."
+            />
+            <link rel="canonical" href="https://flyzone.ai/marketing" />
+            <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+            <meta property="og:url" content="https://flyzone.ai/about-us" />
+            <meta property="og:type" content="website" />
+          </Helmet>
       <section className="whoo-open-hero-section">
         <EventsNavbar basePath="/events" links="burunuBoma" />
         <TournamentInfo

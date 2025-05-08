@@ -10,6 +10,7 @@ import VAImg from "../../assets/images/VA.svg";
 import AutoImg from "../../assets/images/auto.svg";
 import WhatNext from "../../components/NextEvents/StayHookedOnNextEvents";
 import { useTranslation } from "react-i18next";
+import { Helmet } from "react-helmet";
 const ServiceCard = () => {
   const { t } = useTranslation();
   const services = [
@@ -45,6 +46,21 @@ const ServiceCard = () => {
   ];
 
   return (
+    <>
+        <Helmet>
+                <title> Solutions | Flyzone</title>
+                <meta
+                  name="description"
+                  content=" Register your team for upcoming events with FlyZone. View registered teams, manage entries, and stay updated on tournament schedules, formats, rules, and details."
+                />
+                <link rel="canonical" href="https://flyzone.ai/marketing" />
+                <meta
+                  name="keywords"
+                  content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience"
+                />
+                <meta property="og:url" content="https://flyzone.ai/managed-it" />
+                <meta property="og:type" content="website" />
+              </Helmet>
     <div className="service-page-section">
       <div className="container-fluid py-5 service-page">
         <div className="container text-center  mt-5">
@@ -121,6 +137,7 @@ const ServiceCard = () => {
       </section>
       <WhatNext />
     </div>
+    </>
   );
 };
 

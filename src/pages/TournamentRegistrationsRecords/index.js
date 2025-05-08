@@ -13,6 +13,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Table from "../../components/Table";
 import { registerDummyData } from "../../utils/registerDummyData";
+import { Helmet } from "react-helmet";
 
 const TournamentRegistrationsRecords = () => {
   const [loading, setLoading] = useState(true);
@@ -213,6 +214,20 @@ const TournamentRegistrationsRecords = () => {
 
   return (
     <>
+        <Helmet>
+            <title> Team Registrations for Events & Tournaments | FlyZone</title>
+            <meta
+              name="description"
+              content=" Register your team for upcoming events with FlyZone. View registered teams, manage entries, and stay updated on tournament schedules, formats, rules, and details."
+            />
+            <link rel="canonical" href="https://flyzone.ai/marketing" />
+            <meta
+              name="keywords"
+              content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience"
+            />
+            <meta property="og:url" content="https://flyzone.ai/managed-it" />
+            <meta property="og:type" content="website" />
+          </Helmet>
       <ToastContainer />
       <div className="w-100">
         <div className="header layout-space gallery-section">
