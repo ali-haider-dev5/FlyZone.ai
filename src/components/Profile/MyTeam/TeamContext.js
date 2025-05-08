@@ -14,12 +14,19 @@ export const TeamProvider = ({ children }) => {
   const removeMemberFromTeam = (memberId) => {
     setSelectedTeamData((prev) => ({
       ...prev,
-      members: prev.members.filter((member) => member.id !== memberId),
+      teamMembersList: prev.teamMembersList.filter((member) => member.id !== memberId),
     }));
   };
+  const addMembersToTeam = (updatedTeamData) => {
+    setSelectedTeamData((prev) => ({
+      ...prev,
+      teamMembersList: updatedTeamData, 
+    }));
+  };
+  
 
   return (
-    <TeamContext.Provider value={{ selectedTeamData, selectTeam, removeMemberFromTeam }}>
+    <TeamContext.Provider value={{ selectedTeamData, selectTeam, removeMemberFromTeam,  addMembersToTeam  }}>
       {children}
     </TeamContext.Provider>
   );

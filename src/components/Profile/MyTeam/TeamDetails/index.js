@@ -7,25 +7,22 @@ import {
   BackButton,
 } from "./style";
 import { FaArrowLeftLong } from "react-icons/fa6";
-import BannerImg from "../../../../assets/images/TeamDetailsBanner.png";
-import LogoImg from "../../../../assets/images/TeamDetailsLogo.png";
 import TeamDetailsTabs from "./TeamDetailsTabs";
 import { useTeam } from "../TeamContext";
-function TeamDetails({ teamId, onBack }) {
-const { selectedTeamData, removeMemberFromTeam } = useTeam();
-console.log('team', selectedTeamData )
+function TeamDetails({ onBack }) {
+const { selectedTeamData } = useTeam();
 
   return (
     <TeamDetailsWrapper>
       <div className="team-details-main">
-        <Banner src={BannerImg} />
+        <Banner src={selectedTeamData?.imageUrl} />
         <div className="d-flex flex-row position-relative">
           <LogoWrapper>
-            <img src={LogoImg} alt="Team logo" />
+            <img src={selectedTeamData?.imageUrl} alt="Team logo" />
           </LogoWrapper>
           <Content>
-            <h1>Team Fujairah Offshore Fishing</h1>
-            <p>Bass Fishing Tournament</p>
+            <h1>{selectedTeamData?.team}</h1>
+            <p>{selectedTeamData?.eventName}</p>
           </Content>
         </div>
 

@@ -4,11 +4,11 @@ import { MyTeamWrapper } from "./style";
 import Select from "../../../components/Select";
 import { useGetOneUserMutation } from "../../../features/user/api";
 import { useSelector } from "react-redux";
-import { setUser } from "../../../features/user/userSlice";
 import { useTeam } from "./TeamContext";
+
 const OPTIONS = [
   { value: "captain", label: "Captain" },
-  { value: "member", label: "Team Member" },
+  { value: "member", label: "Member" },
 ];
 
 function TeamList({ onSelectTeam }) {
@@ -21,7 +21,6 @@ function TeamList({ onSelectTeam }) {
     label: "Captain",
   });
   const [userProfile, setUserProfile] = useState(null);
-
   const [GetUserProfile] = useGetOneUserMutation();
 
   const columns = useMemo(
@@ -40,8 +39,8 @@ function TeamList({ onSelectTeam }) {
               cursor: "pointer",
             }}
             onClick={() => {
-              onSelectTeam(row.original.id)
-              selectTeam(row.original)
+              onSelectTeam(row.original)
+              selectTeam({ ...row.original, role: selectedOption.value });
             }
             }
 
@@ -51,8 +50,8 @@ function TeamList({ onSelectTeam }) {
         ),
       },
       { Header: "Tournament", accessor: "tournament" },
-    ],
-    [onSelectTeam]
+    ],  
+    [onSelectTeam, selectedOption, selectTeam]
   );
 
   const availableTeams = useMemo(() => {
@@ -68,15 +67,10 @@ function TeamList({ onSelectTeam }) {
       ...event,
       id: event.eventId,
       sr: index + 1,
-      team: event.eventName,
-      tournament: event.startDate,
+      team: userProfile.boatName,
+      tournament: event.eventName,
       image: event.imageUrl,
     }));
-
-
-
-
-    
   }, [userProfile, selectedOption]);
 
   const teamsToShow = availableTeams;

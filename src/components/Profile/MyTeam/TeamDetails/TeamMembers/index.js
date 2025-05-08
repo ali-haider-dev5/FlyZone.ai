@@ -1,107 +1,204 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { TeamMembersWrapper, MemberTextWrapper } from "./style";
 import AddMember from "../../../../../assets/images/add-member.svg";
-
-import MemberImage1 from "../../../../../assets/images/MemberImg1.png";
-import MemberImage2 from "../../../../../assets/images/MemberImg2.png";
-import MemberImage3 from "../../../../../assets/images/MemberImg3.png";
-import MemberImage4 from "../../../../../assets/images/MemberImg4.png";
-
-const members = [
-  {
-    id: 1,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage1,
-    isPending: true,
-  },
-  {
-    id: 2,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage2,
-    isPending: false,
-  },
-  {
-    id: 3,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage3,
-    isPending: false,
-  },
-  {
-    id: 4,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage4,
-    isPending: false,
-  },
-  {
-    id: 5,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage2,
-    isPending: false,
-  },
-  {
-    id: 6,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage2,
-    isPending: false,
-  },
-  {
-    id: 7,
-    name: "Salman Alakeel",
-    email: "abosalman1@gmail.com",
-    role: "angler",
-    image: MemberImage2,
-    isPending: false,
-  },
-];
+import { useTeam } from "../../TeamContext";
+import Modal from "../../../../../components/Modal";
+import { useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import {
+  useAddMemeberMutation,
+  useGetAllUserMutation,
+  useDeleteMemeberMutation,
+} from "../../../../../features/user/api";
+import Select from "../../../../../components/Select";
+import Button from "../../../../../components/Button";
+import Avatar from "react-avatar";
+import { IoTrashOutline } from "react-icons/io5";
 
 export default function TeamMembers() {
+  const userId = useSelector((state) => state?.user?.user?.id);
+  const token = useSelector((state) => state?.user?.token);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [addMember] = useAddMemeberMutation();
+  const [getAllUsers] = useGetAllUserMutation();
+  const [deleteMember] = useDeleteMemeberMutation();
+  const openModal = () => setIsModalVisible(true);
+  const closeModal = () => setIsModalVisible(false);
+  const { selectedTeamData, removeMemberFromTeam, addMembersToTeam } =
+    useTeam();
+  const inviteLink = selectedTeamData?.eventId
+    ? `${window.location.origin}/join-team?event=${selectedTeamData.eventSlug}&captainId=${userId}`
+    : "";
+  const userOptions = users.map((user) => ({
+    value: user.id,
+    label: `${user.firstName} ${user.lastName}`,
+  }));
+
+  const fetchUsers = async () => {
+    try {
+      const response = await getAllUsers({ token });
+      if (response?.data?.success) {
+        const teamMemberIds =
+          selectedTeamData?.teamMembersList?.map((m) => m.id) || [];
+        const usersToShow = response.data.users.filter(
+          (user) =>
+            user.id !== selectedTeamData?.scoringDetails?.userId &&
+            !teamMemberIds.includes(user.id)
+        );
+        setUsers(usersToShow);
+      }
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    }
+  };
+
+  const handleAddMembers = async () => {
+    const memberIds = selectedOptions.map((opt) => opt.value);
+    if (memberIds.length === 0) {
+      toast.warn("Please select at least one team member before adding!");
+      return;
+    }
+
+    const payload = {
+      eventId: selectedTeamData.eventId,
+      captainId: selectedTeamData?.scoringDetails?.userId,
+      teamMemberIds: memberIds,
+    };
+
+    try {
+      const response = await addMember({ data: payload, token });
+      if (response?.data?.success) {
+        console.log(response.data);
+        toast.success(response.data.message);
+        addMembersToTeam(response.data.teamMembers);
+        setSelectedOptions([]);
+        closeModal();
+      } else {
+        toast.error("Failed to add members.");
+      }
+    } catch (error) {
+      console.error("Add member error:", error);
+    }
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(inviteLink);
+    setCopied(true);
+    toast.success("Invite link copied!");
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      const data = {
+        eventId: selectedTeamData.eventId,
+        captainId: selectedTeamData?.scoringDetails?.userId,
+        teamMemberId: id,
+      };
+      const response = await deleteMember({ data, token });
+      if (response?.data?.success) {
+        toast.success(response.data.message);
+        removeMemberFromTeam(id);
+      } else {
+        toast.error("Failed to Delete members.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Error deleting members!");
+    }
+  };
+  useEffect(() => {
+    if (userId && selectedTeamData) {
+      fetchUsers();
+    }
+  }, [userId, selectedTeamData]);
+
   return (
     <TeamMembersWrapper>
       <div className="container-fluid">
         <div className="row">
-          <div className="col-md-6 col-lg-3 add-member-main">
-            <div className="add-member-block d-flex flex-column justify-content-center align-items-center">
-              <div className="member-block-img d-flex flex-column align-items-center justify-content-center">
-                <img src={AddMember} alt="Add Member" />
+          {selectedTeamData?.role === "captain" && (
+            <div className="col-md-6 col-lg-3 add-member-main">
+              <div className="add-member-block d-flex flex-column justify-content-center align-items-center">
+                <div className="member-block-img d-flex flex-column align-items-center justify-content-center">
+                  <img src={AddMember} alt="Add Member" />
+                </div>
+                <div className="member-text cursor-pointer" onClick={openModal}>
+                  Add New Member Here
+                </div>
               </div>
-              <div className="member-text">Add New Member Here</div>
             </div>
-          </div>
+          )}
 
-          {members.map((member) => (
-            <div key={member.id} className="col-md-6 col-lg-3">
-              <div className="member-block">
-                <div className="member-img d-flex flex-column align-items-center justify-content-center">
-                  <img src={member.image} alt={`Member ${member.id}`} />
-                  {member.isPending && (
-                    <div className="overlay">
-                      <div className="overlay-title">Invitation Request</div>
-                      <div className="overlay-status">(Pending)</div>
+          <Modal
+            show={isModalVisible}
+            onHide={closeModal}
+            centered
+            size="md"
+            handleClose={closeModal}
+          >
+            <div>
+              <h5>Add Members</h5>
+              <div className="d-flex justify-content-end gap-3 mb-3">
+                <Button
+                  onClick={handleCopy}
+                  text={copied ? "Copied!" : "Invite Link: Copy"}
+                  variant={copied ? "success" : "primary"}
+                />
+              </div>
+              <Select
+                isMulti
+                options={userOptions}
+                value={selectedOptions}
+                onChange={setSelectedOptions}
+                placeholder="Choose members..."
+              />
+              <div className="d-flex justify-content-center mt-3 gap-3">
+                <Button text="Add to Team" onClick={handleAddMembers} />
+              </div>
+            </div>
+          </Modal>
+
+          {selectedTeamData?.teamMembersList?.length > 0 ? (
+            selectedTeamData.teamMembersList.map((member) => (
+              <div key={member.id} className="col-md-6 col-lg-3">
+                <div className="member-block">
+                  <div className="member-img d-flex flex-column align-items-center justify-content-center">
+                    <Avatar
+                      size="300"
+                      name={`${member?.firstName} ${member?.lastName}`}
+                      src={member?.imageUrl}
+                      round={false}
+                      className="member-img"
+                    />
+                  </div>
+                  {selectedTeamData?.role === "captain" && (
+                    <div
+                      className="delete-icon position-absolute cursor-pointer"
+                      onClick={() => handleDelete(member.id)}
+                    >
+                      <IoTrashOutline />
                     </div>
                   )}
+                  <MemberTextWrapper>
+                    {member.firstName} {member.lastName}
+                    <div className="member-email">{member.email}</div>
+                    <div className="member-role">(Member)</div>
+                  </MemberTextWrapper>
                 </div>
-                <MemberTextWrapper>
-                  {member.name}
-                  <div className="member-email">{member.email}</div>
-                  <div className="member-role">({member.role})</div>
-                </MemberTextWrapper>
               </div>
+            ))
+          ) : (
+            <div className="col-12 text-center mt-4">
+              <p>No members added yet.</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
+      <ToastContainer />
     </TeamMembersWrapper>
   );
 }
