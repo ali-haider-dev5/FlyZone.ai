@@ -1,6 +1,12 @@
 import styled from "styled-components";
 
 export const MyTeamWrapper = styled.div`
+  .team-banner {
+    background-color: #ffffff;
+    border: 1.04px solid #eaecf0;
+    border-radius: 12.47px;
+  }
+
   .team-main {
     background-color: #ffffff;
     border-radius:  10.99px 10.99px 0 0 ;

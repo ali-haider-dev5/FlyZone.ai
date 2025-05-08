@@ -96,6 +96,11 @@ export default function TeamPhotos() {
             </div>
           ))}
         </div>
+        <div className="load-more-container">
+          <div className="line" />
+          <button className="load-more-btn">Load More</button>
+          <div className="line" />
+        </div>
       </div>
     </TeamPhotosWrapper>
   );

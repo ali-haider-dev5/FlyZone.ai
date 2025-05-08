@@ -87,7 +87,6 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
     }
   }, [event]);
 
-  console.log("tournament data", tournamentData);
   const ChubCayDays = [
     { Header: "Boat Name", accessor: "boat_name" },
     { Header: "Captain Name", accessor: "captain_name" },
@@ -151,7 +150,6 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
         day2: day2Data,
         day3: day3Data,
       }
-
     : {
         overall: formattedCaptainDetails.slice(0, 5),
         day1: day1Data.slice(0, 5),
