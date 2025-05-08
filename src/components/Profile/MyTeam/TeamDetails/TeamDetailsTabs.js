@@ -17,7 +17,7 @@ function TeamDetailsTabs() {
           {/* <li class="nav-item" role="presentation">
             <button
               class="nav-link active"
-              style={{ color: "#8F9099" , textAlign : 'center' }}
+style={{ color: "#8F9099" , textAlign : 'center' }}
               id="pills-payment-tab"
               data-bs-toggle="pill"
               data-bs-target="#pills-payment"
