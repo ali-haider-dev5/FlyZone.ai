@@ -82,7 +82,7 @@ export const MyTeamWrapper = styled.div`
     border: 1px solid #0584fa;
     border-radius: 8px;
     background-color: #ffffff;
-    /* padding: 10px 20px; */
+    padding: 10px 20px;
     color: #0584fa;
     font-size: 16px;
     font-weight: 600;
