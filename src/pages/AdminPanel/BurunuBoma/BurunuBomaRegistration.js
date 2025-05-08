@@ -100,7 +100,6 @@ const ChubCayRegistration = ({ tournament }) => {
     );
   };
   
-  console.log(registeredTeam,"response.data")
 
   return (
     <>

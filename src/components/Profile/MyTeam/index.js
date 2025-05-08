@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import TeamList from "./TeamList";
 import TeamDetails from "./TeamDetails";
 import { MyTeamWrapper } from "./style";
+import { TeamProvider } from "./TeamContext";
 
 function MyTeam({ profileType: initialType = "captain" }) {
   const [selectedTeamId, setSelectedTeamId] = useState(null);
@@ -15,6 +16,7 @@ function MyTeam({ profileType: initialType = "captain" }) {
   };
 
   return (
+    <TeamProvider>
     <MyTeamWrapper>
       <div className="team-banner">
         {selectedTeamId ? (
@@ -24,6 +26,7 @@ function MyTeam({ profileType: initialType = "captain" }) {
         )}
       </div>
     </MyTeamWrapper>
+    </TeamProvider>
   );
 }
 
