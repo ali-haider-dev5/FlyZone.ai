@@ -9,7 +9,7 @@ import {
   useGetTournamentBySlugQuery,
   useRegisterForTournamentMutation,
 } from "../../../features/Registration/api";
-
+import { Helmet } from "react-helmet";
 const Information = () => {
   const location = useLocation();
   const eventName = location.pathname.split("/")[2];
@@ -50,6 +50,17 @@ const Information = () => {
   console.log("Fetched tournament data:", tournamentData);
   return (
     <div>
+           <Helmet>
+            <title> Register for Burunu Boma Tournament | FlyZone</title>
+            <meta
+              name="description"
+              content="FlyZone powers sports and businesses with tailored IT, AI, and data solutions—enhancing operations, engagement, security, and long-term competitive growth."
+            />
+            <link rel="canonical" href="https://flyzone.ai/marketing" />
+            <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+            <meta property="og:url" content="https://flyzone.ai/about-us" />
+            <meta property="og:type" content="website" />
+          </Helmet>
       <ToastContainer />
       <section className="whoo-open-hero-section">
         <EventsNavbar basePath="/events" links="burunuBoma" />
