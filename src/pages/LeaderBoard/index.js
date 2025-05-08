@@ -10,7 +10,7 @@ import Select from "../../components/Select";
 import { TournamentProvider } from "../../components/TourementContext/tourmentContext";
 import BurunuBoma from "../../components/LeaderBoard/BurunuBoma";
 import WestEndMeatfishMania from "../../components/LeaderBoard/WestEndMeatfishMania";
-
+import { Helmet } from "react-helmet";
 const LeaderBoard = ({
   show,
   label,
@@ -93,6 +93,19 @@ const LeaderBoard = ({
   }, []);
 
   return (
+    <>
+         <Helmet>
+                  <title>FlyZone | AI Powered IT Solutions for Sports & Entertainment Industry 
+                  </title>
+                  <meta
+                    name="description"
+                    content=" Discover FlyZone's AI-driven IT solutions tailored for the sports and entertainment industry, enhancing engagement, operations, security, and fan experience."
+                  />
+                  <link rel="canonical" href="https://flyzone.ai/" />
+                  <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+                  <meta property="og:url" content="https://flyzone.ai/" />
+                  <meta property="og:type" content="website" />
+                </Helmet>
     <div
       className={`row ${chatSection ? "flex-column-reverse flex-lg-row " : ""
         }`}
@@ -346,6 +359,7 @@ const LeaderBoard = ({
         </section>
       </div>
     </div>
+    </>
   );
 };
 

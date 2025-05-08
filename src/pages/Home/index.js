@@ -13,6 +13,7 @@ import "../../assets/css/LeaderBoard.css";
 import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
 import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
+import { Helmet } from "react-helmet";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -21,6 +22,18 @@ export default function Home() {
   const line2 = t("detail.line2");
   return (
     <div>
+       <Helmet>
+        <title>FlyZone | AI Powered IT Solutions for Sports & Entertainment Industry 
+        </title>
+        <meta
+          name="description"
+          content=" Discover FlyZone's AI-driven IT solutions tailored for the sports and entertainment industry, enhancing engagement, operations, security, and fan experience."
+        />
+        <link rel="canonical" href="https://flyzone.ai/" />
+        <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+        <meta property="og:url" content="https://flyzone.ai/" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       {/* Main Section */}
       <div className="main-hero-section layout-space ">
         <div className="container ">

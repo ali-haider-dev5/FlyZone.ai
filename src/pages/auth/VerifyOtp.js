@@ -10,7 +10,7 @@ import { convertToFormData } from "../../utils/helpers";
 import { StarImages } from "../../utils/common";
 import "../../assets/css/login.css";
 import "react-toastify/dist/ReactToastify.css";
-
+import { Helmet } from "react-helmet";
 export default function VerifyOtp() {
   const [otp, setOtp] = useState(["", "", "", "", ""]);
   const inputRefs = [useRef(), useRef(), useRef(), useRef(), useRef()];
@@ -87,6 +87,17 @@ export default function VerifyOtp() {
 
   return (
     <>
+         <Helmet>
+            <title> OTP Verification | FlyZone</title>
+            <meta
+              name="description"
+              content="FlyZone powers sports and businesses with tailored IT, AI, and data solutions—enhancing operations, engagement, security, and long-term competitive growth."
+            />
+            <link rel="canonical" href="https://flyzone.ai/marketing" />
+            <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
+            <meta property="og:url" content="https://flyzone.ai/about-us" />
+            <meta property="og:type" content="website" />
+          </Helmet>
       <ToastContainer />
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="otp-right">
