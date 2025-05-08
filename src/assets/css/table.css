@@ -2,9 +2,9 @@
   border-radius: 10.99px;
   padding: 0;
   box-shadow: none;
-
+  background-color: #de6c6c;
   overflow: auto;
-  height: calc(100vh - 368px)};
+  height: calc(100vh - 300px)};
 
 
 .custom-scroll-body {

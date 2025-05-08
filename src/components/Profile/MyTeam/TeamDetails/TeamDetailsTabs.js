@@ -3,6 +3,7 @@ import { TeamDetailsTabsWrapper } from "./style";
 import PaymentSummary from "./PaymentCategories";
 import TeamMembers from "./TeamMembers";
 import TeamPhotos from "./TeamPhotos";
+import LeaderBoard from "../../../../pages/LeaderBoard/index";
 
 function TeamDetailsTabs() {
   return (
@@ -13,30 +14,30 @@ function TeamDetailsTabs() {
           id="pills-tab"
           role="tablist"
         >
-          <li class="nav-item" role="presentation">
+          {/* <li class="nav-item" role="presentation">
             <button
               class="nav-link active"
-              style={{ color: "#8F9099" }}
-              id="pills-home-tab"
+style={{ color: "#8F9099" , textAlign : 'center' }}
+              id="pills-payment-tab"
               data-bs-toggle="pill"
-              data-bs-target="#pills-home"
+              data-bs-target="#pills-payment"
               type="button"
               role="tab"
-              aria-controls="pills-home"
+              aria-controls="pills-payment"
               aria-selected="true"
             >
               Categories & Payments
             </button>
-          </li>
+          </li> */}
           <li class="nav-item" role="presentation">
             <button
-              class="nav-link tab"
-              id="pills-profile-tab"
+              class="nav-link active"
+              id="pills-members-tab"
               data-bs-toggle="pill"
-              data-bs-target="#pills-profile"
+              data-bs-target="#pills-members"
               type="button"
               role="tab"
-              aria-controls="pills-profile"
+              aria-controls="pills-members"
               aria-selected="false"
             >
               Team Members
@@ -45,57 +46,70 @@ function TeamDetailsTabs() {
           <li class="nav-item" role="presentation">
             <button
               class="nav-link tab"
-              id="pills-contact-tab"
+              id="pills-photos-tab"
               data-bs-toggle="pill"
-              data-bs-target="#pills-contact"
+              data-bs-target="#pills-photos"
               type="button"
               role="tab"
-              aria-controls="pills-contact"
+              aria-controls="pills-photos"
               aria-selected="false"
             >
               Team Photos
             </button>
           </li>
-          <li class="nav-item" role="presentation">
+          {/* <li class="nav-item" role="presentation">
             <button
               class="nav-link tab"
-              id="pills-contact-tab"
+              id="pills-list-tab"
               data-bs-toggle="pill"
-              data-bs-target="#pills-contact"
+              data-bs-target="#pills-list"
               type="button"
               role="tab"
-              aria-controls="pills-contact"
+              aria-controls="pills-list"
               aria-selected="false"
             >
               Team Catch List
             </button>
-          </li>
+          </li> */}
         </ul>
         <div class="tab-content" id="pills-tabContent">
-          <div
+          {/* <div
             class="tab-pane fade show active"
-            id="pills-home"
+            id="pills-payment"
             role="tabpanel"
-            aria-labelledby="pills-home-tab"
+            aria-labelledby="pills-payment-tab"
           >
             <PaymentSummary />
-          </div>
+          </div> */}
           <div
-            class=" tab-pane fade"
-            id="pills-profile"
+            class=" tab-pane fade show active"
+            id="pills-members"
             role="tabpanel"
-            aria-labelledby="pills-profile-tab"
+            aria-labelledby="pills-members-tab"
           >
             <TeamMembers />
           </div>
           <div
             class="tab-pane fade"
-            id="pills-contact"
+            id="pills-photos"
             role="tabpanel"
-            aria-labelledby="pills-contact-tab"
+            aria-labelledby="pills-photos-tab"
           >
             <TeamPhotos />
           </div>
+          {/* <div
+            class="tab-pane fade"
+            id="pills-list"
+            role="tabpanel"
+            aria-labelledby="pills-list-tab"
+          >
+            <LeaderBoard
+              label
+              chatBox
+              defaultChatState={false}
+              pageType="home"
+            />
+          </div> */}
         </div>
       </div>
     </TeamDetailsTabsWrapper>

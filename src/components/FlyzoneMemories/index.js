@@ -21,10 +21,9 @@ export default function FlyzoneMemories() {
   const [showCommentModal, setShowCommentModal] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
   const [activeImage, setActiveImage] = useState(null);
-  const user =  JSON.parse(localStorage.getItem("user"))
-  const userId = user?.id
+  const user = JSON.parse(localStorage.getItem("user"));
+  const userId = user?.id;
 
-  console.log(userId);
   const [newComment, setNewComment] = useState("");
   const [submittingComment, setSubmittingComment] = useState(false);
   const currentUser = useSelector((state) => state.user.user);
@@ -81,7 +80,6 @@ export default function FlyzoneMemories() {
     try {
       const response = await getData();
       const data = response?.data?.socialEvents;
-      console.log(data, "Data is here for the memories x");
       setMemories(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Failed to fetch social events:", error);
@@ -91,7 +89,6 @@ export default function FlyzoneMemories() {
   useEffect(() => {
     fetchSocialEvents();
   }, [activeCommentEvent]);
-  console.log(activeCommentEvent?.comments, "active comments ");
 
   const handleInteractionUpdate = async (eventId, type, likedByUser) => {
     const action = type === "like" ? (likedByUser ? "unlike" : "like") : type;
@@ -194,6 +191,12 @@ export default function FlyzoneMemories() {
                 />
               ))}
           </div>
+          <button
+            className="btn btn-outline-primary see-all-btn"
+            onClick={handleNavigate}
+          >
+            See All
+          </button>
         </div>
       </div>
 
@@ -222,7 +225,7 @@ export default function FlyzoneMemories() {
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
-              <div className="comment-main d-flex flex-column">
+              <div className="comment-main d-flex flex-column justify-content-between">
                 <div className="comment-header d-flex flex-row">
                   <div className="comment-title-main">
                     <div className="comment-title">Comments</div>

@@ -1,17 +1,31 @@
 import styled from "styled-components";
 
 export const MyTeamWrapper = styled.div`
+  .team-banner {
+    background-color: #ffffff;
+    border: 1.04px solid #eaecf0;
+    border-radius: 12.47px;
+  }
+
   .team-main {
     background-color: #ffffff;
-    border-radius: 12.5px;
-    padding-bottom: 40px;
-  }
-  .team-headings {
-    border-bottom: 1px solid #eaecf0;
+    border-radius:  10.99px 10.99px 0 0 ;
     padding: 20px;
+  }
+  .custom-table-responsive {
+    border-radius: 0 0 10.99px 10.99px;
+    border-top :  1px solid #e0e0e0;
+    padding : 1rem;
+
+  }
+  .custom-table thead th {
+  border-right: none;
+}
+  .team-headings {
     display: flex;
     flex-direction: column;
     gap: 12px;
+
 
     .team-title {
       font-size: 26px;
@@ -68,7 +82,7 @@ export const MyTeamWrapper = styled.div`
     border: 1px solid #0584fa;
     border-radius: 8px;
     background-color: #ffffff;
-    padding: 10px 20px;
+    /* padding: 10px 20px; */
     color: #0584fa;
     font-size: 16px;
     font-weight: 600;

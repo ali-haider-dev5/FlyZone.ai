@@ -98,10 +98,17 @@ export const TeamDetailsTabsWrapper = styled.div`
   .team-details-header {
     border: 1px solid #d0d5dd;
     border-radius: 6px;
+    
   }
 
+  .team-details-header .nav-link {
+  text-align: center;
+  width: 100%;
+  color: #8F9099;
+}
+
   .nav-item {
-    width: 25%;
+    width: 50%;
     @media (max-width: 576px) {
       width: 100%;
     }

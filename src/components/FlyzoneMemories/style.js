@@ -142,7 +142,7 @@ export const CommentWrpper = styled.div`
   }
 
   .all-comments {
-    height: 400px;
+    height: 100%;
     overflow-y: auto;
     margin-block: 20px;
     margin-inline: 8px;

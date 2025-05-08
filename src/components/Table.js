@@ -11,6 +11,8 @@ const Table = ({
   isEditable = false,
   isDeletable = false,
   heightClassName,
+  disableContainer,
+  tableType = "OtherType",
 }) => {
   const [popoverRow, setPopoverRow] = useState(null);
 
@@ -30,7 +32,8 @@ const Table = ({
 
   return (
     <div
-      className={`container-xxl p-0 bg-white ${
+      className={` p-0 bg-white 
+    ${!disableContainer ? "container-xxl" : ""}
         heightClassName ? heightClassName : "custom-table-responsive"
       }`}
     >
@@ -146,9 +149,11 @@ const Table = ({
                             className="position-relative align-middle p-3"
                           >
                             {cell.render("Cell")}
-                            {popoverRow === rowIndex && cellIndex === 0 && (
-                              <div className="tooltip-text">{tooltip}</div>
-                            )}
+                            {popoverRow === rowIndex &&
+                              cellIndex === 0 &&
+                              tableType === "OtherType" && (
+                                <div className="tooltip-text">{tooltip}</div>
+                              )}
                           </td>
                         );
                       })}

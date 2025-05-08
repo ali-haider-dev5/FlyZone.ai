@@ -1,24 +1,27 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
-import {
-  ProfileSwitch,
-  ProfileSwitchButton,
-  Arrow,
-  ProfileSwitchMenu,
-  ProfileSwitchItem,
-} from "./style";
+import React, { useState, useMemo, useEffect } from "react";
 import Table from "../../Table";
-import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 import { MyTeamWrapper } from "./style";
+import Select from "../../../components/Select";
+import { useGetOneUserMutation } from "../../../features/user/api";
+import { useSelector } from "react-redux";
+import { useTeam } from "./TeamContext";
 
 const OPTIONS = [
-  { key: "captain", label: "As a Captain" },
-  { key: "member", label: "As a Team Member" },
+  { value: "captain", label: "Captain" },
+  { value: "member", label: "Member" },
 ];
 
-function TeamList({ initialType, onSelectTeam }) {
-  const [open, setOpen] = useState(false);
-  const [profileType, setProfileType] = useState(initialType);
-  const ref = useRef(null);
+function TeamList({ onSelectTeam }) {
+  const userId = useSelector((state) => state?.user?.user?.id);
+  const token = useSelector((state) => state?.user?.token);
+  const { selectTeam } = useTeam();
+
+  const [selectedOption, setSelectedOption] = useState({
+    value: "captain",
+    label: "Captain",
+  });
+  const [userProfile, setUserProfile] = useState(null);
+  const [GetUserProfile] = useGetOneUserMutation();
 
   const columns = useMemo(
     () => [
@@ -35,41 +38,69 @@ function TeamList({ initialType, onSelectTeam }) {
               padding: 0,
               cursor: "pointer",
             }}
-            onClick={() => onSelectTeam(row.original.id)}
+            onClick={() => {
+              onSelectTeam(row.original)
+              selectTeam({ ...row.original, role: selectedOption.value });
+            }
+            }
+
           >
             {row.original.team}
           </button>
         ),
       },
       { Header: "Tournament", accessor: "tournament" },
-    ],
-    [onSelectTeam]
+    ],  
+    [onSelectTeam, selectedOption, selectTeam]
   );
 
-  const availableTeams = useMemo(
-    () => [
-      { id: "3", sr: 1, team: "Pirates", tournament: "Summer Slam" },
-      { id: "4", sr: 2, team: "Buccaneers", tournament: "Autumn Open" },
-    ],
-    []
-  );
+  const availableTeams = useMemo(() => {
+    if (!userProfile) return [];
+    const selectedEvents =
+      selectedOption.value === "captain"
+        ? userProfile.registeredEventsAsCaptain
+        : userProfile.registeredEventsAsTeamMember;
 
-  useEffect(() => {
-    const onClickOutside = (e) => {
-      if (ref.current && !ref.current.contains(e.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, []);
+    if (!selectedEvents || selectedEvents.length === 0) return [];
 
-  const currentLabel = OPTIONS.find((o) => o.key === profileType)?.label;
+    return selectedEvents.map((event, index) => ({
+      ...event,
+      id: event.eventId,
+      sr: index + 1,
+      team: userProfile.boatName,
+      tournament: event.eventName,
+      image: event.imageUrl,
+    }));
+  }, [userProfile, selectedOption]);
+
   const teamsToShow = availableTeams;
+  const optionsDataEvents = OPTIONS.map((x) => ({
+    value: x.value,
+    label: x.label,
+    id: x.id,
+  }));
+  const handleDropdownChange = (selected) => {
+    setSelectedOption(selected);
+  };
+
+  const fetchData = async () => {
+    try {
+      const profileRes = await GetUserProfile({ token, id: userId });
+      if (profileRes?.data?.user) {
+        setUserProfile(profileRes.data.user);
+     
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  useEffect(() => {
+    fetchData();
+  }, [userId]);
 
   return (
     <MyTeamWrapper>
-      <div className="team-headings d-flex flex-row align-items-center justify-content-between">
+      <div className=" team-headings d-flex flex-row align-items-center justify-content-between">
         <div>
           <div className="team-title">My Teams</div>
           <div className="team-content">
@@ -77,32 +108,25 @@ function TeamList({ initialType, onSelectTeam }) {
             member.
           </div>
         </div>
-
-        <ProfileSwitch ref={ref}>
-          <ProfileSwitchButton onClick={() => setOpen((o) => !o)}>
-            {currentLabel}
-            <Arrow />
-          </ProfileSwitchButton>
-          {open && (
-            <ProfileSwitchMenu>
-              {OPTIONS.map((opt) => (
-                <ProfileSwitchItem
-                  key={opt.key}
-                  onClick={() => {
-                    setProfileType(opt.key);
-                    setOpen(false);
-                  }}
-                >
-                  {opt.label}
-                </ProfileSwitchItem>
-              ))}
-            </ProfileSwitchMenu>
-          )}
-        </ProfileSwitch>
+        <Select
+          options={optionsDataEvents}
+          value={selectedOption}
+          onChange={handleDropdownChange}
+          placeholder="Select Options"
+        />
       </div>
 
       <div className="teams-card d-flex flex-column justify-content-center">
         <div className="teams-card-content">
+          <Table
+            columns={columns}
+            data={teamsToShow}
+            heightClassName="custom-table-responsive"
+            disableContainer={true}
+            tableType="TeamMembers"
+          />
+          {/* {teamsToShow.length > 0 ? (
+          
           {teamsToShow.length > 0 ? (
             <Table
               columns={columns}
@@ -122,7 +146,7 @@ function TeamList({ initialType, onSelectTeam }) {
                 <button>See Tournaments</button>
               </div>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </MyTeamWrapper>

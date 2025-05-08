@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { FaRegHeart, FaHeart, FaRegComment } from "react-icons/fa";
 import { PiShareFatBold } from "react-icons/pi";
 import {
@@ -8,6 +8,36 @@ import {
   FaPinterestSquare,
   FaWhatsappSquare,
 } from "react-icons/fa";
+
+const Loader = () => (
+  <div className="d-flex justify-content-center align-items-center w-100 h-100">
+    <div className="spinner-border text-primary" role="status"></div>
+  </div>
+);
+const ImageWithLoader = ({ src, alt, className = "", ...props }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  return (
+    <div className={`position-relative ${className} h-100`}>
+      {!isLoaded && (
+        <div className="position-absolute top-50 start-50 translate-middle">
+          <Loader />
+        </div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setIsLoaded(true)}
+        className=" img-fluid "
+        style={{
+          opacity: isLoaded ? 1 : 0,
+          transition: "opacity 0.3s ease-in-out",
+        }}
+        {...props}
+      />
+    </div>
+  );
+};
 export const MemoryCard = ({
   image,
   likes = 0,
@@ -39,6 +69,8 @@ export const MemoryCard = ({
     onInteract("share");
 
     const encodedUrl = encodeURIComponent(image);
+
+    console.log(encodedUrl);
     let shareUrl = "";
 
     switch (platform) {
@@ -75,8 +107,14 @@ export const MemoryCard = ({
 
   return (
     <div className="memories-card d-flex flex-column justify-content-center align-items-center">
-      <div className="memories-image" onClick={onCommentClick}>
-        <img src={image} alt="Memory" loading="lazy" />
+      <div
+        className="memories-image"
+        onClick={onCommentClick}
+        style={{ minHeight: "200px" }}
+      >
+        <Suspense fallback={<Loader />}>
+          <ImageWithLoader src={image} alt="Memory" />
+        </Suspense>
       </div>
       <div className="post-content d-flex flex-row justify-content-end align-items-center">
         <div
@@ -128,20 +166,20 @@ export const MemoryCard = ({
               >
                 <FaFacebookSquare size={24} color="#4267B2" />
               </div>
-              <div
+              {/* <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("twitter")}
                 title="Twitter"
               >
                 <FaTwitterSquare size={24} color="#1DA1F2" />
-              </div>
-              <div
+              </div> */}
+              {/* <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("linkedin")}
                 title="LinkedIn"
               >
                 <FaLinkedin size={24} color="#0077B5" />
-              </div>
+              </div> */}
               <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("pinterest")}
@@ -149,13 +187,13 @@ export const MemoryCard = ({
               >
                 <FaPinterestSquare size={24} color="#E60023" />
               </div>
-              <div
+              {/* <div
                 style={{ cursor: "pointer" }}
                 onClick={() => handleShareClick("whatsapp")}
                 title="WhatsApp"
               >
                 <FaWhatsappSquare size={24} color="#25D366" />
-              </div>
+              </div> */}
             </div>
           )}
         </div>

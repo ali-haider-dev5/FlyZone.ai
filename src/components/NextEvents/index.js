@@ -66,13 +66,12 @@ export const EventCard = ({
               >
                 {t("learnMore")}
               </button>
-              {!event.comingSoon && (
+              {!event.comingSoon && new Date(event.endDate) > new Date() && (
                 <button
                   className={`btn event-btn-1 w-50 ${
                     isMain ? "event-button" : "sub-event-button"
                   }`}
                   id="event-btn-2"
-                  disabled={new Date(event.endDate) < new Date()}
                   onClick={onRegister}
                 >
                   {t("register")}
@@ -97,6 +96,8 @@ const NextEvents = () => {
   const [getEvents, { isLoading }] = useGetAllTournamentEventMutation();
   const [eventData, setEventData] = useState([]);
   const navigate = useNavigate();
+  const [visibleCount, setVisibleCount] = useState(4);
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     const fetchTournaments = async () => {
@@ -159,7 +160,9 @@ const NextEvents = () => {
             </div>
           )}
 
-          {getEventRows(remainingEvents).map((row, rowIndex) => (
+          {getEventRows(
+            expanded ? remainingEvents : remainingEvents.slice(0, 4)
+          ).map((row, rowIndex) => (
             <div
               key={`row-${rowIndex}`}
               className="d-flex flex-column flex-lg-row gap-3 mb-3"
@@ -169,6 +172,16 @@ const NextEvents = () => {
               )}
             </div>
           ))}
+          {remainingEvents.length > 4 && (
+            <div className="d-flex justify-content-center my-4">
+              <button
+                className="btn btn-outline-primary learn-more-btnn"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? "Load Less" : "Load More"}
+              </button>
+            </div>
+          )}
         </>
       )}
     </NextEventsWrapper>

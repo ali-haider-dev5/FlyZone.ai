@@ -12,18 +12,71 @@ const OurPodcastWrpper = Styled.div`
     padding: 0 4rem;
     }
 
-  
-
     .podcast-container {
   gap: 10px; 
   padding-inline: 2.5rem;
   align-items: stretch; 
 }
+  .podcast-page-container{
+    gap: 10px; 
+  align-items: stretch; 
+  }
+
+ 
+
+
+  .search-bar{
+  border: 0.92px solid #0584FA;
+  border-radius: 10.99px;
+  width: 70%;
+  margin-inline: auto;
+  background-color: #ffffff;
+  }
+   .search-input{
+  width: 95%;
+  }
+
+  .search-input input{
+  border: 0px !important;
+  border-radius :10.99px !important;
+  }
+
+  .form-control:focus {
+  box-shadow: none !important;
+}
+
+
+  .border-search{
+  border-left: 0.92px solid #0584FA;
+  width: 5%;
+  
+  }
+
+  .border-search button{
+  border: 0px !important;
+  background-color: transparent !important;
+  
+  }
 
 .podcast-video {
-  width: 70%;
-  height: full; 
+  min-width: 70%;
   display: flex;
+}
+.podcast-sub-heading{
+text-align: start;
+width: 100%;
+padding: 1rem 1.4rem;
+}
+.podcast-sub-heading span{
+color: #0C3DF2
+
+}
+
+.podcast-para{
+width: 70%;
+text-align: center;
+margin-inline:auto;
+
 }
 
 .podcast-video iframe {
@@ -35,7 +88,17 @@ const OurPodcastWrpper = Styled.div`
 
 .comment-main {
   background-color: #FFFFFF;
+  min-width: 30%;
+  border-radius: 9.74px;
+  height: 100%; /* NEW */
+  display: flex; /* NEW */
+  flex-direction: column; /* NEW: to let comments and input take vertical space */
+}
+
+.comment-page-main {
+  background-color: #FFFFFF;
   width: 30%;
+  border: 0.5px solid #E5E7EB;
   border-radius: 9.74px;
   height: 100%; /* NEW */
   display: flex; /* NEW */
@@ -139,16 +202,34 @@ const OurPodcastWrpper = Styled.div`
 
     .podcast-tiles{
     width: 100%;
-    margin: 3rem 0rem 
+    margin: 1rem 0rem 
+    }
+
+    .podcast-page-tiles{
+    width:100%;
+    margin: 0 3rem;
     }
 
     .tile{
-    width: 100%;
+    // width: 100%;
     height: 300px;
     padding-inline: 10px;
     }
 
-    .tile iframe{
+    .tile-podcast{
+      width: 100%;
+    height: 300px;
+    
+    }
+
+    .tile-podcast iframe{
+      width: 100%;
+    height: 100%;
+    object-fit: cover;
+  border-radius: 10.79px;
+    }
+
+    .tile  iframe{
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -159,10 +240,15 @@ const OurPodcastWrpper = Styled.div`
 @media (max-width: 1200px) {
  .podcast-video{
     width: 100%;
+    height: 70vh;
     }
+
   .comment-main{
     width:100%;
     }
+  .comment-page-main{
+  width:100%;
+  }
 
     .podcast-tiles{
     width: 90%;
@@ -182,9 +268,15 @@ const OurPodcastWrpper = Styled.div`
     padding-inline: 1rem;
     }
 
+
     .podcast-tiles{
     width: 100%;
     }
+
+    .podcast-sub-heading 
+    {
+    text-align:center;
+}
 
      .tile{
     width: 100%;
