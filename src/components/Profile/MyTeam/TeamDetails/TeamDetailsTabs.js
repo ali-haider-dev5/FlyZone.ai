@@ -14,10 +14,10 @@ function TeamDetailsTabs() {
           id="pills-tab"
           role="tablist"
         >
-          <li class="nav-item" role="presentation">
+          {/* <li class="nav-item" role="presentation">
             <button
               class="nav-link active"
-              style={{ color: "#8F9099" }}
+style={{ color: "#8F9099" , textAlign : 'center' }}
               id="pills-payment-tab"
               data-bs-toggle="pill"
               data-bs-target="#pills-payment"
@@ -28,10 +28,10 @@ function TeamDetailsTabs() {
             >
               Categories & Payments
             </button>
-          </li>
+          </li> */}
           <li class="nav-item" role="presentation">
             <button
-              class="nav-link tab"
+              class="nav-link active"
               id="pills-members-tab"
               data-bs-toggle="pill"
               data-bs-target="#pills-members"
@@ -73,16 +73,16 @@ function TeamDetailsTabs() {
           </li> */}
         </ul>
         <div class="tab-content" id="pills-tabContent">
-          <div
+          {/* <div
             class="tab-pane fade show active"
             id="pills-payment"
             role="tabpanel"
             aria-labelledby="pills-payment-tab"
           >
             <PaymentSummary />
-          </div>
+          </div> */}
           <div
-            class=" tab-pane fade"
+            class=" tab-pane fade show active"
             id="pills-members"
             role="tabpanel"
             aria-labelledby="pills-members-tab"

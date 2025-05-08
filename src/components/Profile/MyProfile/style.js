@@ -6,6 +6,10 @@ export const MyProfileWrapper = styled.div`
     justify-content: end;
     padding: 4px 4px 10px;
   }
+  .profile-info{
+    padding : 1rem
+
+  }
   .edit-profile button {
     border: 1px solid #0584fa;
     border-radius: 8px;
@@ -52,8 +56,6 @@ export const MyProfileWrapper = styled.div`
   }
 
   .profile-data {
-    width: 30%;
-    height: 100%;
     min-height: 550px;
     background-color: #ffffff;
     border-radius: 12px;
@@ -89,25 +91,22 @@ export const MyProfileWrapper = styled.div`
 
   .profile-data-img {
     position: absolute;
-    top: -67px;
+    top: -56px;
   }
 
   .profile-name {
     width: 100%;
-    font-size: 30px;
+    font-size: 20px;
     color: #0584fa;
     font-weight: 700;
-    margin: 60px 0px 0px;
     text-align: center;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #e6e6ea;
   }
 
   .info-item {
     font-size: 16px;
     font-weight: 400;
     color: #333;
-    border-bottom: 1px solid #e6e6ea;
+    border-top: 1px solid #e6e6ea;
     padding-inline: 15px;
     padding-block: 20px;
 

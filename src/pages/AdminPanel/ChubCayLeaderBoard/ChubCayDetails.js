@@ -22,7 +22,7 @@ const FishDetails = () => {
 
   const [loading, setLoading] = useState(false);
   const [scoringData, setScoringData] = useState([]);
-  const [isModalVisible, setIsModalVisible] = useState(false); // This controls the Modal visibility
+  const [isModalVisible, setIsModalVisible] = useState(false); 
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [catchUpTime, setCatchUpTime] = useState("");
 
