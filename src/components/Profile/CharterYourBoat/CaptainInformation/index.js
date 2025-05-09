@@ -13,11 +13,13 @@ const CaptainInformation = () => {
         <h5 className="fw-bold mb-3">Captain's Information</h5>
         <div className=" align-items-center mb-4 d-flex flex-row ">
           <div className="captain-img">
+
             <img
               src={CaptainImg}
               alt="Captain"
               className="img-fluid rounded "
             />
+
           </div>
           <div className=" d-flex flex-column w-50">
             <div className=" mb-2 d-flex flex-row">
@@ -138,14 +140,14 @@ const CaptainInformation = () => {
           <div className=" boat-info-img  ">
             <div className="">
               <div className="col-12">
-                <img
+                {<img
                   src={BoatImg1}
                   alt="Main Boat"
                   className="img-fluid rounded"
-                />
+                />}
               </div>
               <div className="row  py-2">
-                {[BoatImg2, BoatImg3, BoatImg4].map((img, idx) => (
+               {[BoatImg2, BoatImg3, BoatImg4].map((img, idx) => (
                   <div className="boat-sub-img col-4" key={idx}>
                     <img
                       src={img}
