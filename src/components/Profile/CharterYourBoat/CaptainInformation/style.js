@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const CaptainInformationWrapper = styled.div`
   .captain-img {
-    width: 50%;
+    // width: 50%;
     height: 260px;
   }
   .captain-img img {
@@ -21,10 +21,16 @@ export const CaptainInformationWrapper = styled.div`
     background-color: #f9f9f9;
     border-radius: 8px;
   }
-  .bg-gradient {
-    background: linear-gradient(#0771ef, #15aafc);
+
+  .form-gradient {
+    background: linear-gradient(to bottom, #0771ef, #15aafc);
     border-radius: 8px;
     color: #ffffff;
+  }
+
+  .form-gradient::placeholder {
+    color: #ffffff;
+    opacity: 1;
   }
 
   .boat-info {
