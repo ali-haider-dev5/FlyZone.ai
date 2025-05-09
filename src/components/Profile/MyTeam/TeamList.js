@@ -3,6 +3,8 @@ import Table from "../../Table";
 import { MyTeamWrapper } from "./style";
 import Select from "../../../components/Select";
 import { useGetOneUserMutation } from "../../../features/user/api";
+import MyTeamImage from "../../../assets/images/MyTeamBg.png";
+
 import { useSelector } from "react-redux";
 import { useTeam } from "./TeamContext";
 
@@ -39,18 +41,16 @@ function TeamList({ onSelectTeam }) {
               cursor: "pointer",
             }}
             onClick={() => {
-              onSelectTeam(row.original)
+              onSelectTeam(row.original);
               selectTeam({ ...row.original, role: selectedOption.value });
-            }
-            }
-
+            }}
           >
             {row.original.team}
           </button>
         ),
       },
       { Header: "Tournament", accessor: "tournament" },
-    ],  
+    ],
     [onSelectTeam, selectedOption, selectTeam]
   );
 
@@ -88,7 +88,6 @@ function TeamList({ onSelectTeam }) {
       const profileRes = await GetUserProfile({ token, id: userId });
       if (profileRes?.data?.user) {
         setUserProfile(profileRes.data.user);
-     
       }
     } catch (error) {
       console.error(error);
@@ -100,7 +99,7 @@ function TeamList({ onSelectTeam }) {
 
   return (
     <MyTeamWrapper>
-      <div className=" team-headings d-flex flex-row align-items-center justify-content-between">
+      <div className=" team-headings team-main d-flex flex-row align-items-center justify-content-between">
         <div>
           <div className="team-title">My Teams</div>
           <div className="team-content">
@@ -118,20 +117,13 @@ function TeamList({ onSelectTeam }) {
 
       <div className="teams-card d-flex flex-column justify-content-center">
         <div className="teams-card-content">
-          <Table
-            columns={columns}
-            data={teamsToShow}
-            heightClassName="custom-table-responsive"
-            disableContainer={true}
-            tableType="TeamMembers"
-          />
-          {/* {teamsToShow.length > 0 ? (
-          
           {teamsToShow.length > 0 ? (
             <Table
               columns={columns}
               data={teamsToShow}
               heightClassName="custom-table-responsive"
+              disableContainer={true}
+              tableType="TeamMembers"
             />
           ) : (
             <div className="team-empty m-auto d-flex flex-column align-items-center justify-content-center">
@@ -145,8 +137,9 @@ function TeamList({ onSelectTeam }) {
               <div className="see-tournaments">
                 <button>See Tournaments</button>
               </div>
+              
             </div>
-          )} */}
+          )}
         </div>
       </div>
     </MyTeamWrapper>

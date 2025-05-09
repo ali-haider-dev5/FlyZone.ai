@@ -8,7 +8,7 @@ export const ForumApi = createApi({
   endpoints: (builder) => ({
     GetCategory: builder.mutation({
       query: () => ({
-        url: `/forum-categories`,
+        url: `/forum/category/all`,
         method: "GET",
       }),
     }),
@@ -36,6 +36,28 @@ export const ForumApi = createApi({
         method: "GET",
       }),
     }),
+    EditForumsTypes: builder.mutation({
+      query: ({ id, title }) => {    
+        return {
+          url: `forum/type/update/${id}`,
+          method: "PUT",
+          body: { title },
+        };
+      },
+    }),
+    EditCategoryTypes: builder.mutation({
+      query: ({ id, title, forumType }) => {
+        return {
+          url: `/forum/category/update/${id}`,
+          method: "PUT",
+          body: {
+            title,
+            forumType,
+          },
+        };
+      },
+    }),    
+    
     GetSubCategory: builder.mutation({
       query: (value) => ({
         url: `/forum-subcategories?name=${value}`,
@@ -51,7 +73,7 @@ export const ForumApi = createApi({
     }),
     CreateCategory: builder.mutation({
       query: (data) => ({
-        url: `/forum-categories`,
+        url: `/forum/category/create`,
         method: "POST",
         body: data,
       }),
@@ -98,14 +120,14 @@ export const ForumApi = createApi({
       }),
     }),
     DeleteCategory: builder.mutation({
-      query: (data) => ({
-        url: `/forum-categories/${data}`,
+      query: (id) => ({
+        url: `/forum/category/delete/${id}`,
         method: "DELETE",
       }),
     }),
     DeleteTypes: builder.mutation({
-      query: (data) => ({
-        url: `/forum-types/${data}`,
+      query: (id) => ({
+        url: `/forum/type/delete/${id}`,
         method: "DELETE",
       }),
     }),
@@ -135,5 +157,7 @@ export const {
   useGetOneThreadCommentsMutation,
   useGetSubCategoryMutation,
   useGetForumsTypesMutation,
-  useGetThreadRepliesCommentsMutation
+  useGetThreadRepliesCommentsMutation,
+  useEditForumsTypesMutation,
+  useEditCategoryTypesMutation,
 } = ForumApi;
