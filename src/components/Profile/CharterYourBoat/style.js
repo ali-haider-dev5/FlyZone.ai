@@ -306,4 +306,26 @@ export const CharterYourBoatWrapper = styled.div`
 
     border-radius: 5px;
   }
+  .see-boats {
+    display: flex;
+    justify-content: end;
+    padding: 4px 4px 10px;
+  }
+  .see-boats button {
+    border: 1px solid #0584fa;
+    border-radius: 8px;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    color: #0584fa;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .see-boats button:hover {
+    background-color: #0584fa;
+    color: #ffffff;
+    transform: scale(1.05);
+  }
 `;
