@@ -13,9 +13,6 @@ import Button from "../../../components/Button/index";
 import { Stepper, Step } from "react-form-stepper";
 import CaptainInformation from "./CaptainInformation";
 
-
-
-// Input Field
 const InputField = ({
   label,
   type = "text",
@@ -33,7 +30,6 @@ const InputField = ({
   </InputWrapper>
 );
 
-// Schedule Wrapper
 const ScheduleSection = ({ title, children, notVisible }) => (
   <div className="event-box bg-white">
     <h5>{title}</h5>
@@ -66,7 +62,6 @@ function CharterYourBoat() {
     if (formStep < TOTAL_STEPS - 1) {
       nextStep();
     } else {
-      // final submit
       console.log("Submitting form", data);
     }
   };
@@ -77,7 +72,6 @@ function CharterYourBoat() {
 
   const prevStep = () => {
     setFormStep((prevStep) => Math.max(prevStep - 1, 0));
-
   };
 
   const [showCaptainInfo, setShowCaptainInfo] = useState(false);
@@ -92,7 +86,6 @@ function CharterYourBoat() {
   return (
     <CharterYourBoatWrapper>
       <div className="charter-your-boat-banner">
-        {/* Header */}
         <div className="charter-your-boat-headings d-flex flex-row align-items-center justify-content-between">
           <div>
             <div className="charter-your-boat-title">Charter Your Boat</div>
@@ -105,7 +98,6 @@ function CharterYourBoat() {
           </button>
         </div>
 
-
         {!showForm ? (
           <div className="charter-your-boats-card d-flex flex-column justify-content-center">
             <div className="charter-your-boats-card-content">
@@ -117,11 +109,9 @@ function CharterYourBoat() {
                   You have no boat to charter.
                 </div>
                 <div className="see-boats">
-
                   <button onClick={() => setShowForm(true)}>
                     Charter Your Boat
                   </button>
-
                 </div>
               </div>
             </div>
@@ -130,8 +120,6 @@ function CharterYourBoat() {
           <AddEventWrapper>
             {data > 0 ? (
               <>
-                {/* sameen changing */}
-
                 {showCaptainInfo ? (
                   <>
                     {" "}
@@ -149,7 +137,6 @@ function CharterYourBoat() {
                 ) : (
                   <>
                     <div className="d-flex flex-column">
-                      {/* Occupied Boats */}
                       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
                         <div className="charter-your-boat-heading">
                           Occupied Boats
@@ -268,7 +255,6 @@ function CharterYourBoat() {
                   ))}
                 </Stepper>
                 <form onSubmit={handleSubmit(onSubmit)}>
-                  {/* Boat Information Step no 01 */}
                   {formStep >= 0 && (
                     <div className="row">
                       <div className="col-md-6">
@@ -348,7 +334,6 @@ function CharterYourBoat() {
                       </div>
                     </div>
                   )}
-                  {/* Available for Step no 02 */}
                   {formStep >= 1 && (
                     <>
                       <div className="row p-4 pt-0">
@@ -495,7 +480,6 @@ function CharterYourBoat() {
               </>
             )}
           </AddEventWrapper>
-
         )}
       </div>
     </CharterYourBoatWrapper>
