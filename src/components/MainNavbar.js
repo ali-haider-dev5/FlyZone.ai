@@ -404,14 +404,14 @@ const MainNavbar = () => {
                               </div>
                             </a>
                           </li>
-                          <li>
+                          {/* <li>
                             <a
                               className="nav-anchor dropdown-item pt-2"
                               href="/profile/update"
                             >
                               {t("edit")} {t("profile")}
                             </a>
-                          </li>
+                          </li> */}
                           <li>
                             <a
                               className="nav-anchor dropdown-item pt-2"
