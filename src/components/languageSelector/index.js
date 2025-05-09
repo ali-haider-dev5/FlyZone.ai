@@ -6,8 +6,7 @@ import Select from "../Select";
 const languageOptions = [
   { label: "English", value: "en" },
   { label: "العربية", value: "ar" },
-{ label: "日本語", value: "ja" },
-
+  { label: "日本語", value: "ja" },
 ];
 
 const countryToLang = {
@@ -18,13 +17,13 @@ const countryToLang = {
 
 const LanguageSelector = () => {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = useState(localStorage.getItem("language") || "");
+  const [language, setLanguage] = useState(null);
 
   useEffect(() => {
-    if (language) {
-      i18next.changeLanguage(language);
-      document.body.dir = i18n.dir(language);
-      localStorage.setItem("language", language);
+    const savedLang = localStorage.getItem("language");
+
+    if (savedLang) {
+      setLanguage(savedLang);
     } else {
       fetch("http://ip-api.com/json")
         .then((res) => res.json())
@@ -37,19 +36,28 @@ const LanguageSelector = () => {
           setLanguage("en");
         });
     }
+  }, []);
+
+  useEffect(() => {
+    if (language) {
+      i18next.changeLanguage(language);
+      document.body.dir = i18n.dir(language);
+    }
   }, [language, i18n]);
 
   const handleLanguageChange = (selected) => {
-    setLanguage(selected.value);
+    const selectedLang = selected.value;
+    setLanguage(selectedLang);
+    localStorage.setItem("language", selectedLang);
   };
 
   return (
     <div className="me-4">
-
       <Select
         value={languageOptions.find((opt) => opt.value === language)}
         onChange={handleLanguageChange}
         options={languageOptions}
+        isDisabled={!language}
       />
     </div>
   );
