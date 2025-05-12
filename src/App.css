@@ -3836,6 +3836,7 @@ input:checked + .slider:before {
   background-color: #F5F5F5;
   padding: 16px;
   border-radius: 8px;
+  position: relative;
 }
 .reply-text-button{
   font-size:12px;
@@ -3918,4 +3919,27 @@ input:checked + .slider:before {
   border-bottom: 1px solid #d8dbe0;
   margin-bottom: 10px;
   color: #344054;
+}
+.upload-image{
+    position: absolute;
+    right: 40px;
+    top: 28px;
+}
+.upload-image svg{
+    position: absolute;
+    right: -17px;
+    top: 42px;
+    cursor: pointer;
+    font-size: 24px;
+}
+.upload-image input{
+    width: 15px;
+    opacity: 0;
+    height: 10px;
+    top: 49px;
+    position: absolute;
+    cursor: pointer;
+}
+.textarea-comment{
+  resize: none;
 }

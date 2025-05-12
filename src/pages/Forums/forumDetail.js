@@ -4,6 +4,7 @@ import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { MdEdit } from "react-icons/md";
 import { IoSend } from "react-icons/io5";
 import { CiTrash } from "react-icons/ci";
+import { IoIosAttach } from "react-icons/io";
 import Pusher from "pusher-js";
 import {
   getTokenFromLocalStorage,
@@ -18,6 +19,8 @@ import {
 } from "../../features/forum/api";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
+import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
 import ThreadPic from "../../assets/images/thread-pic.svg";
 import LikeSvg from "../../assets/images/like-svg.svg";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
@@ -27,9 +30,14 @@ import Avatar from "react-avatar";
 export default function ForumDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const token = localStorage.getItem("authToken");
   const [thread, setThread] = useState([]);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
+  const [uploadImageUrl, setUploadImageUrl] = useState("");
+  const [imagePreview, setImagePreview] = useState(null);
+  const [image, setImage] = useState(null);
+  const [loadingImageFile, setLoadingImageFile] = useState(false);
   const [comment, setComment] = useState("");
   const [comments, setComments] = useState([]);
   const [newComments, setNewComments] = useState([]);
@@ -181,9 +189,46 @@ export default function ForumDetail() {
     };
     checkLoginStatus();
   }, []);
+  const handleImageChange = async (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      // 1️⃣ Preview locally
+      const fileURL = URL.createObjectURL(file);
+      setImage(file);
+      setImagePreview(fileURL);
+      setLoadingImageFile(true);
+      const imageFormData = new FormData();
+      imageFormData.append("file", file);
+
+      try {
+        const uploadRes = await axios.post(
+          `${process.env.REACT_APP_DEV_URL}/upload/image`,
+          imageFormData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+
+        if (uploadRes) {
+          setUploadImageUrl(`https://api.flyzone.ai${uploadRes.data.url}`);
+        } else {
+          toast.error("Image upload failed.");
+        }
+      } catch (err) {
+        console.error("Image upload error:", err);
+        toast.error("Image upload error. Please try again.");
+      } finally {
+        setLoadingImageFile(false);
+      }
+    }
+  };
 
   return (
     <>
+      <ToastContainer />
       <div className="container layout-space ">
         <div className="main-forum-detail ">
           <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
@@ -284,7 +329,14 @@ export default function ForumDetail() {
               </button>
               <button
                 className="btn comment-button"
-                onClick={() => setShowInput(!showInput)}
+                onClick={() => {
+                  if (!isUserLoggedIn) {
+                    toast.warning("Need to login for comment");
+                    navigate("/login");
+                  } else {
+                    setShowInput(!showInput);
+                  }
+                }}
               >
                 <div className="white-box">
                   <img src={CommentSvg} />
@@ -294,12 +346,13 @@ export default function ForumDetail() {
             </div>
 
             {/* Input field and send button */}
-            {showInput && (
+            {showInput && isUserLoggedIn && (
               <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
                 <div className="comment-section">
                   <textarea
-                    className="form-control"
+                    className="form-control textarea-comment"
                     value={comment}
+                    rows={3}
                     onChange={(e) => setComment(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && !e.shiftKey) {
@@ -311,6 +364,10 @@ export default function ForumDetail() {
                     }}
                     placeholder="Write a reply..."
                   />
+                  <span className="upload-image">
+                    <IoIosAttach />
+                    <input type="file" onChange={handleImageChange} />
+                  </span>
                   <span className="mt-2 d-flex justify-content-end">
                     <button
                       className="reply-button"
@@ -458,41 +515,47 @@ export default function ForumDetail() {
                             >
                               <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
                                 <div className="d-flex gap-2">
-                                {reply?.user?.profile_image ? (
-                          <>
-                            <img src={reply?.user?.profile_image} />
-                            <h3>{reply?.user?.firstName}</h3>
-                            <p className="white-space">
-                              {reply?.createdAt
-                                ? new Date(cmt.createdAt).toLocaleString([], {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })
-                                : "Loading..."}
-                            </p>
-                          </>
-                        ) : (
-                          <div className="d-flex flex-column justify-content-center align-items-center">
-                            <button className="chatbot-img reply">
-                              <img src={ChatBot_Image} />
-                            </button>
-                            <h6 className="mb-0">{reply?.user?.firstName}</h6>
-                            <p className="white-space">
-                              {reply?.createdAt
-                                ? new Date(reply.createdAt).toLocaleString([], {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })
-                                : "Loading..."}
-                            </p>
-                          </div>
-                        )}
+                                  {reply?.user?.profile_image ? (
+                                    <>
+                                      <img src={reply?.user?.profile_image} />
+                                      <h3>{reply?.user?.firstName}</h3>
+                                      <p className="white-space">
+                                        {reply?.createdAt
+                                          ? new Date(
+                                              cmt.createdAt
+                                            ).toLocaleString([], {
+                                              year: "numeric",
+                                              month: "2-digit",
+                                              day: "2-digit",
+                                              hour: "2-digit",
+                                              minute: "2-digit",
+                                            })
+                                          : "Loading..."}
+                                      </p>
+                                    </>
+                                  ) : (
+                                    <div className="d-flex flex-column justify-content-center align-items-center">
+                                      <button className="chatbot-img reply">
+                                        <img src={ChatBot_Image} />
+                                      </button>
+                                      <h6 className="mb-0">
+                                        {reply?.user?.firstName}
+                                      </h6>
+                                      <p className="white-space">
+                                        {reply?.createdAt
+                                          ? new Date(
+                                              reply.createdAt
+                                            ).toLocaleString([], {
+                                              year: "numeric",
+                                              month: "2-digit",
+                                              day: "2-digit",
+                                              hour: "2-digit",
+                                              minute: "2-digit",
+                                            })
+                                          : "Loading..."}
+                                      </p>
+                                    </div>
+                                  )}
                                   {/* {reply?.user?.profile_image ? (
                                     <img src={reply?.user?.profile_image} />
                                   ) : (

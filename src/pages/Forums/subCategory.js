@@ -60,12 +60,6 @@ export default function SubCategoryTable() {
         const uploadRes = await axios.post(
           `${process.env.REACT_APP_DEV_URL}/upload/image`,
           imageFormData,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "multipart/form-data",
-            },
-          }
         );
 
         if (uploadRes) {
@@ -100,7 +94,6 @@ export default function SubCategoryTable() {
     resolver: yupResolver(schema),
     defaultValues: { name: "", description: "", image: "", video: "" },
   });
-  console.log(uploadImageUrl, "uploadImageUrl");
   const onSubmit = async (data) => {
     try {
       const payload = {

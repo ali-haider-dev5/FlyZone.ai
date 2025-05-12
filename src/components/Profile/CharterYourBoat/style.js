@@ -111,7 +111,6 @@ export const CharterYourBoatWrapper = styled.div`
   .charter-your-boat-img-card {
     width: 100%;
     border-radius: 12px;
-    height: 91px;
 
     img {
       width: 100%;
@@ -264,7 +263,6 @@ export const CharterYourBoatWrapper = styled.div`
   .charter-your-boat-img-card {
     width: 100%;
     border-radius: 12px;
-    height: 91px;
 
     img {
       width: 100%;

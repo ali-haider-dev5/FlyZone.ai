@@ -33,12 +33,12 @@ const InputField = ({
 const CaptainInformation = () => {
   return (
     <CaptainInformationWrapper>
-      <div className="container">
+      <div className="">
         <h5 className="fw-bold mb-3">Captain's Information</h5>
         <div className=" mb-4 col row  ">
           <div className="col-12 col-lg-6 captain-img p-2">
             <img
-              src={CaptainImg}
+              src={BoatImg1}
               alt="Captain"
               className="img-fluid rounded "
             />
