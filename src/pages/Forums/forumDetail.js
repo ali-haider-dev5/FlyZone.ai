@@ -1,36 +1,38 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
+import Avatar from "react-avatar";
 import { MdEdit } from "react-icons/md";
 import { IoSend } from "react-icons/io5";
+import ReactPaginate from "react-paginate";
 import { CiTrash } from "react-icons/ci";
 import { IoIosAttach } from "react-icons/io";
 import Pusher from "pusher-js";
-import {
-  getTokenFromLocalStorage,
-  convertToFormData,
-} from "../../utils/helpers";
-import ReactPaginate from "react-paginate";
 import {
   useGetByIdThreadsMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
   useGetThreadRepliesCommentsMutation,
+  useCommentDeleteMutation
 } from "../../features/forum/api";
+import {
+  getTokenFromLocalStorage,
+  convertToFormData,
+} from "../../utils/helpers";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
-import { ToastContainer, toast } from "react-toastify";
-import axios from "axios";
 import ThreadPic from "../../assets/images/thread-pic.svg";
 import LikeSvg from "../../assets/images/like-svg.svg";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 import CommentSvg from "../../assets/images/comment-svg.svg";
-import Avatar from "react-avatar";
 
 export default function ForumDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
+  const user = JSON.parse(localStorage.getItem("user"));
   const [thread, setThread] = useState([]);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
@@ -44,6 +46,7 @@ export default function ForumDetail() {
   const [reply, setReply] = useState("");
   const [GetThreadById] = useGetByIdThreadsMutation();
   const [GetComments] = useGetOneThreadCommentsMutation();
+  const [DeleteComments]=useCommentDeleteMutation();
   const [GetAllComments] = useGetThreadRepliesCommentsMutation();
   const [createComment] = useCreateCommentMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
@@ -65,14 +68,18 @@ export default function ForumDetail() {
   };
   const handleCommentSubmit = async () => {
     if (comment.trim()) {
-      const newComment = { content: comment, commentId: null, reply: false };
+      const newComment = {
+        content: comment,
+        commentId: null,
+        isReply: false,
+        imageUrl: uploadImageUrl,
+      };
       setComment("");
       setShowReplyInput(false);
       const formData = convertToFormData(id, newComment);
       try {
         const response = await createComment({ id, data: newComment });
         if (response?.data) {
-          console.log("hello");
           await handleGetComments();
         }
       } catch (error) {
@@ -98,7 +105,6 @@ export default function ForumDetail() {
       try {
         const response = await GetAllComments(id);
         if (response?.data) {
-          console.log(response, "response");
           setNewComments(response?.data.threadComments);
         }
       } catch (error) {
@@ -109,42 +115,6 @@ export default function ForumDetail() {
   useEffect(() => {
     handleGetAllComments();
     handleGetComments();
-
-    const pusher = new Pusher("e043156dd8c59ea21bfe", {
-      cluster: "us2",
-      encrypted: true,
-    });
-
-    const channel = pusher.subscribe(`thread-chat-${id}`);
-
-    channel.bind("App\\Events\\MessageSent", (data) => {
-      console.log("Received Pusher event:", data);
-
-      const reply = parseInt(data?.reply_of);
-
-      // Override created_at with the current local time
-      // const newData = {
-      //   ...data,
-      //   created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
-      // };
-
-      // if (reply) {
-      //   setComments((prevComments) =>
-      //     prevComments.map((comment) =>
-      //       comment.id === reply
-      //         ? { ...comment, replies: [...(comment.replies || []), newData] }
-      //         : comment
-      //     )
-      //   );
-      // } else {
-      //   setComments((prevComments) => [newData, ...prevComments]);
-      // }
-    });
-
-    return () => {
-      channel.unbind_all();
-      pusher.unsubscribe(`thread-chat-${id}`);
-    };
   }, [id]);
 
   const handleReplySubmit = async () => {
@@ -154,10 +124,8 @@ export default function ForumDetail() {
         commentId: activeReplyIndex,
         isReply: true,
       };
-      console.log(newReply, "newReply");
       setReply("");
       setShowReplyInput(false);
-      // const formData = convertToFormData(newReply);
 
       try {
         const response = await createComment({ id, data: newReply });
@@ -169,6 +137,34 @@ export default function ForumDetail() {
       }
     }
   };
+
+
+
+ const handleDeleteComment = async (id) => {
+  try {
+    // If DeleteComments is an RTK Query mutation hook, you need to call .unwrap()
+    const response = await DeleteComments(id).unwrap();
+
+    // Assuming your API returns { success: boolean, message: string }
+    if (response.success) {
+      toast.success(response.message || "Comment deleted successfully");
+    } else {
+      toast.error(response.message || "Failed to delete comment");
+    }
+  } catch (error) {
+    // Log the full error object for debugging
+    console.error("Error deleting comment:", error);
+
+    // Try to pull a useful message out of error
+    const msg =
+      error?.data?.message ||
+      error?.message ||
+      "An unexpected error occurred. Please try again.";
+
+    toast.error(msg);
+  }
+};
+
 
   const GetThreadData = async () => {
     try {
@@ -225,6 +221,7 @@ export default function ForumDetail() {
       }
     }
   };
+
 
   return (
     <>
@@ -374,6 +371,9 @@ export default function ForumDetail() {
                       onClick={handleCommentSubmit}
                       disabled={!isUserLoggedIn || !comment.trim()}
                     >
+                      <div className="white-box">
+                        <img src={CommentSvg} />
+                      </div>
                       Reply
                     </button>
                   </span>
@@ -391,7 +391,7 @@ export default function ForumDetail() {
                 <div key={index}>
                   <div className="forum-post d-flex gap-2 flex-column">
                     <div className="post-sub-section-0 box-shadow-added d-flex flex-column align-self-center w-100">
-                      <div className="d-flex gap-2">
+                      <div className="d-flex gap-2 align-items-start mt-4">
                         {cmt?.user?.profile_image ? (
                           <>
                             <img src={cmt?.user?.profile_image} />
@@ -429,8 +429,11 @@ export default function ForumDetail() {
                         )}
 
                         <div className="w-100">
-                          <div className="d-flex">
+                          <div className="d-flex justify-content-between">
                             <p className="m-0">{cmt?.content}</p>
+                            <div>
+                              <img src={ThreadPic} width="300px" />
+                            </div>
                           </div>
                           <div className="d-flex justify-content-end gap-2 mt-2">
                             <div
@@ -441,24 +444,21 @@ export default function ForumDetail() {
                               }`}
                               onClick={() => handleReplyClick(cmt?.id)}
                             >
-                              <span
-                                className="reply-button"
-                                // style={{
-                                //   color:
-                                //     activeReplyIndex === cmt?.id
-                                //       ? "#0e8ff6"
-                                //       : "#000"
-                                // }}
-                              >
+                              <span className="reply-button">
+                                <div className="white-box">
+                                  <img src={CommentSvg} />
+                                </div>
                                 Reply
                               </span>
                             </div>
                           </div>
                         </div>
                       </div>
-                      {/* <div className="delete-comment">
-                        <CiTrash />
-                      </div> */}
+                      {(cmt.user.id === user.id || user.role === "admin") && (
+                        <div className="delete-comment" onClick={()=>handleDeleteComment(cmt.id)}>
+                          <CiTrash />
+                        </div>
+                      )}
                     </div>
                     {activeReplyIndex === cmt?.id && (
                       <div>
