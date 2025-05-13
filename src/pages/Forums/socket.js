@@ -1,45 +1,32 @@
 import { createContext, useMemo, useContext, useEffect, useState } from "react";
 import io from "socket.io-client";
 
-const server = "http://localhost:8000/";
+const server = "http://10.229.220.27";
 // const server = "http://10.229.220.27"
 
 const SocketContext = createContext();
 
-const getSocket = () => useContext(SocketContext);
+const useSocket = () => useContext(SocketContext);
 
 const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
 
-  console.log("isConnected : ",isConnected)
-
+  const token = localStorage.getItem("authToken");
   useEffect(() => {
-    const token =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4MDc1NWZjNzkwMGE1ZjJkM2VkMTE1NiIsImZpcnN0TmFtZSI6ImZhdGltYSIsImxhc3ROYW1lIjoiYXJzaGFkIiwiZW1haWwiOiJmYXRpbWFhcnNoYWQxMThAZ21haWwuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzQ2NjA3OTk2LCJleHAiOjE3NDcyMTI3OTZ9.VZEugy6NaZ1SmWB9lQLo0LNzMJtN0WeNfYCK5d-sMrM";
-
     if (!token) {
       console.error("No authentication token found");
       return;
     }
-
-    // const socketInstance = io(server, {
-    //   auth: {
-    //     token: token,
-    //   },
-    //   autoConnect: false,
-    // });
-
     const socketInstance = io(server, {
       auth: { token },
-      autoConnect: true, // Changed to auto-connect
+      autoConnect: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
     });
 
     setSocket(socketInstance);
 
-   // Connection handlers
     const onConnect = () => {
       setIsConnected(true);
       console.log("Socket connected");
@@ -50,7 +37,6 @@ const SocketProvider = ({ children }) => {
       console.log("Socket disconnected");
     };
 
-    // Event handlers
     const onThreadUpdate = (data) => {
       console.log("Thread updated:", data);
     };
@@ -125,4 +111,4 @@ const SocketProvider = ({ children }) => {
   );
 };
 
-export { SocketProvider, getSocket };
+export { SocketProvider, useSocket };

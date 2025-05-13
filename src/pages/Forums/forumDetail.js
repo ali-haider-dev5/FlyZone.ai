@@ -9,7 +9,7 @@ import { IoSend } from "react-icons/io5";
 import ReactPaginate from "react-paginate";
 import { CiTrash } from "react-icons/ci";
 import { IoIosAttach } from "react-icons/io";
-import Pusher from "pusher-js";
+import { useSocket } from "./socket";
 import {
   useGetByIdThreadsMutation,
   useCreateCommentMutation,
@@ -34,6 +34,16 @@ import { BsThreeDots } from "react-icons/bs";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
 export default function ForumDetail() {
+  const {
+    joinThread,
+    leaveThread,
+    postComment,
+    onThreadComments,
+    onThreadUpdate,
+    onUserJoined,
+    onUserLeft,
+    isConnected,
+  } = useSocket();
   const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
@@ -42,6 +52,7 @@ export default function ForumDetail() {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
   const [uploadImageUrl, setUploadImageUrl] = useState("");
+  const [newComment, setNewComment] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const [image, setImage] = useState(null);
   const [loadingImageFile, setLoadingImageFile] = useState(false);
@@ -55,7 +66,9 @@ export default function ForumDetail() {
   const [GetAllComments] = useGetThreadRepliesCommentsMutation();
   const [createComment] = useCreateCommentMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
+  const [threadIds, setThreadIds] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
+  const [activeUsers, setActiveUsers] = useState(new Set());
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
@@ -75,31 +88,10 @@ export default function ForumDetail() {
     .slice()
     .reverse()
     .slice(startIndex, startIndex + commentsPerPage);
-  const handleReplyClick = (index) => {
+  const handleReplyClick = (index, id) => {
     setActiveReplyIndex(activeReplyIndex === index ? null : index);
+    setThreadIds(id);
   };
-  const handleCommentSubmit = async () => {
-    if (comment.trim()) {
-      const newComment = {
-        content: comment,
-        commentId: null,
-        isReply: false,
-        imageUrl: uploadImageUrl,
-      };
-      setComment("");
-      setShowReplyInput(false);
-      const formData = convertToFormData(id, newComment);
-      try {
-        const response = await createComment({ id, data: newComment });
-        if (response?.data) {
-          await handleGetComments();
-        }
-      } catch (error) {
-        console.error("Error adding comment:", error);
-      }
-    }
-  };
-
   const handleGetAllComments = async () => {
     if (id) {
       try {
@@ -112,41 +104,37 @@ export default function ForumDetail() {
       }
     }
   };
-  const handleGetComments = async () => {
-    if (id) {
-      try {
-        const response = await GetAllComments(id);
-        if (response?.data) {
-          setNewComments(response?.data.threadComments);
-        }
-      } catch (error) {
-        console.error("Error fetching comments:", error);
-      }
-    }
-  };
+  // const handleGetComments = async () => {
+  //   if (id) {
+  //     try {
+  //       const response = await GetAllComments(id);
+  //       if (response?.data) {
+  //         setNewComments(response?.data.threadComments);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching comments:", error);
+  //     }
+  //   }
+  // };
+  const threadId = comments?.id;
   useEffect(() => {
     handleGetAllComments();
-    handleGetComments();
+    // handleGetComments();
   }, [id]);
 
-  const handleReplySubmit = async () => {
+  const handleReplySubmit = () => {
     if (reply.trim()) {
       const newReply = {
         content: reply,
         commentId: activeReplyIndex,
         isReply: true,
+        threadId: threadIds,
       };
+      console.log(newReply, "newReply");
       setReply("");
       setShowReplyInput(false);
-
-      try {
-        const response = await createComment({ id, data: newReply });
-        if (response?.data) {
-          await handleGetComments();
-        }
-      } catch (error) {
-        console.error("Error adding reply:", error);
-      }
+      postComment(activeReplyIndex, reply, false, threadIds);
+      // postComment(newReply);
     }
   };
 
@@ -231,6 +219,57 @@ export default function ForumDetail() {
     }
   };
 
+  useEffect(() => {
+    if (!threadId || !isConnected) return;
+
+    joinThread(threadId);
+
+    const handleThreadComments = ({ threadId: receivedThreadId, comments }) => {
+      if (receivedThreadId === threadId) {
+        setNewComments(comments.comments);
+      }
+    };
+
+    const handleThreadUpdate = ({ threadId: receivedThreadId, comments }) => {
+      if (receivedThreadId === threadId) {
+        setNewComments(comments.comments);
+      }
+    };
+
+    const handleUserJoined = ({ userId }) => {
+      // setActiveUsers(prev => new Set(prev).add(userId));
+    };
+
+    const handleUserLeft = ({ userId }) => {
+      // setActiveUsers(prev => {
+      //   const updated = new Set(prev);
+      //   updated.delete(userId);
+      //   return updated;
+      // });
+    };
+
+    const cleanups = [
+      onThreadComments(handleThreadComments),
+      onThreadUpdate(handleThreadUpdate),
+      onUserJoined(handleUserJoined),
+      onUserLeft(handleUserLeft),
+    ];
+
+    return () => {
+      leaveThread(threadId);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, [threadId, isConnected]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (newComment.trim() && isConnected) {
+      postComment(threadId, newComment, false, null);
+      setNewComment("");
+    }
+  };
+  console.log(newComments, "comments");
+
   return (
     <>
       <ToastContainer />
@@ -311,31 +350,20 @@ export default function ForumDetail() {
                         <p>{comments?.description}</p>
                       </div>
                     </div>
-
-                    {/* <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row gap-2">
-                                        <button className="d-flex align-items-center justify-content-center">
-                                            <img src={LikeBlackImage} />
-                                            <p className="m-0 text-white">29</p>
-                                        </button>
-                                        <button className="d-flex align-items-center justify-content-center">
-                                            <img src={MessageBlackImage} />
-                                            <p className="m-0 text-white">29</p>
-                                        </button>
-                                        <button className="d-flex align-items-center justify-content-center">R
-                                            <img src={ShareBlackImage} />
-                                        </button>
-                                    </div> */}
                   </div>
                 </div>
               </div>
-              <div className="thread-upload-img">
-                <img src={threadImg} alt="thread image" />
+              <div className="">
+                <img
+                  src={comment?.user?.imageUrl}
+                  width="250"
+                  alt="thread image"
+                />
               </div>
             </div>
             <div>
-              <div className="d-flex gap-3 align-items-center">
-                {/* Likes */}
-                <div className="d-flex align-items-center gap-2">
+              <div className="d-flex align-items-center gap-3">
+                 <div className="d-flex align-items-center gap-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="21"
@@ -384,7 +412,6 @@ export default function ForumDetail() {
                   </svg>
                   <span className="fw-semibold text-dark">910</span>
                 </div>
-
                 {/* Comments */}
                 <div
                   className="d-flex align-items-center gap-2"
@@ -448,73 +475,77 @@ export default function ForumDetail() {
 
               {/* Input field and send button */}
               {showInput && isUserLoggedIn && (
-                <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
-                  <div className="d-flex align-items-start gap-3">
-                    <Avatar
-                      src={user?.imageUrl}
-                      size="67"
-                      name={user?.firstName}
-                      round={true}
-                    />
-                    {/* Input area */}
-                    <div className="flex-grow-1 position-relative w-100">
-                      <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
-                        <textarea
-                          className="form-control border-0 bg-transparent shadow-none px-0 py-1"
-                          placeholder="Type something..."
-                          value={comment}
-                          rows={1}
-                          onChange={(e) => setComment(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" && !e.shiftKey) {
-                              e.preventDefault();
-                              if (comment.trim()) {
-                                handleCommentSubmit();
+                <>
+                  <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
+                    <div className="d-flex align-items-start gap-3">
+                      <Avatar
+                        src={user?.imageUrl}
+                        size="67"
+                        name={user?.firstName}
+                        round={true}
+                      />
+                      {/* Input area */}
+                      <div className="flex-grow-1 position-relative w-100">
+                        <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
+                          <textarea
+                            className="form-control border-0 bg-transparent shadow-none px-0 py-1"
+                            placeholder="Type something..."
+                            value={newComment}
+                            onChange={(e) => setNewComment(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" && !e.shiftKey) {
+                                e.preventDefault();
+                                // if (comment.trim()) {
+                                //   handleCommentSubmit();
+                                // }
                               }
-                            }
-                          }}
-                          style={{
-                            resize: "none",
-                            overflow: "hidden",
-                            height: "40px",
-                          }}
-                        />
-
-                        <button type="button" className="btn btn-link p-0 ms-2">
-                          <BsEmojiWink size={18} className="text-dark" />
-                        </button>
-
-                        <label className="btn btn-link p-0 ms-2 m-0">
-                          <IoIosAttach size={20} className="text-dark" />
-                          <input
-                            type="file"
-                            onChange={handleImageChange}
-                            hidden
+                            }}
+                            style={{
+                              resize: "none",
+                              overflow: "hidden",
+                              height: "40px",
+                            }}
                           />
-                        </label>
 
-                        <button
-                          className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
-                          onClick={handleCommentSubmit}
-                          disabled={!isUserLoggedIn || !comment.trim()}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="12"
-                            height="13"
-                            viewBox="0 0 12 13"
-                            fill="none"
+                          <button
+                            type="button"
+                            className="btn btn-link p-0 ms-2"
                           >
-                            <path
-                              d="M11.9912 1.30305L10.4919 11.0309C10.4749 11.1441 10.4323 11.252 10.3672 11.3461C10.3022 11.4403 10.2164 11.5183 10.1165 11.5742C10.0166 11.63 9.90517 11.6623 9.79087 11.6684C9.67657 11.6745 9.56239 11.6543 9.4571 11.6094L6.58979 10.411L5.39775 12.1983C5.35726 12.2707 5.29809 12.331 5.22639 12.3729C5.15469 12.4148 5.07308 12.4366 4.99006 12.4363C4.8608 12.4363 4.73684 12.3849 4.64544 12.2935C4.55404 12.2021 4.50269 12.0781 4.50269 11.9488V9.69591C4.50213 9.5293 4.55711 9.36726 4.65894 9.23539L9.74993 2.68875L2.86881 8.8825L0.465076 7.88281C0.331897 7.82731 0.217483 7.73469 0.135474 7.61597C0.0534648 7.49725 0.00732015 7.35745 0.00254079 7.21324C-0.0092386 7.07295 0.0201122 6.93226 0.0870042 6.80839C0.153896 6.68451 0.25543 6.58282 0.379192 6.51573L10.8789 0.535168C11.0012 0.465148 11.1409 0.431093 11.2818 0.436919C11.4227 0.442745 11.559 0.488214 11.6752 0.5681C11.7914 0.647985 11.8827 0.759044 11.9386 0.888506C11.9945 1.01797 12.0127 1.16058 11.9912 1.29994V1.30305Z"
-                              fill="white"
+                            <BsEmojiWink size={18} className="text-dark" />
+                          </button>
+
+                          <label className="btn btn-link p-0 ms-2 m-0">
+                            <IoIosAttach size={20} className="text-dark" />
+                            <input
+                              type="file"
+                              onChange={handleImageChange}
+                              hidden
                             />
-                          </svg>
-                        </button>
+                          </label>
+
+                          <button
+                            className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
+                            onClick={handleSubmit}
+                            disabled={!isUserLoggedIn}
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="12"
+                              height="13"
+                              viewBox="0 0 12 13"
+                              fill="none"
+                            >
+                              <path
+                                d="M11.9912 1.30305L10.4919 11.0309C10.4749 11.1441 10.4323 11.252 10.3672 11.3461C10.3022 11.4403 10.2164 11.5183 10.1165 11.5742C10.0166 11.63 9.90517 11.6623 9.79087 11.6684C9.67657 11.6745 9.56239 11.6543 9.4571 11.6094L6.58979 10.411L5.39775 12.1983C5.35726 12.2707 5.29809 12.331 5.22639 12.3729C5.15469 12.4148 5.07308 12.4366 4.99006 12.4363C4.8608 12.4363 4.73684 12.3849 4.64544 12.2935C4.55404 12.2021 4.50269 12.0781 4.50269 11.9488V9.69591C4.50213 9.5293 4.55711 9.36726 4.65894 9.23539L9.74993 2.68875L2.86881 8.8825L0.465076 7.88281C0.331897 7.82731 0.217483 7.73469 0.135474 7.61597C0.0534648 7.49725 0.00732015 7.35745 0.00254079 7.21324C-0.0092386 7.07295 0.0201122 6.93226 0.0870042 6.80839C0.153896 6.68451 0.25543 6.58282 0.379192 6.51573L10.8789 0.535168C11.0012 0.465148 11.1409 0.431093 11.2818 0.436919C11.4227 0.442745 11.559 0.488214 11.6752 0.5681C11.7914 0.647985 11.8827 0.759044 11.9386 0.888506C11.9945 1.01797 12.0127 1.16058 11.9912 1.29994V1.30305Z"
+                                fill="white"
+                              />
+                            </svg>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                </>
               )}
             </div>
           </div>
@@ -621,7 +652,9 @@ export default function ForumDetail() {
                                 className={`d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer ${
                                   activeReplyIndex === cmt?.id ? "bg-light" : ""
                                 }`}
-                                onClick={() => handleReplyClick(cmt?.id)}
+                                onClick={() =>
+                                  handleReplyClick(cmt?.id, cmt.thread)
+                                }
                               >
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
@@ -684,17 +717,15 @@ export default function ForumDetail() {
                                     <textarea
                                       className="form-control border-0 bg-transparent shadow-none px-0 py-1"
                                       placeholder="Type something..."
-                                      value={comment}
+                                      value={reply}
+                                      onChange={(e) => setReply(e.target.value)}
                                       rows={1}
-                                      onChange={(e) =>
-                                        setComment(e.target.value)
-                                      }
                                       onKeyDown={(e) => {
                                         if (e.key === "Enter" && !e.shiftKey) {
                                           e.preventDefault();
-                                          if (comment.trim()) {
-                                            handleCommentSubmit();
-                                          }
+                                          // if (comment.trim()) {
+                                          //   handleCommentSubmit();
+                                          // }
                                         }
                                       }}
                                       style={{
@@ -728,10 +759,8 @@ export default function ForumDetail() {
 
                                     <button
                                       className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
-                                      onClick={handleCommentSubmit}
-                                      disabled={
-                                        !isUserLoggedIn || !comment.trim()
-                                      }
+                                      onClick={handleReplySubmit}
+                                      disabled={!isUserLoggedIn}
                                     >
                                       <svg
                                         xmlns="http://www.w3.org/2000/svg"
