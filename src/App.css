@@ -3877,7 +3877,7 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-
+    top: 6px;
 }
 .white-space{
   white-space: nowrap;
