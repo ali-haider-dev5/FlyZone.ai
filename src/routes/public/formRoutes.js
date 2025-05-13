@@ -3,7 +3,7 @@ import { Route } from "react-router-dom";
 
 // Lazy load components
 const Forum = lazy(() => import("../../pages/Forums"));
-const ForumDetail = lazy(() => import("../../pages/Forums/forumDetail"));
+const ForumDetail = lazy(() => import("../../pages/Forums/forums.js"));
 const Category = lazy(() => import("../../pages/Forums/category"));
 const SubCategoryTable = lazy(() => import("../../pages/Forums/subCategory"));
 
