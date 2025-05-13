@@ -218,6 +218,7 @@ const Tournaments = () => {
 
             <AddEventWrapper>
               <FileUpload
+               isMulti={false}
                 onImageUploaded ={handleImageUpload}
               />
             </AddEventWrapper>

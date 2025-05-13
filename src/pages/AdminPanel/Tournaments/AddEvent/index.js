@@ -169,7 +169,7 @@ const onSubmit = async (data) => {
           </div>
           <div className="col-md-6">
             <ScheduleSection title="Upload Photo" notVisible>
-              <FileUpload       onImageUploaded ={handleImageUpload} />
+              <FileUpload       onImageUploaded ={handleImageUpload}   isMulti={false} />
             </ScheduleSection>
           </div>
         </div>

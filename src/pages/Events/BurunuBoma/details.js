@@ -430,7 +430,7 @@ const EventDetails = () => {
             <div className="mb-3">
               <label className="form-label d-block">Upload Video</label>
               <AddEventWrapper>
-                <FileUpload />
+                <FileUpload    isMulti={false}/>
               </AddEventWrapper>
             </div>
 

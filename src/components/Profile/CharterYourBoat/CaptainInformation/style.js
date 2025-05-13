@@ -1,15 +1,18 @@
 import styled from "styled-components";
 
 export const CaptainInformationWrapper = styled.div`
-  .captain-img {
-    // width: 50%;
-    height: 260px;
-  }
-  .captain-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+ .captain-img {
+  height: 260px;
+  width: 50%;
+}
+
+.captain-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px; 
+}
+
   .captain-info {
     color: #403e3e;
     font-size: 16px;
