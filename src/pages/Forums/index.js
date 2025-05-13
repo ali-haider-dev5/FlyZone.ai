@@ -11,26 +11,27 @@ export default function Forum() {
   const { t } = useTranslation();
   return (
     <>
-         <Helmet>
-            <title> Forums | FlyZone</title>
-      
-            <meta
-              name="description"
-              content="FlyZone powers sports and businesses with tailored IT, AI, and data solutions—enhancing operations, engagement, security, and long-term competitive growth."
-            />
-            <link rel="canonical" href="https://flyzone.ai/marketing" />
-            <meta name="keywords" content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience" />
-            <meta property="og:url" content="https://flyzone.ai/about-us" />
-            <meta property="og:type" content="website" />
-          </Helmet>
+      <Helmet>
+        <title> Forums | FlyZone</title>
+
+        <meta
+          name="description"
+          content="FlyZone powers sports and businesses with tailored IT, AI, and data solutions—enhancing operations, engagement, security, and long-term competitive growth."
+        />
+        <link rel="canonical" href="https://flyzone.ai/marketing" />
+        <meta
+          name="keywords"
+          content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience"
+        />
+        <meta property="og:url" content="https://flyzone.ai/about-us" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div className="container layout-space overflow-hidden">
         <div className="row">
           <div className="col-sm-12 col-md-12 col-lg-6  mt-4">
             <div className="info-des-container">
-              <h1 className=""> {t('forumsHeading')}</h1>
-              <p>
-              {t('forumsParagraph')}
-              </p>
+              <h1 className=""> {t("forumsHeading")}</h1>
+              <p>{t("forumsParagraph")}</p>
             </div>
           </div>
           <div className="col-sm-12 col-md-12 col-lg-6 d-flex  flex-column gap-4 justify-content-center">

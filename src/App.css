@@ -3868,11 +3868,9 @@ input:checked + .slider:before {
 .delete-comment{
   position: absolute;
   right: 11px;
-  background-color: #cc000045;
   width: 24px;
   height: 24px;
   border-radius: 50px;
-  color: #cc0000;
   display: flex;
   align-items: center;
   justify-content: center;
