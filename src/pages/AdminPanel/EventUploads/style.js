@@ -55,6 +55,8 @@ const FormWrapper = Styled.div`
       object-fit: cover;
       border-radius: 10px;
     }
+
+    
 `;
 
 export default FormWrapper;
