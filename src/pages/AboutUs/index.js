@@ -6,6 +6,12 @@ import VideoPlayer from "../../components/VideoPlayer";
 import About_Us_Image from "../../assets/images/about-us.png";
 import { motion } from "framer-motion";
 import { Typewriter } from "../../utils/motion";
+import Start1 from "../../assets/images/start-heo-img-1.png";
+import Start2 from "../../assets/images/start-heo-img-2.png";
+import HomeMain from "../../assets/images/HomeMain.png";
+import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
+import { useNavigate } from "react-router-dom";
+
 // Images
 import AboutCircle from "../../assets/images/AboutCircle.png";
 import AboutMain from "../../assets/images/AboutMain.png";
@@ -20,6 +26,8 @@ import Game from "../../assets/images/game.png";
 import Choose from "../../assets/images/choose.png";
 import { Helmet } from "react-helmet";
 export default function AboutUs() {
+  const navigate = useNavigate();
+
   const [isInViewAboutUs, setIsInViewAboutUs] = useState(false);
   const [isInViewAboutStackHolders, setIsInViewAboutStackHolders] =
     useState(false);
@@ -70,6 +78,8 @@ export default function AboutUs() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   const { t } = useTranslation();
+  const line1 = t("detail.line1");
+  const line2 = t("detail.line2");
   return (
     <>
       <Helmet>
@@ -89,6 +99,100 @@ export default function AboutUs() {
         <meta property="og:url" content="https://flyzone.ai/about-us" />
         <meta property="og:type" content="website" />
       </Helmet>
+      <div className="main-hero-section layout-space ">
+        <div className="container ">
+          <div className="row">
+            <div className="col-lg-6 col-md-12">
+              <div className="hero-details-box">
+                <h1 className="title">
+                  <Typewriter text={t("welcome")} className="mb-0" />
+                </h1>
+                <h2 className="sub-title">
+                  {line1}
+                  <br></br> {line2}
+                </h2>
+                <p className="des">{t("description")}</p>
+                <button className="btn" onClick={() => navigate("/contact-us")}>
+                  <span className="me-3"> {t("getStarted")}</span>
+                  <img src={GetStartedButtonArrowImage} alt="" />
+                </button>
+              </div>
+            </div>
+            <div className="col-lg-6 col-md-12">
+              <div className="img-box">
+                <motion.img
+                  src={HomeMain}
+                  className="main-img"
+                  alt="Fish"
+                  initial={{ x: "400%" }}
+                  animate={{ x: "0%" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 50,
+                    damping: 20,
+                    duration: 5,
+                    delay: 1,
+                  }}
+                />
+                <motion.img
+                  src={Start1}
+                  alt="Get Started Buttone Arrow"
+                  className="start-1"
+                  style={{
+                    width: "auto",
+                    height: "auto",
+                  }}
+                  animate={{
+                    x: ["0px", "10px", "0px"],
+                  }}
+                  transition={{
+                    repeat: Infinity,
+                    repeatType: "loop",
+                    duration: 2,
+                    ease: "easeInOut",
+                  }}
+                />
+                <motion.img
+                  src={Start1}
+                  alt="Get Started Buttone Arrow"
+                  className="start-2"
+                  style={{
+                    width: "auto",
+                    height: "auto",
+                  }}
+                  animate={{
+                    x: ["0px", "10px", "0px"],
+                  }}
+                  transition={{
+                    repeat: Infinity,
+                    repeatType: "loop",
+                    duration: 2,
+                    ease: "easeInOut",
+                  }}
+                />
+                <motion.img
+                  src={Start2}
+                  alt="Get Started Buttone Arrow"
+                  className="start-3"
+                  style={{
+                    width: "auto",
+                    height: "auto",
+                  }}
+                  animate={{
+                    x: ["0px", "10px", "0px"],
+                  }}
+                  transition={{
+                    repeat: Infinity,
+                    repeatType: "loop",
+                    duration: 2,
+                    ease: "easeInOut",
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div className="about-us-section">
         {/* Our About */}
         <div className="container  layout-space">
