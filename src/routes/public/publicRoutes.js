@@ -17,6 +17,8 @@ import Marketing from "../../pages/ServicePage/marketingPage";
 import Automation from "../../pages/ServicePage/automationPage";
 import Managed from "../../pages/ServicePage/managedItPage";
 import PodcastPage from "../../pages/Podcast";
+import BlogPage from "../../pages/Blogs";
+import BlogDetailPage from "../../components/BlogPosts/BlogDetailsPage";
 
 const PublicRoutes = () => (
   <>
@@ -31,6 +33,9 @@ const PublicRoutes = () => (
     <Route path="/automation" element={<Automation />} />
     <Route path="/managed-it" element={<Managed />} />
     <Route path="/podcasts" element={<PodcastPage />} />
+    <Route path="/blogs" element={<BlogPage />} />
+    <Route path="/blogs/:slug" element={<BlogDetailPage />} />
+
     {AuthRoutes()}
     {ForumRoutes()}
     {TournamentRoutes()}

@@ -3920,7 +3920,7 @@ input:checked + .slider:before {
   margin-bottom: 10px;
   color: #344054;
 }
-<<<<<<< Updated upstream
+
 .upload-image{
     position: absolute;
     right: 40px;
@@ -3944,6 +3944,4 @@ input:checked + .slider:before {
 .textarea-comment{
   resize: none;
 }
-=======
 
->>>>>>> Stashed changes
