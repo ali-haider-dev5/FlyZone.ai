@@ -18,6 +18,8 @@ import FishTypesReducer from "../features/FishTypes/FishTypesSlice";
 import { FishTypeApi } from "../features/FishTypes/api";
 import { SocialEventsApi } from "../features/FlyzoneMemories/api";
 import SocialEventsReducer from "../features/FlyzoneMemories/FlyzoneMemories";
+import charterBoatReducer from "../features/charterYourBoat/charterYourBoatSlice";
+import { charterBoatApi } from "../features/charterYourBoat/api";
 
 const rootReducer = combineReducers({
   user: userReducer,
@@ -28,6 +30,7 @@ const rootReducer = combineReducers({
   podcast: podcastReducer,
   FishTypes: FishTypesReducer,
   SocialEvents: SocialEventsReducer,
+  charterBoat: charterBoatReducer,
   [userApi.reducerPath]: userApi.reducer,
   [TournamentApi.reducerPath]: TournamentApi.reducer,
   [ForumApi.reducerPath]: ForumApi.reducer,
@@ -38,6 +41,7 @@ const rootReducer = combineReducers({
   [podcastApi.reducerPath]: podcastApi.reducer,
   [SocialEventsApi.reducerPath]: SocialEventsApi.reducer,
   [FishTypeApi.reducerPath]: FishTypeApi.reducer,
+  [charterBoatApi.reducerPath]: charterBoatApi.reducer,
 });
 
 const persistConfig = {
@@ -55,7 +59,8 @@ const store = configureStore({
       .concat(ForumApi.middleware)
       .concat(RegisterMeatFishApi.middleware)
       .concat(RegistrationApi.middleware)
-      .concat(podcastApi.middleware),
+      .concat(podcastApi.middleware)
+      .concat(charterBoatApi.middleware),
 
   devTools: true,
 });

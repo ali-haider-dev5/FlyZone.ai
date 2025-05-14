@@ -91,7 +91,7 @@ function MyProfile() {
       const uploadedImageUrl = response?.url || response?.data?.url;
 
       if (uploadedImageUrl) {
-        const baseUrl = "http://172.229.222.21";
+        const baseUrl = "https://api.flyzone.ai";
         const fullImageUrl = `${baseUrl}${uploadedImageUrl}`;
 
         const response = await updateUser({
