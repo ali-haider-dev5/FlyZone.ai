@@ -81,7 +81,12 @@ export default function ForumDetail() {
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
+  const [activeMenuId, setActiveMenuId] = useState(null); // for the dropdown menu
 
+  // Toggle menu for specific comment
+  const toggleMenu = (id) => {
+    setActiveMenuId((prev) => (prev === id ? null : id));
+  };
   const [user, setUser] = useState(userData);
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
