@@ -88,6 +88,7 @@ export default function ForumDetail() {
     .slice()
     .reverse()
     .slice(startIndex, startIndex + commentsPerPage);
+    
   const handleReplyClick = (index, id) => {
     setActiveReplyIndex(activeReplyIndex === index ? null : index);
     setThreadIds(id);
@@ -122,38 +123,36 @@ export default function ForumDetail() {
     // handleGetComments();
   }, [id]);
 
-  const handleReplySubmit = () => {
-    if (reply.trim()) {
-      const newReply = {
-        content: reply,
-        commentId: activeReplyIndex,
-        isReply: true,
-        threadId: threadIds,
-      };
-      console.log(newReply, "newReply");
-      setReply("");
-      setShowReplyInput(false);
-      postComment(activeReplyIndex, reply, false, threadIds);
-      // postComment(newReply);
-    }
-  };
+ const handleReplySubmit = () => {
+  if (reply.trim()) {
+    const threadId = threadIds; // make sure threadIds is correctly defined
+    const content = reply;
+    const isReply = true;
+    const commentId = activeReplyIndex;
+    const imageUrl = null;
+
+    setReply("");
+    setShowReplyInput(false);
+
+    console.log({ threadId, content, isReply, commentId, imageUrl }, "newReply");
+
+    postComment(threadId, content, isReply, commentId, imageUrl);
+  }
+};
+
 
   const handleDeleteComment = async (id) => {
     try {
-      // If DeleteComments is an RTK Query mutation hook, you need to call .unwrap()
       const response = await DeleteComments(id).unwrap();
 
-      // Assuming your API returns { success: boolean, message: string }
       if (response.success) {
         toast.success(response.message || "Comment deleted successfully");
       } else {
         toast.error(response.message || "Failed to delete comment");
       }
     } catch (error) {
-      // Log the full error object for debugging
       console.error("Error deleting comment:", error);
 
-      // Try to pull a useful message out of error
       const msg =
         error?.data?.message ||
         error?.message ||
@@ -182,42 +181,44 @@ export default function ForumDetail() {
     };
     checkLoginStatus();
   }, []);
-  const handleImageChange = async (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      // 1️⃣ Preview locally
-      const fileURL = URL.createObjectURL(file);
-      setImage(file);
-      setImagePreview(fileURL);
-      setLoadingImageFile(true);
-      const imageFormData = new FormData();
-      imageFormData.append("file", file);
+const handleImageChange = async (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    const cleanedName = file.name.replace(/\s+/g, "_");
+    const renamedFile = new File([file], cleanedName, { type: file.type });
+    const fileURL = URL.createObjectURL(renamedFile);
+    setImage(renamedFile);
+    setImagePreview(fileURL);
+    setLoadingImageFile(true);
 
-      try {
-        const uploadRes = await axios.post(
-          `${process.env.REACT_APP_DEV_URL}/upload/image`,
-          imageFormData,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "multipart/form-data",
-            },
-          }
-        );
+    const imageFormData = new FormData();
+    imageFormData.append("file", renamedFile);
 
-        if (uploadRes) {
-          setUploadImageUrl(`https://api.flyzone.ai${uploadRes.data.url}`);
-        } else {
-          toast.error("Image upload failed.");
+    try {
+      const uploadRes = await axios.post(
+        `${process.env.REACT_APP_DEV_URL}/upload/image`,
+        imageFormData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "multipart/form-data",
+          },
         }
-      } catch (err) {
-        console.error("Image upload error:", err);
-        toast.error("Image upload error. Please try again.");
-      } finally {
-        setLoadingImageFile(false);
+      );
+      if (uploadRes) {
+         const fullUrl = `http://10.229.220.27${uploadRes.data.url}`;
+          setUploadImageUrl(encodeURI(fullUrl));
+      } else {
+        toast.error("Image upload failed.");
       }
+    } catch (err) {
+      console.error("Image upload error:", err);
+      toast.error("Image upload error. Please try again.");
+    } finally {
+      setLoadingImageFile(false);
     }
-  };
+  }
+};
 
   useEffect(() => {
     if (!threadId || !isConnected) return;
@@ -262,13 +263,21 @@ export default function ForumDetail() {
   }, [threadId, isConnected]);
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    if (newComment.trim() && isConnected) {
-      postComment(threadId, newComment, false, null);
+    if (newComment.trim()) {
+      const imageUrl = uploadImageUrl ? uploadImageUrl : null;
+      postComment(threadId, newComment, false, null,imageUrl);
       setNewComment("");
     }
   };
-  console.log(newComments, "comments");
+  const handleKeyDown = (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    if (newComment.trim()) {
+      handleSubmit();
+      setNewComment("")
+    }
+  }
+};
+    console.log(newComments, "comments");
 
   return (
     <>
@@ -298,9 +307,6 @@ export default function ForumDetail() {
                     </div>
 
                     <div className="d-flex gap-2">
-                      <p className="m-0">
-                        Created By: {comments?.user?.firstName}
-                      </p>
                       <p>
                         {comments?.createdDate
                           ? new Date(comments.createdDate).toLocaleString([], {
@@ -363,7 +369,7 @@ export default function ForumDetail() {
             </div>
             <div>
               <div className="d-flex align-items-center gap-3">
-                 <div className="d-flex align-items-center gap-2">
+                <div className="d-flex align-items-center gap-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="21"
@@ -469,7 +475,7 @@ export default function ForumDetail() {
                       </linearGradient>
                     </defs>
                   </svg>
-                  <span className="fw-semibold text-dark">63,758</span>
+                  <span className="fw-semibold text-dark">{paginatedComments.length}</span>
                 </div>
               </div>
 
@@ -492,14 +498,7 @@ export default function ForumDetail() {
                             placeholder="Type something..."
                             value={newComment}
                             onChange={(e) => setNewComment(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" && !e.shiftKey) {
-                                e.preventDefault();
-                                // if (comment.trim()) {
-                                //   handleCommentSubmit();
-                                // }
-                              }
-                            }}
+                            onKeyDown={handleKeyDown}
                             style={{
                               resize: "none",
                               overflow: "hidden",
@@ -526,7 +525,7 @@ export default function ForumDetail() {
                           <button
                             className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
                             onClick={handleSubmit}
-                            disabled={!isUserLoggedIn}
+                            disabled={!isUserLoggedIn || loadingImageFile}
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -613,7 +612,7 @@ export default function ForumDetail() {
                             <div className="d-flex flex-column gap-2 comment-content">
                               <p className="m-0">{cmt?.content}</p>
                               <div>
-                                <img src={ThreadPic} width="300px" />
+                                <img src={cmt?.imageUrl} width="300px" />
                               </div>
                             </div>
                             <div className="d-flex justify-content-start gap-2 mt-2">
@@ -683,7 +682,7 @@ export default function ForumDetail() {
                                     </linearGradient>
                                   </defs>
                                 </svg>
-                                <span className="fw-medium">14 replies</span>
+                                {cmt.replies.length > 0  ? <span className="fw-medium">{cmt.replies.length} replies</span> :  <span className="fw-medium">Add reply</span> }
                               </div>
                             </div>
                           </div>
@@ -722,10 +721,9 @@ export default function ForumDetail() {
                                       rows={1}
                                       onKeyDown={(e) => {
                                         if (e.key === "Enter" && !e.shiftKey) {
-                                          e.preventDefault();
-                                          // if (comment.trim()) {
-                                          //   handleCommentSubmit();
-                                          // }
+                                          if (reply.trim()) {
+                                             handleReplySubmit();
+                                          }
                                         }
                                       }}
                                       style={{
@@ -920,3 +918,216 @@ export default function ForumDetail() {
     </>
   );
 }
+
+
+
+
+
+
+
+// import React, { useState, useEffect } from "react";
+// import { useSocket } from "./socket";
+// import {
+//   useGetByIdThreadsMutation,
+//   useCreateCommentMutation,
+//   useGetOneThreadCommentsMutation,
+//   useGetThreadRepliesCommentsMutation,
+//   useCommentDeleteMutation,
+// } from "../../features/forum/api";
+// import { useParams, useNavigate } from "react-router-dom";
+
+// const Thread = () => {
+//   const { 
+//     joinThread, 
+//     leaveThread, 
+//     postComment,
+//     onThreadComments,
+//     onThreadUpdate,
+//     onUserJoined,
+//     onUserLeft,
+//     isConnected
+//   } = useSocket();
+  
+//   const [comments, setComments] = useState([]);
+//   const [newComment, setNewComment] = useState("");
+//   const [firstComment,setFirstComment]=useState('');
+//   const [parentCommentId, setParentCommentId] = useState(null);
+//     const [GetComments] = useGetOneThreadCommentsMutation();
+//   const [activeUsers, setActiveUsers] = useState(new Set());
+//   const [imageUrl, setImageUrl] = useState("https://api.flyzone.ai/uploads/images/1745313900510-Chub-Cay-Invitational.e00dfdc469e565cb5bd7.png")
+//   const [isReply, setIsReply] = useState(true)
+//   const [commentId, setCommentId] = useState("")
+//    const { id } = useParams();
+//    const handleGetAllComments = async () => {
+//     if (id) {
+//       try {
+//         const response = await GetComments(id);
+//         if (response?.data) {
+//           setFirstComment(response?.data);
+//         }
+//       } catch (error) {
+//         console.error("Error fetching comments:", error);
+//       }
+//     }
+//   };
+//      useEffect(() => {
+//     handleGetAllComments();
+// //     // handleGetComments();
+//   }, [id]);
+//   const threadId = firstComment?.id;
+//   console.log(threadId,"threadId")
+//   useEffect(() => {
+//     if (!threadId || !isConnected) return;
+
+//     // Join the thread when component mounts
+//     joinThread(threadId);
+
+//     // Set up all event listeners
+//     const handleThreadComments = ({ threadId: receivedThreadId, comments }) => {
+//       if (receivedThreadId === threadId) {
+//         setComments(comments.comments);
+//       }
+//     };
+
+//     const handleThreadUpdate = ({ threadId: receivedThreadId, comments }) => {
+//       if (receivedThreadId === threadId) {
+//         setComments(comments.comments);
+//       }
+//     };
+
+//     const handleUserJoined = ({ userId }) => {
+//       // setActiveUsers(prev => new Set(prev).add(userId));
+//     };
+
+//     const handleUserLeft = ({ userId }) => {
+//       // setActiveUsers(prev => {
+//       //   const updated = new Set(prev);
+//       //   updated.delete(userId);
+//       //   return updated;
+//       // });
+//     };
+
+//     // Get cleanup functions for all listeners
+//     const cleanups = [
+//       onThreadComments(handleThreadComments),
+//       onThreadUpdate(handleThreadUpdate),
+//       onUserJoined(handleUserJoined),
+//       onUserLeft(handleUserLeft)
+//     ];
+
+//     // Cleanup when component unmounts
+//     return () => {
+//       leaveThread(threadId);
+//       cleanups.forEach(cleanup => cleanup());
+//     };
+//   }, [threadId, isConnected]);
+
+//   console.log(parentCommentId,"firstComment")
+//   const handleSubmit = (e) => {
+//          e.preventDefault();
+//       //   const newReply = {
+//       //   threadId:null,
+//       //   content: newComment,
+//       //   isReply: true,
+//       //   commentId:"682339e54481cf345c9f6b6f" ,
+//       //   imageUrl:null
+//       // };
+//       // console.log(newReply,"newReply")
+//     if (newComment.trim() && isConnected) {
+// //       postComment(threadId, {
+// //   content: newComment,
+// //   isReply: true,
+// //   commentId: "682339e54481cf345c9f6b6f",
+// //   imageUrl: null
+// // });
+// postComment(
+//   threadId,
+//   newComment,
+//   true, // isReply
+//   "682339e54481cf345c9f6b6f", // commentId
+//   null // imageUrl
+// );
+
+//       setNewComment("");
+//     }
+//   };
+
+//   console.log(comments,"comments")
+//   return (
+//     <div className="thread-container">
+//       <h2>Thread: {threadId}</h2>
+      
+//       <div className="active-users">
+//         <h3>Active Users: {activeUsers.size}</h3>
+//         <ul>
+//           {Array.from(activeUsers).map(userId => (
+//             <li key={userId}>{userId}</li>
+//           ))}
+//         </ul>
+//       </div>
+
+//       <div className="comments-section">
+//         <h3>Comments</h3>
+//         <ul className="comments-list">
+//         {comments.map((comment) => (
+//           <li key={comment.id} className="comment">
+//             <div className="comment-header">
+//               <img
+//                 src={comment.user.imageUrl}
+//                 alt={comment.user.firstName}
+//                 className="user-avatar"
+//               />
+//               <span className="user-name">
+//                 {comment.user.firstName} {comment.user.lastName}
+//               </span>
+//             </div>
+//             <p className="comment-content">{comment.content}</p>
+
+//             <button
+//               className="reply-button"
+//               onClick={() => setParentCommentId(comment.id)}
+//             >
+//               Reply
+//             </button>
+
+//             {comment.replies?.length > 0 && (
+//               <div className="replies">
+//                 {comment.replies.map((reply) => (
+//                   <div key={reply.replyId} className="reply">
+//                     <div className="reply-header">
+//                       <img
+//                         src={reply.user.imageUrl}
+//                         alt={reply.user.firstName}
+//                         className="user-avatar"
+//                       />
+//                       <span className="user-name">
+//                         {reply.user.firstName} {reply.user.lastName}
+//                       </span>
+//                     </div>
+//                     <p className="reply-content">{reply.content}</p>
+//                   </div>
+//                 ))}
+//               </div>
+//             )}
+//           </li>
+//         ))}
+//       </ul>
+
+//       </div>
+
+//       <form onSubmit={handleSubmit} className="comment-form">
+//         <textarea
+//           value={newComment}
+//           onChange={(e) => setNewComment(e.target.value)}
+//           placeholder="Write your comment..."
+//           required
+//         />
+//         <button type="submit" disabled={!isConnected}>
+//           {isConnected ? "Post Comment" : "Connecting..."}
+//         </button>
+//       </form>
+//     </div>
+//   );
+// };
+
+// export default Thread;
