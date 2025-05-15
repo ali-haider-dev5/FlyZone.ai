@@ -45,7 +45,7 @@ export const HeroSub = styled.div`
   width: 30%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
 
   @media (max-width: 576px) {
