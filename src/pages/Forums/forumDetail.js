@@ -72,7 +72,12 @@ export default function ForumDetail() {
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
+  const [activeMenuId, setActiveMenuId] = useState(null); // for the dropdown menu
 
+  // Toggle menu for specific comment
+  const toggleMenu = (id) => {
+    setActiveMenuId((prev) => (prev === id ? null : id));
+  };
   const [user, setUser] = useState(userData);
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
@@ -88,7 +93,7 @@ export default function ForumDetail() {
     .slice()
     .reverse()
     .slice(startIndex, startIndex + commentsPerPage);
-    
+
   const handleReplyClick = (index, id) => {
     setActiveReplyIndex(activeReplyIndex === index ? null : index);
     setThreadIds(id);
@@ -123,23 +128,25 @@ export default function ForumDetail() {
     // handleGetComments();
   }, [id]);
 
- const handleReplySubmit = () => {
-  if (reply.trim()) {
-    const threadId = threadIds; // make sure threadIds is correctly defined
-    const content = reply;
-    const isReply = true;
-    const commentId = activeReplyIndex;
-    const imageUrl = null;
+  const handleReplySubmit = () => {
+    if (reply.trim()) {
+      const threadId = threadIds; // make sure threadIds is correctly defined
+      const content = reply;
+      const isReply = true;
+      const commentId = activeReplyIndex;
+      const imageUrl = null;
 
-    setReply("");
-    setShowReplyInput(false);
+      setReply("");
+      setShowReplyInput(false);
 
-    console.log({ threadId, content, isReply, commentId, imageUrl }, "newReply");
+      console.log(
+        { threadId, content, isReply, commentId, imageUrl },
+        "newReply"
+      );
 
-    postComment(threadId, content, isReply, commentId, imageUrl);
-  }
-};
-
+      postComment(threadId, content, isReply, commentId, imageUrl);
+    }
+  };
 
   const handleDeleteComment = async (id) => {
     try {
@@ -181,44 +188,44 @@ export default function ForumDetail() {
     };
     checkLoginStatus();
   }, []);
-const handleImageChange = async (event) => {
-  const file = event.target.files[0];
-  if (file) {
-    const cleanedName = file.name.replace(/\s+/g, "_");
-    const renamedFile = new File([file], cleanedName, { type: file.type });
-    const fileURL = URL.createObjectURL(renamedFile);
-    setImage(renamedFile);
-    setImagePreview(fileURL);
-    setLoadingImageFile(true);
+  const handleImageChange = async (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const cleanedName = file.name.replace(/\s+/g, "_");
+      const renamedFile = new File([file], cleanedName, { type: file.type });
+      const fileURL = URL.createObjectURL(renamedFile);
+      setImage(renamedFile);
+      setImagePreview(fileURL);
+      setLoadingImageFile(true);
 
-    const imageFormData = new FormData();
-    imageFormData.append("file", renamedFile);
+      const imageFormData = new FormData();
+      imageFormData.append("file", renamedFile);
 
-    try {
-      const uploadRes = await axios.post(
-        `${process.env.REACT_APP_DEV_URL}/upload/image`,
-        imageFormData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
-      if (uploadRes) {
-         const fullUrl = `http://10.229.220.27${uploadRes.data.url}`;
+      try {
+        const uploadRes = await axios.post(
+          `${process.env.REACT_APP_DEV_URL}/upload/image`,
+          imageFormData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+        if (uploadRes) {
+          const fullUrl = `http://10.229.220.27${uploadRes.data.url}`;
           setUploadImageUrl(encodeURI(fullUrl));
-      } else {
-        toast.error("Image upload failed.");
+        } else {
+          toast.error("Image upload failed.");
+        }
+      } catch (err) {
+        console.error("Image upload error:", err);
+        toast.error("Image upload error. Please try again.");
+      } finally {
+        setLoadingImageFile(false);
       }
-    } catch (err) {
-      console.error("Image upload error:", err);
-      toast.error("Image upload error. Please try again.");
-    } finally {
-      setLoadingImageFile(false);
     }
-  }
-};
+  };
 
   useEffect(() => {
     if (!threadId || !isConnected) return;
@@ -265,19 +272,19 @@ const handleImageChange = async (event) => {
   const handleSubmit = (e) => {
     if (newComment.trim()) {
       const imageUrl = uploadImageUrl ? uploadImageUrl : null;
-      postComment(threadId, newComment, false, null,imageUrl);
+      postComment(threadId, newComment, false, null, imageUrl);
       setNewComment("");
     }
   };
   const handleKeyDown = (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    if (newComment.trim()) {
-      handleSubmit();
-      setNewComment("")
+    if (e.key === "Enter" && !e.shiftKey) {
+      if (newComment.trim()) {
+        handleSubmit();
+        setNewComment("");
+      }
     }
-  }
-};
-    console.log(newComments, "comments");
+  };
+  console.log(newComments, "comments");
 
   return (
     <>
@@ -303,7 +310,10 @@ const handleImageChange = async (event) => {
                   <div className=" date-sec d-flex flex-column ">
                     <div className="d-flex justify-content-between align-items-center w-100">
                       <h5 className="mb-0">{comments?.title}</h5>
+                      <div>
+
                       <BsThreeDots />
+                      </div>
                     </div>
 
                     <div className="d-flex gap-2">
@@ -321,6 +331,7 @@ const handleImageChange = async (event) => {
                     </div>
                   </div>
                 </div>
+
                 <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
                   {/* <div className="post-section-img ">
                                     <img src={ForumImg} alt="forum" />
@@ -475,7 +486,9 @@ const handleImageChange = async (event) => {
                       </linearGradient>
                     </defs>
                   </svg>
-                  <span className="fw-semibold text-dark">{paginatedComments.length}</span>
+                  <span className="fw-semibold text-dark">
+                    {paginatedComments.length}
+                  </span>
                 </div>
               </div>
 
@@ -600,7 +613,6 @@ const handleImageChange = async (event) => {
                                   </p>
                                 </div>
                               </div>
-                             
                             </div>
                           )}
 
@@ -678,7 +690,15 @@ const handleImageChange = async (event) => {
                                     </linearGradient>
                                   </defs>
                                 </svg>
-                                {cmt.replies.length > 0  ? <span className="fw-medium cont">{cmt.replies.length} replies</span> :  <span className="fw-medium cont">Add reply</span> }
+                                {cmt.replies.length > 0 ? (
+                                  <span className="fw-medium cont">
+                                    {cmt.replies.length} replies
+                                  </span>
+                                ) : (
+                                  <span className="fw-medium cont">
+                                    Add reply
+                                  </span>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -686,10 +706,26 @@ const handleImageChange = async (event) => {
                         {(cmt.user.id === user.id || user.role === "admin") && (
                           <div
                             className="delete-comment"
-                           
+                            onClick={() => toggleMenu(cmt.id)}
                           >
                             <BsThreeDotsVertical />
                           </div>
+                        )}
+                        {activeMenuId === cmt.id && (
+                          <ul
+                            className="dropdown-menu show position-absolute"
+                            style={{ right: 0, top: "30px" }}
+                          >
+                            <li>
+                              <button className="dropdown-item"> Edit</button>
+                            </li>
+                            <li>
+                              <button className="dropdown-item">Delete</button>
+                            </li>
+                            <li>
+                              <button className="dropdown-item"> Report</button>
+                            </li>
+                          </ul>
                         )}
                       </div>
                       {activeReplyIndex === cmt?.id && (
@@ -718,7 +754,7 @@ const handleImageChange = async (event) => {
                                       onKeyDown={(e) => {
                                         if (e.key === "Enter" && !e.shiftKey) {
                                           if (reply.trim()) {
-                                             handleReplySubmit();
+                                            handleReplySubmit();
                                           }
                                         }
                                       }}
@@ -827,25 +863,24 @@ const handleImageChange = async (event) => {
                                           name={user?.firstName}
                                           round={true}
                                         />
-                                      
+
                                         <div className="d-flex flex-column date-sec">
-                                          
-                                        <h6 className="mb-0">
-                                          {reply?.user?.firstName}
-                                        </h6>
-                                        <p className="white-space">
-                                          {reply?.createdAt
-                                            ? new Date(
-                                                reply.createdAt
-                                              ).toLocaleString([], {
-                                                year: "numeric",
-                                                month: "2-digit",
-                                                day: "2-digit",
-                                                hour: "2-digit",
-                                                minute: "2-digit",
-                                              })
-                                            : "Loading..."}
-                                        </p>
+                                          <h6 className="mb-0">
+                                            {reply?.user?.firstName}
+                                          </h6>
+                                          <p className="white-space">
+                                            {reply?.createdAt
+                                              ? new Date(
+                                                  reply.createdAt
+                                                ).toLocaleString([], {
+                                                  year: "numeric",
+                                                  month: "2-digit",
+                                                  day: "2-digit",
+                                                  hour: "2-digit",
+                                                  minute: "2-digit",
+                                                })
+                                              : "Loading..."}
+                                          </p>
                                         </div>
                                       </div>
                                     )}
@@ -876,10 +911,9 @@ const handleImageChange = async (event) => {
                                           : "Loading..."}
                                       </p>
                                     </div> */}
-                                    <div className="w-100 ms-5 mt-2">
-
-                                      <p>{reply.content}</p>
-                                    </div>
+                                      <div className="w-100 ms-5 mt-2 comment-reply">
+                                        <p>{reply.content}</p>
+                                      </div>
                                     </div>
                                   </div>
                                 </div>
@@ -922,12 +956,6 @@ const handleImageChange = async (event) => {
   );
 }
 
-
-
-
-
-
-
 // import React, { useState, useEffect } from "react";
 // import { useSocket } from "./socket";
 // import {
@@ -940,9 +968,9 @@ const handleImageChange = async (event) => {
 // import { useParams, useNavigate } from "react-router-dom";
 
 // const Thread = () => {
-//   const { 
-//     joinThread, 
-//     leaveThread, 
+//   const {
+//     joinThread,
+//     leaveThread,
 //     postComment,
 //     onThreadComments,
 //     onThreadUpdate,
@@ -950,7 +978,7 @@ const handleImageChange = async (event) => {
 //     onUserLeft,
 //     isConnected
 //   } = useSocket();
-  
+
 //   const [comments, setComments] = useState([]);
 //   const [newComment, setNewComment] = useState("");
 //   const [firstComment,setFirstComment]=useState('');
@@ -1059,7 +1087,7 @@ const handleImageChange = async (event) => {
 //   return (
 //     <div className="thread-container">
 //       <h2>Thread: {threadId}</h2>
-      
+
 //       <div className="active-users">
 //         <h3>Active Users: {activeUsers.size}</h3>
 //         <ul>
