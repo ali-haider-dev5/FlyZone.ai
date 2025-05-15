@@ -1,16 +1,14 @@
-import React from "react";
-import CaptainImg from "../../../../assets/images/captain.jpg";
-import BoatImg1 from "../../../../assets/images/boat1.png";
-import BoatImg2 from "../../../../assets/images/boat2.png";
-import BoatImg3 from "../../../../assets/images/boat3.png";
-import BoatImg4 from "../../../../assets/images/boat4.png";
+import React, { useEffect, useState } from "react";
 import { CaptainInformationWrapper } from "./style";
 import { InputWrapper } from "../../../../pages/AdminPanel/Tournaments/AddEvent/style";
+import { useGetOneBoatQuery } from "../../../../features/charterYourBoat/api";
+import Avatar from "react-avatar";
 
 const InputField = ({
   label,
   type = "text",
   placeholder,
+  value,
   children,
   className = "",
   extraProps = {},
@@ -23,6 +21,8 @@ const InputField = ({
       <input
         type={type}
         placeholder={placeholder}
+        value={value || ""}
+        readOnly
         className={className}
         {...extraProps}
       />
@@ -30,46 +30,71 @@ const InputField = ({
   </InputWrapper>
 );
 
-const CaptainInformation = () => {
+const CaptainInformation = ({ boat }) => {
+  const { data, error, isLoading } = useGetOneBoatQuery(boat?.id);
+  const [eventDetail, setEventDetail] = useState(null);
+
+  useEffect(() => {
+    if (data?.listing) {
+      setEventDetail(data.listing);
+    }
+  }, [data]);
+
+  if (!eventDetail) return null;
+
   return (
     <CaptainInformationWrapper>
-      <div className="">
+      <div>
         <h5 className="fw-bold mb-3">Captain's Information</h5>
-        <div className=" mb-4 col row  ">
-          <div className="col-12 col-lg-6 captain-img p-2">
-            <img
-              src={BoatImg1}
-              alt="Captain"
-              className="img-fluid rounded "
+        <div className="row mb-4">
+          <div className="col-12 col-lg-6 captain-img p-2 d-flex align-items-center justify-content-center">
+            <Avatar
+              size="100%"
+              name={eventDetail?.user?.name}
+              src={eventDetail?.user?.imageUrl}
+              round={false}
+              className="captain-avatar"
             />
           </div>
+
           <div className="col-12 col-lg-6 row p-2">
             <div className="row">
               <div className="col-md-6">
                 <InputField
                   label="Captain Name"
+                  value={eventDetail?.user?.name}
                   placeholder="Write Captain Name"
                 />
               </div>
               <div className="col-md-6">
                 <InputField
                   label="Phone No."
+                  value={eventDetail?.user?.phoneNo}
                   placeholder="Write Phone Number"
                 />
               </div>
             </div>
             <div className="row">
               <div className="col-md-6">
-                <InputField label="Email" placeholder="Write Your Email" />
+                <InputField
+                  label="Email"
+                  value={eventDetail?.user?.email}
+                  placeholder="Write Your Email"
+                />
               </div>
               <div className="col-md-6">
-                <InputField label="Address" placeholder="Write Your Address" />
+                <InputField
+                  label="Address"
+                  value={eventDetail?.user?.address}
+                  placeholder="Write Your Address"
+                />
               </div>
             </div>
             <div className="row">
               <div className="col-md-12">
                 <InputField
                   label="Charter Price"
+                  value={`$${eventDetail?.pricing ?? 0} per day`}
                   placeholder="$320 per day"
                   className="form-gradient"
                 />
@@ -78,98 +103,89 @@ const CaptainInformation = () => {
           </div>
         </div>
 
-        <div className=" row mb-3">
+        <div className="row mb-3">
           <div className="col-lg-6 row">
             <h5>Basic Information</h5>
-            <div className=" row">
+            <div className="row">
               <div className="col-md-6">
-                <InputField label="Boat Name" placeholder="Write Boat Name" />
+                <InputField
+                  label="Boat Name"
+                  value={eventDetail?.boatName}
+                  placeholder="Write Boat Name"
+                />
               </div>
               <div className="col-md-6">
-                <InputField label="Boat ID:" placeholder="823498364964" />
+                <InputField
+                  label="Boat ID"
+                  value={eventDetail?.id}
+                  placeholder="Boat ID"
+                />
               </div>
             </div>
             <div className="row">
               <div className="col-md-6">
-                <InputField label="Status" placeholder="occupied" />
+                <InputField
+                  label="Status"
+                  value={eventDetail?.occupied ? "Occupied" : "Available"}
+                  placeholder="occupied"
+                />
               </div>
               <div className="col-md-6">
-                <InputField label="Tournament" placeholder="Chub Cay Classic" />
+                <InputField label="Tournament" placeholder="Chub Cay Classic" 
+                 value={eventDetail?.events[0]?.name}/>
               </div>
             </div>
 
-            <div className="col-md-12">
-              <h5>What Kind Of Fishes Will You Do?</h5>
-              <div className="row check-bg-color">
-                {[
-                  "Inshore Fishing",
-                  "Outshore Fishing",
-                  "Reef Fishing",
-                  "Wrack Fishing",
-                ].map((index) => (
-                  <div className="row" key={index}>
-                    <div className="col-2 d-flex justify-content-center align-items-center">
-                      <div className="circle"></div>
-                    </div>
-                    <div className="col-10">{index}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="col-md-12">
-              <h5>What Kind Of Fishes Will You Do?</h5>
-              <div className="row check-bg-color">
-                {[
-                  "Inshore Fishing",
-                  "Outshore Fishing",
-                  "Reef Fishing",
-                  "Wrack Fishing",
-                ].map((index) => (
-                  <div className="row" key={index}>
-                    <div className="col-2 d-flex justify-content-center align-items-center">
-                      <div className="circle"></div>
-                    </div>
-                    <div className="col-10">{index}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="col-md-12">
-              <h5>What Kind Of Fishes Will You Do?</h5>
-              <div className="row check-bg-color">
-                {[
-                  "Inshore Fishing",
-                  "Outshore Fishing",
-                  "Reef Fishing",
-                  "Wrack Fishing",
-                ].map((index) => (
-                  <div className="row" key={index}>
-                    <div className="col-2 d-flex justify-content-center align-items-center">
-                      <div className="circle"></div>
-                    </div>
-                    <div className="col-10">{index}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className=" col-12 col-lg-6   ">
-            <div className=" col-12">
+            {[
+              { title: "Fish Types", list: eventDetail?.fishTypes },
               {
+                title: "Fishing Techniques",
+                list: eventDetail?.fishingTechniques,
+              },
+              { title: "Amenities", list: eventDetail?.amenities },
+            ].map((section, idx) => (
+              <div className="col-md-12" key={idx}>
+                <h5>{section.title}</h5>
+                <div className="row check-bg-color">
+                  {section.list?.map((item, i) => (
+                    <div className="row" key={i}>
+                      <div className="col-2 d-flex justify-content-center align-items-center">
+                        <div className="circle"></div>
+                      </div>
+                      <div className="col-10">{item}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="col-12 col-lg-6">
+            {/* Main Image */}
+            {eventDetail?.images?.length > 0 && (
+              <div className="col-12">
                 <img
-                  src={BoatImg1}
+                  src={eventDetail.images[0]}
                   alt="Main Boat"
                   className="object-fit-cover w-100 h-100 rounded"
                 />
-              }
-            </div>
-            <div className="row  py-2">
-              {[BoatImg2, BoatImg3, BoatImg4].map((img, idx) => (
-                <div className="boat-sub-img col-4" key={idx}>
-                  <img src={img} alt={`Boat ${idx + 2}`} className="rounded " />
-                </div>
-              ))}
-            </div>
+              </div>
+            )}
+
+            {/* Sub Images */}
+            {eventDetail?.images?.length > 1 && (
+              <div className="row py-2">
+                {eventDetail.images.slice(1).map((img, idx) => (
+                  <div className="boat-sub-img col-4" key={idx}>
+                    <img
+                      src={img}
+                      alt={`Boat ${idx + 2}`}
+                      className="rounded w-100 h-100 object-fit-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
