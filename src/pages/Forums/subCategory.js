@@ -48,7 +48,6 @@ export default function SubCategoryTable() {
   const handleImageChange = async (event) => {
     const file = event.target.files[0];
     if (file) {
-      // 1️⃣ Preview locally
       const fileURL = URL.createObjectURL(file);
       setImage(file);
       setImagePreview(fileURL);
@@ -59,7 +58,13 @@ export default function SubCategoryTable() {
       try {
         const uploadRes = await axios.post(
           `${process.env.REACT_APP_DEV_URL}/upload/image`,
-          imageFormData,
+           imageFormData,
+               {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`,
+          },
+        }
         );
 
         if (uploadRes) {

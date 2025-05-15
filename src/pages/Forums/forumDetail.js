@@ -1,40 +1,61 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
+import Avatar from "react-avatar";
 import { MdEdit } from "react-icons/md";
 import { IoSend } from "react-icons/io5";
+import ReactPaginate from "react-paginate";
 import { CiTrash } from "react-icons/ci";
 import { IoIosAttach } from "react-icons/io";
-import Pusher from "pusher-js";
-import {
-  getTokenFromLocalStorage,
-  convertToFormData,
-} from "../../utils/helpers";
-import ReactPaginate from "react-paginate";
+import { useSocket } from "./socket";
 import {
   useGetByIdThreadsMutation,
   useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
   useGetThreadRepliesCommentsMutation,
+  useCommentDeleteMutation,
 } from "../../features/forum/api";
+import {
+  getTokenFromLocalStorage,
+  convertToFormData,
+} from "../../utils/helpers";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
-import { ToastContainer, toast } from "react-toastify";
-import axios from "axios";
 import ThreadPic from "../../assets/images/thread-pic.svg";
 import LikeSvg from "../../assets/images/like-svg.svg";
 import ChatBot_Image from "../../assets/images/chatbot-icon.png";
-import CommentSvg from "../../assets/images/comment-svg.svg";
-import Avatar from "react-avatar";
+import LikeIcon from "../../assets/icons/like-icon.svg";
+import LikeComment from "../../assets/icons/like-comment.svg";
+import commentIcon from "../../assets/icons/comment-icon.svg";
+import { useSelector } from "react-redux";
+import threadImg from "../../assets/images/thread.jpg";
+import { BsEmojiWink } from "react-icons/bs";
+import { BsThreeDots } from "react-icons/bs";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import CommentSection from "./commentSection";
 
 export default function ForumDetail() {
+  const {
+    joinThread,
+    leaveThread,
+    postComment,
+    onThreadComments,
+    onThreadUpdate,
+    onUserJoined,
+    onUserLeft,
+    isConnected,
+  } = useSocket();
   const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
+  // const user = JSON.parse(localStorage.getItem("user"));
   const [thread, setThread] = useState([]);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
   const [uploadImageUrl, setUploadImageUrl] = useState("");
+  const [newComment, setNewComment] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const [image, setImage] = useState(null);
   const [loadingImageFile, setLoadingImageFile] = useState(false);
@@ -44,12 +65,33 @@ export default function ForumDetail() {
   const [reply, setReply] = useState("");
   const [GetThreadById] = useGetByIdThreadsMutation();
   const [GetComments] = useGetOneThreadCommentsMutation();
+  const [DeleteComments] = useCommentDeleteMutation();
   const [GetAllComments] = useGetThreadRepliesCommentsMutation();
   const [createComment] = useCreateCommentMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
+  const [threadIds, setThreadIds] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
+  const [editingReplyId, setEditingReplyId] = useState(null);
+  const [isOpenId, setIsOpenId] = useState(false);
+  const [isOpenReplyId, setIsOpenReplyId] = useState(false);
+  const menuRef = useRef();
+  const menuRefReply = useRef();
+  const [editedReplyContent, setEditedReplyContent] = useState("");
+  const [activeUsers, setActiveUsers] = useState(new Set());
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
+  const userData = useSelector((state) => state.user?.user);
+  const [activeMenuId, setActiveMenuId] = useState(null); // for the dropdown menu
+
+  // Toggle menu for specific comment
+  const toggleMenu = (id) => {
+    setActiveMenuId((prev) => (prev === id ? null : id));
+  };
+  const [user, setUser] = useState(userData);
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    setUser(storedUser);
+  }, [userData]);
 
   const handlePageClick = ({ selected }) => {
     setCurrentPage(selected);
@@ -60,27 +102,11 @@ export default function ForumDetail() {
     .slice()
     .reverse()
     .slice(startIndex, startIndex + commentsPerPage);
-  const handleReplyClick = (index) => {
-    setActiveReplyIndex(activeReplyIndex === index ? null : index);
-  };
-  const handleCommentSubmit = async () => {
-    if (comment.trim()) {
-      const newComment = { content: comment, commentId: null, reply: false };
-      setComment("");
-      setShowReplyInput(false);
-      const formData = convertToFormData(id, newComment);
-      try {
-        const response = await createComment({ id, data: newComment });
-        if (response?.data) {
-          console.log("hello");
-          await handleGetComments();
-        }
-      } catch (error) {
-        console.error("Error adding comment:", error);
-      }
-    }
-  };
 
+  const handleReplyClick = (index, id) => {
+    setActiveReplyIndex(activeReplyIndex === index ? null : index);
+    setThreadIds(id);
+  };
   const handleGetAllComments = async () => {
     if (id) {
       try {
@@ -93,94 +119,23 @@ export default function ForumDetail() {
       }
     }
   };
-  const handleGetComments = async () => {
-    if (id) {
-      try {
-        const response = await GetAllComments(id);
-        if (response?.data) {
-          console.log(response, "response");
-          setNewComments(response?.data.threadComments);
-        }
-      } catch (error) {
-        console.error("Error fetching comments:", error);
-      }
-    }
-  };
+  const threadId = comments?.id;
   useEffect(() => {
     handleGetAllComments();
-    handleGetComments();
-
-    const pusher = new Pusher("e043156dd8c59ea21bfe", {
-      cluster: "us2",
-      encrypted: true,
-    });
-
-    const channel = pusher.subscribe(`thread-chat-${id}`);
-
-    channel.bind("App\\Events\\MessageSent", (data) => {
-      console.log("Received Pusher event:", data);
-
-      const reply = parseInt(data?.reply_of);
-
-      // Override created_at with the current local time
-      // const newData = {
-      //   ...data,
-      //   created_at: new Date().toISOString().slice(0, 19).replace("T", " "),
-      // };
-
-      // if (reply) {
-      //   setComments((prevComments) =>
-      //     prevComments.map((comment) =>
-      //       comment.id === reply
-      //         ? { ...comment, replies: [...(comment.replies || []), newData] }
-      //         : comment
-      //     )
-      //   );
-      // } else {
-      //   setComments((prevComments) => [newData, ...prevComments]);
-      // }
-    });
-
-    return () => {
-      channel.unbind_all();
-      pusher.unsubscribe(`thread-chat-${id}`);
-    };
   }, [id]);
 
-  const handleReplySubmit = async () => {
+  const handleReplySubmit = () => {
     if (reply.trim()) {
-      const newReply = {
-        content: reply,
-        commentId: activeReplyIndex,
-        isReply: true,
-      };
-      console.log(newReply, "newReply");
+      const threadId = threadIds;
+      const content = reply;
+      const isReply = true;
+      const commentId = activeReplyIndex;
+      const imageUrl = uploadImageUrl ? uploadImageUrl : null;
       setReply("");
       setShowReplyInput(false);
-      // const formData = convertToFormData(newReply);
-
-      try {
-        const response = await createComment({ id, data: newReply });
-        if (response?.data) {
-          await handleGetComments();
-        }
-      } catch (error) {
-        console.error("Error adding reply:", error);
-      }
+      postComment(threadId, content, isReply, commentId, imageUrl);
     }
   };
-
-  const GetThreadData = async () => {
-    try {
-      const response = await GetThreadById(id);
-      setThread(response?.data?.data || []);
-    } catch (error) {
-      console.error("Fetch Error:", error);
-    }
-  };
-  useEffect(() => {
-    GetThreadData();
-  }, [id, GetThreadById]);
 
   useEffect(() => {
     const checkLoginStatus = async () => {
@@ -189,16 +144,19 @@ export default function ForumDetail() {
     };
     checkLoginStatus();
   }, []);
+
   const handleImageChange = async (event) => {
     const file = event.target.files[0];
     if (file) {
-      // 1️⃣ Preview locally
-      const fileURL = URL.createObjectURL(file);
-      setImage(file);
+      const cleanedName = file.name.replace(/\s+/g, "_");
+      const renamedFile = new File([file], cleanedName, { type: file.type });
+      const fileURL = URL.createObjectURL(renamedFile);
+      setImage(renamedFile);
       setImagePreview(fileURL);
       setLoadingImageFile(true);
+
       const imageFormData = new FormData();
-      imageFormData.append("file", file);
+      imageFormData.append("file", renamedFile);
 
       try {
         const uploadRes = await axios.post(
@@ -211,9 +169,9 @@ export default function ForumDetail() {
             },
           }
         );
-
         if (uploadRes) {
-          setUploadImageUrl(`https://api.flyzone.ai${uploadRes.data.url}`);
+          const fullUrl = `http://10.229.220.27${uploadRes.data.url}`;
+          setUploadImageUrl(encodeURI(fullUrl));
         } else {
           toast.error("Image upload failed.");
         }
@@ -226,397 +184,733 @@ export default function ForumDetail() {
     }
   };
 
+  useEffect(() => {
+    if (!threadId || !isConnected) return;
+
+    joinThread(threadId);
+
+    const handleThreadComments = ({ threadId: receivedThreadId, comments }) => {
+      if (receivedThreadId === threadId) {
+        setNewComments(comments.comments);
+      }
+    };
+
+    const handleThreadUpdate = ({ threadId: receivedThreadId, comments }) => {
+      if (receivedThreadId === threadId) {
+        setNewComments(comments.comments);
+      }
+    };
+
+    const handleUserJoined = ({ userId }) => {
+      // setActiveUsers(prev => new Set(prev).add(userId));
+    };
+
+    const handleUserLeft = ({ userId }) => {
+      // setActiveUsers(prev => {
+      //   const updated = new Set(prev);
+      //   updated.delete(userId);
+      //   return updated;
+      // });
+    };
+
+    const cleanups = [
+      onThreadComments(handleThreadComments),
+      onThreadUpdate(handleThreadUpdate),
+      onUserJoined(handleUserJoined),
+      onUserLeft(handleUserLeft),
+    ];
+
+    return () => {
+      leaveThread(threadId);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, [threadId, isConnected]);
+
+  const handleSubmit = (e) => {
+    if (newComment.trim()) {
+      const imageUrl = uploadImageUrl ? uploadImageUrl : null;
+      postComment(threadId, newComment, false, null, imageUrl);
+      setNewComment("");
+    }
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      if (newComment.trim()) {
+        handleSubmit();
+        setNewComment("");
+      }
+    }
+  };
+
+  // useEffect(() => {
+  //   const handleClickOutside = (e) => {
+  //     if (menuRef.current && !menuRef.current.contains(e.target)) {
+  //       setIsOpenId(false);
+  //     }
+  //     if (menuRefReply.current && !menuRefReply.current.contains(e.target)) {
+  //       setIsOpenReplyId(false);
+  //     }
+  //   };
+
+  //   document.addEventListener("mousedown", handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener("mousedown", handleClickOutside);
+  //   };
+  // }, []);
+  // useEffect(() => {
+  //   const handleClickOutside = (e) => {
+  //     if (menuRefReply.current && !menuRefReply.current.contains(e.target)) {
+  //       setIsOpenReplyId(false);
+  //     }
+  //   };
+  //   document.addEventListener("mousedown", handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener("mousedown", handleClickOutside);
+  //   };
+  // }, []);
+
+  const handleMenuClick = (id) => {
+    setIsOpenId((prev) => (prev === id ? null : id));
+  };
+  const handleReplyMenu = (id) => {
+    console.log(id);
+    setIsOpenReplyId((prev) => (prev === id ? null : id));
+  };
+  const handleUpdateReply = async (replyId) => {
+    try {
+      // Call your API here (replace with actual endpoint and method)
+      // await updateReplyApi({ replyId, content: editedReplyContent });
+
+      // Update the reply in local state or refetch the list
+      // e.g., update state manually if replies are stored locally:
+      // const updatedReplies = cmt.replies.map((r) =>
+      //   r.replyId === replyId ? { ...r, content: editedReplyContent } : r
+      // );
+
+      // Assuming you're updating comment state
+      // setCmt((prev) => ({ ...prev, replies: updatedReplies }));
+
+      setEditingReplyId(null);
+      setEditedReplyContent("");
+    } catch (err) {
+      console.error("Failed to update reply:", err);
+      alert("Error updating reply");
+    }
+  };
+
+  // console.log(newComments, "comments");
+
   return (
     <>
       <ToastContainer />
       <div className="container layout-space ">
-        <div className="main-forum-detail ">
-          <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
-            <div className="detail-head d-flex align-items-center">
-              <p>{comments?.title}</p>
-            </div>
-            <div className="d-flex flex-column flex-lg-row flex-md-row flex-sm-row  gap-lg-5  gap-md-5 gap-sm-5 gap-2">
-              <div className="detail-head d-flex align-items-center">
-                {/* <button className="btn btn-white text-capitalize">
-                                    <MdEdit size={20}/>
-                                    Add Comment
-                                </button> */}
-              </div>
-            </div>
-          </div>
-          <div className="forum-post d-flex flex-column  justify-content-lg-between   flex-lg-row gap-lg-5 mt-5">
+        <div className="page-details">
+          <CommentSection comments={comments} user={user} />
+          <div className="main-forum-detail1 ">
             <div>
-              <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
-                {/* <div className="post-section-img ">
-                                    <img src={ForumImg} alt="forum" />
-                                </div> */}
-                <div className="post-sub-section-0 d-flex flex-column align-self-start">
-                  <div className="d-flex gap-2">
-                    {thread?.user?.profile_image ? (
-                      <>
-                        <img src={thread?.user?.profile_image} />
-                        <h3>{comments?.user?.firstName}</h3>
-                        <p>
-                          {comments?.createdDate
-                            ? new Date(comments.createdDate).toLocaleString(
-                                [],
-                                {
-                                  year: "numeric",
-                                  month: "2-digit",
-                                  day: "2-digit",
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                }
-                              )
-                            : "Loading..."}
-                        </p>
-                      </>
-                    ) : (
-                      <div className="d-flex flex-column justify-content-center align-items-center">
-                        <button className="chatbot-img">
-                          <img src={ChatBot_Image} />
-                        </button>
-                        <h6 className="mb-0">{comments?.user?.firstName}</h6>
-                        <p>
-                          {comments?.createdDate
-                            ? new Date(comments.createdDate).toLocaleString(
-                                [],
-                                {
-                                  year: "numeric",
-                                  month: "2-digit",
-                                  day: "2-digit",
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                }
-                              )
-                            : "Loading..."}
-                        </p>
-                      </div>
-                    )}
-
-                    <div>
-                      <p>{comments?.description}</p>
-                    </div>
-                  </div>
-
-                  {/* <div className="post-social-media d-flex flex-column flex-sm-row flex-md-row flex-lg-row gap-2">
-                                        <button className="d-flex align-items-center justify-content-center">
-                                            <img src={LikeBlackImage} />
-                                            <p className="m-0 text-white">29</p>
-                                        </button>
-                                        <button className="d-flex align-items-center justify-content-center">
-                                            <img src={MessageBlackImage} />
-                                            <p className="m-0 text-white">29</p>
-                                        </button>
-                                        <button className="d-flex align-items-center justify-content-center">R
-                                            <img src={ShareBlackImage} />
-                                        </button>
-                                    </div> */}
+              <div className="d-flex align-items-center gap-3">
+                <div className="d-flex align-items-center gap-2">
+                  <img src={LikeIcon} alt="no-icon" />
+                  <span className="fw-semibold text-dark">910</span>
                 </div>
-              </div>
-            </div>
-            <div className="">
-              <img src={ThreadPic} width="250" alt="thread image" />
-            </div>
-          </div>
-          <div>
-            <div className="d-flex align-items-center gap-2">
-              <button className="btn like-button">
-                <div className="white-box">
-                  <img src={LikeSvg} />
-                </div>
-                like
-              </button>
-              <button
-                className="btn comment-button"
-                onClick={() => {
-                  if (!isUserLoggedIn) {
-                    toast.warning("Need to login for comment");
-                    navigate("/login");
-                  } else {
-                    setShowInput(!showInput);
-                  }
-                }}
-              >
-                <div className="white-box">
-                  <img src={CommentSvg} />
-                </div>
-                Comment
-              </button>
-            </div>
-
-            {/* Input field and send button */}
-            {showInput && isUserLoggedIn && (
-              <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
-                <div className="comment-section">
-                  <textarea
-                    className="form-control textarea-comment"
-                    value={comment}
-                    rows={3}
-                    onChange={(e) => setComment(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        if (comment.trim()) {
-                          handleCommentSubmit();
-                        }
-                      }
-                    }}
-                    placeholder="Write a reply..."
-                  />
-                  <span className="upload-image">
-                    <IoIosAttach />
-                    <input type="file" onChange={handleImageChange} />
-                  </span>
-                  <span className="mt-2 d-flex justify-content-end">
-                    <button
-                      className="reply-button"
-                      onClick={handleCommentSubmit}
-                      disabled={!isUserLoggedIn || !comment.trim()}
-                    >
-                      Reply
-                    </button>
+                <div
+                  className="d-flex align-items-center gap-2 cursor-pointer"
+                  onClick={() => {
+                    if (!isUserLoggedIn) {
+                      toast.warning("You need to log in to comment.");
+                      navigate("/login");
+                    } else {
+                      setShowInput((prev) => !prev);
+                    }
+                  }}
+                >
+                  <img src={commentIcon} alt="no-icon" />
+                  <span className="fw-semibold text-dark">
+                    {paginatedComments.length}
                   </span>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
-        <div className="post-section-0 main-forum-detail">
-          <h2>Comments</h2>
-          <hr></hr>
-          <div>
-            {paginatedComments.length > 0 &&
-              paginatedComments.map((cmt, index) => (
-                <div key={index}>
-                  <div className="forum-post d-flex gap-2 flex-column">
-                    <div className="post-sub-section-0 box-shadow-added d-flex flex-column align-self-center w-100">
-                      <div className="d-flex gap-2">
-                        {cmt?.user?.profile_image ? (
-                          <>
-                            <img src={cmt?.user?.profile_image} />
-                            <h3>{cmt?.user?.firstName}</h3>
-                            <p className="white-space">
-                              {cmt?.createdAt
-                                ? new Date(cmt.createdAt).toLocaleString([], {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })
-                                : "Loading..."}
-                            </p>
-                          </>
-                        ) : (
-                          <div className="d-flex flex-column justify-content-center align-items-center">
-                            <button className="chatbot-img">
-                              <img src={ChatBot_Image} />
-                            </button>
-                            <h6 className="mb-0">{cmt?.user?.firstName}</h6>
-                            <p className="white-space">
-                              {cmt?.createdAt
-                                ? new Date(cmt.createdAt).toLocaleString([], {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                  })
-                                : "Loading..."}
-                            </p>
-                          </div>
-                        )}
+              {showInput && isUserLoggedIn && (
+                <>
+                  <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
+                    <div className="d-flex align-items-start gap-3">
+                      <Avatar
+                        src={user?.imageUrl}
+                        size="67"
+                        name={user?.firstName}
+                        round={true}
+                      />
+                      {/* Input area */}
+                      <div className="flex-grow-1 position-relative w-100">
+                        <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
+                          <textarea
+                            className="form-control border-0 bg-transparent shadow-none px-0 py-1"
+                            placeholder="Type something..."
+                            value={newComment}
+                            onChange={(e) => setNewComment(e.target.value)}
+                            onKeyDown={handleKeyDown}
+                            style={{
+                              resize: "none",
+                              overflow: "hidden",
+                              height: "40px",
+                            }}
+                          />
 
-                        <div className="w-100">
-                          <div className="d-flex">
-                            <p className="m-0">{cmt?.content}</p>
-                          </div>
-                          <div className="d-flex justify-content-end gap-2 mt-2">
-                            <div
-                              className={`d-flex align-items-center justify-content-center ${
-                                activeReplyIndex === cmt?.id
-                                  ? "active-reply"
-                                  : ""
-                              }`}
-                              onClick={() => handleReplyClick(cmt?.id)}
-                            >
-                              <span
-                                className="reply-button"
-                                // style={{
-                                //   color:
-                                //     activeReplyIndex === cmt?.id
-                                //       ? "#0e8ff6"
-                                //       : "#000"
-                                // }}
+                          <button
+                            type="button"
+                            className="btn btn-link p-0 ms-2"
+                          >
+                            <BsEmojiWink size={18} className="text-dark" />
+                          </button>
+
+                          <label className="btn btn-link p-0 ms-2 m-0">
+                            <IoIosAttach size={20} className="text-dark" />
+                            <input
+                              type="file"
+                              onChange={handleImageChange}
+                              hidden
+                            />
+                          </label>
+
+                          <button
+                            className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
+                            onClick={handleSubmit}
+                            disabled={!isUserLoggedIn || loadingImageFile}
+                          >
+                            {loadingImageFile ? (
+                              "uploading...."
+                            ) : (
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="12"
+                                height="13"
+                                viewBox="0 0 12 13"
+                                fill="none"
                               >
-                                Reply
-                              </span>
-                            </div>
-                          </div>
+                                <path
+                                  d="M11.9912 1.30305L10.4919 11.0309C10.4749 11.1441 10.4323 11.252 10.3672 11.3461C10.3022 11.4403 10.2164 11.5183 10.1165 11.5742C10.0166 11.63 9.90517 11.6623 9.79087 11.6684C9.67657 11.6745 9.56239 11.6543 9.4571 11.6094L6.58979 10.411L5.39775 12.1983C5.35726 12.2707 5.29809 12.331 5.22639 12.3729C5.15469 12.4148 5.07308 12.4366 4.99006 12.4363C4.8608 12.4363 4.73684 12.3849 4.64544 12.2935C4.55404 12.2021 4.50269 12.0781 4.50269 11.9488V9.69591C4.50213 9.5293 4.55711 9.36726 4.65894 9.23539L9.74993 2.68875L2.86881 8.8825L0.465076 7.88281C0.331897 7.82731 0.217483 7.73469 0.135474 7.61597C0.0534648 7.49725 0.00732015 7.35745 0.00254079 7.21324C-0.0092386 7.07295 0.0201122 6.93226 0.0870042 6.80839C0.153896 6.68451 0.25543 6.58282 0.379192 6.51573L10.8789 0.535168C11.0012 0.465148 11.1409 0.431093 11.2818 0.436919C11.4227 0.442745 11.559 0.488214 11.6752 0.5681C11.7914 0.647985 11.8827 0.759044 11.9386 0.888506C11.9945 1.01797 12.0127 1.16058 11.9912 1.29994V1.30305Z"
+                                  fill="white"
+                                />
+                              </svg>
+                            )}
+                          </button>
                         </div>
                       </div>
-                      {/* <div className="delete-comment">
-                        <CiTrash />
-                      </div> */}
                     </div>
-                    {activeReplyIndex === cmt?.id && (
-                      <div>
-                        {isUserLoggedIn ? (
-                          <div className="comment-section w-100 d-flex flex-column gap-2">
-                            <textarea
-                              className="reply-input flex-grow-1 p-1"
-                              value={reply}
-                              onChange={(e) => setReply(e.target.value)}
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter" && !e.shiftKey) {
-                                  e.preventDefault();
-                                  if (reply.trim()) {
-                                    handleReplySubmit();
-                                  }
-                                }
-                              }}
-                              placeholder="Write a reply..."
-                            />
-                            <div className="d-flex justify-content-end">
-                              <button
-                                className="reply-button"
-                                onClick={handleReplySubmit}
-                                disabled={!isUserLoggedIn || !reply.trim()}
-                              >
-                                Add Reply
-                              </button>
-                            </div>
-                          </div>
-                        ) : (
-                          <div className="text-center w-100 p-2 bg-light text-danger">
-                            <p>You need to log in to reply.</p>
-                            <button
-                              className="btn btn-primary w-100"
-                              onClick={() => navigate("/login")}
-                            >
-                              Login Now
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {cmt?.replies && cmt.replies.length > 0 && (
-                      <div className="mt-3 reply-comment">
-                        {cmt.replies.map((reply, replyIndex) => {
-                          const isNotLast = replyIndex < cmt.replies.length - 1;
-                          return (
-                            <div
-                              key={replyIndex}
-                              className={`d-flex gap-2 mt-3 ${
-                                isNotLast ? "divider-here" : ""
-                              } p-3 pt-0 pb-0 mb-2`}
-                            >
-                              <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
-                                <div className="d-flex gap-2">
-                                  {reply?.user?.profile_image ? (
-                                    <>
-                                      <img src={reply?.user?.profile_image} />
-                                      <h3>{reply?.user?.firstName}</h3>
-                                      <p className="white-space">
-                                        {reply?.createdAt
-                                          ? new Date(
-                                              cmt.createdAt
-                                            ).toLocaleString([], {
-                                              year: "numeric",
-                                              month: "2-digit",
-                                              day: "2-digit",
-                                              hour: "2-digit",
-                                              minute: "2-digit",
-                                            })
-                                          : "Loading..."}
-                                      </p>
-                                    </>
-                                  ) : (
-                                    <div className="d-flex flex-column justify-content-center align-items-center">
-                                      <button className="chatbot-img reply">
-                                        <img src={ChatBot_Image} />
-                                      </button>
-                                      <h6 className="mb-0">
-                                        {reply?.user?.firstName}
-                                      </h6>
-                                      <p className="white-space">
-                                        {reply?.createdAt
-                                          ? new Date(
-                                              reply.createdAt
-                                            ).toLocaleString([], {
-                                              year: "numeric",
-                                              month: "2-digit",
-                                              day: "2-digit",
-                                              hour: "2-digit",
-                                              minute: "2-digit",
-                                            })
-                                          : "Loading..."}
-                                      </p>
-                                    </div>
-                                  )}
-                                  {/* {reply?.user?.profile_image ? (
-                                    <img src={reply?.user?.profile_image} />
-                                  ) : (
-                                    <button className="chatbot-img">
-                                      <img src={ChatBot_Image} />
-                                    </button>
-                                  )} */}
-
-                                  <div>
-                                    {/* <div className="d-flex flex-column">
-                                      <h1 className="m-0">
-                                        {reply.user?.firstName}
-                                      </h1>
-                                      <p className="mb-2">
-                                        {reply?.createdAt
-                                          ? new Date(
-                                              reply.createdAt
-                                            ).toLocaleString([], {
-                                              year: "numeric",
-                                              month: "2-digit",
-                                              day: "2-digit",
-                                              hour: "2-digit",
-                                              minute: "2-digit",
-                                            })
-                                          : "Loading..."}
-                                      </p>
-                                    </div> */}
-                                    <p>{reply.content}</p>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="post-section-0">
+            <div>
+              {paginatedComments.length > 0 &&
+                paginatedComments.map((cmt, index) => (
+                  <div key={index}>
+                    <div className="forum-post d-flex gap-2 flex-column">
+                      <div className="post-sub-section-0 box-shadow-added1 d-flex flex-column  w-100">
+                        <div className="d-flex gap-2 align-items-start mt-4 flex-column">
+                          {cmt?.user?.profile_image ? (
+                            <>
+                              <img src={cmt?.user?.profile_image} />
+                              <h3>{cmt?.user?.firstName}</h3>
+                              <p className="white-space">
+                                {cmt?.createdAt
+                                  ? new Date(cmt.createdAt).toLocaleString([], {
+                                      year: "numeric",
+                                      month: "2-digit",
+                                      day: "2-digit",
+                                      hour: "2-digit",
+                                      minute: "2-digit",
+                                    })
+                                  : "Loading..."}
+                              </p>
+                            </>
+                          ) : (
+                            <div className="d-flex flex-column w-100">
+                              <div className="d-flex gap-2 justify-content-center align-items-center mb-3">
+                                <Avatar
+                                  src={cmt?.user?.profile_image}
+                                  size="40"
+                                  name={user?.firstName}
+                                  round={true}
+                                />
+                                <div className="d-flex flex-column date-sec">
+                                  <div
+                                    className="position-relative"
+                                    ref={menuRef}
+                                  >
+                                    <h6 className="mb-0">
+                                      {cmt?.user?.firstName}
+                                    </h6>
+                                    {(cmt.user.id === user.id ||
+                                      user.role === "admin") && (
+                                      <div
+                                        className="delete-comment"
+                                        onClick={() => handleMenuClick(cmt.id)}
+                                      >
+                                        <BsThreeDotsVertical />
+                                      </div>
+                                    )}
+                                    {isOpenId === cmt.id && (
+                                      <ul
+                                        className="popup-menu"
+                                        style={{
+                                          position: "absolute",
+                                          top: "100%",
+                                          right: 0,
+                                          background: "#fff",
+                                          boxShadow:
+                                            "0 2px 8px rgba(0,0,0,0.15)",
+                                          borderRadius: "8px",
+                                          listStyle: "none",
+                                          padding: "0.5rem 0",
+                                          margin: "0",
+                                          zIndex: 999,
+                                        }}
+                                      >
+                                        <li
+                                          style={{
+                                            padding: "8px 16px",
+                                            cursor: "pointer",
+                                          }}
+                                        >
+                                          Report Comment
+                                        </li>
+                                        <li
+                                          style={{
+                                            padding: "8px 16px",
+                                            cursor: "pointer",
+                                          }}
+                                          onClick={() => alert("Edit")}
+                                        >
+                                          Edit
+                                        </li>
+                                        <li
+                                          style={{
+                                            padding: "8px 16px",
+                                            cursor: "pointer",
+                                          }}
+                                        >
+                                          Delete
+                                        </li>
+                                      </ul>
+                                    )}
                                   </div>
+                                  <p>
+                                    {comments?.createdDate
+                                      ? new Date(
+                                          comments.createdDate
+                                        ).toLocaleString([], {
+                                          year: "numeric",
+                                          month: "2-digit",
+                                          day: "2-digit",
+                                          hour: "2-digit",
+                                          minute: "2-digit",
+                                        })
+                                      : "Loading..."}
+                                  </p>
                                 </div>
                               </div>
                             </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
+                          )}
 
-            {comments.length > commentsPerPage && (
-              <ReactPaginate
-                previousLabel={<FaAngleLeft />}
-                nextLabel={<FaAngleRight />}
-                breakLabel={"..."}
-                pageCount={Math.ceil(comments.length / commentsPerPage)}
-                marginPagesDisplayed={2}
-                pageRangeDisplayed={3}
-                onPageChange={handlePageClick}
-                containerClassName={"pagination"}
-                pageClassName={"page-item"}
-                pageLinkClassName={"page-link"}
-                previousClassName={"page-item"}
-                previousLinkClassName={"page-link"}
-                nextClassName={"page-item"}
-                nextLinkClassName={"page-link"}
-                breakClassName={"page-item"}
-                breakLinkClassName={"page-link"}
-                activeClassName={"active"}
-              />
-            )}
+                          <div className="w-100 ms-4">
+                            <div className="d-flex flex-column gap-2 comment-content">
+                              <p className="m-0">{cmt?.content}</p>
+                              {cmt?.imageUrl && (
+                                <div>
+                                  <img
+                                    src={cmt?.imageUrl}
+                                    width="100%"
+                                    height="400px"
+                                    className="uploads-image"
+                                  />
+                                </div>
+                              )}
+                            </div>
+                            <div className="d-flex justify-content-start gap-2 mt-2">
+                              {/* Like Button */}
+                              <div className="d-flex align-items-center border border-primary rounded-pill px-2 py-1 text-primary gap-2">
+                                <img src={LikeComment} />
+                                <span className="fw-medium cont">29 Likes</span>
+                              </div>
+
+                              {/* Reply Button */}
+                              <div
+                                className={`d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer ${
+                                  activeReplyIndex === cmt?.id ? "bg-light" : ""
+                                }`}
+                                onClick={() =>
+                                  handleReplyClick(cmt?.id, cmt.thread)
+                                }
+                              >
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="15"
+                                  height="15"
+                                  viewBox="0 0 15 15"
+                                  fill="none"
+                                >
+                                  <path
+                                    fill-rule="evenodd"
+                                    clip-rule="evenodd"
+                                    d="M7.49991 0.936979C3.63386 0.936979 0.500001 4.07084 0.500001 7.93689C0.499408 8.96824 0.726724 9.98698 1.16569 10.9203L0.514701 14.0961C0.491524 14.2095 0.496825 14.3269 0.53013 14.4377C0.563435 14.5486 0.623705 14.6494 0.705544 14.7313C0.787384 14.8131 0.888239 14.8734 0.999082 14.9067C1.10992 14.94 1.2273 14.9453 1.34069 14.9221L4.51655 14.2711C5.42234 14.6981 6.43453 14.9361 7.49991 14.9361C11.366 14.9361 14.4998 11.8029 14.4998 7.93619C14.4998 4.07084 11.366 0.936279 7.49991 0.936279"
+                                    fill="url(#paint0_linear_3990_2409)"
+                                  />
+                                  <defs>
+                                    <linearGradient
+                                      id="paint0_linear_3990_2409"
+                                      x1="7.49991"
+                                      y1="0.936279"
+                                      x2="7.49991"
+                                      y2="14.9363"
+                                      gradientUnits="userSpaceOnUse"
+                                    >
+                                      <stop stop-color="#0771EF" />
+                                      <stop offset="1" stop-color="#15AAFC" />
+                                    </linearGradient>
+                                  </defs>
+                                </svg>
+                                {cmt.replies.length > 0 ? (
+                                  <span className="fw-medium cont">
+                                    {cmt.replies.length} replies
+                                  </span>
+                                ) : (
+                                  <span className="fw-medium cont">
+                                    Add reply
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            {activeReplyIndex === cmt?.id && (
+                              <div>
+                                {isUserLoggedIn ? (
+                                  <div
+                                    className="mt-lg-0 mt-2 py-3"
+                                    data-label="Quote"
+                                  >
+                                    <div className="d-flex align-items-start gap-3">
+                                      <Avatar
+                                        src={user?.imageUrl}
+                                        size="50"
+                                        name={user?.firstName}
+                                        round={true}
+                                      />
+                                      {/* Input area */}
+                                      <div className="flex-grow-1 position-relative w-100">
+                                        <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
+                                          <textarea
+                                            className="form-control border-0 bg-transparent shadow-none px-0 py-1"
+                                            placeholder="Type something..."
+                                            value={reply}
+                                            onChange={(e) =>
+                                              setReply(e.target.value)
+                                            }
+                                            rows={1}
+                                            onKeyDown={(e) => {
+                                              if (
+                                                e.key === "Enter" &&
+                                                !e.shiftKey
+                                              ) {
+                                                if (reply.trim()) {
+                                                  handleReplySubmit();
+                                                }
+                                              }
+                                            }}
+                                            style={{
+                                              resize: "none",
+                                              overflow: "hidden",
+                                              height: "40px",
+                                            }}
+                                          />
+
+                                          <button
+                                            type="button"
+                                            className="btn btn-link p-0 ms-2"
+                                          >
+                                            <BsEmojiWink
+                                              size={18}
+                                              className="text-dark"
+                                            />
+                                          </button>
+
+                                          <label className="btn btn-link p-0 ms-2 m-0">
+                                            <IoIosAttach
+                                              size={20}
+                                              className="text-dark"
+                                            />
+                                            <input
+                                              type="file"
+                                              onChange={handleImageChange}
+                                              hidden
+                                            />
+                                          </label>
+
+                                          <button
+                                            className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
+                                            onClick={handleReplySubmit}
+                                            disabled={
+                                              !isUserLoggedIn ||
+                                              loadingImageFile
+                                            }
+                                          >
+                                            {loadingImageFile ? (
+                                              "uploading...."
+                                            ) : (
+                                              <svg
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="12"
+                                                height="13"
+                                                viewBox="0 0 12 13"
+                                                fill="none"
+                                              >
+                                                <path
+                                                  d="M11.9912 1.30305L10.4919 11.0309C10.4749 11.1441 10.4323 11.252 10.3672 11.3461C10.3022 11.4403 10.2164 11.5183 10.1165 11.5742C10.0166 11.63 9.90517 11.6623 9.79087 11.6684C9.67657 11.6745 9.56239 11.6543 9.4571 11.6094L6.58979 10.411L5.39775 12.1983C5.35726 12.2707 5.29809 12.331 5.22639 12.3729C5.15469 12.4148 5.07308 12.4366 4.99006 12.4363C4.8608 12.4363 4.73684 12.3849 4.64544 12.2935C4.55404 12.2021 4.50269 12.0781 4.50269 11.9488V9.69591C4.50213 9.5293 4.55711 9.36726 4.65894 9.23539L9.74993 2.68875L2.86881 8.8825L0.465076 7.88281C0.331897 7.82731 0.217483 7.73469 0.135474 7.61597C0.0534648 7.49725 0.00732015 7.35745 0.00254079 7.21324C-0.0092386 7.07295 0.0201122 6.93226 0.0870042 6.80839C0.153896 6.68451 0.25543 6.58282 0.379192 6.51573L10.8789 0.535168C11.0012 0.465148 11.1409 0.431093 11.2818 0.436919C11.4227 0.442745 11.559 0.488214 11.6752 0.5681C11.7914 0.647985 11.8827 0.759044 11.9386 0.888506C11.9945 1.01797 12.0127 1.16058 11.9912 1.29994V1.30305Z"
+                                                  fill="white"
+                                                />
+                                              </svg>
+                                            )}
+                                          </button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div className="text-center w-100 p-2 bg-light text-danger">
+                                    <p>You need to log in to reply.</p>
+                                    <button
+                                      className="btn btn-primary w-100"
+                                      onClick={() => navigate("/login")}
+                                    >
+                                      Login Now
+                                    </button>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {cmt?.replies && cmt.replies.length > 0 && (
+                        <div className="mt-3 reply-comment">
+                          {[...cmt.replies]
+                            .reverse()
+                            .map((reply, replyIndex) => {
+                              const isNotLast =
+                                replyIndex < cmt.replies.length - 1;
+                              return (
+                                <div
+                                  key={replyIndex}
+                                  className={`d-flex gap-2 mt-4 flex-column padding-left ${
+                                    isNotLast ? "divider-here" : ""
+                                  }  pt-0 pb-0 mb-2`}
+                                >
+                                  <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
+                                    <div className="d-flex gap-2 flex-column">
+                                      {reply?.user?.profile_image ? (
+                                        <>
+                                          <img
+                                            src={reply?.user?.profile_image}
+                                          />
+                                          <h3>{reply?.user?.firstName}</h3>
+                                          <p className="white-space">
+                                            {reply?.createdAt
+                                              ? new Date(
+                                                  cmt.createdAt
+                                                ).toLocaleString([], {
+                                                  year: "numeric",
+                                                  month: "2-digit",
+                                                  day: "2-digit",
+                                                  hour: "2-digit",
+                                                  minute: "2-digit",
+                                                })
+                                              : "Loading..."}
+                                          </p>
+                                        </>
+                                      ) : (
+                                        <div className="d-flex flex-row  justify-content-center align-items-center gap-2">
+                                          <Avatar
+                                            src={user?.imageUrl}
+                                            size="40"
+                                            name={user?.firstName}
+                                            round={true}
+                                          />
+
+                                          <div className="d-flex flex-column date-sec">
+                                            <div className="d-flex justify-content-between">
+                                              <h6 className="mb-0">
+                                                {reply?.user?.firstName}
+                                              </h6>
+
+                                              {
+                                                <div
+                                                  className="position-relative"
+                                                  ref={menuRefReply}
+                                                >
+                                                  <BsThreeDotsVertical
+                                                    onClick={() =>
+                                                      handleReplyMenu(
+                                                        reply.replyId
+                                                      )
+                                                    }
+                                                  />
+                                                  {isOpenReplyId ===
+                                                    reply.replyId && (
+                                                    <ul
+                                                      className="popup-menu"
+                                                      style={{
+                                                        position: "absolute",
+                                                        top: "100%",
+                                                        right: 0,
+                                                        background: "#fff",
+                                                        boxShadow:
+                                                          "0 2px 8px rgba(0,0,0,0.15)",
+                                                        borderRadius: "8px",
+                                                        listStyle: "none",
+                                                        padding: "0.5rem 0",
+                                                        margin: "0",
+                                                        zIndex: 99,
+                                                        width: 150,
+                                                      }}
+                                                    >
+                                                      <li
+                                                        style={{
+                                                          padding: "8px 16px",
+                                                          cursor: "pointer",
+                                                        }}
+                                                      >
+                                                        Report Comment
+                                                      </li>
+                                                      <li
+                                                        style={{
+                                                          padding: "8px 16px",
+                                                          cursor: "pointer",
+                                                        }}
+                                                        onClick={() => {
+                                                          setEditingReplyId(
+                                                            reply.replyId
+                                                          );
+                                                          setEditedReplyContent(
+                                                            reply.content
+                                                          ); // prefill textarea
+                                                        }}
+                                                      >
+                                                        Edit
+                                                      </li>
+                                                      <li
+                                                        style={{
+                                                          padding: "8px 16px",
+                                                          cursor: "pointer",
+                                                        }}
+                                                      >
+                                                        Delete
+                                                      </li>
+                                                    </ul>
+                                                  )}
+                                                </div>
+                                              }
+                                            </div>
+                                            <p className="white-space">
+                                              {reply?.createdAt
+                                                ? new Date(
+                                                    reply.createdAt
+                                                  ).toLocaleString([], {
+                                                    year: "numeric",
+                                                    month: "2-digit",
+                                                    day: "2-digit",
+                                                    hour: "2-digit",
+                                                    minute: "2-digit",
+                                                  })
+                                                : "Loading..."}
+                                            </p>
+                                          </div>
+                                        </div>
+                                      )}
+                                      <div>
+                                        <div className="w-100  mt-2">
+                                          {editingReplyId === reply.replyId ? (
+                                            <div className="d-flex flex-column gap-2">
+                                              <textarea
+                                                className="form-control"
+                                                value={editedReplyContent}
+                                                onChange={(e) =>
+                                                  setEditedReplyContent(
+                                                    e.target.value
+                                                  )
+                                                }
+                                              />
+                                              <div className="d-flex gap-2">
+                                                <button
+                                                  className="btn btn-sm btn-primary"
+                                                  onClick={() =>
+                                                    handleUpdateReply(
+                                                      reply.replyId
+                                                    )
+                                                  }
+                                                >
+                                                  Update
+                                                </button>
+                                                <button
+                                                  className="btn btn-sm btn-secondary"
+                                                  onClick={() =>
+                                                    setEditingReplyId(null)
+                                                  }
+                                                >
+                                                  Cancel
+                                                </button>
+                                              </div>
+                                            </div>
+                                          ) : (
+                                            <p>{reply.content}</p>
+                                          )}
+                                        </div>
+                                        <div className="mt-3">
+                                          {" "}
+                                          {reply.imageUrl && (
+                                            <img
+                                              className="reply-image"
+                                              src={reply.imageUrl}
+                                              alt="no-image"
+                                            />
+                                          )}
+                                        </div>
+                                        <div></div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+
+              {comments.length > commentsPerPage && (
+                <ReactPaginate
+                  previousLabel={<FaAngleLeft />}
+                  nextLabel={<FaAngleRight />}
+                  breakLabel={"..."}
+                  pageCount={Math.ceil(comments.length / commentsPerPage)}
+                  marginPagesDisplayed={2}
+                  pageRangeDisplayed={3}
+                  onPageChange={handlePageClick}
+                  containerClassName={"pagination"}
+                  pageClassName={"page-item"}
+                  pageLinkClassName={"page-link"}
+                  previousClassName={"page-item"}
+                  previousLinkClassName={"page-link"}
+                  nextClassName={"page-item"}
+                  nextLinkClassName={"page-link"}
+                  breakClassName={"page-item"}
+                  breakLinkClassName={"page-link"}
+                  activeClassName={"active"}
+                />
+              )}
+            </div>
           </div>
         </div>
         {/* <UpcomingEvents /> */}

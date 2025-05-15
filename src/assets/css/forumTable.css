@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* height: 100vh; */
+ /* height: calc(100vh - 271px);
+ overflow: auto; */
+ min-height: 1000px;
 }
 
 .main-forum-table {
@@ -44,7 +46,7 @@
 .forum-table-head {
   background: linear-gradient(180deg, #0771EF 0%, #15AAFC 100%);
   color: white;
-  border-radius: 25px;
+  border-radius: 12px;
   font-weight: bold;
   padding-block: 0.5rem;
 }

@@ -106,12 +106,12 @@ const Index = () => {
     try {
       const formatData = {
         title: data.title,
-        description: data.description,  
+        description: data.description,
         forumCategory: data.event.value,
       };
       const response = await CreateSubCategory(formatData).unwrap();
       if (response.success) {
-        toast.success(response?.message);
+        toast.success("Data Added Successfully");
         reset({
           title: "",
           description: "",
@@ -166,7 +166,7 @@ const Index = () => {
     if (isEditing) {
       try {
         const payload = {
-          id:editId,
+          id: editId,
           title: newItem,
           forumType: selectedForumTypes.value,
         };
@@ -177,7 +177,7 @@ const Index = () => {
           GetCategoryData();
           setIsEditing(false);
           setEditId(null);
-          setSelectedForumTypes("")
+          setSelectedForumTypes("");
           setNewItem("");
         } else {
           toast.error(response.message);
@@ -190,7 +190,7 @@ const Index = () => {
         const payload = {
           title: newForumType,
           forumType: selectedForumTypes.value,
-        }
+        };
         const response = await CreateCategory(payload).unwrap();
 
         if (response?.success) {
@@ -222,7 +222,7 @@ const Index = () => {
   };
 
   const handleTopic = async () => {
-    if (!newForumType.trim()) return; // Skip empty input
+    if (!newForumType.trim()) return; //
 
     if (isEditing) {
       try {
@@ -272,11 +272,18 @@ const Index = () => {
       console.log(error);
     }
   };
+  const handleCloseModal = () => {
+    setAddCategory(false);
+    setNewItem("");
+    setSelectedForumTypes(null);
+    reset({ eventForum: null });
+    setIsEditing(false);
+    setEditId(null);
+  };
   return (
     <>
       <div className="header-row">
         <h1>Forums Upload</h1>
-
       </div>
       <div className="my-4 d-flex justify-content-end gap-4">
         <Button
@@ -319,7 +326,7 @@ const Index = () => {
             <div className="col-lg-4">
               <label className="mb-2">Select Event</label>
               <Controller
-                name="event1"
+                name="event"
                 control={control}
                 render={({ field }) => (
                   <>
@@ -401,7 +408,7 @@ const Index = () => {
             <div className="col-lg-5">
               <label className="mb-2">Select Forum Types</label>
               <Controller
-                name="event"
+                name="eventForum"
                 control={control}
                 render={({ field }) => (
                   <>
@@ -419,9 +426,9 @@ const Index = () => {
                       }}
                       value={selectedForumTypes || null}
                     />
-                    {errors.event && (
+                    {errors.eventForum && (
                       <span className="text-danger">
-                        {errors.event.message}
+                        {errors.eventForum.message}
                       </span>
                     )}
                   </>
@@ -504,11 +511,7 @@ const Index = () => {
           )}
         </div>
         <div className="text-center">
-          <Button
-            width="180px"
-            text="Close"
-            onClick={() => setAddCategory(false)}
-          />
+          <Button width="180px" text="Close" onClick={handleCloseModal} />
         </div>
       </Modal>
       <Modal show={addTopic} handleClose={() => setAddTopic(false)}>

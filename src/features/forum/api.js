@@ -93,7 +93,7 @@ export const ForumApi = createApi({
     }),
     CreateSubCategory: builder.mutation({
       query: (data) => ({
-        url: `/forum-subcategories`,
+        url: `/forum/create`,
         method: "POST",
         body: data,
       }),
@@ -137,6 +137,12 @@ export const ForumApi = createApi({
         method: "GET",
       }),
     }),
+    CommentDelete: builder.mutation({
+      query: (id) => ({
+        url: `/thread/${id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
@@ -160,4 +166,5 @@ export const {
   useGetThreadRepliesCommentsMutation,
   useEditForumsTypesMutation,
   useEditCategoryTypesMutation,
+  useCommentDeleteMutation,
 } = ForumApi;
