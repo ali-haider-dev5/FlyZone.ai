@@ -26,7 +26,6 @@ const SocketProvider = ({ children }) => {
     });
 
     setSocket(socketInstance);
-
     const onConnect = () => {
       setIsConnected(true);
       console.log("Socket connected");
@@ -37,6 +36,7 @@ const SocketProvider = ({ children }) => {
       console.log("Socket disconnected");
     };
 
+    // Event handlers
     const onThreadUpdate = (data) => {
       console.log("Thread updated:", data);
     };
@@ -49,7 +49,7 @@ const SocketProvider = ({ children }) => {
       console.log("User left:", data.userId);
     };
 
-    // Set up listeners
+  // Set up listeners
     socketInstance.on("connect", onConnect);
     socketInstance.on("disconnect", onDisconnect);
     socketInstance.on("THREAD_UPDATE", onThreadUpdate);
@@ -75,8 +75,8 @@ const SocketProvider = ({ children }) => {
     leaveThread: (threadId) => {
       socket?.emit("LEAVE_THREAD", { threadId });
     },
-    postComment: (threadId, content, isReply = false, commentId = null) => {
-      socket?.emit("NEW_COMMENT", { threadId, content, isReply, commentId });
+    postComment: (threadId, content, isReply = false, commentId = null, imageUrl = null) => {
+      socket?.emit("NEW_COMMENT", { threadId, content, isReply, commentId, imageUrl});
     },
     onThreadComments: (callback) => {
       socket?.on("THREAD_COMMENTS", callback);
