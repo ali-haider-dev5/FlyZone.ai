@@ -5,7 +5,8 @@ import { CiTrophy, CiViewTable } from "react-icons/ci";
 import { FaWpforms } from "react-icons/fa6";
 import { FaRegPlusSquare } from "react-icons/fa";
 import { BiColumns } from "react-icons/bi";
-import { RiArticleLine } from "react-icons/ri";
+import { GiFishingBoat } from "react-icons/gi";
+import { PiArticle } from "react-icons/pi";
 // Assets & Styles
 import Logo from "../assets/images/logo-light.png";
 import "../assets/css/dashboard.css";
@@ -59,12 +60,12 @@ const DashboardLayout = () => {
     {
       to: "/admin-dashboard/blogs",
       label: "Blogs",
-      icon: <RiArticleLine />,
+      icon: <PiArticle />,
     },
     {
       to: "/admin-dashboard/boats",
       label: "Charter",
-      icon: <RiArticleLine />,
+      icon: <GiFishingBoat />,
     },
   ];
 

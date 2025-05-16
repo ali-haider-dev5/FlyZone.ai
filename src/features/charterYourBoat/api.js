@@ -23,7 +23,13 @@ export const charterBoatApi = createApi({
         method: "GET",
       }),
     }),
-
+    allBoat: builder.query({
+      query: () => ({
+        url: `/all/boats`,
+        method: "GET",
+        
+      }),
+    }),
     createBoat: builder.mutation({
       query: (data) => ({
         url: `/create-your-boat`,
@@ -35,6 +41,13 @@ export const charterBoatApi = createApi({
       query: ({data , id}) => ({
         url: `/update-boats/${id}`,
         method: "PUT",
+        body: data,
+      }),
+    }),
+    statusBoat: builder.mutation({
+      query: ({data , id}) => ({
+        url: `/status-boats/${id}`,
+        method: "PATCH",
         body: data,
       }),
     }),
@@ -51,8 +64,10 @@ export const charterBoatApi = createApi({
 export const {
   useGetAllBoatQuery,
   useGetOneBoatQuery,
+  useAllBoatQuery,
   useGetEventByCatgoryQuery,
   useCreateBoatMutation,
   useUpdateBoatMutation,
-  useDeleteBoatMutation
+  useDeleteBoatMutation,
+  useStatusBoatMutation
 } = charterBoatApi;

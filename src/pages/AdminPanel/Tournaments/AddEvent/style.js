@@ -91,6 +91,30 @@ const AddEventWrapper = Styled.div`
   object-fit: cover;      
   border-radius: 10px;
 }
+.status-rejected {
+  background-color: #ffcccc; 
+  color: #a10000;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.status-accepted {
+  background-color: #d4edda; 
+  color: #155724;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
 
 
   `
