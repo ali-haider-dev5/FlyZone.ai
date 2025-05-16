@@ -288,10 +288,7 @@ const Index = () => {
         setRulesCustomFields([]);
       }
     } catch (error) {
-      const message =
-        error?.data?.message || error?.message || "Failed to create event.";
-
-      toast.error(message);
+      toast.error("All field are required");
       console.error("Event creation failed:", error);
     } finally {
       setIsSubmitting(false);
