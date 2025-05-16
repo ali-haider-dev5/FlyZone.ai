@@ -94,11 +94,7 @@ export const CharterYourBoatWrapper = styled.div`
     }
   }
 
-  .charter-your-boat-container {
-    background-color: #f7f7f7;
-    border-radius: 12px;
-    padding: 1rem;
-  }
+
 
   .charter-your-boat-sub-card {
     border-radius: 12px;
@@ -112,7 +108,7 @@ export const CharterYourBoatWrapper = styled.div`
     overflow: hidden;
 
     img {
-      width: 500px;
+      width: 250px;
       height: 200px;
       object-fit: cover;
       border-radius: 12px;

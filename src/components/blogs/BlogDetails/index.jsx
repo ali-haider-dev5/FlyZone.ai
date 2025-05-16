@@ -15,7 +15,7 @@ function BlogDetail({ isEdit }) {
   const dispatch = useDispatch();
   const { register, handleSubmit } = useForm();
   const [formValues, setFormValues] = useState({
-    firstName: "",
+    firstName: "",  
     lastName: "",
     email: "",
     address: "",

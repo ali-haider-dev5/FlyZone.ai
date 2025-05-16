@@ -1,12 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { CaptainInformationWrapper } from "./style";
 import { InputWrapper } from "../../../../pages/AdminPanel/Tournaments/AddEvent/style";
-import { useGetOneBoatQuery } from "../../../../features/charterYourBoat/api";
+import {
+  useGetOneBoatQuery,
+  useStatusBoatMutation,
+} from "../../../../features/charterYourBoat/api";
 import EditBoatForm from "../EditBoatForm";
 import Avatar from "react-avatar";
-
-import { useSelector } from "react-redux";
+import Select from "../../../../components/Select";
+import { useSelector, useDispatch } from "react-redux";
 import { selectUser } from "../../../../features/user/userSlice";
+import Modal from "../../../../components/Modal";
+import { toast, ToastContainer } from "react-toastify";
+
+import { setCharterBoats } from "../../../../features/charterYourBoat/charterYourBoatSlice";
 
 const InputField = ({
   label,
@@ -34,13 +41,34 @@ const InputField = ({
   </InputWrapper>
 );
 
-const CaptainInformation = ({ boat, handleBack }) => {
+const CaptainInformation = ({ boat, handleBack, refetchBoats }) => {
+  const status = [
+    {
+      id: 1,
+      name: "Pending",
+    },
+    {
+      id: 2,
+      name: "Accepted",
+    },
+    {
+      id: 3,
+      name: "Rejected",
+    },
+  ];
+  const [updateStatus] = useStatusBoatMutation();
+  const [isModalVisible, setIsModalVisible] = useState(false);
   const { data, error, isLoading, refetch } = useGetOneBoatQuery(boat?.id, {
     skip: !boat?.id,
   });
+  const [selectedOptions, setSelectedOptions] = useState([]);
   const [eventDetail, setEventDetail] = useState(null);
   const [editMode, setEditMode] = useState(false);
   const { user } = useSelector(selectUser);
+  const dispatch = useDispatch();
+  const [rejectionComment, setRejectionComment] = useState("");
+  const [pendingStatusUpdate, setPendingStatusUpdate] = useState(null);
+
   useEffect(() => {
     if (data?.listing) {
       setEventDetail(data.listing);
@@ -54,24 +82,107 @@ const CaptainInformation = ({ boat, handleBack }) => {
   }, [boat?.id, refetch]);
 
   if (!eventDetail) return null;
+  const userOptions = status.map((user) => ({
+    value: user.id,
+    label: user.name,
+  }));
+const handleStatusUpdate = async (selectedOption) => {
+  setSelectedOptions(selectedOption);
+
+  // If rejected, open modal and exit early
+  if (selectedOption?.label === "Rejected") {
+    setPendingStatusUpdate(selectedOption);
+    setIsModalVisible(true);
+    return;
+  }
+
+  // Handle accepted / pending directly
+  await submitStatusUpdate(selectedOption.label, ""); // no comment
+};
+
+const handleRejectionSubmit = async () => {
+  if (!pendingStatusUpdate) return;
+
+  await submitStatusUpdate(pendingStatusUpdate.label, rejectionComment);
+
+  // Reset modal state after submit
+  setIsModalVisible(false);
+  setRejectionComment("");
+  setPendingStatusUpdate(null);
+};
+
+const submitStatusUpdate = async (statusLabel, rejectionComment) => {
+  try {
+    const response = await updateStatus({
+      data: { status: statusLabel, rejectionComment },
+      id: eventDetail?.id,
+    });
+
+    dispatch(setCharterBoats(response?.listings));
+    refetchBoats();
+    refetch();
+
+    toast.success(`Status updated to "${statusLabel}" successfully.`);
+  } catch (error) {
+    console.error("Error updating status", error);
+    toast.error("Failed to update status. Please try again.");
+  }
+};
 
   return (
     <CaptainInformationWrapper>
-        {user?.role !== "admin" && (
-      <div className="text-end">
-        <button
-          className="btn btn-outline-primary load-more-btnn"
-          onClick={() => setEditMode(!editMode)}
-        >
-          Edit Your Boat
-        </button>
-      </div>
+      <ToastContainer/>
+      <Modal
+        show={isModalVisible}
+        onHide={() => setIsModalVisible(false)}
+        centered
+        size="md"
+        handleClose={() => setIsModalVisible(false)}
+      >
+        <div>
+          <h5>Rejection Comment</h5>
+          <textarea
+            rows="4"
+            value={rejectionComment}
+            onChange={(e) => setRejectionComment(e.target.value)}
+            placeholder="Enter reason for rejection"
+            className="w-100 p-2 border border-gray-300 rounded mt-4"
+          />
+          <div className="d-flex justify-content-center mt-3 gap-3">
+            <button className="btn btn-primary" onClick={handleRejectionSubmit}>
+              Submit
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {user?.role !== "admin" ? (
+        <div className="text-end">
+          <button
+            className="btn btn-outline-primary load-more-btnn"
+            onClick={() => setEditMode(!editMode)}
+          >
+            Edit Your Boat
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="d-flex justify-content-end">
+            <Select
+              options={userOptions}
+              onChange={handleStatusUpdate}
+              value={userOptions.find(
+                (opt) => opt.label === eventDetail.status
+              )}
+              placeholder="Choose Status..."
+              disableWidth={false}
+            />
+          </div>
+        </>
       )}
       {editMode ? (
         <>
-        
-            <EditBoatForm eventInfo={eventDetail} handleBack={handleBack} />
-          
+          <EditBoatForm eventInfo={eventDetail} handleBack={handleBack} />
         </>
       ) : (
         <>
