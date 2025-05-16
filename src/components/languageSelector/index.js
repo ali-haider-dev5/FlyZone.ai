@@ -25,16 +25,14 @@ const LanguageSelector = () => {
     if (savedLang) {
       setLanguage(savedLang);
     } else {
-      fetch("http://ip-api.com/json")
+      fetch("https://ipwho.is/")
         .then((res) => res.json())
         .then((data) => {
-          const countryCode = data.countryCode;
+          const countryCode = data.country_code;
           const detectedLang = countryToLang[countryCode] || "en";
           setLanguage(detectedLang);
         })
-        .catch(() => {
-          setLanguage("en");
-        });
+        .catch(() => setLanguage("en"));
     }
   }, []);
 

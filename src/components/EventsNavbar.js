@@ -45,17 +45,17 @@ const EventsNavbar = ({ links }) => {
       { path: "/tournaments/blue-marlin-cove-wahoo-open/rules", label: t('rules') },
       {
         path: "/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina",
-        label: "Resort & Marina",
+        label: t('ResortMarina'),
       }, {
         path: "/tournaments/blue-marlin-cove-wahoo-open/gallery",
-        label: "Gallery",
+        label: t('gallery'),
       },
     ],
     championship: [
       { path: "/tournaments/blue-marlin-cove-championship", label: t('information') },
       {
         path: "/tournaments/blue-marlin-cove-championship/resort-and-marina",
-        label: "Resort & Marina",
+        label:  t('ResortMarina'),
       },
       { path: "/tournaments/blue-marlin-cove-championship/rules", label: t('rules') },
 

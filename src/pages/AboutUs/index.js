@@ -210,7 +210,7 @@ export default function AboutUs() {
           >
             <div className="about-details-box d-flex flex-column justify-content-center">
               <h1 className="title">
-                <Typewriter text="About Our Company" />
+                <Typewriter text={t('aboutOurCompany')} />
               </h1>
               <p className="des">{t("aboutUs.aboutCompanyText")}</p>
               <div className="d-flex flex-column gap-3 my-2 about-list">

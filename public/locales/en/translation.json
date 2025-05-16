@@ -5,7 +5,11 @@
     "line1": "in Sports and Entertainment",
     "line2": "with AI-Driven Experiences"
   },
-
+  "seeAll": "See All",
+  "global": "Global",
+  "ResortMarina": " Resort & Marina",
+  "footprints": "FootPrints",
+  "registeredTeams": "Registered Teams",
   "description": "Flyzone specializes in delivering IT solutions tailored to the unique needs of the  sports and entertainment industry. Our AI-driven solutions enable businesses to improve audience engagement, streamline operations, and strengthen security. By integrating advanced systems and innovative strategies, we help organizations overcome challenges, adapt to change, and achieve growth opportunities in a highly competitive landscape.",
   "upcoming": "Upcoming",
   "event": "Event",
@@ -22,9 +26,11 @@
   "learnMore": " Learn More",
   "register": "Register",
   "address": " Florida Office 2875 S Ocean Blvd, Ste. 200 Palm Beach, FL 33480",
+  "flyzonememories": "Flyzone Memories",
   "prodcastPara": "  Every great performance starts with the right foundation. At Flyzone, we provide the technology that powers excellence in sports and entertainment",
-  "podcastPagePara":"Every great performance starts with the right foundation. At Flyzone, we provide the technology that powers excellence in sports and entertainment. With a clear understanding of the industry’s fast-paced nature, we design IT solutions that simplify operation..",
-  
+  "podcastPagePara": "Every great performance starts with the right foundation. At Flyzone, we provide the technology that powers excellence in sports and entertainment. With a clear understanding of the industry’s fast-paced nature, we design IT solutions that simplify operation..",
+  "loadMore": "Load More",
+  "showLess": "Show Less",
 
   "header": {
     "home": "Home",

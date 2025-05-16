@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useRef, useEffect } from "react";
 import { ApprovalRequestWrapper } from "./style";
+import { useTranslation } from "react-i18next";
 import Table from "../../Table";
 import {
   ProfileSwitch,
@@ -30,6 +31,7 @@ import AprooveImage7 from "../../../assets/images/flyzone-memories-8.jpg";
 const OPTIONS = [{ key: "captain", label: "Select A Team" }];
 
 function ApprovalRequest({ profileType: initialType = "captain" }) {
+    const {t} =useTranslation();
   const [open, setOpen] = useState(false);
   const [profileType, setProfileType] = useState(initialType);
   const ref = useRef(null);
@@ -78,7 +80,7 @@ function ApprovalRequest({ profileType: initialType = "captain" }) {
             style={{ cursor: "pointer" }}
             onClick={() => openModal(row.original.images)}
           >
-            See all
+                  {t('seeAll')}
           </span>
         </div>
       ),
