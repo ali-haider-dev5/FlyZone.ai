@@ -10,9 +10,14 @@ import Button from "../../../../components/Button/index";
 import { AddEventWrapper, InputWrapper } from "./style";
 import { FileUpload } from "../../../../components/FileUpload/index";
 import { RiDeleteBin6Line } from "react-icons/ri";
+import Modal from "../../../../components/Modal";
+import AddFieldModalContent from "../../../../components/Tournament/AddFieldModalContent";
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import DynamicFields from "../../../../components/Tournament/DynamicInputFields";
 
 // Input Field
-const InputField = ({
+export const InputField = ({
   label,
   type = "text",
   placeholder,
@@ -43,16 +48,18 @@ const TimeInput = ({ label, placeholder, extraProps = {} }) => (
 );
 
 // Schedule Wrapper
-const ScheduleSection = ({ title, children, notVisible }) => (
+const ScheduleSection = ({ title, children, notVisible, onAdd, onRemove }) => (
   <div className="event-box">
     <h5>{title}</h5>
     {children}
     {!notVisible && (
       <div className="action-box d-flex justify-content-between">
-        <div className="cursor-pointer">
+        <div className="cursor-pointer" onClick={onAdd}>
           <FiPlus /> Add Information
         </div>
-        <div className="text-underline">Remove Section</div>
+        <div className="text-underline" onClick={onRemove}>
+          Remove Section
+        </div>
       </div>
     )}
   </div>
@@ -124,6 +131,17 @@ const Index = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [createTournamentEvent] = useCreateTournamentEventForAdminMutation();
+  const [scheduleCustomFields, setScheduleCustomFields] = useState([]);
+  const [showFieldModal, setShowFieldModal] = useState(false);
+  const [awardsCustomFields, setAwardsCustomFields] = useState([]);
+  const [showAwardsModal, setShowAwardsModal] = useState(false);
+  const [dinnerCustomFields, setDinnerCustomFields] = useState([]);
+  const [rulesCustomFields, setRulesCustomFields] = useState([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showDinnerModal, setShowDinnerModal] = useState(false);
+  const [showRulesModal, setShowRulesModal] = useState(false);
+  const [tournamentLogo, setTournamentLogo] = useState("");
+  const [eventLogos, setEventLogos] = useState([]);
   const [eventDays, setEventDays] = useState([
     {
       id: 1,
@@ -151,34 +169,133 @@ const Index = () => {
   const [rules, setRules] = useState({
     description: "",
   });
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm();
+  const { register, handleSubmit, reset } = useForm();
   const pathSegments = location.pathname.split("/");
   const tournamentId = pathSegments[5];
-  const [imageUrl, setImageUrl] = useState("");
-
-  const handleImageUpload = (url) => {
-    setImageUrl(url);
-  };
 
   const onSubmit = async (data) => {
-    const finalPayload = {
-      ...data,
-      parentTournamentId: tournamentId,
-      imageURL: imageUrl,
-      eventDays,
-      schedule,
-      awardsTime,
-      dinner,
-      rules,
-    };
+    console.log("tornament logo", tournamentLogo);
+    console.log("tornament logo", data);
 
-    console.log("Submitted Data:", finalPayload);
-    toast.success("Data logged to console!");
+    setIsSubmitting(true);
+    try {
+      const finalPayload = {
+        name: data.name,
+        description: data.description,
+        startDate: data.startDate,
+        endDate: data.endDate,
+        parentTournamentId: tournamentId,
+        imageURL: tournamentLogo,
+
+        // imageUrl: [
+        //   ...(tournamentLogo
+        //     ? [{ title: "Tournament Logo", imageUrl: tournamentLogo }]
+        //     : []),
+        //   ...eventLogos.map((url) => ({
+        //     title: "Event Logo",
+        //     imageUrl: typeof url === "string" ? url : url[0],
+        //   })),
+        // ],
+        scheduleOfEvents: [
+          {
+            label: "Date",
+            value: schedule.date,
+          },
+          {
+            label: "Registration and Bag Pick up Time",
+            value: schedule.registrationTime,
+          },
+          {
+            label: "Captain’s Meeting",
+            value: schedule.captainsMeetingTime,
+          },
+          ...scheduleCustomFields.map(({ label, value }) => ({
+            label,
+            value,
+          })),
+        ],
+        eventDays: eventDays.map((day) => ({
+          date: day.date,
+          linesIn: day.linesIn,
+          linesOut: day.linesOut,
+          boatsBack: day.boatsBack,
+          scaleOpen: day.scaleOpen,
+        })),
+        awardsCeremony: [
+          {
+            label: "Time",
+            value: awardsTime,
+          },
+          ...awardsCustomFields.map(({ label, value }) => ({ label, value })),
+        ],
+        dinnerCeremony: [
+          {
+            label: "Time",
+            value: dinner.time,
+          },
+          {
+            label: "Description",
+            value: dinner.description,
+          },
+          ...dinnerCustomFields.map(({ label, value }) => ({ label, value })),
+        ],
+        rules: [
+          {
+            label: "Description",
+            value: rules.description,
+          },
+          ...rulesCustomFields.map(({ label, value }) => ({ label, value })),
+        ],
+      };
+
+      // const prodPayload = {
+      //   name: data.name,
+      //   description: data.description,
+      //   startDate: data.startDate,
+      //   endDate: data.endDate,
+      //   parentTournamentId: tournamentId,
+      //   ImageURL: tournamentLogo,
+      // };
+      console.log("payload", finalPayload);
+      const res = await createTournamentEvent(finalPayload).unwrap();
+      console.log(res);
+      if (res.success === true) {
+        toast.success("Event created successfully!");
+        reset();
+        setUploadedImageUrl([]);
+        setSchedule({
+          date: "",
+          registrationTime: "",
+          captainsMeetingTime: "",
+        });
+        setEventDays([
+          {
+            id: 1,
+            date: "",
+            linesIn: "",
+            linesOut: "",
+            boatsBack: "",
+            scaleOpen: "",
+          },
+        ]);
+        setLastId(1);
+        setScheduleCustomFields([]);
+        setAwardsTime("");
+        setAwardsCustomFields([]);
+        setDinner({ time: "", description: "" });
+        setDinnerCustomFields([]);
+        setRules({ description: "" });
+        setRulesCustomFields([]);
+      }
+    } catch (error) {
+      const message =
+        error?.data?.message || error?.message || "Failed to create event.";
+
+      toast.error(message);
+      console.error("Event creation failed:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleAddDay = () => {
@@ -220,8 +337,49 @@ const Index = () => {
   };
 
   // Function to handle image upload
-  const handleImageUploaded = (url) => {
-    setUploadedImageUrl(url);
+  const handleImageUpload = (url) => {
+    if (Array.isArray(url)) {
+      setUploadedImageUrl(url.map((u) => (Array.isArray(u) ? u[0] : u)));
+    } else {
+      setUploadedImageUrl([url]);
+    }
+  };
+
+  const handleAddScheduleField = (field) => {
+    setScheduleCustomFields((prev) => [...prev, field]);
+    setShowFieldModal(false);
+  };
+
+  const handleRemoveScheduleField = () => {
+    setScheduleCustomFields((prev) => prev.slice(0, -1));
+  };
+  const handleAddAwardsField = (field) => {
+    setAwardsCustomFields((prev) => [...prev, field]);
+    setShowAwardsModal(false);
+  };
+
+  const handleRemoveAwardsField = () => {
+    setAwardsCustomFields((prev) => prev.slice(0, -1));
+  };
+
+  // Dinner
+  const handleAddDinnerField = (field) => {
+    setDinnerCustomFields((prev) => [...prev, field]);
+    setShowDinnerModal(false);
+  };
+
+  const handleRemoveDinnerField = () => {
+    setDinnerCustomFields((prev) => prev.slice(0, -1));
+  };
+
+  // Rules
+  const handleAddRulesField = (field) => {
+    setRulesCustomFields((prev) => [...prev, field]);
+    setShowRulesModal(false);
+  };
+
+  const handleRemoveRulesField = () => {
+    setRulesCustomFields((prev) => prev.slice(0, -1));
   };
   return (
     <AddEventWrapper>
@@ -278,17 +436,35 @@ const Index = () => {
             </div>
           </div>
           <div className="col-md-6">
-            <ScheduleSection title="Upload Photo" notVisible>
-              <FileUpload onImageUploaded={handleImageUpload} isMulti={true} />
+            <ScheduleSection title="Upload Tournament Logo" notVisible>
+              <FileUpload
+                isMulti={false}
+                onImageUploaded={(url) => setTournamentLogo(url)}
+              />
             </ScheduleSection>
           </div>
+
+          {/* <div className="col-md-6">
+            <ScheduleSection title="Upload Event Logo" notVisible>
+              <FileUpload
+                isMulti={true}
+                onImageUploaded={(urls) =>
+                  setEventLogos(Array.isArray(urls) ? urls : [urls])
+                }
+              />
+            </ScheduleSection>
+          </div> */}
         </div>
       </form>
 
       {/* Schedule of Events */}
       <div className="row">
         <div className="col-md-12">
-          <ScheduleSection title="Schedule of Events">
+          <ScheduleSection
+            title="Schedule of Events"
+            onAdd={() => setShowFieldModal(true)}
+            onRemove={handleRemoveScheduleField}
+          >
             <InputField label="Date" type="date">
               <input
                 type="date"
@@ -314,7 +490,22 @@ const Index = () => {
                   handleScheduleChange("captainsMeetingTime", e.target.value),
               }}
             />
+
+            <DynamicFields
+              fields={scheduleCustomFields}
+              onChange={setScheduleCustomFields}
+            />
           </ScheduleSection>
+          <Modal
+            show={showFieldModal}
+            handleClose={() => setShowFieldModal(false)}
+            handleSave={() => {}}
+            header
+            footer={false}
+            headerTitle="Add Schedule Field"
+          >
+            <AddFieldModalContent onSave={handleAddScheduleField} />
+          </Modal>
         </div>
       </div>
 
@@ -341,7 +532,11 @@ const Index = () => {
       </div>
 
       {/* Awards and Dinner */}
-      <ScheduleSection title="Awards ceremony">
+      <ScheduleSection
+        title="Awards ceremony"
+        onAdd={() => setShowAwardsModal(true)}
+        onRemove={handleRemoveAwardsField}
+      >
         <TimeInput
           label="Time"
           placeholder="6:00PM"
@@ -350,9 +545,27 @@ const Index = () => {
             onChange: (e) => setAwardsTime(e.target.value),
           }}
         />
+        <DynamicFields
+          fields={awardsCustomFields}
+          onChange={setAwardsCustomFields}
+        />
+        <Modal
+          show={showAwardsModal}
+          handleClose={() => setShowAwardsModal(false)}
+          handleSave={() => {}}
+          header
+          footer={false}
+          headerTitle="Add Awards Field"
+        >
+          <AddFieldModalContent onSave={handleAddAwardsField} />
+        </Modal>
       </ScheduleSection>
 
-      <ScheduleSection title="Dinner">
+      <ScheduleSection
+        title="Dinner"
+        onAdd={() => setShowDinnerModal(true)}
+        onRemove={handleRemoveDinnerField}
+      >
         <TimeInput
           label="Time"
           placeholder="6:00PM"
@@ -370,9 +583,27 @@ const Index = () => {
             onChange={(e) => handleDinnerChange("description", e.target.value)}
           />
         </InputWrapper>
-      </ScheduleSection>
 
-      <ScheduleSection title="Rules">
+        <DynamicFields
+          fields={dinnerCustomFields}
+          onChange={setDinnerCustomFields}
+        />
+        <Modal
+          show={showDinnerModal}
+          handleClose={() => setShowDinnerModal(false)}
+          handleSave={() => {}}
+          header
+          footer={false}
+          headerTitle="Add Dinner Field"
+        >
+          <AddFieldModalContent onSave={handleAddDinnerField} />
+        </Modal>
+      </ScheduleSection>
+      <ScheduleSection
+        title="Rules"
+        onAdd={() => setShowRulesModal(true)}
+        onRemove={handleRemoveRulesField}
+      >
         <InputWrapper marginBottom="0">
           <label>Description</label>
           <textarea
@@ -382,15 +613,40 @@ const Index = () => {
             onChange={(e) => handleRulesChange("description", e.target.value)}
           />
         </InputWrapper>
+
+        <DynamicFields
+          fields={rulesCustomFields}
+          onChange={setRulesCustomFields}
+        />
+        <Modal
+          show={showRulesModal}
+          handleClose={() => setShowRulesModal(false)}
+          handleSave={() => {}}
+          header
+          footer={false}
+          headerTitle="Add Rules Field"
+        >
+          <AddFieldModalContent onSave={handleAddRulesField} />
+        </Modal>
       </ScheduleSection>
 
       {/* Divider */}
       <div className="d-flex justify-content-center align-items-center my-4">
         <button
-          className="btn btn-outline-primary load-more-btnn m-auto"
+          className="btn btn-outline-primary load-more-btnn m-auto d-flex align-items-center gap-2"
           onClick={handleSubmit(onSubmit)}
+          type="button"
+          disabled={isSubmitting}
         >
-          Add Data
+          {isSubmitting ? (
+            <span
+              className="spinner-border spinner-border-sm"
+              role="status"
+              aria-hidden="true"
+            ></span>
+          ) : (
+            <span>Add Data</span>
+          )}
         </button>
       </div>
       {/* <div className="add-divider">
