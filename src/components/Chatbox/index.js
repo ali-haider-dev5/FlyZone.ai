@@ -119,7 +119,7 @@ const ChatBox = ({
 
               <div className="load-more-container">
                 <div className="line" />
-                <button className="load-more-btn">Load More</button>
+                <button className="load-more-btn">{t('loadMore')}</button>
                 <div className="line" />
               </div>
             </div>

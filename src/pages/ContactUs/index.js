@@ -106,7 +106,7 @@ export default function ContactUs() {
 
             {/* Global Footprints */}
             <h1 id="footprint-h1">
-              Global&nbsp;<span>Footprints</span>
+              {t('Global')}&nbsp;<span>{t('footprints')}</span>
             </h1>
             <div>
               <img

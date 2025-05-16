@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { FlyzoneMemoriesWrpper, CommentWrpper } from "./style";
 import Select from "../../components/Select";
 import {
@@ -13,6 +14,7 @@ import { useSelector } from "react-redux";
 import Avatar from "react-avatar";
 
 export default function FlyzoneMemories() {
+    const { t } = useTranslation();
   const navigate = useNavigate();
   const [getData] = useGetSocialEventsMutation();
   const [updateSocialEvent] = useUpdateSocialEventMutation();
@@ -152,12 +154,10 @@ export default function FlyzoneMemories() {
           <div className="d-flex flex-column flex-lg-row w-100 justify-content-between  ">
             <div onClick={handleNavigate} className="memories-heading">
               <h1 className="leaderboard-h1">
-                <span>Flyzone Memories</span>
+                <span>{t('flyzonememories')}</span>
               </h1>
               <p>
-                Every great performance starts with the right foundation. At
-                Flyzone, we provide the technology that powers excellence in
-                sports and entertainment
+               {t('prodcastPara')}
               </p>
             </div>
             <div
@@ -195,7 +195,7 @@ export default function FlyzoneMemories() {
             className="btn btn-outline-primary see-all-btn"
             onClick={handleNavigate}
           >
-            See All
+            {t('seeAll')}
           </button>
         </div>
       </div>

@@ -98,7 +98,7 @@ const NextEvents = () => {
   const navigate = useNavigate();
   const [visibleCount, setVisibleCount] = useState(4);
   const [expanded, setExpanded] = useState(false);
-
+  const { t } = useTranslation();
   useEffect(() => {
     const fetchTournaments = async () => {
       try {
@@ -178,7 +178,7 @@ const NextEvents = () => {
                 className="btn btn-outline-primary learn-more-btnn"
                 onClick={() => setExpanded(!expanded)}
               >
-                {expanded ? "Load Less" : "Load More"}
+                {expanded ? t('showLess') : t('loadMore')}
               </button>
             </div>
           )}

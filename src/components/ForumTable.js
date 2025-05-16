@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   useGetTypesMutation,
   useGetByIdCategoryMutation,
@@ -7,6 +8,7 @@ import {
 import "../assets/css/forumTable.css";
 
 export default function ForumTable() {
+    const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
   const [GetTypes] = useGetTypesMutation();
@@ -54,7 +56,6 @@ export default function ForumTable() {
   //     });
   //   }
   // }, [types]);
-  console.log(types[0]?.categories?.length, "ccc");
   return (
     <div className="container forum-container mt-4">
       {loading && (
@@ -127,7 +128,7 @@ export default function ForumTable() {
                   className="btn btn-text"
                   onClick={() => setShowAll(!showAll)}
                 >
-                  {showAll ? "Show Less" : "Show More"}
+                  {showAll ? t('showLess') : t('seeAll')}
                 </button>
               </div>
             )}

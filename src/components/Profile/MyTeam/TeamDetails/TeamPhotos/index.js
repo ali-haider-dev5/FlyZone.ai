@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { TeamPhotosWrapper, MemberTextWrapper } from "./style";
 import AddMedia from "../../../../../assets/images/MediaImg.svg";
-
+import { useTranslation } from "react-i18next";
 import MemberImage1 from "../../../../../assets/images/MemberImg1.png";
 import MemberImage2 from "../../../../../assets/images/MemberImg2.png";
 import MemberImage3 from "../../../../../assets/images/MemberImg3.png";
@@ -67,6 +67,7 @@ const members = [
 ];
 
 export default function TeamPhotos() {
+    const {t} =useTranslation();
   return (
     <TeamPhotosWrapper>
       <div className="container-fluid">
@@ -98,7 +99,7 @@ export default function TeamPhotos() {
         </div>
         <div className="load-more-container">
           <div className="line" />
-          <button className="load-more-btn">Load More</button>
+          <button className="load-more-btn">{t("loadMore")}</button>
           <div className="line" />
         </div>
       </div>

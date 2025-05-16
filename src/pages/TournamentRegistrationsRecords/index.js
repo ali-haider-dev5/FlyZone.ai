@@ -14,8 +14,10 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import Table from "../../components/Table";
 import { registerDummyData } from "../../utils/registerDummyData";
 import { Helmet } from "react-helmet";
+import { useTranslation } from "react-i18next";
 
 const TournamentRegistrationsRecords = () => {
+    const {t} =useTranslation();
   const [loading, setLoading] = useState(true);
   const [tournament, setTournament] = useState(null);
   const [showRecords, setShowRecords] = useState(null);
@@ -232,7 +234,7 @@ const TournamentRegistrationsRecords = () => {
       <div className="w-100">
         <div className="header layout-space gallery-section">
           <div className="fw-bold text-center">
-            <h1>Registered Teams</h1>
+            <h1>{t('registeredTeams')}</h1>
             <div className="d-flex justify-content-center">
               <img className="img-line m-0" src={Line} alt="line" />
             </div>
@@ -250,7 +252,7 @@ const TournamentRegistrationsRecords = () => {
         </div>
         <div className="content-section container register-team-page leaderboard-page">
           <div className="container mt-2">
-            <h1 className="title fs-4">Registered Teams</h1>
+            <h1 className="title fs-4">{t('registeredTeams')}</h1>
 
             {loading ? (
               <div className="loader-container">

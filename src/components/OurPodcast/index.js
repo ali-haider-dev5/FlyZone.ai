@@ -298,7 +298,7 @@ const OurPodcast = () => {
                 className="btn btn-outline-primary see-all-btn"
                 onClick={() => navigate("/podcasts")}
               >
-                See All
+                      {t('seeAll')}
               </button>
             </div>
           </>
