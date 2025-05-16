@@ -1,5 +1,5 @@
-import Thread from "../";
-import { SocketProvider } from "../../components/webSocketMemo";
+import Thread from "./forumDetail";
+import { SocketProvider } from "./socket";
 
 function App() {
   return (

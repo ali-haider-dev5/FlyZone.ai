@@ -9,7 +9,7 @@ import { IoSend } from "react-icons/io5";
 import ReactPaginate from "react-paginate";
 import { CiTrash } from "react-icons/ci";
 import { IoIosAttach } from "react-icons/io";
-import Pusher from "pusher-js";
+import { useSocket } from "./socket";
 import {
   useGetByIdThreadsMutation,
   useCreateCommentMutation,
@@ -34,6 +34,16 @@ import { BsThreeDots } from "react-icons/bs";
 import { BsThreeDotsVertical } from "react-icons/bs";
 
 export default function ForumDetail() {
+  const {
+    joinThread,
+    leaveThread,
+    postComment,
+    onThreadComments,
+    onThreadUpdate,
+    onUserJoined,
+    onUserLeft,
+    isConnected,
+  } = useSocket();
   const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
@@ -42,6 +52,7 @@ export default function ForumDetail() {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
   const [uploadImageUrl, setUploadImageUrl] = useState("");
+  const [newComment, setNewComment] = useState("");
   const [imagePreview, setImagePreview] = useState(null);
   const [image, setImage] = useState(null);
   const [loadingImageFile, setLoadingImageFile] = useState(false);
@@ -55,7 +66,9 @@ export default function ForumDetail() {
   const [GetAllComments] = useGetThreadRepliesCommentsMutation();
   const [createComment] = useCreateCommentMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
+  const [threadIds, setThreadIds] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
+  const [activeUsers, setActiveUsers] = useState(new Set());
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
@@ -75,31 +88,10 @@ export default function ForumDetail() {
     .slice()
     .reverse()
     .slice(startIndex, startIndex + commentsPerPage);
-  const handleReplyClick = (index) => {
+  const handleReplyClick = (index, id) => {
     setActiveReplyIndex(activeReplyIndex === index ? null : index);
+    setThreadIds(id);
   };
-  const handleCommentSubmit = async () => {
-    if (comment.trim()) {
-      const newComment = {
-        content: comment,
-        commentId: null,
-        isReply: false,
-        imageUrl: uploadImageUrl,
-      };
-      setComment("");
-      setShowReplyInput(false);
-      const formData = convertToFormData(id, newComment);
-      try {
-        const response = await createComment({ id, data: newComment });
-        if (response?.data) {
-          await handleGetComments();
-        }
-      } catch (error) {
-        console.error("Error adding comment:", error);
-      }
-    }
-  };
-
   const handleGetAllComments = async () => {
     if (id) {
       try {
@@ -112,41 +104,37 @@ export default function ForumDetail() {
       }
     }
   };
-  const handleGetComments = async () => {
-    if (id) {
-      try {
-        const response = await GetAllComments(id);
-        if (response?.data) {
-          setNewComments(response?.data.threadComments);
-        }
-      } catch (error) {
-        console.error("Error fetching comments:", error);
-      }
-    }
-  };
+  // const handleGetComments = async () => {
+  //   if (id) {
+  //     try {
+  //       const response = await GetAllComments(id);
+  //       if (response?.data) {
+  //         setNewComments(response?.data.threadComments);
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching comments:", error);
+  //     }
+  //   }
+  // };
+  const threadId = comments?.id;
   useEffect(() => {
     handleGetAllComments();
-    handleGetComments();
+    // handleGetComments();
   }, [id]);
 
-  const handleReplySubmit = async () => {
+  const handleReplySubmit = () => {
     if (reply.trim()) {
       const newReply = {
         content: reply,
         commentId: activeReplyIndex,
         isReply: true,
+        threadId: threadIds,
       };
+      console.log(newReply, "newReply");
       setReply("");
       setShowReplyInput(false);
-
-      try {
-        const response = await createComment({ id, data: newReply });
-        if (response?.data) {
-          await handleGetComments();
-        }
-      } catch (error) {
-        console.error("Error adding reply:", error);
-      }
+      postComment(activeReplyIndex, reply, false, threadIds);
+      // postComment(newReply);
     }
   };
 
