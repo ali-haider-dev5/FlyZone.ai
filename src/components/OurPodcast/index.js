@@ -285,13 +285,15 @@ const OurPodcast = () => {
 
         {!isPage && others.length > 0 && (
           <>
-            <PodcastTiles
-              items={others}
-              onSelect={setSelected}
-              tileClass={
-                "podcast-tiles d-flex flex-column flex-lg-row justify-content-between align-items-center gap-5 gap-lg-0"
-              }
-            />
+            <div className="d-flex container-lg flex-column flex-xl-row justify-content-around align-items-center podcast-tiles">
+              <PodcastTiles
+                items={others}
+                onSelect={setSelected}
+                tileClass={
+                  "podcast-tiles d-flex flex-column flex-lg-row justify-content-between align-items-center gap-5 gap-lg-0"
+                }
+              />
+            </div>
 
             <div className="d-flex justify-content-center ">
               <button

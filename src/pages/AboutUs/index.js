@@ -99,7 +99,7 @@ export default function AboutUs() {
         <meta property="og:url" content="https://flyzone.ai/about-us" />
         <meta property="og:type" content="website" />
       </Helmet>
-      {/* <div className="main-hero-section layout-space ">
+      <div className="main-hero-section layout-space ">
         <div className="container ">
           <div className="row">
             <div className="col-lg-6 col-md-12">
@@ -192,7 +192,7 @@ export default function AboutUs() {
             </div>
           </div>
         </div>
-      </div> */}
+      </div>
       <div className="about-us-section">
         {/* Our About */}
         <div className="container  layout-space">
