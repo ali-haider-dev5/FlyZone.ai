@@ -3883,7 +3883,7 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-    top: 6px;
+    top: 0;
 }
 .white-space{
   white-space: nowrap;
@@ -3950,4 +3950,15 @@ input:checked + .slider:before {
 .textarea-comment{
   resize: none;
 }
-
+.uploads-image{
+  object-fit: cover;
+  border-radius: 8px;
+}
+.reply-image{
+  border-radius: 8px;
+  width: 300px;
+  height: 300px;
+}
+.padding-left{
+  padding-left: 72px;
+}

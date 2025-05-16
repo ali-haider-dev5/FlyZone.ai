@@ -1,8 +1,7 @@
 import { createContext, useMemo, useContext, useEffect, useState } from "react";
 import io from "socket.io-client";
 
-const server = "http://10.229.220.27";
-// const server = "http://10.229.220.27"
+const server = process.env.REACT_APP_DEV_URL.replace(/\/api\/?$/, '');
 
 const SocketContext = createContext();
 
@@ -76,6 +75,7 @@ const SocketProvider = ({ children }) => {
       socket?.emit("LEAVE_THREAD", { threadId });
     },
     postComment: (threadId, content, isReply = false, commentId = null, imageUrl = null) => {
+      console.log(threadId, content, isReply, commentId, imageUrl,"hello")
       socket?.emit("NEW_COMMENT", { threadId, content, isReply, commentId, imageUrl});
     },
     onThreadComments: (callback) => {

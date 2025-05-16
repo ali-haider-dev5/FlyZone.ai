@@ -16,6 +16,9 @@ const Thread = ({ threadId = "6812a671777e8aa1b9d339bc" }) => {
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState("");
   const [activeUsers, setActiveUsers] = useState(new Set());
+  const [imageUrl, setImageUrl] = useState("https://api.flyzone.ai/uploads/images/1745313900510-Chub-Cay-Invitational.e00dfdc469e565cb5bd7.png")
+  const [isReply, setIsReply] = useState(true)
+  const [commentId, setCommentId] = useState("682491234adcd2e07f0d75b2")
 
   useEffect(() => {
     if (!threadId || !isConnected) return;
@@ -29,7 +32,6 @@ const Thread = ({ threadId = "6812a671777e8aa1b9d339bc" }) => {
     };
 
     const handleThreadUpdate = ({ threadId: receivedThreadId, comments }) => {
-      
       if (receivedThreadId === threadId) {
         setComments(comments.comments);
       }
@@ -65,11 +67,11 @@ const Thread = ({ threadId = "6812a671777e8aa1b9d339bc" }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (newComment.trim() && isConnected) {
-      postComment(threadId, newComment, false, null);
+      postComment(threadId, newComment, isReply, commentId, imageUrl);
       setNewComment("");
     }
   };
-
+  console.log(comments,"comments")
   return (
     <div className="thread-container">
       <h2>Thread: {threadId}</h2>
