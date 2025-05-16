@@ -12,6 +12,14 @@ const LeaderBoard = lazy(() => import("../../../pages/AdminPanel/LeaderBoard.js"
 const Tournaments = lazy(() => import("../../../pages/AdminPanel/Tournaments/tournaments.js"));
 const TournamentsDetails = lazy(() => import("../../../pages/AdminPanel/Tournaments/tournamentsDetails/tournamentsDetails.js"));
 const AddEvent = lazy(() => import("../../../pages/AdminPanel/Tournaments/AddEvent"));
+const Blogs = lazy(() => import("../../../pages/AdminPanel/Blogs/AllBlogsPage.js"));
+const BlogDetail = lazy(() => import("../../../pages/AdminPanel/Blogs/BlogDetailPage.js"));
+const BlogAdd = lazy(() => import("../../../pages/AdminPanel/Blogs/CreateBlogPage.js"));
+const Boats = lazy(() => import("../../../pages/AdminPanel/Charter/AllCharterBoats.js"));
+
+
+
+
 
 const AdminRoutes = () => (
   <>
@@ -25,6 +33,14 @@ const AdminRoutes = () => (
     <Route path="/admin-dashboard/tournaments" element={<Tournaments />} />
     <Route path="/admin-dashboard/tournaments/tournaments-details/:id" element={<TournamentsDetails />} />
     <Route path="/admin-dashboard/tournaments/tournaments-details/add-event/:id" element={<AddEvent />} />
+    <Route path="/admin-dashboard/blogs" element={<Blogs />} />
+    <Route path="/admin-dashboard/blogs/create" element={<BlogAdd />} />
+    <Route path="/admin-dashboard/blogs/:id" element={<BlogDetail />} />
+    <Route path="/admin-dashboard/boats" element={<Boats />} />
+
+
+
+
   </>
 );
 

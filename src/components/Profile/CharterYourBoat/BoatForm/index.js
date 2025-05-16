@@ -83,7 +83,6 @@ function BoatForm({ showBoatForm, eventInfo }) {
         const response = await createBoat(payload);
         const data1 = response?.data;
         dispatch(setCharterBoats(data1?.boatListing));
-
         if (response) {
           toast.success("New Charter Boat Created");
           showBoatForm(false);

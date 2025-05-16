@@ -1,14 +1,26 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback  , useEffect} from "react";
 import { useDropzone } from "react-dropzone";
 import UploadIcon from "../../assets/icons/upload-file-icon.svg";
 import { useUploadImageMutation } from "../../features/user/api";
 
-export const FileUpload = ({ onImageUploaded, isMulti }) => {
+export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
   const [uploadImage, { isLoading: isUploading }] = useUploadImageMutation();
   const token = localStorage.getItem("authToken");
 
   const [preview, setPreview] = useState(isMulti ? [] : null);
 
+  useEffect(() => {
+    if (!defaultImages || (Array.isArray(defaultImages) && defaultImages.length === 0)) {
+      return; // do nothing if defaultImages is undefined or empty
+    }
+  
+    if (isMulti) {
+      setPreview(defaultImages);
+    } else {
+      setPreview(defaultImages?.[0] || null);
+    }
+  }, [defaultImages, isMulti]);
+  
   const onDrop = useCallback(
     async (acceptedFiles) => {
       if (!acceptedFiles || acceptedFiles.length === 0) return;
@@ -23,7 +35,7 @@ export const FileUpload = ({ onImageUploaded, isMulti }) => {
             const response = await uploadImage({ data: formData, token });
             const url = response?.data?.url;
             if (url) {
-              const fullUrl = `https://api.flyzone.ai${url}`;
+              const fullUrl = `http://localhost:8000${url}`;
               uploadedUrls.push(fullUrl);
             }
           } catch (err) {

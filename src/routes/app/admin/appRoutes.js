@@ -13,7 +13,6 @@ const AppRoutes = () => {
 
     if (!token) {
       localStorage.setItem("redirectPath", location.pathname + location.search);
-      // localStorage.setItem("redirectPath", location.pathname);
       return <Navigate to="/login" replace />;
     }
 
