@@ -615,16 +615,12 @@ export default function ForumDetail() {
                                   </p>
                                 </div>
                               </div>
-                              <div className="d-flex gap-2">
-                                {/* <p className="m-0">
-                                Created By: {comments?.user?.firstName}
-                              </p> */}
-                              </div>
+                             
                             </div>
                           )}
 
-                          <div className="w-100">
-                            <div className="d-flex flex-column gap-2 comment-content">
+                          <div className="w-100 ms-4">
+                            <div className="d-flex flex-column gap-2 comment-content ms-5">
                               <p className="m-0">{cmt?.content}</p>
                               <div>
                                 <img src={cmt?.imageUrl} width="300px" />
@@ -632,7 +628,7 @@ export default function ForumDetail() {
                             </div>
                             <div className="d-flex justify-content-start gap-2 mt-2">
                               {/* Like Button */}
-                              <div className="d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2">
+                              <div className="d-flex align-items-center border border-primary rounded-pill px-2 py-1 text-primary gap-2">
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
                                   width="16"
@@ -658,7 +654,7 @@ export default function ForumDetail() {
                                     </linearGradient>
                                   </defs>
                                 </svg>
-                                <span className="fw-medium">29 Likes</span>
+                                <span className="fw-medium cont">29 Likes</span>
                               </div>
 
                               {/* Reply Button */}
@@ -695,13 +691,7 @@ export default function ForumDetail() {
                                     </linearGradient>
                                   </defs>
                                 </svg>
-                                {cmt.replies.length > 0 ? (
-                                  <span className="fw-medium">
-                                    {cmt.replies.length} replies
-                                  </span>
-                                ) : (
-                                  <span className="fw-medium">Add reply</span>
-                                )}
+                                {cmt.replies.length > 0  ? <span className="fw-medium cont">{cmt.replies.length} replies</span> :  <span className="fw-medium cont">Add reply</span> }
                               </div>
                             </div>
                           </div>
@@ -709,7 +699,7 @@ export default function ForumDetail() {
                         {(cmt.user.id === user.id || user.role === "admin") && (
                           <div
                             className="delete-comment"
-                            onClick={() => handleDeleteComment(cmt.id)}
+                           
                           >
                             <BsThreeDotsVertical />
                           </div>
@@ -822,12 +812,12 @@ export default function ForumDetail() {
                             return (
                               <div
                                 key={replyIndex}
-                                className={`d-flex gap-2 mt-3 ${
+                                className={`d-flex gap-2 mt-4 flex-column ${
                                   isNotLast ? "divider-here" : ""
                                 } p-3 pt-0 pb-0 mb-2`}
                               >
                                 <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
-                                  <div className="d-flex gap-2">
+                                  <div className="d-flex gap-2 flex-column">
                                     {reply?.user?.profile_image ? (
                                       <>
                                         <img src={reply?.user?.profile_image} />
@@ -847,13 +837,16 @@ export default function ForumDetail() {
                                         </p>
                                       </>
                                     ) : (
-                                      <div className="d-flex flex-column justify-content-center align-items-center">
+                                      <div className="d-flex flex-row  justify-content-center align-items-center gap-2">
                                         <Avatar
                                           src={user?.imageUrl}
-                                          size="67"
+                                          size="40"
                                           name={user?.firstName}
                                           round={true}
                                         />
+                                      
+                                        <div className="d-flex flex-column date-sec">
+                                          
                                         <h6 className="mb-0">
                                           {reply?.user?.firstName}
                                         </h6>
@@ -870,6 +863,7 @@ export default function ForumDetail() {
                                               })
                                             : "Loading..."}
                                         </p>
+                                        </div>
                                       </div>
                                     )}
                                     {/* {reply?.user?.profile_image ? (
@@ -899,7 +893,10 @@ export default function ForumDetail() {
                                           : "Loading..."}
                                       </p>
                                     </div> */}
+                                    <div className="w-100 ms-5 mt-2">
+
                                       <p>{reply.content}</p>
+                                    </div>
                                     </div>
                                   </div>
                                 </div>
