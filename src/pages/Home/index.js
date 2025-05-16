@@ -41,27 +41,20 @@ export default function Home() {
       </Helmet>
       <div className="main-hero-section layout-space ">
         <div className="container ">
-          <div className="row">
+        <div className="row">
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
-                  <Typewriter text={t("greeting")} className="mb-0" />
+                  <Typewriter text={t("welcome")} className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-                  {t("greeting")} <br></br> with AI-Driven Experiencessss
+                  {line1}<br></br> {line2}
                 </h2>
                 <p className="des">
-                  Flyzone specializes in delivering IT solutions tailored to the
-                  unique needs of the sports and entertainment industry. Our
-                  AI-driven solutions enable businesses to improve audience
-                  engagement, streamline operations, and strengthen security. By
-                  integrating advanced systems and innovative strategies, we
-                  help organizations overcome challenges, adapt to change, and
-                  achieve growth opportunities in a highly competitive
-                  landscape.
+                 {t("description")}
                 </p>
                 <button className="btn" onClick={() => navigate("/contact-us")}>
-                  <span className="me-3">Get Started</span>
+                  <span className="me-3"> {t("getStarted")}</span>
                   <img src={GetStartedButtonArrowImage} alt="" />
                 </button>
               </div>

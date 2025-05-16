@@ -98,7 +98,6 @@ export const CharterYourBoatWrapper = styled.div`
     background-color: #f7f7f7;
     border-radius: 12px;
     padding: 1rem;
-    margin-left: 0rem;
   }
 
   .charter-your-boat-sub-card {
@@ -109,15 +108,23 @@ export const CharterYourBoatWrapper = styled.div`
   }
 
   .charter-your-boat-img-card {
-    width: 100%;
     border-radius: 12px;
+    overflow: hidden;
 
     img {
-      width: 100%;
-      height: 100%;
+      width: 500px;
+      height: 200px;
       object-fit: cover;
       border-radius: 12px;
+      display: block;
     }
+    @media (max-width: 700px) {
+    img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+  }
   }
 
   .charter-your-boat-name {
@@ -258,18 +265,6 @@ export const CharterYourBoatWrapper = styled.div`
     border: 1px solid #0771ef;
     padding: 16px;
     background-color: #ffffff;
-  }
-
-  .charter-your-boat-img-card {
-    width: 100%;
-    border-radius: 12px;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 12px;
-    }
   }
 
   .charter-your-boat-name {

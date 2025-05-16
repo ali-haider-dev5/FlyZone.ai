@@ -4,6 +4,7 @@ import { AddEventWrapper } from "../../../pages/AdminPanel/Tournaments/AddEvent/
 import {
   useGetEventByCatgoryQuery,
   useGetAllBoatQuery,
+  useDeleteBoatMutation,
 } from "../../../features/charterYourBoat/api";
 import CaptainInformation from "./CaptainInformation";
 import { IoMdArrowBack } from "react-icons/io";
@@ -12,6 +13,8 @@ import { useSelector } from "react-redux";
 import { selectUser } from "../../../features/user/userSlice";
 import { selectCharterBoats } from "../../../features/charterYourBoat/charterYourBoatSlice";
 import MyTeamImage from "../../../assets/images/MyTeamBg.png";
+import { IoTrashOutline } from "react-icons/io5";
+import { toast, ToastContainer } from "react-toastify";
 
 function CharterYourBoat() {
   const [showBoatForm, setShowBoatForm] = useState(false);
@@ -19,7 +22,6 @@ function CharterYourBoat() {
   const [eventInfo, setEventInfo] = useState([]);
   const [selectedBoat, setSelectedBoat] = useState(null);
   const [getData, setGetData] = useState([]);
-
   const { user } = useSelector(selectUser);
   const charterBoats = useSelector(selectCharterBoats);
 
@@ -28,6 +30,7 @@ function CharterYourBoat() {
     error: eventError,
     isLoading: eventLoading,
   } = useGetEventByCatgoryQuery(user?.id);
+  const [deleteBoat] = useDeleteBoatMutation();
   const {
     data: allBoatData,
     error: boatError,
@@ -60,8 +63,21 @@ function CharterYourBoat() {
     fetchData();
   }, [eventData, eventError, charterBoats, allBoatData]);
 
+  const handleDelete = async (id) => {
+    try {
+      const data = await deleteBoat(id);
+      if (data) {
+        toast.success("Boat Deleted Successfully!");
+        await refetch();
+      }
+    } catch (err) {
+      console.error("Failed to delete:", err);
+    }
+  };
+
   return (
     <CharterYourBoatWrapper>
+      <ToastContainer />
       <div className="charter-your-boat-banner">
         <div className="charter-your-boat-headings d-flex flex-row align-items-center justify-content-between">
           <div>
@@ -79,6 +95,7 @@ function CharterYourBoat() {
             </button>
           )}
         </div>
+
         <AddEventWrapper>
           {getData?.length === 0 ? (
             showBoatForm ? (
@@ -121,7 +138,10 @@ function CharterYourBoat() {
                           <IoMdArrowBack />
                         </div>
 
-                        <CaptainInformation boat={selectedBoat} />
+                        <CaptainInformation
+                          boat={selectedBoat}
+                          handleBack={handleBack}
+                        />
                       </div>
                     </>
                   ) : (
@@ -132,6 +152,7 @@ function CharterYourBoat() {
                           <div className="charter-your-boat-heading">
                             Occupied Boats
                           </div>
+
                           <div className="charter-your-boat-container row mb-2 ">
                             {getData?.listings
                               ?.filter((boat) => boat.occupied)
@@ -142,9 +163,17 @@ function CharterYourBoat() {
                                     idx >= 3 ? "mt-4" : ""
                                   }`}
                                 >
-                                  <div className="charter-your-boat-sub-card d-flex flex-column align-items-center">
+                                  <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative tournament-box">
                                     <div className="charter-your-boat-img-card">
                                       <img src={boat.images[0]} alt="Boat" />
+                                    </div>
+                                    <div
+                                      className="delete-icon position-absolute"
+                                      onClick={() => {
+                                        handleDelete(boat.id)
+                                      }}
+                                    >
+                                      <IoTrashOutline />
                                     </div>
                                     <div className="charter-your-boat-name d-flex flex-column w-100">
                                       <div className="charter-your-boat-row d-flex justify-content-between">
@@ -197,17 +226,21 @@ function CharterYourBoat() {
                           <div className="charter-your-boat-heading">
                             Free to Occupy
                           </div>
-                          <div className="charter-your-boat-container row mb-2">
+                          <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-4 align-content-center flex-nowrap justify-content-center flex-lg-wrap flex-md-wrap">
                             {getData?.listings
                               ?.filter((boat) => boat.occupied === false)
                               .map((boat, idx) => (
                                 <div
                                   key={boat.id || idx}
-                                  className={`col-12 col-md-6 col-lg-4 d-flex justify-content-center ${
-                                    idx >= 3 ? "mt-4" : ""
-                                  }`}
                                 >
-                                  <div className="charter-your-boat-sub-card d-flex flex-column align-items-center">
+                                  <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative">
+                                    <div
+                                      className="delete-icon position-absolute cursor-pointer"
+                                      onClick={() => handleDelete(boat.id)}
+                                    >
+                                      <IoTrashOutline />
+                                    </div>
+
                                     <div className="charter-your-boat-img-card">
                                       <img src={boat.images[0]} alt="Boat" />
                                     </div>
