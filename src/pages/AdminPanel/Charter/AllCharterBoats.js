@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "../../../components/Profile/CharterYourBoat/style";
 import { AddEventWrapper } from "../Tournaments/AddEvent/style";
 import {
-  useGetEventByCatgoryQuery,
   useAllBoatQuery,
 } from "../../../features/charterYourBoat/api";
 import { IoMdArrowBack } from "react-icons/io";
@@ -20,7 +19,6 @@ function CharterYourBoat() {
   // UI state
   const [showBoatForm, setShowBoatForm] = useState(false);
   const [showCaptainInfo, setShowCaptainInfo] = useState(false);
-  const [eventInfo, setEventInfo] = useState([]);
   const [selectedBoat, setSelectedBoat] = useState(null);
   const [getData, setGetData] = useState(null);
   const [selectedStatus, setSelectedStatus] = useState(null);
@@ -37,22 +35,19 @@ function CharterYourBoat() {
     { id: 3, name: "Rejected" },
   ];
 
-  // RTK Query hooks
-  const { data: eventData, error: eventError } = useGetEventByCatgoryQuery(
-    user?.id
-  );
 
   const { data: allBoatData, error: boatError, refetch } = useAllBoatQuery();
 
+useEffect(() => {
+  if (boatError) {
+    console.error("Boat API error:", boatError);
+  }
+}, [boatError]);
+
   // Effect to sync data from queries to local state
   useEffect(() => {
-    if (eventData) setEventInfo(eventData?.events || []);
     if (allBoatData) setGetData(allBoatData);
-
-    // Refetch if needed (you can optimize to avoid unnecessary calls)
-    // await refetch(); // Not awaited here, better call once if really needed
-  }, [eventData, allBoatData, charterBoats]);
-
+  }, [ allBoatData, charterBoats]);
   // Filter boats by status
   const filteredBoats = selectedStatus
     ? getData?.listings?.filter((boat) => boat.status === selectedStatus)
@@ -110,13 +105,7 @@ function CharterYourBoat() {
         <CharterYourBoatWrapper>
           <AddEventWrapper>
             {!getData || !getData.listings ? (
-              showBoatForm ? (
-                <BoatForm
-                  showBoatForm={setShowBoatForm}
-                  eventInfo={eventInfo}
-                />
-              ) : (
-                <div className="charter-your-boats-card d-flex flex-column justify-content-center ">
+              <div className="charter-your-boats-card d-flex flex-column justify-content-center ">
                   <div className="charter-your-boats-card-content">
                     <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center justify-content-center">
                       <div className="charter-your-boat-img w-100">
@@ -129,24 +118,14 @@ function CharterYourBoat() {
                       <div className="charter-your-boat-card-text">
                         You have no boat to charter.
                       </div>
-                      <div className="see-boats">
-                        <button >
-                          Charter Your Boat
-                        </button>
-                      </div>
+                     
                     </div>
                   </div>
                 </div>
-              )
             ) : (
               // Your existing boat list rendering goes here
               <>
-                {showBoatForm ? (
-                  <BoatForm
-                    showBoatForm={setShowBoatForm}
-                    eventInfo={eventInfo}
-                  />
-                ) : showCaptainInfo ? (
+               {showCaptainInfo ? (
                   <div className="px-3 py-2">
                     <div onClick={handleBack} style={{ cursor: "pointer" }}>
                       <IoMdArrowBack size={24} />
@@ -170,7 +149,7 @@ function CharterYourBoat() {
                     <div className="d-flex flex-column">
                       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
                         <div className="charter-your-boat-container mb-2 bg-transparent d-flex flex-column flex-lg-row gap-4 flex-wrap justify-content-center align-content-center">
-                          {filteredBoats && filteredBoats.length > 0 ? (
+                          {filteredBoats && filteredBoats?.length > 0 ? (
                             filteredBoats.map((boat) => (
                               <div key={boat.id}>
                                 <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative">
