@@ -51,10 +51,12 @@ function BoatForm({ showBoatForm, eventInfo }) {
   const dispatch = useDispatch();
   const { user } = useSelector(selectUser);
   const [selectedOption, setSelectedOption] = useState(null);
-  const userOptions = eventInfo.map((data) => ({
-    value: data.eventId,
+  
+  const userOptions = eventInfo?.map((data) => ({
+    value: data.id,
     label: data.name,
   }));
+
 
   const { register, handleSubmit } = useForm();
   const [imageUrl, setImageUrl] = useState([]);

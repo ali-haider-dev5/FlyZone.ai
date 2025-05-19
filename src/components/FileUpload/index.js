@@ -35,7 +35,7 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
             const response = await uploadImage({ data: formData, token });
             const url = response?.data?.url;
             if (url) {
-              const fullUrl = `http://localhost:8000${url}`;
+              const fullUrl = `https://api.flyzone.ai${url}`;
               uploadedUrls.push(fullUrl);
             }
           } catch (err) {

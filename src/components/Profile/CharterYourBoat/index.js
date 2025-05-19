@@ -15,6 +15,7 @@ import { selectCharterBoats } from "../../../features/charterYourBoat/charterYou
 import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 import { IoTrashOutline } from "react-icons/io5";
 import { toast, ToastContainer } from "react-toastify";
+import { useGetAllTournamentEventForAdminMutation } from "../../../features/tournaments/api";
 
 function CharterYourBoat() {
   const [showBoatForm, setShowBoatForm] = useState(false);
@@ -25,11 +26,13 @@ function CharterYourBoat() {
   const { user } = useSelector(selectUser);
   const charterBoats = useSelector(selectCharterBoats);
 
-  const {
-    data: eventData,
-    error: eventError,
-    isLoading: eventLoading,
-  } = useGetEventByCatgoryQuery(user?.id);
+  // const {
+  //   data: eventData,
+  //   error: eventError,
+  //   isLoading: eventLoading,
+  // } = useGetEventByCatgoryQuery(user?.id);
+    const [getAllTournamentEvents, { data: eventData, error: eventError }] = useGetAllTournamentEventForAdminMutation();
+  
   const [deleteBoat] = useDeleteBoatMutation();
   const {
     data: allBoatData,
@@ -49,9 +52,12 @@ function CharterYourBoat() {
     setShowBoatForm(true);
   };
   useEffect(() => {
+  getAllTournamentEvents(); 
+}, []); 
+  useEffect(() => {
     const fetchData = async () => {
       if (eventData) {
-        setEventInfo(eventData?.events);
+        setEventInfo(eventData?.tournaments);
       }
       if (allBoatData) {
         setGetData(allBoatData);
@@ -86,14 +92,13 @@ function CharterYourBoat() {
               Here you can charter your boats for a tournament
             </div>
           </div>
-          {eventData?.events?.length > 0 && (
-            <button
+           <button
               className="btn btn-outline-primary load-more-btnn"
               onClick={handleAddBoatClick}
             >
               Add Your Boat
             </button>
-          )}
+          
         </div>
 
         <AddEventWrapper>

@@ -27,7 +27,6 @@ export const charterBoatApi = createApi({
       query: () => ({
         url: `/all/boats`,
         method: "GET",
-        
       }),
     }),
     createBoat: builder.mutation({
