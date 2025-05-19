@@ -27,15 +27,12 @@ const SocketProvider = ({ children }) => {
     setSocket(socketInstance);
     const onConnect = () => {
       setIsConnected(true);
-      console.log("Socket connected");
     };
 
     const onDisconnect = () => {
       setIsConnected(false);
       console.log("Socket disconnected");
     };
-
-    // Event handlers
     const onThreadUpdate = (data) => {
       console.log("Thread updated:", data);
     };
@@ -48,14 +45,11 @@ const SocketProvider = ({ children }) => {
       console.log("User left:", data.userId);
     };
 
-  // Set up listeners
     socketInstance.on("connect", onConnect);
     socketInstance.on("disconnect", onDisconnect);
     socketInstance.on("THREAD_UPDATE", onThreadUpdate);
     socketInstance.on("USER_JOINED", onUserJoined);
     socketInstance.on("USER_LEFT", onUserLeft);
-
-    // Cleanup on unmount
     return () => {
       socketInstance.off("connect", onConnect);
       socketInstance.off("disconnect", onDisconnect);
@@ -66,7 +60,6 @@ const SocketProvider = ({ children }) => {
     };
   }, []);
 
-  // Memoized socket actions
   const socketActions = useMemo(() => ({
     joinThread: (threadId) => {
       socket?.emit("JOIN_THREAD", { threadId });
@@ -75,8 +68,10 @@ const SocketProvider = ({ children }) => {
       socket?.emit("LEAVE_THREAD", { threadId });
     },
     postComment: (threadId, content, isReply = false, commentId = null, imageUrl = null) => {
-      console.log(threadId, content, isReply, commentId, imageUrl,"hello")
       socket?.emit("NEW_COMMENT", { threadId, content, isReply, commentId, imageUrl});
+    },
+    updateComment: (commentId, content, isReply = false, imageUrl = null, replyId = null) => {
+        socket?.emit("UPDATE_COMMENT", { commentId, content, isReply, imageUrl, replyId });
     },
     onThreadComments: (callback) => {
       socket?.on("THREAD_COMMENTS", callback);

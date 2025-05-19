@@ -41,6 +41,7 @@ export default function ForumDetail() {
     joinThread,
     leaveThread,
     postComment,
+    updateComment,
     onThreadComments,
     onThreadUpdate,
     onUserJoined,
@@ -50,7 +51,8 @@ export default function ForumDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
-  // const user = JSON.parse(localStorage.getItem("user"));
+  const [editedReplyImage, setEditedReplyImage] = useState(null);
+  const [editedReplyImagePreview, setEditedReplyImagePreview] = useState(null);
   const [thread, setThread] = useState([]);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
@@ -74,6 +76,12 @@ export default function ForumDetail() {
   const [editingReplyId, setEditingReplyId] = useState(null);
   const [isOpenId, setIsOpenId] = useState(false);
   const [isOpenReplyId, setIsOpenReplyId] = useState(false);
+  const [editingCommentId, setEditingCommentId] = useState(null);
+  const [editedCommentContent, setEditedCommentContent] = useState("");
+  const [refreshTrigger, setRefreshTrigger] = useState(false);
+  const [editedCommentImage, setEditedCommentImage] = useState(null);
+  const [editedCommentImagePreview, setEditedCommentImagePreview] =
+    useState(null);
   const menuRef = useRef();
   const menuRefReply = useRef();
   const [editedReplyContent, setEditedReplyContent] = useState("");
@@ -81,9 +89,8 @@ export default function ForumDetail() {
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
-  const [activeMenuId, setActiveMenuId] = useState(null); // for the dropdown menu
+  const [activeMenuId, setActiveMenuId] = useState(null);
 
-  // Toggle menu for specific comment
   const toggleMenu = (id) => {
     setActiveMenuId((prev) => (prev === id ? null : id));
   };
@@ -224,7 +231,7 @@ export default function ForumDetail() {
       leaveThread(threadId);
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [threadId, isConnected]);
+  }, [threadId, isConnected,refreshTrigger]);
 
   const handleSubmit = (e) => {
     if (newComment.trim()) {
@@ -242,32 +249,21 @@ export default function ForumDetail() {
     }
   };
 
-  // useEffect(() => {
-  //   const handleClickOutside = (e) => {
-  //     if (menuRef.current && !menuRef.current.contains(e.target)) {
-  //       setIsOpenId(false);
-  //     }
-  //     if (menuRefReply.current && !menuRefReply.current.contains(e.target)) {
-  //       setIsOpenReplyId(false);
-  //     }
-  //   };
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setIsOpenId(false);
+      }
+      if (menuRefReply.current && !menuRefReply.current.contains(e.target)) {
+        setIsOpenReplyId(false);
+      }
+    };
 
-  //   document.addEventListener("mousedown", handleClickOutside);
-  //   return () => {
-  //     document.removeEventListener("mousedown", handleClickOutside);
-  //   };
-  // }, []);
-  // useEffect(() => {
-  //   const handleClickOutside = (e) => {
-  //     if (menuRefReply.current && !menuRefReply.current.contains(e.target)) {
-  //       setIsOpenReplyId(false);
-  //     }
-  //   };
-  //   document.addEventListener("mousedown", handleClickOutside);
-  //   return () => {
-  //     document.removeEventListener("mousedown", handleClickOutside);
-  //   };
-  // }, []);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const handleMenuClick = (id) => {
     setIsOpenId((prev) => (prev === id ? null : id));
@@ -276,36 +272,85 @@ export default function ForumDetail() {
     console.log(id);
     setIsOpenReplyId((prev) => (prev === id ? null : id));
   };
-  const handleUpdateReply = async (replyId) => {
+  const handleUpdateReply = async (replyId, commentId) => {
     try {
-      // Call your API here (replace with actual endpoint and method)
-      // await updateReplyApi({ replyId, content: editedReplyContent });
+      let imageUrl = null;
 
-      // Update the reply in local state or refetch the list
-      // e.g., update state manually if replies are stored locally:
-      // const updatedReplies = cmt.replies.map((r) =>
-      //   r.replyId === replyId ? { ...r, content: editedReplyContent } : r
-      // );
+      if (editedReplyImage) {
+        const formData = new FormData();
+        formData.append("file", editedReplyImage);
 
-      // Assuming you're updating comment state
-      // setCmt((prev) => ({ ...prev, replies: updatedReplies }));
+        const uploadRes = await axios.post(
+          `${process.env.REACT_APP_DEV_URL}/upload/image`,
+          formData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
 
+        if (uploadRes?.data?.url) {
+          imageUrl = `http://10.229.220.27${uploadRes.data.url}`;
+        }
+      }
+      updateComment(commentId, editedReplyContent, true, imageUrl, replyId);
+      setRefreshTrigger(prev => !prev);
       setEditingReplyId(null);
       setEditedReplyContent("");
+      setEditedReplyImage(null);
+      setEditedReplyImagePreview(null);
+
     } catch (err) {
       console.error("Failed to update reply:", err);
-      alert("Error updating reply");
+      toast.error("Failed to update reply");
     }
   };
+const handleUpdateComment = async (commentId) => {
+  try {
+    let imageUrl = null;
 
-  // console.log(newComments, "comments");
+    if (editedCommentImage) {
+      const formData = new FormData();
+      formData.append("file", editedCommentImage);
+
+      const uploadRes = await axios.post(
+        `${process.env.REACT_APP_DEV_URL}/upload/image`,
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+
+      if (uploadRes?.data?.url) {
+        imageUrl = `http://10.229.220.27${uploadRes.data.url}`;
+      }
+    }
+
+    updateComment(commentId, editedCommentContent, false, imageUrl, null);
+    setRefreshTrigger(prev => !prev);
+    setEditingCommentId(null);
+    setEditedCommentContent("");
+    setEditedCommentImage(null);
+    setEditedCommentImagePreview(null);
+
+  } catch (err) {
+    console.error("Failed to update comment:", err);
+    toast.error("Failed to update comment");
+  }
+};
+
 
   return (
     <>
       <ToastContainer />
       <div className="container layout-space ">
         <div className="page-details">
-          <CommentSection comments={comments} user={user} />
+          <CommentSection  comments={comments} user={user} />
           <div className="main-forum-detail1 ">
             <div>
               <div className="d-flex align-items-center gap-3">
@@ -340,7 +385,6 @@ export default function ForumDetail() {
                         name={user?.firstName}
                         round={true}
                       />
-                      {/* Input area */}
                       <div className="flex-grow-1 position-relative w-100">
                         <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
                           <textarea
@@ -455,6 +499,7 @@ export default function ForumDetail() {
                                     {isOpenId === cmt.id && (
                                       <ul
                                         className="popup-menu"
+                                        ref={menuRef}
                                         style={{
                                           position: "absolute",
                                           top: "100%",
@@ -482,7 +527,16 @@ export default function ForumDetail() {
                                             padding: "8px 16px",
                                             cursor: "pointer",
                                           }}
-                                          onClick={() => alert("Edit")}
+                                          onClick={() => {
+                                            setEditingCommentId(cmt.id);
+                                            setEditedCommentContent(
+                                              cmt.content
+                                            );
+                                            setEditedCommentImagePreview(
+                                              cmt.imageUrl || null
+                                            );
+                                            setIsOpenId(false); 
+                                          }}
                                         >
                                           Edit
                                         </li>
@@ -512,11 +566,63 @@ export default function ForumDetail() {
                                   </p>
                                 </div>
                               </div>
-                            </div>
-                          )}
+                              {editingCommentId === cmt.id ? (
+                                <div className="d-flex flex-column gap-2">
+                                  <textarea
+                                    className="form-control"
+                                    value={editedCommentContent}
+                                    onChange={(e) =>
+                                      setEditedCommentContent(e.target.value)
+                                    }
+                                    rows={3}
+                                  />
 
-                          <div className="w-100 ms-4">
-                            <div className="d-flex flex-column gap-2 comment-content">
+                                  {editedCommentImagePreview && (
+                                    <img
+                                      src={editedCommentImagePreview}
+                                      alt="Preview"
+                                      height={150}
+                                      className="rounded"
+                                    />
+                                  )}
+
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) => {
+                                      const file = e.target.files[0];
+                                      if (file) {
+                                        const url = URL.createObjectURL(file);
+                                        setEditedCommentImage(file);
+                                        setEditedCommentImagePreview(url);
+                                      }
+                                    }}
+                                  />
+
+                                  <div className="d-flex gap-2">
+                                    <button
+                                      className="btn btn-sm btn-primary"
+                                      onClick={() =>
+                                        handleUpdateComment(cmt.id)
+                                      }
+                                    >
+                                      Update
+                                    </button>
+                                    <button
+                                      className="btn btn-sm btn-secondary"
+                                      onClick={() => {
+                                        setEditingCommentId(null);
+                                        setEditedCommentContent("");
+                                        setEditedCommentImage(null);
+                                        setEditedCommentImagePreview(null);
+                                      }}
+                                    >
+                                      Cancel
+                                    </button>
+                                  </div>
+                                </div>
+                              ) : (
+                                 <div className="d-flex flex-column gap-2 comment-content">
                               <p className="m-0">{cmt?.content}</p>
                               {cmt?.imageUrl && (
                                 <div>
@@ -529,14 +635,30 @@ export default function ForumDetail() {
                                 </div>
                               )}
                             </div>
+                              )}
+                            </div>
+                          )}
+
+                          <div className="w-100 ms-4">
+                            {/* <div className="d-flex flex-column gap-2 comment-content">
+                              <p className="m-0">{cmt?.content}</p>
+                              {cmt?.imageUrl && (
+                                <div>
+                                  <img
+                                    src={cmt?.imageUrl}
+                                    width="100%"
+                                    height="400px"
+                                    className="uploads-image"
+                                  />
+                                </div>
+                              )}
+                            </div> */}
                             <div className="d-flex justify-content-start gap-2 mt-2">
-                              {/* Like Button */}
                               <div className="d-flex align-items-center border border-primary rounded-pill px-2 py-1 text-primary gap-2">
                                 <img src={LikeComment} />
                                 <span className="fw-medium cont">29 Likes</span>
                               </div>
 
-                              {/* Reply Button */}
                               <div
                                 className={`d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer ${
                                   activeReplyIndex === cmt?.id ? "bg-light" : ""
@@ -760,6 +882,7 @@ export default function ForumDetail() {
                                                     reply.replyId && (
                                                     <ul
                                                       className="popup-menu"
+                                                      ref={menuRefReply}
                                                       style={{
                                                         position: "absolute",
                                                         top: "100%",
@@ -794,7 +917,11 @@ export default function ForumDetail() {
                                                           );
                                                           setEditedReplyContent(
                                                             reply.content
-                                                          ); // prefill textarea
+                                                          );
+
+                                                          setIsOpenReplyId(
+                                                            false
+                                                          );
                                                         }}
                                                       >
                                                         Edit
@@ -840,13 +967,46 @@ export default function ForumDetail() {
                                                     e.target.value
                                                   )
                                                 }
+                                                rows={3}
+                                              />
+                                              {editedReplyImagePreview ? (
+                                                <img
+                                                  src={editedReplyImagePreview}
+                                                  alt="Preview"
+                                                  height="auto"
+                                                  width="300px"
+                                                  className="rounded"
+                                                />
+                                              ) : reply.imageUrl ? (
+                                                <img
+                                                  src={reply.imageUrl}
+                                                  alt="Current"
+                                                  height="auto"
+                                                  className="rounded"
+                                                />
+                                              ) : null}
+                                              <input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={(e) => {
+                                                  const file =
+                                                    e.target.files[0];
+                                                  if (file) {
+                                                    const url =
+                                                      URL.createObjectURL(file);
+                                                    setEditedReplyImage(file);
+                                                    setEditedReplyImagePreview(
+                                                      url
+                                                    );
+                                                  }
+                                                }}
                                               />
                                               <div className="d-flex gap-2">
                                                 <button
                                                   className="btn btn-sm btn-primary"
                                                   onClick={() =>
                                                     handleUpdateReply(
-                                                      reply.replyId
+                                                      reply.replyId, cmt.id
                                                     )
                                                   }
                                                 >
@@ -854,9 +1014,14 @@ export default function ForumDetail() {
                                                 </button>
                                                 <button
                                                   className="btn btn-sm btn-secondary"
-                                                  onClick={() =>
-                                                    setEditingReplyId(null)
-                                                  }
+                                                  onClick={() => {
+                                                    setEditingReplyId(null);
+                                                    setEditedReplyContent("");
+                                                    setEditedReplyImage(null);
+                                                    setEditedReplyImagePreview(
+                                                      null
+                                                    );
+                                                  }}
                                                 >
                                                   Cancel
                                                 </button>
