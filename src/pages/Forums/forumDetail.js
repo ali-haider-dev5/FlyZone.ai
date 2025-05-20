@@ -2,13 +2,12 @@ import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { ToastContainer, toast } from "react-toastify";
+import { uploadImageToServer } from "../../utils/common";
 import axios from "axios";
 import Avatar from "react-avatar";
 import { MdEdit } from "react-icons/md";
 import { IoSend } from "react-icons/io5";
 import ReactPaginate from "react-paginate";
-import { CiTrash } from "react-icons/ci";
-import { IoIosAttach } from "react-icons/io";
 import { useSocket } from "./socket";
 import {
   useGetByIdThreadsMutation,
@@ -31,10 +30,12 @@ import LikeComment from "../../assets/icons/like-comment.svg";
 import commentIcon from "../../assets/icons/comment-icon.svg";
 import { useSelector } from "react-redux";
 import threadImg from "../../assets/images/thread.jpg";
-import { BsEmojiWink } from "react-icons/bs";
-import { BsThreeDots } from "react-icons/bs";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import CommentSection from "./commentSection";
+import CommentInput from "./component/commonInput";
+import EditableCommentBox from "./component/editableCommentBox";
+import useForumSocketEvents from "./hooks/useForumSocketEvents";
+import CommentActionMenu from "./component/commentActionMenu";
 
 export default function ForumDetail() {
   const {
@@ -47,6 +48,7 @@ export default function ForumDetail() {
     onUserJoined,
     onUserLeft,
     isConnected,
+    deleteComment,
   } = useSocket();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -80,6 +82,11 @@ export default function ForumDetail() {
   const [editedCommentContent, setEditedCommentContent] = useState("");
   const [refreshTrigger, setRefreshTrigger] = useState(false);
   const [editedCommentImage, setEditedCommentImage] = useState(null);
+  const [replyImage, setReplyImage] = useState(null);
+  const [replyImagePreview, setReplyImagePreview] = useState(null);
+  const [replyImageUrl, setReplyImageUrl] = useState("");
+  const [loadingReplyImage, setLoadingReplyImage] = useState(false);
+  const [isUpdatingComment, setIsUpdatingComment] = useState(false); // <-
   const [editedCommentImagePreview, setEditedCommentImagePreview] =
     useState(null);
   const menuRef = useRef();
@@ -131,19 +138,6 @@ export default function ForumDetail() {
     handleGetAllComments();
   }, [id]);
 
-  const handleReplySubmit = () => {
-    if (reply.trim()) {
-      const threadId = threadIds;
-      const content = reply;
-      const isReply = true;
-      const commentId = activeReplyIndex;
-      const imageUrl = uploadImageUrl ? uploadImageUrl : null;
-      setReply("");
-      setShowReplyInput(false);
-      postComment(threadId, content, isReply, commentId, imageUrl);
-    }
-  };
-
   useEffect(() => {
     const checkLoginStatus = async () => {
       const tokenValidation = await getTokenFromLocalStorage();
@@ -162,81 +156,67 @@ export default function ForumDetail() {
       setImagePreview(fileURL);
       setLoadingImageFile(true);
 
-      const imageFormData = new FormData();
-      imageFormData.append("file", renamedFile);
-
-      try {
-        const uploadRes = await axios.post(
-          `${process.env.REACT_APP_DEV_URL}/upload/image`,
-          imageFormData,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "multipart/form-data",
-            },
-          }
-        );
-        if (uploadRes) {
-          const fullUrl = `http://10.229.220.27${uploadRes.data.url}`;
-          setUploadImageUrl(encodeURI(fullUrl));
-        } else {
-          toast.error("Image upload failed.");
-        }
-      } catch (err) {
-        console.error("Image upload error:", err);
-        toast.error("Image upload error. Please try again.");
-      } finally {
-        setLoadingImageFile(false);
+      const uploadedUrl = await uploadImageToServer(renamedFile, token);
+      if (uploadedUrl) {
+        setUploadImageUrl(uploadedUrl);
       }
+
+      setLoadingImageFile(false);
     }
   };
 
-  useEffect(() => {
-    if (!threadId || !isConnected) return;
+  const handleReplyImageUpload = async (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const cleanedName = file.name.replace(/\s+/g, "_");
+      const renamedFile = new File([file], cleanedName, { type: file.type });
+      const fileURL = URL.createObjectURL(renamedFile);
 
-    joinThread(threadId);
+      setReplyImage(renamedFile);
+      setReplyImagePreview(fileURL);
+      setLoadingReplyImage(true);
 
-    const handleThreadComments = ({ threadId: receivedThreadId, comments }) => {
-      if (receivedThreadId === threadId) {
-        setNewComments(comments.comments);
+      const uploadedUrl = await uploadImageToServer(renamedFile, token);
+      if (uploadedUrl) {
+        setReplyImageUrl(uploadedUrl);
       }
-    };
 
-    const handleThreadUpdate = ({ threadId: receivedThreadId, comments }) => {
-      if (receivedThreadId === threadId) {
-        setNewComments(comments.comments);
-      }
-    };
+      setLoadingReplyImage(false);
+    }
+  };
 
-    const handleUserJoined = ({ userId }) => {
-      // setActiveUsers(prev => new Set(prev).add(userId));
-    };
+  const handleReplySubmit = () => {
+    const threadId = threadIds;
+    const content = reply;
+    const isReply = true;
+    const commentId = activeReplyIndex;
+    const imageUrl = replyImageUrl ? replyImageUrl : null;
+    postComment(threadId, content, isReply, commentId, imageUrl);
+    setReply("");
+    setShowReplyInput(false);
+    setReplyImage(null);
+    setReplyImagePreview(null);
+    setReplyImageUrl("");
+  };
 
-    const handleUserLeft = ({ userId }) => {
-      // setActiveUsers(prev => {
-      //   const updated = new Set(prev);
-      //   updated.delete(userId);
-      //   return updated;
-      // });
-    };
-
-    const cleanups = [
-      onThreadComments(handleThreadComments),
-      onThreadUpdate(handleThreadUpdate),
-      onUserJoined(handleUserJoined),
-      onUserLeft(handleUserLeft),
-    ];
-
-    return () => {
-      leaveThread(threadId);
-      cleanups.forEach((cleanup) => cleanup());
-    };
-  }, [threadId, isConnected,refreshTrigger]);
+  useForumSocketEvents({
+    threadId,
+    isConnected,
+    joinThread,
+    leaveThread,
+    onThreadComments,
+    onThreadUpdate,
+    onUserJoined,
+    onUserLeft,
+    setCommentsFromSocket: setNewComments,
+    refreshTrigger,
+  });
 
   const handleSubmit = (e) => {
     if (newComment.trim()) {
       const imageUrl = uploadImageUrl ? uploadImageUrl : null;
       postComment(threadId, newComment, false, null, imageUrl);
+      setUploadImageUrl("");
       setNewComment("");
     }
   };
@@ -269,7 +249,6 @@ export default function ForumDetail() {
     setIsOpenId((prev) => (prev === id ? null : id));
   };
   const handleReplyMenu = (id) => {
-    console.log(id);
     setIsOpenReplyId((prev) => (prev === id ? null : id));
   };
   const handleUpdateReply = async (replyId, commentId) => {
@@ -290,67 +269,75 @@ export default function ForumDetail() {
             },
           }
         );
-
         if (uploadRes?.data?.url) {
-          imageUrl = `http://10.229.220.27${uploadRes.data.url}`;
+          const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+          imageUrl = `${uploadUrl}${uploadRes.data.url}`;
         }
       }
+
       updateComment(commentId, editedReplyContent, true, imageUrl, replyId);
-      setRefreshTrigger(prev => !prev);
+      setRefreshTrigger((prev) => !prev);
       setEditingReplyId(null);
       setEditedReplyContent("");
       setEditedReplyImage(null);
       setEditedReplyImagePreview(null);
-
     } catch (err) {
       console.error("Failed to update reply:", err);
       toast.error("Failed to update reply");
     }
   };
-const handleUpdateComment = async (commentId) => {
-  try {
-    let imageUrl = null;
+  const handleUpdateComment = async (commentId) => {
+    try {
+      setIsUpdatingComment(true);
+      let imageUrl = null;
 
-    if (editedCommentImage) {
-      const formData = new FormData();
-      formData.append("file", editedCommentImage);
+      if (editedCommentImage) {
+        const formData = new FormData();
+        formData.append("file", editedCommentImage);
 
-      const uploadRes = await axios.post(
-        `${process.env.REACT_APP_DEV_URL}/upload/image`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "multipart/form-data",
-          },
+        const uploadRes = await axios.post(
+          `${process.env.REACT_APP_DEV_URL}/upload/image`,
+          formData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+
+        if (uploadRes?.data?.url) {
+          const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+          imageUrl = `${uploadUrl}${uploadRes.data.url}`;
         }
-      );
-
-      if (uploadRes?.data?.url) {
-        imageUrl = `http://10.229.220.27${uploadRes.data.url}`;
       }
+
+      updateComment(commentId, editedCommentContent, false, imageUrl, null);
+      setRefreshTrigger((prev) => !prev);
+      setEditingCommentId(null);
+      setEditedCommentContent("");
+      setEditedCommentImage(null);
+      setEditedCommentImagePreview(null);
+    } catch (err) {
+      console.error("Failed to update comment:", err);
+      toast.error("Failed to update comment");
+    } finally {
+      setIsUpdatingComment(false);
     }
-
-    updateComment(commentId, editedCommentContent, false, imageUrl, null);
-    setRefreshTrigger(prev => !prev);
-    setEditingCommentId(null);
-    setEditedCommentContent("");
-    setEditedCommentImage(null);
-    setEditedCommentImagePreview(null);
-
-  } catch (err) {
-    console.error("Failed to update comment:", err);
-    toast.error("Failed to update comment");
-  }
-};
-
-
+  };
+  
   return (
     <>
       <ToastContainer />
       <div className="container layout-space ">
         <div className="page-details">
-          <CommentSection  comments={comments} user={user} />
+          <CommentSection comments={comments} user={user} />
           <div className="main-forum-detail1 ">
             <div>
               <div className="d-flex align-items-center gap-3">
@@ -358,6 +345,7 @@ const handleUpdateComment = async (commentId) => {
                   <img src={LikeIcon} alt="no-icon" />
                   <span className="fw-semibold text-dark">910</span>
                 </div>
+                <div className="divider" />
                 <div
                   className="d-flex align-items-center gap-2 cursor-pointer"
                   onClick={() => {
@@ -376,73 +364,15 @@ const handleUpdateComment = async (commentId) => {
                 </div>
               </div>
               {showInput && isUserLoggedIn && (
-                <>
-                  <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
-                    <div className="d-flex align-items-start gap-3">
-                      <Avatar
-                        src={user?.imageUrl}
-                        size="67"
-                        name={user?.firstName}
-                        round={true}
-                      />
-                      <div className="flex-grow-1 position-relative w-100">
-                        <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
-                          <textarea
-                            className="form-control border-0 bg-transparent shadow-none px-0 py-1"
-                            placeholder="Type something..."
-                            value={newComment}
-                            onChange={(e) => setNewComment(e.target.value)}
-                            onKeyDown={handleKeyDown}
-                            style={{
-                              resize: "none",
-                              overflow: "hidden",
-                              height: "40px",
-                            }}
-                          />
-
-                          <button
-                            type="button"
-                            className="btn btn-link p-0 ms-2"
-                          >
-                            <BsEmojiWink size={18} className="text-dark" />
-                          </button>
-
-                          <label className="btn btn-link p-0 ms-2 m-0">
-                            <IoIosAttach size={20} className="text-dark" />
-                            <input
-                              type="file"
-                              onChange={handleImageChange}
-                              hidden
-                            />
-                          </label>
-
-                          <button
-                            className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
-                            onClick={handleSubmit}
-                            disabled={!isUserLoggedIn || loadingImageFile}
-                          >
-                            {loadingImageFile ? (
-                              "uploading...."
-                            ) : (
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="12"
-                                height="13"
-                                viewBox="0 0 12 13"
-                                fill="none"
-                              >
-                                <path
-                                  d="M11.9912 1.30305L10.4919 11.0309C10.4749 11.1441 10.4323 11.252 10.3672 11.3461C10.3022 11.4403 10.2164 11.5183 10.1165 11.5742C10.0166 11.63 9.90517 11.6623 9.79087 11.6684C9.67657 11.6745 9.56239 11.6543 9.4571 11.6094L6.58979 10.411L5.39775 12.1983C5.35726 12.2707 5.29809 12.331 5.22639 12.3729C5.15469 12.4148 5.07308 12.4366 4.99006 12.4363C4.8608 12.4363 4.73684 12.3849 4.64544 12.2935C4.55404 12.2021 4.50269 12.0781 4.50269 11.9488V9.69591C4.50213 9.5293 4.55711 9.36726 4.65894 9.23539L9.74993 2.68875L2.86881 8.8825L0.465076 7.88281C0.331897 7.82731 0.217483 7.73469 0.135474 7.61597C0.0534648 7.49725 0.00732015 7.35745 0.00254079 7.21324C-0.0092386 7.07295 0.0201122 6.93226 0.0870042 6.80839C0.153896 6.68451 0.25543 6.58282 0.379192 6.51573L10.8789 0.535168C11.0012 0.465148 11.1409 0.431093 11.2818 0.436919C11.4227 0.442745 11.559 0.488214 11.6752 0.5681C11.7914 0.647985 11.8827 0.759044 11.9386 0.888506C11.9945 1.01797 12.0127 1.16058 11.9912 1.29994V1.30305Z"
-                                  fill="white"
-                                />
-                              </svg>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </>
+                <CommentInput
+                  user={user}
+                  value={newComment}
+                  onChange={(e) => setNewComment(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  onSubmit={handleSubmit}
+                  isLoading={loadingImageFile}
+                  imageHandler={handleImageChange}
+                />
               )}
             </div>
           </div>
@@ -496,60 +426,27 @@ const handleUpdateComment = async (commentId) => {
                                         <BsThreeDotsVertical />
                                       </div>
                                     )}
-                                    {isOpenId === cmt.id && (
-                                      <ul
-                                        className="popup-menu"
-                                        ref={menuRef}
-                                        style={{
-                                          position: "absolute",
-                                          top: "100%",
-                                          right: 0,
-                                          background: "#fff",
-                                          boxShadow:
-                                            "0 2px 8px rgba(0,0,0,0.15)",
-                                          borderRadius: "8px",
-                                          listStyle: "none",
-                                          padding: "0.5rem 0",
-                                          margin: "0",
-                                          zIndex: 999,
-                                        }}
-                                      >
-                                        <li
-                                          style={{
-                                            padding: "8px 16px",
-                                            cursor: "pointer",
-                                          }}
-                                        >
-                                          Report Comment
-                                        </li>
-                                        <li
-                                          style={{
-                                            padding: "8px 16px",
-                                            cursor: "pointer",
-                                          }}
-                                          onClick={() => {
-                                            setEditingCommentId(cmt.id);
-                                            setEditedCommentContent(
-                                              cmt.content
-                                            );
-                                            setEditedCommentImagePreview(
-                                              cmt.imageUrl || null
-                                            );
-                                            setIsOpenId(false); 
-                                          }}
-                                        >
-                                          Edit
-                                        </li>
-                                        <li
-                                          style={{
-                                            padding: "8px 16px",
-                                            cursor: "pointer",
-                                          }}
-                                        >
-                                          Delete
-                                        </li>
-                                      </ul>
-                                    )}
+                                    <CommentActionMenu
+                                      isOpen={isOpenId === cmt.id}
+                                      menuRef={menuRef}
+                                      onEdit={() => {
+                                        setEditingCommentId(cmt.id);
+                                        setEditedCommentContent(cmt.content);
+                                        setEditedCommentImagePreview(
+                                          cmt.imageUrl || null
+                                        );
+                                        setIsOpenId(false);
+                                      }}
+                                      onDelete={() => {
+                                           deleteComment(cmt.id, null);
+                                          setRefreshTrigger((prev) => !prev);
+                                        setIsOpenId(false);
+                                      }}
+                                      onReport={() => {
+                                        // Add report logic here
+                                        setIsOpenId(false);
+                                      }}
+                                    />
                                   </div>
                                   <p>
                                     {comments?.createdDate
@@ -567,74 +464,40 @@ const handleUpdateComment = async (commentId) => {
                                 </div>
                               </div>
                               {editingCommentId === cmt.id ? (
-                                <div className="d-flex flex-column gap-2">
-                                  <textarea
-                                    className="form-control"
-                                    value={editedCommentContent}
-                                    onChange={(e) =>
-                                      setEditedCommentContent(e.target.value)
+                                <EditableCommentBox
+                                  value={editedCommentContent}
+                                  onChange={setEditedCommentContent}
+                                  imagePreview={editedCommentImagePreview}
+                                  onImageChange={(e) => {
+                                    const file = e.target.files[0];
+                                    if (file) {
+                                      const url = URL.createObjectURL(file);
+                                      setEditedCommentImage(file);
+                                      setEditedCommentImagePreview(url);
                                     }
-                                    rows={3}
-                                  />
-
-                                  {editedCommentImagePreview && (
-                                    <img
-                                      src={editedCommentImagePreview}
-                                      alt="Preview"
-                                      height={150}
-                                      className="rounded"
-                                    />
-                                  )}
-
-                                  <input
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={(e) => {
-                                      const file = e.target.files[0];
-                                      if (file) {
-                                        const url = URL.createObjectURL(file);
-                                        setEditedCommentImage(file);
-                                        setEditedCommentImagePreview(url);
-                                      }
-                                    }}
-                                  />
-
-                                  <div className="d-flex gap-2">
-                                    <button
-                                      className="btn btn-sm btn-primary"
-                                      onClick={() =>
-                                        handleUpdateComment(cmt.id)
-                                      }
-                                    >
-                                      Update
-                                    </button>
-                                    <button
-                                      className="btn btn-sm btn-secondary"
-                                      onClick={() => {
-                                        setEditingCommentId(null);
-                                        setEditedCommentContent("");
-                                        setEditedCommentImage(null);
-                                        setEditedCommentImagePreview(null);
-                                      }}
-                                    >
-                                      Cancel
-                                    </button>
-                                  </div>
-                                </div>
+                                  }}
+                                  onUpdate={() => handleUpdateComment(cmt.id)}
+                                  onCancel={() => {
+                                    setEditingCommentId(null);
+                                    setEditedCommentContent("");
+                                    setEditedCommentImage(null);
+                                    setEditedCommentImagePreview(null);
+                                  }}
+                                />
                               ) : (
-                                 <div className="d-flex flex-column gap-2 comment-content">
-                              <p className="m-0">{cmt?.content}</p>
-                              {cmt?.imageUrl && (
-                                <div>
-                                  <img
-                                    src={cmt?.imageUrl}
-                                    width="100%"
-                                    height="400px"
-                                    className="uploads-image"
-                                  />
+                                <div className="d-flex flex-column gap-2 comment-content">
+                                  <p className="m-0">{cmt?.content}</p>
+                                  {cmt?.imageUrl && (
+                                    <div>
+                                      <img
+                                        src={cmt?.imageUrl}
+                                        width="100%"
+                                        height="400px"
+                                        className="uploads-image"
+                                      />
+                                    </div>
+                                  )}
                                 </div>
-                              )}
-                            </div>
                               )}
                             </div>
                           )}
@@ -712,91 +575,24 @@ const handleUpdateComment = async (commentId) => {
                                     className="mt-lg-0 mt-2 py-3"
                                     data-label="Quote"
                                   >
-                                    <div className="d-flex align-items-start gap-3">
-                                      <Avatar
-                                        src={user?.imageUrl}
-                                        size="50"
-                                        name={user?.firstName}
-                                        round={true}
-                                      />
-                                      {/* Input area */}
-                                      <div className="flex-grow-1 position-relative w-100">
-                                        <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
-                                          <textarea
-                                            className="form-control border-0 bg-transparent shadow-none px-0 py-1"
-                                            placeholder="Type something..."
-                                            value={reply}
-                                            onChange={(e) =>
-                                              setReply(e.target.value)
-                                            }
-                                            rows={1}
-                                            onKeyDown={(e) => {
-                                              if (
-                                                e.key === "Enter" &&
-                                                !e.shiftKey
-                                              ) {
-                                                if (reply.trim()) {
-                                                  handleReplySubmit();
-                                                }
-                                              }
-                                            }}
-                                            style={{
-                                              resize: "none",
-                                              overflow: "hidden",
-                                              height: "40px",
-                                            }}
-                                          />
-
-                                          <button
-                                            type="button"
-                                            className="btn btn-link p-0 ms-2"
-                                          >
-                                            <BsEmojiWink
-                                              size={18}
-                                              className="text-dark"
-                                            />
-                                          </button>
-
-                                          <label className="btn btn-link p-0 ms-2 m-0">
-                                            <IoIosAttach
-                                              size={20}
-                                              className="text-dark"
-                                            />
-                                            <input
-                                              type="file"
-                                              onChange={handleImageChange}
-                                              hidden
-                                            />
-                                          </label>
-
-                                          <button
-                                            className="btn btn-primary  send-btn-color  ms-2 pointer:cursor"
-                                            onClick={handleReplySubmit}
-                                            disabled={
-                                              !isUserLoggedIn ||
-                                              loadingImageFile
-                                            }
-                                          >
-                                            {loadingImageFile ? (
-                                              "uploading...."
-                                            ) : (
-                                              <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                width="12"
-                                                height="13"
-                                                viewBox="0 0 12 13"
-                                                fill="none"
-                                              >
-                                                <path
-                                                  d="M11.9912 1.30305L10.4919 11.0309C10.4749 11.1441 10.4323 11.252 10.3672 11.3461C10.3022 11.4403 10.2164 11.5183 10.1165 11.5742C10.0166 11.63 9.90517 11.6623 9.79087 11.6684C9.67657 11.6745 9.56239 11.6543 9.4571 11.6094L6.58979 10.411L5.39775 12.1983C5.35726 12.2707 5.29809 12.331 5.22639 12.3729C5.15469 12.4148 5.07308 12.4366 4.99006 12.4363C4.8608 12.4363 4.73684 12.3849 4.64544 12.2935C4.55404 12.2021 4.50269 12.0781 4.50269 11.9488V9.69591C4.50213 9.5293 4.55711 9.36726 4.65894 9.23539L9.74993 2.68875L2.86881 8.8825L0.465076 7.88281C0.331897 7.82731 0.217483 7.73469 0.135474 7.61597C0.0534648 7.49725 0.00732015 7.35745 0.00254079 7.21324C-0.0092386 7.07295 0.0201122 6.93226 0.0870042 6.80839C0.153896 6.68451 0.25543 6.58282 0.379192 6.51573L10.8789 0.535168C11.0012 0.465148 11.1409 0.431093 11.2818 0.436919C11.4227 0.442745 11.559 0.488214 11.6752 0.5681C11.7914 0.647985 11.8827 0.759044 11.9386 0.888506C11.9945 1.01797 12.0127 1.16058 11.9912 1.29994V1.30305Z"
-                                                  fill="white"
-                                                />
-                                              </svg>
-                                            )}
-                                          </button>
-                                        </div>
-                                      </div>
-                                    </div>
+                                    <CommentInput
+                                      user={user}
+                                      value={reply}
+                                      onChange={(e) => setReply(e.target.value)}
+                                      onKeyDown={(e) => {
+                                        if (
+                                          e.key === "Enter" &&
+                                          !e.shiftKey &&
+                                          reply.trim()
+                                        ) {
+                                          handleReplySubmit();
+                                        }
+                                      }}
+                                      onSubmit={handleReplySubmit}
+                                      isLoading={loadingReplyImage}
+                                      imageHandler={handleReplyImageUpload}
+                                      placeholder="Add reply here"
+                                    />
                                   </div>
                                 ) : (
                                   <div className="text-center w-100 p-2 bg-light text-danger">
@@ -878,64 +674,31 @@ const handleUpdateComment = async (commentId) => {
                                                       )
                                                     }
                                                   />
-                                                  {isOpenReplyId ===
-                                                    reply.replyId && (
-                                                    <ul
-                                                      className="popup-menu"
-                                                      ref={menuRefReply}
-                                                      style={{
-                                                        position: "absolute",
-                                                        top: "100%",
-                                                        right: 0,
-                                                        background: "#fff",
-                                                        boxShadow:
-                                                          "0 2px 8px rgba(0,0,0,0.15)",
-                                                        borderRadius: "8px",
-                                                        listStyle: "none",
-                                                        padding: "0.5rem 0",
-                                                        margin: "0",
-                                                        zIndex: 99,
-                                                        width: 150,
-                                                      }}
-                                                    >
-                                                      <li
-                                                        style={{
-                                                          padding: "8px 16px",
-                                                          cursor: "pointer",
-                                                        }}
-                                                      >
-                                                        Report Comment
-                                                      </li>
-                                                      <li
-                                                        style={{
-                                                          padding: "8px 16px",
-                                                          cursor: "pointer",
-                                                        }}
-                                                        onClick={() => {
-                                                          setEditingReplyId(
-                                                            reply.replyId
-                                                          );
-                                                          setEditedReplyContent(
-                                                            reply.content
-                                                          );
-
-                                                          setIsOpenReplyId(
-                                                            false
-                                                          );
-                                                        }}
-                                                      >
-                                                        Edit
-                                                      </li>
-                                                      <li
-                                                        style={{
-                                                          padding: "8px 16px",
-                                                          cursor: "pointer",
-                                                        }}
-                                                      >
-                                                        Delete
-                                                      </li>
-                                                    </ul>
-                                                  )}
+                                                  <CommentActionMenu
+                                                    isOpen={
+                                                      isOpenReplyId ===
+                                                      reply.replyId
+                                                    }
+                                                    menuRef={menuRefReply}
+                                                    onEdit={() => {
+                                                      setEditingReplyId(
+                                                        reply.replyId
+                                                      );
+                                                      setEditedReplyContent(
+                                                        reply.content
+                                                      );
+                                                      setIsOpenReplyId(false);
+                                                    }}
+                                                    onDelete={() => {
+                                                      deleteComment(cmt.id, reply.replyId);
+                                                      setRefreshTrigger((prev) => !prev);
+                                                      setIsOpenReplyId(false);
+                                                    }}
+                                                    onReport={() => {
+                                                      // Add reply report logic
+                                                      setIsOpenReplyId(false);
+                                                    }}
+                                                  />
                                                 </div>
                                               }
                                             </div>
@@ -958,75 +721,39 @@ const handleUpdateComment = async (commentId) => {
                                       <div>
                                         <div className="w-100  mt-2">
                                           {editingReplyId === reply.replyId ? (
-                                            <div className="d-flex flex-column gap-2">
-                                              <textarea
-                                                className="form-control"
-                                                value={editedReplyContent}
-                                                onChange={(e) =>
-                                                  setEditedReplyContent(
-                                                    e.target.value
-                                                  )
+                                            <EditableCommentBox
+                                              value={editedReplyContent}
+                                              onChange={setEditedReplyContent}
+                                              imagePreview={
+                                                editedReplyImagePreview ||
+                                                reply.imageUrl
+                                              }
+                                              onImageChange={(e) => {
+                                                const file = e.target.files[0];
+                                                if (file) {
+                                                  const url =
+                                                    URL.createObjectURL(file);
+                                                  setEditedReplyImage(file);
+                                                  setEditedReplyImagePreview(
+                                                    url
+                                                  );
                                                 }
-                                                rows={3}
-                                              />
-                                              {editedReplyImagePreview ? (
-                                                <img
-                                                  src={editedReplyImagePreview}
-                                                  alt="Preview"
-                                                  height="auto"
-                                                  width="300px"
-                                                  className="rounded"
-                                                />
-                                              ) : reply.imageUrl ? (
-                                                <img
-                                                  src={reply.imageUrl}
-                                                  alt="Current"
-                                                  height="auto"
-                                                  className="rounded"
-                                                />
-                                              ) : null}
-                                              <input
-                                                type="file"
-                                                accept="image/*"
-                                                onChange={(e) => {
-                                                  const file =
-                                                    e.target.files[0];
-                                                  if (file) {
-                                                    const url =
-                                                      URL.createObjectURL(file);
-                                                    setEditedReplyImage(file);
-                                                    setEditedReplyImagePreview(
-                                                      url
-                                                    );
-                                                  }
-                                                }}
-                                              />
-                                              <div className="d-flex gap-2">
-                                                <button
-                                                  className="btn btn-sm btn-primary"
-                                                  onClick={() =>
-                                                    handleUpdateReply(
-                                                      reply.replyId, cmt.id
-                                                    )
-                                                  }
-                                                >
-                                                  Update
-                                                </button>
-                                                <button
-                                                  className="btn btn-sm btn-secondary"
-                                                  onClick={() => {
-                                                    setEditingReplyId(null);
-                                                    setEditedReplyContent("");
-                                                    setEditedReplyImage(null);
-                                                    setEditedReplyImagePreview(
-                                                      null
-                                                    );
-                                                  }}
-                                                >
-                                                  Cancel
-                                                </button>
-                                              </div>
-                                            </div>
+                                              }}
+                                              onUpdate={() =>
+                                                handleUpdateReply(
+                                                  reply.replyId,
+                                                  cmt.id
+                                                )
+                                              }
+                                              onCancel={() => {
+                                                setEditingReplyId(null);
+                                                setEditedReplyContent("");
+                                                setEditedReplyImage(null);
+                                                setEditedReplyImagePreview(
+                                                  null
+                                                );
+                                              }}
+                                            />
                                           ) : (
                                             <p>{reply.content}</p>
                                           )}
@@ -1041,7 +768,6 @@ const handleUpdateComment = async (commentId) => {
                                             />
                                           )}
                                         </div>
-                                        <div></div>
                                       </div>
                                     </div>
                                   </div>
@@ -1078,7 +804,6 @@ const handleUpdateComment = async (commentId) => {
             </div>
           </div>
         </div>
-        {/* <UpcomingEvents /> */}
       </div>
     </>
   );
