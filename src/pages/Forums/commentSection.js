@@ -7,24 +7,23 @@ export default function ForumDetail({ comments, user }) {
           <div className="main-forum-detail1">
             <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
               <div className="detail-head d-flex align-items-center">
-                <p>Event Forum &gt; {comments?.title}</p>
+                <p>{comments?.title}</p>
               </div>
             </div>
 
-            <div className="forum-post d-flex flex-column">
+            <div className="forum-post d-flex flex-column mb-0">
               <div className="thread-section">
                 <Avatar
                   src={user?.imageUrl}
-                  size="67"
+                  size="40"
                   name={user?.firstName}
                   round={true}
                 />
                 <div className="date-sec d-flex flex-column">
                   <div className="d-flex justify-content-between align-items-center w-100">
-                    <h5 className="mb-0">{comments?.title}</h5>
+                    <h6 className="mb-0">{comments?.title}</h6>
                   </div>
-                  <div className="d-flex gap-2">
-                    <p>
+                    <p className="mb-0">
                       {comments?.createdDate
                         ? new Date(comments.createdDate).toLocaleString([], {
                             year: "numeric",
@@ -35,7 +34,6 @@ export default function ForumDetail({ comments, user }) {
                           })
                         : "Loading..."}
                     </p>
-                  </div>
                 </div>
               </div>
               <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
@@ -59,7 +57,7 @@ export default function ForumDetail({ comments, user }) {
                   <div className="">
                 <img
                   src={comments?.user?.imageUrl}
-                  width="250"
+                  width="400"
                   alt="thread image"
                 />
               </div>

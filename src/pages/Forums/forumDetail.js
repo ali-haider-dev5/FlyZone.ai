@@ -132,7 +132,6 @@ export default function ForumDetail() {
   }, [id]);
 
   const handleReplySubmit = () => {
-    if (reply.trim()) {
       const threadId = threadIds;
       const content = reply;
       const isReply = true;
@@ -140,8 +139,8 @@ export default function ForumDetail() {
       const imageUrl = uploadImageUrl ? uploadImageUrl : null;
       setReply("");
       setShowReplyInput(false);
+      console.log(imageUrl,"imageUrl")
       postComment(threadId, content, isReply, commentId, imageUrl);
-    }
   };
 
   useEffect(() => {
@@ -177,7 +176,12 @@ export default function ForumDetail() {
           }
         );
         if (uploadRes) {
-          const fullUrl = `http://10.229.220.27${uploadRes.data.url}`;
+          console.log(uploadRes,"uploadRes")
+          const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+          const fullUrl = `${uploadUrl}${uploadRes.data.url}`;
           setUploadImageUrl(encodeURI(fullUrl));
         } else {
           toast.error("Image upload failed.");
@@ -209,15 +213,9 @@ export default function ForumDetail() {
     };
 
     const handleUserJoined = ({ userId }) => {
-      // setActiveUsers(prev => new Set(prev).add(userId));
     };
 
     const handleUserLeft = ({ userId }) => {
-      // setActiveUsers(prev => {
-      //   const updated = new Set(prev);
-      //   updated.delete(userId);
-      //   return updated;
-      // });
     };
 
     const cleanups = [
@@ -231,7 +229,7 @@ export default function ForumDetail() {
       leaveThread(threadId);
       cleanups.forEach((cleanup) => cleanup());
     };
-  }, [threadId, isConnected,refreshTrigger]);
+  }, [threadId, isConnected, refreshTrigger]);
 
   const handleSubmit = (e) => {
     if (newComment.trim()) {
@@ -269,7 +267,6 @@ export default function ForumDetail() {
     setIsOpenId((prev) => (prev === id ? null : id));
   };
   const handleReplyMenu = (id) => {
-    console.log(id);
     setIsOpenReplyId((prev) => (prev === id ? null : id));
   };
   const handleUpdateReply = async (replyId, commentId) => {
@@ -290,67 +287,73 @@ export default function ForumDetail() {
             },
           }
         );
-
         if (uploadRes?.data?.url) {
-          imageUrl = `http://10.229.220.27${uploadRes.data.url}`;
+          const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+          imageUrl = `${uploadUrl}${uploadRes.data.url}`;
         }
       }
+  
       updateComment(commentId, editedReplyContent, true, imageUrl, replyId);
-      setRefreshTrigger(prev => !prev);
+      setRefreshTrigger((prev) => !prev);
       setEditingReplyId(null);
       setEditedReplyContent("");
       setEditedReplyImage(null);
       setEditedReplyImagePreview(null);
-
     } catch (err) {
       console.error("Failed to update reply:", err);
       toast.error("Failed to update reply");
     }
   };
-const handleUpdateComment = async (commentId) => {
-  try {
-    let imageUrl = null;
+  const handleUpdateComment = async (commentId) => {
+    try {
+      let imageUrl = null;
 
-    if (editedCommentImage) {
-      const formData = new FormData();
-      formData.append("file", editedCommentImage);
+      if (editedCommentImage) {
+        const formData = new FormData();
+        formData.append("file", editedCommentImage);
 
-      const uploadRes = await axios.post(
-        `${process.env.REACT_APP_DEV_URL}/upload/image`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "multipart/form-data",
-          },
+        const uploadRes = await axios.post(
+          `${process.env.REACT_APP_DEV_URL}/upload/image`,
+          formData,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+
+        if (uploadRes?.data?.url) {
+          const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+          imageUrl = `${uploadUrl}${uploadRes.data.url}`;
         }
-      );
-
-      if (uploadRes?.data?.url) {
-        imageUrl = `http://10.229.220.27${uploadRes.data.url}`;
       }
+
+      updateComment(commentId, editedCommentContent, false, imageUrl, null);
+      setRefreshTrigger((prev) => !prev);
+      setEditingCommentId(null);
+      setEditedCommentContent("");
+      setEditedCommentImage(null);
+      setEditedCommentImagePreview(null);
+    } catch (err) {
+      console.error("Failed to update comment:", err);
+      toast.error("Failed to update comment");
     }
+  };
 
-    updateComment(commentId, editedCommentContent, false, imageUrl, null);
-    setRefreshTrigger(prev => !prev);
-    setEditingCommentId(null);
-    setEditedCommentContent("");
-    setEditedCommentImage(null);
-    setEditedCommentImagePreview(null);
-
-  } catch (err) {
-    console.error("Failed to update comment:", err);
-    toast.error("Failed to update comment");
-  }
-};
-
-
+  console.log(uploadImageUrl, "newComment");
   return (
     <>
       <ToastContainer />
       <div className="container layout-space ">
         <div className="page-details">
-          <CommentSection  comments={comments} user={user} />
+          <CommentSection comments={comments} user={user} />
           <div className="main-forum-detail1 ">
             <div>
               <div className="d-flex align-items-center gap-3">
@@ -358,6 +361,7 @@ const handleUpdateComment = async (commentId) => {
                   <img src={LikeIcon} alt="no-icon" />
                   <span className="fw-semibold text-dark">910</span>
                 </div>
+                <div className="divider" />
                 <div
                   className="d-flex align-items-center gap-2 cursor-pointer"
                   onClick={() => {
@@ -381,22 +385,22 @@ const handleUpdateComment = async (commentId) => {
                     <div className="d-flex align-items-start gap-3">
                       <Avatar
                         src={user?.imageUrl}
-                        size="67"
+                        size="40"
                         name={user?.firstName}
                         round={true}
                       />
                       <div className="flex-grow-1 position-relative w-100">
                         <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
-                          <textarea
+                          <input
                             className="form-control border-0 bg-transparent shadow-none px-0 py-1"
-                            placeholder="Type something..."
+                            placeholder="Type somethingsssss..."
                             value={newComment}
                             onChange={(e) => setNewComment(e.target.value)}
                             onKeyDown={handleKeyDown}
                             style={{
                               resize: "none",
                               overflow: "hidden",
-                              height: "40px",
+                              height: "32px",
                             }}
                           />
 
@@ -535,7 +539,7 @@ const handleUpdateComment = async (commentId) => {
                                             setEditedCommentImagePreview(
                                               cmt.imageUrl || null
                                             );
-                                            setIsOpenId(false); 
+                                            setIsOpenId(false);
                                           }}
                                         >
                                           Edit
@@ -622,19 +626,19 @@ const handleUpdateComment = async (commentId) => {
                                   </div>
                                 </div>
                               ) : (
-                                 <div className="d-flex flex-column gap-2 comment-content">
-                              <p className="m-0">{cmt?.content}</p>
-                              {cmt?.imageUrl && (
-                                <div>
-                                  <img
-                                    src={cmt?.imageUrl}
-                                    width="100%"
-                                    height="400px"
-                                    className="uploads-image"
-                                  />
+                                <div className="d-flex flex-column gap-2 comment-content">
+                                  <p className="m-0">{cmt?.content}</p>
+                                  {cmt?.imageUrl && (
+                                    <div>
+                                      <img
+                                        src={cmt?.imageUrl}
+                                        width="100%"
+                                        height="400px"
+                                        className="uploads-image"
+                                      />
+                                    </div>
+                                  )}
                                 </div>
-                              )}
-                            </div>
                               )}
                             </div>
                           )}
@@ -719,12 +723,11 @@ const handleUpdateComment = async (commentId) => {
                                         name={user?.firstName}
                                         round={true}
                                       />
-                                      {/* Input area */}
                                       <div className="flex-grow-1 position-relative w-100">
                                         <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
                                           <textarea
                                             className="form-control border-0 bg-transparent shadow-none px-0 py-1"
-                                            placeholder="Type something..."
+                                            placeholder="this is reply input"
                                             value={reply}
                                             onChange={(e) =>
                                               setReply(e.target.value)
@@ -743,7 +746,7 @@ const handleUpdateComment = async (commentId) => {
                                             style={{
                                               resize: "none",
                                               overflow: "hidden",
-                                              height: "40px",
+                                              height: "32px",
                                             }}
                                           />
 
@@ -1006,7 +1009,8 @@ const handleUpdateComment = async (commentId) => {
                                                   className="btn btn-sm btn-primary"
                                                   onClick={() =>
                                                     handleUpdateReply(
-                                                      reply.replyId, cmt.id
+                                                      reply.replyId,
+                                                      cmt.id
                                                     )
                                                   }
                                                 >
@@ -1041,7 +1045,6 @@ const handleUpdateComment = async (commentId) => {
                                             />
                                           )}
                                         </div>
-                                        <div></div>
                                       </div>
                                     </div>
                                   </div>
