@@ -1,0 +1,57 @@
+import React from "react";
+import Avatar from "react-avatar";
+import { BsEmojiWink } from "react-icons/bs";
+import { IoIosAttach } from "react-icons/io";
+
+export default function CommentInput({
+  user,
+  value,
+  onChange,
+  onKeyDown,
+  onSubmit,
+  isLoading,
+  imageHandler,
+  placeholder = "Type something...",
+}) {
+  return (
+    <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
+      <div className="d-flex align-items-start gap-3">
+        <Avatar
+          src={user?.imageUrl}
+          size="40"
+          name={user?.firstName}
+          round={true}
+        />
+        <div className="flex-grow-1 position-relative w-100">
+          <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
+            <input
+              className="form-control border-0 bg-transparent shadow-none px-0 py-1"
+              placeholder={placeholder}
+              value={value}
+              onChange={onChange}
+              onKeyDown={onKeyDown}
+              style={{ resize: "none", overflow: "hidden", height: "32px" }}
+            />
+
+            <button type="button" className="btn btn-link p-0 ms-2">
+              <BsEmojiWink size={18} className="text-dark" />
+            </button>
+
+            <label className="btn btn-link p-0 ms-2 m-0">
+              <IoIosAttach size={20} className="text-dark" />
+              <input type="file" onChange={imageHandler} hidden />
+            </label>
+
+            <button
+              className="btn btn-primary send-btn-color ms-2"
+              onClick={onSubmit}
+              disabled={isLoading}
+            >
+              {isLoading ? "Uploading..." : "Send"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
