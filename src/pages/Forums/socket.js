@@ -68,9 +68,11 @@ const SocketProvider = ({ children }) => {
       socket?.emit("LEAVE_THREAD", { threadId });
     },
     postComment: (threadId, content, isReply = false, commentId = null, imageUrl = null) => {
+      console.log(imageUrl,"imageUrl in socket")
       socket?.emit("NEW_COMMENT", { threadId, content, isReply, commentId, imageUrl});
     },
     updateComment: (commentId, content, isReply = false, imageUrl = null, replyId = null) => {
+        console.log(imageUrl,"imageUrl")
         socket?.emit("UPDATE_COMMENT", { commentId, content, isReply, imageUrl, replyId });
     },
     onThreadComments: (callback) => {
