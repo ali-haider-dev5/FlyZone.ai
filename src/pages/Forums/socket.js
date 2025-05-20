@@ -1,8 +1,7 @@
 import { createContext, useMemo, useContext, useEffect, useState } from "react";
 import io from "socket.io-client";
 
-const server = process.env.REACT_APP_DEV_URL.replace(/\/api\/?$/, '');
-
+const server = process.env.REACT_APP_DEV_URL.replace(/\/api\/?$/, "");
 const SocketContext = createContext();
 
 const useSocket = () => useContext(SocketContext);
@@ -60,46 +59,74 @@ const SocketProvider = ({ children }) => {
     };
   }, []);
 
-  const socketActions = useMemo(() => ({
-    joinThread: (threadId) => {
-      socket?.emit("JOIN_THREAD", { threadId });
-    },
-    leaveThread: (threadId) => {
-      socket?.emit("LEAVE_THREAD", { threadId });
-    },
-    postComment: (threadId, content, isReply = false, commentId = null, imageUrl = null) => {
-      console.log(imageUrl,"imageUrl in socket")
-      socket?.emit("NEW_COMMENT", { threadId, content, isReply, commentId, imageUrl});
-    },
-    updateComment: (commentId, content, isReply = false, imageUrl = null, replyId = null) => {
-        console.log(imageUrl,"imageUrl")
-        socket?.emit("UPDATE_COMMENT", { commentId, content, isReply, imageUrl, replyId });
-    },
-    onThreadComments: (callback) => {
-      socket?.on("THREAD_COMMENTS", callback);
-      return () => socket?.off("THREAD_COMMENTS", callback);
-    },
-    onThreadUpdate: (callback) => {
-      socket?.on("THREAD_UPDATE", callback);
-      return () => socket?.off("THREAD_UPDATE", callback);
-    },
-    onUserJoined: (callback) => {
-      socket?.on("USER_JOINED", callback);
-      return () => socket?.off("USER_JOINED", callback);
-    },
-    onUserLeft: (callback) => {
-      socket?.on("USER_LEFT", callback);
-      return () => socket?.off("USER_LEFT", callback);
-    },
-    onError: (callback) => {
-      socket?.on("ERROR", callback);
-      socket?.on("NEW_COMMENT_ERROR", callback);
-      return () => {
-        socket?.off("ERROR", callback);
-        socket?.off("NEW_COMMENT_ERROR", callback);
-      };
-    }
-  }), [socket]);
+  const socketActions = useMemo(
+    () => ({
+      joinThread: (threadId) => {
+        socket?.emit("JOIN_THREAD", { threadId });
+      },
+      leaveThread: (threadId) => {
+        socket?.emit("LEAVE_THREAD", { threadId });
+      },
+      postComment: (
+        threadId,
+        content,
+        isReply = false,
+        commentId = null,
+        imageUrl = null
+      ) => {
+        socket?.emit("NEW_COMMENT", {
+          threadId,
+          content,
+          isReply,
+          commentId,
+          imageUrl,
+        });
+      },
+      updateComment: (
+        commentId,
+        content,
+        isReply = false,
+        imageUrl = null,
+        replyId = null
+      ) => {
+        socket?.emit("UPDATE_COMMENT", {
+          commentId,
+          content,
+          isReply,
+          imageUrl,
+          replyId,
+        });
+      },
+      deleteComment: (commentId, replyId = null) => {
+        socket?.emit("DELETE_COMMENT", { commentId, replyId });
+      },
+      onThreadComments: (callback) => {
+        socket?.on("THREAD_COMMENTS", callback);
+        return () => socket?.off("THREAD_COMMENTS", callback);
+      },
+      onThreadUpdate: (callback) => {
+        socket?.on("THREAD_UPDATE", callback);
+        return () => socket?.off("THREAD_UPDATE", callback);
+      },
+      onUserJoined: (callback) => {
+        socket?.on("USER_JOINED", callback);
+        return () => socket?.off("USER_JOINED", callback);
+      },
+      onUserLeft: (callback) => {
+        socket?.on("USER_LEFT", callback);
+        return () => socket?.off("USER_LEFT", callback);
+      },
+      onError: (callback) => {
+        socket?.on("ERROR", callback);
+        socket?.on("NEW_COMMENT_ERROR", callback);
+        return () => {
+          socket?.off("ERROR", callback);
+          socket?.off("NEW_COMMENT_ERROR", callback);
+        };
+      },
+    }),
+    [socket]
+  );
 
   return (
     <SocketContext.Provider value={{ socket, isConnected, ...socketActions }}>
