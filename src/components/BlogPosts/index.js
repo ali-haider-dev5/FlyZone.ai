@@ -1,3 +1,5 @@
+import React, { useEffect } from "react";
+import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 import {
   BlogMainPostsWrapper,
   BlogSidePostsWrapper,
@@ -12,8 +14,9 @@ import {
   StyledLink,
 } from "./style";
 import Avatar from "react-avatar";
-import BlogPostImg from "../../assets/images/blog-post-1.png";
-import ProfileImg from "../../assets/images/GalleryImage1.jpeg";
+import { useDispatch, useSelector } from "react-redux";
+import { useGetAllBlogMutation } from "../../features/blog/api";
+import { setBlogs, selectBlogs } from "../../features/blog/blogPostSlice";
 
 export const BlogSideCard = ({
   category,
@@ -25,8 +28,10 @@ export const BlogSideCard = ({
   date,
   bgColor,
   title,
+  descriptionHtml,
+  onClick,
 }) => (
-  <div className="col-12 col-sm-6 col-md-4 mb-2">
+  <div class="w-100 cursor-pointer" onClick={onClick}>
     <BlogPostSideCardWrapper>
       <CategoryWrapper bg={bgColor}>{category}</CategoryWrapper>
       <SideImageWrapper>
@@ -35,13 +40,17 @@ export const BlogSideCard = ({
       <div>
         <HeadlineWrapper>
           <StyledLink
-            to={`/blogs/${title.toLowerCase().replace(/\s+/g, "-")}`}
+            to={`/blogs/${title?.toLowerCase().replace(/\s+/g, "-")}`}
             bg={bgColor}
           >
             {headline}
           </StyledLink>
         </HeadlineWrapper>
-        <ParagraphWrapper>{paragraph}</ParagraphWrapper>
+        <ParagraphWrapper
+          dangerouslySetInnerHTML={{
+            __html: descriptionHtml,
+          }}
+        />
       </div>
       <ProfileWrapper>
         <Avatar size="30" name={profileName} src={profileImg} round={true} />
@@ -54,98 +63,130 @@ export const BlogSideCard = ({
   </div>
 );
 
-export const blogCards = [
-  {
-    category: "category",
-    image: BlogPostImg,
-    headline: "Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..",
-    paragraph:
-      "Sed ut perspiciatis unde omnis iste natus error sit voluptate accusantium doloremque laudantium, totam rem aperiam, eaque ip quae ab illo inventore veritatis et quasi architecto beatae vita dicta sunt explicabo.",
-    profileImg: ProfileImg,
-    profileName: "Hafsa",
-    date: "15 Nov 2025",
-    title: "Blog 1",
-  },
-];
-
 function BlogPosts() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const blogs = useSelector(selectBlogs);
+  const [getAllBlog, { data, isLoading, isError }] = useGetAllBlogMutation();
+ const Loader = () => (
+    <div className="loader-container">
+      <span className="loader"></span>
+    </div>
+  );
+  useEffect(() => {
+    getAllBlog();
+  }, [getAllBlog]);
+
+  useEffect(() => {
+    if (data?.blogPosts?.length) {
+      dispatch(setBlogs(data.blogPosts));
+    }
+  }, [data, dispatch]);
+
+  if (isLoading) return <p><Loader /></p>;
+  if (isError || !blogs?.length) return <p>No blogs available</p>;
+
+  const blogPosts = [...blogs].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  );
+
+  const firstPost = blogPosts[0];
+  const sidePosts = blogPosts.slice(1, 3);
+  const remainingPosts = blogPosts.slice(3);
+
   return (
     <div className="container-xxl mb-5">
       <div className="d-flex flex-column flex-md-row justify-content-between align-content-center gap-2">
-        <BlogMainPostsWrapper>
-          <CategoryWrapper>category</CategoryWrapper>
-          <MainImageWrapper>
-            <img src={BlogPostImg} alt="Blog Post" className=""></img>
-          </MainImageWrapper>
-          <div>
-            <HeadlineWrapper>
-              Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..
-            </HeadlineWrapper>
-            <ParagraphWrapper>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-              accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
-              quae ab illo inventore veritatis et quasi architecto beatae vitae
-              dicta sunt explicabo.
-            </ParagraphWrapper>
-          </div>
-          <ProfileWrapper>
-            <Avatar size="30" name={"Hafsa"} src={ProfileImg} round={true} />
-            <div className="d-flex flex-column justify-content-center px-2">
-              <div className="profile-name">Hafsa</div>
-              <div className="date">15 Nov 2025</div>
+        {firstPost && (
+          <BlogMainPostsWrapper
+            onClick={() => navigate(`/blogs/${firstPost.id}`)}
+          >
+            <CategoryWrapper>{firstPost.category}</CategoryWrapper>
+            <MainImageWrapper>
+              <img src={firstPost.titlePhotoUrl} alt="Blog Post" />
+            </MainImageWrapper>
+            <div>
+              <HeadlineWrapper>{firstPost.heading}</HeadlineWrapper>
+              <ParagraphWrapper
+                lineClamp={3}
+                dangerouslySetInnerHTML={{
+                  __html: firstPost.descriptionHtml,
+                }}
+              />
             </div>
-          </ProfileWrapper>
-        </BlogMainPostsWrapper>
+            <ProfileWrapper>
+              <Avatar
+                size="30"
+                name={firstPost.user.name}
+                src={firstPost.user.imageUrl}
+                round={true}
+              />
+              <div className="d-flex flex-column justify-content-center px-2">
+                <div className="profile-name">{firstPost.user.name}</div>
+                <div className="date">
+                  {new Date(firstPost.createdAt).toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </div>
+              </div>
+            </ProfileWrapper>
+          </BlogMainPostsWrapper>
+        )}
 
         <BlogSidePostsWrapper>
-          <BlogPostSideCardWrapper>
-            <CategoryWrapper bg="#5823FF">category</CategoryWrapper>
-            <SideImageWrapper>
-              <img src={BlogPostImg} alt="Blog Post" className=""></img>
-            </SideImageWrapper>
-            <div>
-              <HeadlineWrapper>
-                Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..
-              </HeadlineWrapper>
-            </div>
-          </BlogPostSideCardWrapper>
-          <BlogPostSideCardWrapper>
-            <CategoryWrapper bg="#5823FF">category</CategoryWrapper>
-            <SideImageWrapper>
-              <img src={BlogPostImg} alt="Blog Post" className=""></img>
-            </SideImageWrapper>
-            <div>
-              <HeadlineWrapper>
-                Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..
-              </HeadlineWrapper>
-            </div>
-          </BlogPostSideCardWrapper>
+          {sidePosts.map((post, index) => (
+            <BlogSideCard
+              key={post.id || index}
+              category={post.category}
+              image={post.titlePhotoUrl}
+              headline={post.heading}
+              descriptionHtml={post.descriptionHtml}
+              profileImg={post.user.imageUrl}
+              profileName={post.user.name}
+              date={new Date(post.createdAt).toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+              bgColor={index % 2 === 0 ? "#5823FF" : "#FF6A00"}
+              title={post.title}
+              onClick={() => navigate(`/blogs/${post.id}`)}
+            />
+          ))}
         </BlogSidePostsWrapper>
       </div>
+
       <GridWrapper>
         <div className="row mt-2">
-          {Array(6)
-            .fill()
-            .map((_, index) => {
-              let bgColor = "#FF6A00";
-              if ((index + 1) % 3 === 2) bgColor = "#5823FF";
-              if ((index + 1) % 3 === 0) bgColor = "#00B7FE";
+          {remainingPosts.map((post, index) => {
+            let bgColor = "#FF6A00";
+            if ((index + 1) % 3 === 2) bgColor = "#5823FF";
+            if ((index + 1) % 3 === 0) bgColor = "#00B7FE";
 
-              return (
+            return (
+              <div class="col-md-4">
                 <BlogSideCard
-                  key={index}
-                  category={blogCards[0].category}
-                  image={blogCards[0].image}
-                  headline={blogCards[0].headline}
-                  paragraph={blogCards[0].paragraph}
-                  profileImg={blogCards[0].profileImg}
-                  profileName={blogCards[0].profileName}
-                  date={blogCards[0].date}
+                  key={post.id || index}
+                  category={post.category}
+                  image={post.titlePhotoUrl}
+                  headline={post.heading}
+                  descriptionHtml={post.descriptionHtml}
+                  profileImg={post.user.imageUrl}
+                  profileName={post.user.name}
+                  onClick={() => navigate(`/blogs/${post.id}`)}
+                  date={new Date(post.createdAt).toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })}
                   bgColor={bgColor}
-                  title={blogCards[0].title}
+                  title={post.title}
                 />
-              );
-            })}
+              </div>
+            );
+          })}
         </div>
       </GridWrapper>
     </div>

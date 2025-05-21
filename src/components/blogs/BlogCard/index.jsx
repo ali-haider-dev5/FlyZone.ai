@@ -14,6 +14,7 @@ export const BlogCards = ({
   category,
   image,
   headline,
+  descriptionHtml,
   paragraph,
   profileImg,
   profileName,
@@ -30,13 +31,14 @@ export const BlogCards = ({
       <div>
         <HeadlineWrapper>
           <StyledLink
-            to={`/admin-dashboard/blogs/1`}
+            // to={`/admin-dashboard/blogs/1`}
             bg={bgColor}
           >
             {headline}
           </StyledLink>
         </HeadlineWrapper>
-        <ParagraphWrapper>{paragraph}</ParagraphWrapper>
+       <ParagraphWrapper dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
+
       </div>
       <ProfileWrapper>
         <Avatar size="30" name={profileName} src={profileImg} round={true} />

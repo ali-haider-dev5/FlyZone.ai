@@ -1,26 +1,33 @@
 import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
+
+// Reducers
 import userReducer from "../features/user/userSlice";
 import TournamentReducer from "../features/tournaments/tournamentSlice";
 import ForumReducer from "../features/forum/forumSlice";
+import registerMeatFishReducer from "../features/registerMeatFish/registerSlice";
+import RegisterReducer from "../features/Registration/registerFormSlice";
+import podcastReducer from "../features/podcasts/podcastSlice";
+import FishTypesReducer from "../features/FishTypes/FishTypesSlice";
+import SocialEventsReducer from "../features/FlyzoneMemories/FlyzoneMemories";
+import charterBoatReducer from "../features/charterYourBoat/charterYourBoatSlice";
+import blogReducer from '../features/blog/blogPostSlice'
+
+// APIs
 import { userApi } from "../features/user/api";
 import { TournamentApi } from "../features/tournaments/api";
 import { ForumApi } from "../features/forum/api";
 import { EventUploadApi } from "../features/EventUploads/api";
-import registerMeatFishReducer from "../features/registerMeatFish/registerSlice";
 import { RegisterMeatFishApi } from "../features/registerMeatFish/api";
 import { RegistrationApi } from "../features/Registration/api";
-import RegisterReducer from "../features/Registration/registerFormSlice";
 import { podcastApi } from "../features/podcasts/api";
-import podcastReducer from "../features/podcasts/podcastSlice";
-import FishTypesReducer from "../features/FishTypes/FishTypesSlice";
 import { FishTypeApi } from "../features/FishTypes/api";
 import { SocialEventsApi } from "../features/FlyzoneMemories/api";
-import SocialEventsReducer from "../features/FlyzoneMemories/FlyzoneMemories";
-import charterBoatReducer from "../features/charterYourBoat/charterYourBoatSlice";
 import { charterBoatApi } from "../features/charterYourBoat/api";
+import { blogApi } from "../features/blog/api";
 
+// Combine all reducers
 const rootReducer = combineReducers({
   user: userReducer,
   tournament: TournamentReducer,
@@ -31,25 +38,30 @@ const rootReducer = combineReducers({
   FishTypes: FishTypesReducer,
   SocialEvents: SocialEventsReducer,
   charterBoat: charterBoatReducer,
+  blog: blogReducer,
   [userApi.reducerPath]: userApi.reducer,
   [TournamentApi.reducerPath]: TournamentApi.reducer,
   [ForumApi.reducerPath]: ForumApi.reducer,
   [EventUploadApi.reducerPath]: EventUploadApi.reducer,
-  [RegisterMeatFishApi.reducerPath]: RegisterMeatFishApi.reducer,
   [RegisterMeatFishApi.reducerPath]: RegisterMeatFishApi.reducer,
   [RegistrationApi.reducerPath]: RegistrationApi.reducer,
   [podcastApi.reducerPath]: podcastApi.reducer,
   [SocialEventsApi.reducerPath]: SocialEventsApi.reducer,
   [FishTypeApi.reducerPath]: FishTypeApi.reducer,
   [charterBoatApi.reducerPath]: charterBoatApi.reducer,
+  [blogApi.reducerPath]: blogApi.reducer,
 });
 
+// Persist config
 const persistConfig = {
   key: "root",
   storage,
 };
 
+// Persisted reducer
 const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+// Store config
 const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
@@ -60,8 +72,8 @@ const store = configureStore({
       .concat(RegisterMeatFishApi.middleware)
       .concat(RegistrationApi.middleware)
       .concat(podcastApi.middleware)
-      .concat(charterBoatApi.middleware),
-
+      .concat(charterBoatApi.middleware)
+      .concat(blogApi.middleware),
   devTools: true,
 });
 
