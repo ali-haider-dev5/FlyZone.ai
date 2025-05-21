@@ -1,3 +1,5 @@
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import {
   BlogDetailMainPostsWrapper,
   HeadlineWrapper,
@@ -7,113 +9,69 @@ import {
   ParagraphImgWrapper,
 } from "./style";
 import BlogImg from "../../../assets/images/blog-post-1.png";
+import {
+  useGetBlogDetailsMutation,
+  useGetAllBlogMutation,
+} from "../../../features/blog/api";
 import { BlogPostSideCardWrapper, SideImageWrapper } from "../style";
 
+ const Loader = () => (
+    <div className="loader-container">
+      <span className="loader"></span>
+    </div>
+  );
+
 const BlogDetailPage = () => {
+  const { id } = useParams();
+  const [showAll, setShowAll] = useState(false);
+
+  const [getBlogDetails, { data: blogDetailData, isLoading: isBlogLoading }] =
+    useGetBlogDetailsMutation();
+  const [getAllBlog, { data: allBlogsData, isLoading: isAllBlogsLoading }] =
+    useGetAllBlogMutation();
+
+  const blogs = allBlogsData?.blogPosts || [];
+
+  useEffect(() => {
+    if (id) getBlogDetails(id);
+    getAllBlog();
+  }, [id, getBlogDetails, getAllBlog]);
+
+  const blogData = blogDetailData?.blog;
+
+  if (isBlogLoading || isAllBlogsLoading) return <Loader />;
+
   return (
     <div className="service-page py-5">
       <BlogDetailMainPostsWrapper>
-        <img src={BlogImg} alt="Blog"></img>
+        <img src={blogData?.titlePhotoUrl || BlogImg} alt="Blog" />
       </BlogDetailMainPostsWrapper>
       <div className="container-xxl">
-        <HeadlineWrapper>
-          Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open and
-          Championship, an exciting series set to bring together top anglers for
-          a competitive and engaging experience.
-        </HeadlineWrapper>
+        <HeadlineWrapper>{blogData?.heading}</HeadlineWrapper>
         <div className="d-flex flex-column flex-md-row ">
-          <ParagraphWrapper>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
-            <br />
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident, sunt in culpa qui officia deserunt mollit
-            anim id est laborum.
-            <br />
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident, sunt in culpa qui officia deserunt mollit
-            anim id est laborum.
-            <ParagraphImgWrapper>
-              <img src={BlogImg} alt="Blog"></img>
-            </ParagraphImgWrapper>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
-            <br />
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
-            <br />
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
-            <br />
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
-            <br />
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-            culpa qui officia deserunt mollit anim id est laborum.
-          </ParagraphWrapper>
+          <ParagraphWrapper
+            lineClamp={3}
+            dangerouslySetInnerHTML={{ __html: blogData?.descriptionHtml }}
+          />
           <BlogSidePostsWrapper>
-            <BlogPostSideCardWrapper>
-              <SideImageWrapper>
-                <img src={BlogImg} alt="Blog Post" className=""></img>
-              </SideImageWrapper>
-              <div>
-                <SideHeadlineWrapper>
-                  Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..
-                </SideHeadlineWrapper>
-              </div>
-            </BlogPostSideCardWrapper>
-            <BlogPostSideCardWrapper>
-              <SideImageWrapper>
-                <img src={BlogImg} alt="Blog Post" className=""></img>
-              </SideImageWrapper>
-              <div>
-                <SideHeadlineWrapper>
-                  Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..
-                </SideHeadlineWrapper>
-              </div>
-            </BlogPostSideCardWrapper>
-            <BlogPostSideCardWrapper>
-              <SideImageWrapper>
-                <img src={BlogImg} alt="Blog Post" className=""></img>
-              </SideImageWrapper>
-              <div>
-                <SideHeadlineWrapper>
-                  Fly Zone Fishing presents the Blue Marlin Cove Wahoo Open..
-                </SideHeadlineWrapper>
-              </div>
-            </BlogPostSideCardWrapper>
-            <button className="btn btn-outline-primary see-all-btn">
-              View All
-            </button>
+            {(showAll ? blogs : blogs.slice(0, 3))?.map((blog, index) => (
+              <BlogPostSideCardWrapper key={blog.id || index}>
+                <SideImageWrapper>
+                  <img src={blog.titlePhotoUrl || BlogImg} alt="Blog Post" />
+                </SideImageWrapper>
+                <div>
+                  <SideHeadlineWrapper>{blog.heading}</SideHeadlineWrapper>
+                </div>
+              </BlogPostSideCardWrapper>
+            ))}
+            {blogs?.length > 3 && (
+              <button
+                className="btn btn-outline-primary see-all-btn"
+                onClick={() => setShowAll(!showAll)}
+              >
+                {showAll ? "Show Less" : "View All"}
+              </button>
+            )}
           </BlogSidePostsWrapper>
         </div>
       </div>
