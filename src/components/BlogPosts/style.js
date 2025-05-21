@@ -9,6 +9,7 @@ width:70%;
 display:flex;
 flex-direction: column;
 padding:10px;
+cursor:pointer;
 
  @media (max-width: 768px) {
     width: 100%;
@@ -45,7 +46,7 @@ display:flex;
 flex-direction: column;
 justify-content:center;
 padding:10px;
-
+width: 100%;
  @media (max-width: 1020px) {
     width: 100%;
   }
@@ -82,19 +83,36 @@ export const HeadlineWrapper = Styled.div`
 font-size: 14px;
 font-weight: 600;
 color: #101010;
+   display: -webkit-box;
+   -webkit-line-clamp:1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 `;
 
-export const ParagraphWrapper = Styled.div`
-font-size: 10px;
-font-weight: 400;
-color: #101010;
+  export const ParagraphWrapper = Styled.div`
+  overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+    max-width: 100%;
+    color: #000; /* optional styling */
+    font-size: 10px;
+    display: -webkit-box;
+   -webkit-line-clamp: ${(props) => props.lineClamp || 1};
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  img{
+    max-width:100%;
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+  }
 `;
 
 export const ProfileWrapper = Styled.div`
 display: flex;
 flex-direction:row;
 align-items:center;
-width:30%;
 padding-block: 8px;
 
 .profile-name{

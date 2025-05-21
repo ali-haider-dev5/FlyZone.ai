@@ -35,7 +35,7 @@ const PublicRoutes = () => (
     <Route path="/managed-it" element={<Managed />} />
     <Route path="/podcasts" element={<PodcastPage />} />
     <Route path="/blogs" element={<BlogPage />} />
-    <Route path="/blogs/:slug" element={<BlogDetailPage />} />
+    <Route path="/blogs/:id" element={<BlogDetailPage />} />
 
     {AuthRoutes()}
     {ForumRoutes()}

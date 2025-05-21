@@ -62,12 +62,14 @@ font-size: 24px;
 font-weight: 600;
 color: #101010;
 padding: 10px;
+
 `;
 
 export const SideHeadlineWrapper = Styled.div`
 font-size: 14px;
 font-weight: 600;
 color: #101010;
+
 `;
 
 export const WrittenWrapper = Styled.div`
@@ -82,6 +84,9 @@ font-size: 17px;
 font-weight: 400;
 color: #6E6E6E;
 padding: 10px;
+img{
+  max-width:100%;
+}
 
 @media (max-width: 768px) {
     width: 100%;
