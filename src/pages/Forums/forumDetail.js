@@ -36,6 +36,7 @@ import CommentInput from "./component/commonInput";
 import EditableCommentBox from "./component/editableCommentBox";
 import useForumSocketEvents from "./hooks/useForumSocketEvents";
 import CommentActionMenu from "./component/commentActionMenu";
+import LikedButton from "./component/likePost";
 
 export default function ForumDetail() {
   const {
@@ -49,6 +50,7 @@ export default function ForumDetail() {
     onUserLeft,
     isConnected,
     deleteComment,
+    likeComment,
   } = useSocket();
   const { id } = useParams();
   const navigate = useNavigate();
@@ -86,7 +88,7 @@ export default function ForumDetail() {
   const [replyImagePreview, setReplyImagePreview] = useState(null);
   const [replyImageUrl, setReplyImageUrl] = useState("");
   const [loadingReplyImage, setLoadingReplyImage] = useState(false);
-  const [isUpdatingComment, setIsUpdatingComment] = useState(false); // <-
+  const [isUpdatingComment, setIsUpdatingComment] = useState(false);
   const [editedCommentImagePreview, setEditedCommentImagePreview] =
     useState(null);
   const menuRef = useRef();
@@ -331,7 +333,7 @@ export default function ForumDetail() {
       setIsUpdatingComment(false);
     }
   };
-  
+  console.log(newComments, "newComments");
   return (
     <>
       <ToastContainer />
@@ -438,8 +440,8 @@ export default function ForumDetail() {
                                         setIsOpenId(false);
                                       }}
                                       onDelete={() => {
-                                           deleteComment(cmt.id, null);
-                                          setRefreshTrigger((prev) => !prev);
+                                        deleteComment(cmt.id, null);
+                                        setRefreshTrigger((prev) => !prev);
                                         setIsOpenId(false);
                                       }}
                                       onReport={() => {
@@ -502,25 +504,22 @@ export default function ForumDetail() {
                             </div>
                           )}
 
-                          <div className="w-100 ms-4">
-                            {/* <div className="d-flex flex-column gap-2 comment-content">
-                              <p className="m-0">{cmt?.content}</p>
-                              {cmt?.imageUrl && (
-                                <div>
-                                  <img
-                                    src={cmt?.imageUrl}
-                                    width="100%"
-                                    height="400px"
-                                    className="uploads-image"
-                                  />
-                                </div>
-                              )}
-                            </div> */}
+                          <div className="w-100">
                             <div className="d-flex justify-content-start gap-2 mt-2">
-                              <div className="d-flex align-items-center border border-primary rounded-pill px-2 py-1 text-primary gap-2">
-                                <img src={LikeComment} />
-                                <span className="fw-medium cont">29 Likes</span>
-                              </div>
+                              {cmt.user.id === user.id &&
+                                !cmt.isLikedByCurrentUser && (
+                                  <LikedButton
+                                    commentId={cmt.id}
+                                    isLiked={false}
+                                    initialCount={cmt.likes.length}
+                                    onLikeToggle={(id, liked) => {
+                                      if (liked) {
+                                        likeComment(id, null); // Send like once
+                                        setRefreshTrigger((prev) => !prev); // Refresh UI
+                                      }
+                                    }}
+                                  />
+                                )}
 
                               <div
                                 className={`d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer ${
@@ -690,8 +689,13 @@ export default function ForumDetail() {
                                                       setIsOpenReplyId(false);
                                                     }}
                                                     onDelete={() => {
-                                                      deleteComment(cmt.id, reply.replyId);
-                                                      setRefreshTrigger((prev) => !prev);
+                                                      deleteComment(
+                                                        cmt.id,
+                                                        reply.replyId
+                                                      );
+                                                      setRefreshTrigger(
+                                                        (prev) => !prev
+                                                      );
                                                       setIsOpenReplyId(false);
                                                     }}
                                                     onReport={() => {
@@ -768,6 +772,37 @@ export default function ForumDetail() {
                                             />
                                           )}
                                         </div>
+                                        <div className="d-flex">
+                                        {cmt.user.id === user.id &&
+                                          !reply?.isLikedByCurrentUser && (
+                                            <LikedButton
+                                              commentId={cmt.id}
+                                              replyId={reply.replyId} // Or reply.replyId if that's correct
+                                              isLiked={false}
+                                              initialCount={reply.likes?.length}
+                                              onLikeToggle={(
+                                                commentId,
+                                                liked,
+                                                replyId
+                                              ) => {
+                                                if (liked) {
+                                                  console.log(
+                                                    commentId,
+                                                    replyId,
+                                                    "commentId, replyId"
+                                                  );
+                                                  likeComment(
+                                                    commentId,
+                                                    replyId
+                                                  );
+                                                  setRefreshTrigger(
+                                                    (prev) => !prev
+                                                  );
+                                                }
+                                              }}
+                                            />
+                                          )}
+                                      </div>
                                       </div>
                                     </div>
                                   </div>
