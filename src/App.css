@@ -3791,7 +3791,7 @@ input:checked + .slider:before {
   transform:0
 }
 .like-button{
-  background-color: #000;
+  background-color: transparent;
   border-radius: 8px;
   padding: 8px 16px;
   color:#fff;
@@ -3968,4 +3968,18 @@ input:checked + .slider:before {
   width: 100%;
   height: 250px;
   object-fit: contain;
+}
+.like-button {
+  border: 1px solid #007bff;
+  color: #007bff;
+  transition: all 0.2s ease-in-out;
+}
+
+.like-button:hover {
+  background-color: #eaf4ff;
+}
+
+.like-button.liked {
+  background-color: #007bff;
+  color: white;
 }
