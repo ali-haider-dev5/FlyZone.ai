@@ -31,6 +31,7 @@ const TournamentsDetails = () => {
   const getTournamentCategoryRecord = async () => {
     try {
       const response = await GetTournamentCategory(tournamentId);
+      console.log("tournament category", response);
       if (response) {
         console.log(response, "response");
         setShowTournamentCategory(response.data);
@@ -61,7 +62,7 @@ const TournamentsDetails = () => {
     }
   };
 
-  const TournamentCard = ({ name, description, id  , imageURL}) => (
+  const TournamentCard = ({ name, description, id, imageURL }) => (
     <div className="col-lg-4 col-md-6">
       <div className="tournament-box">
         <img src={imageURL} w alt="no-tournament-pic" />
@@ -111,13 +112,12 @@ const TournamentsDetails = () => {
           />
         </div>
 
-        <span className="caption">
-          {showTournamentCategory.description}
-        </span>
+        <span className="caption">{showTournamentCategory.description}</span>
         <div className="row">
           {isFetching ? (
             <Loader />
-          ) : showTournamentCategory && showTournamentCategory?.events?.length > 0 ? (
+          ) : showTournamentCategory &&
+            showTournamentCategory?.events?.length > 0 ? (
             showTournamentCategory?.events?.map((tournament) => (
               <TournamentCard
                 key={tournament.id}

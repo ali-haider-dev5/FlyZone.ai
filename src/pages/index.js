@@ -13,6 +13,10 @@ export { default as WahooOpenRules } from "./Events/WahoOpen/Rules";
 export { default as WahooOpenResortAndMarina } from "./Events/WahoOpen/ResortAndMarina";
 export { default as WahooOpenGallery } from "./Events/WahoOpen/Gallery";
 
+export { default as EventInformation } from "./Events/DynamicEvent/Information";
+export { default as EventRules } from "./Events/DynamicEvent/Rules";
+export { default as EventGallery } from "./Events/DynamicEvent/Gallery";
+
 // ChampionShip
 export { default as ChampionShip } from "./Events/ChampionShip/ChampionShip";
 export { default as ChampionShipRules } from "./Events/ChampionShip/Rules";

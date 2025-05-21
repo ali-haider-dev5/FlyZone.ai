@@ -4,12 +4,25 @@ import Line from "../assets/images/line.png";
 import FlyZoneLogo from "../assets/images/Fly-Zone-Logo.png";
 import BurunuBomaLogo from "../assets/images/BurunuBomaImg.png";
 
-const TournamentInfo = ({ title, imgSrc, altText, description, date }) => {
+const TournamentInfo = ({
+  title,
+  imgSrc,
+  tournamentImgSrc,
+  altText,
+  description,
+  date,
+}) => {
+  const isDataReady =
+    title && imgSrc && tournamentImgSrc && description && date;
+
+  if (!isDataReady) {
+    return null;
+  }
   return (
     <div className="container mt-4 add-z-index overflow-hidden">
       <div className="row">
         <div className="col-sm-12 col-md-12 col-lg-6">
-          <div className="des-container">
+          <div className="des-container ">
             <h1 className="title">{title}</h1>
             <div className="des">
               <img src={Line} alt="line" className="responsive-line" />
@@ -26,7 +39,7 @@ const TournamentInfo = ({ title, imgSrc, altText, description, date }) => {
               </>
             ) : (
               <>
-                <img src={FlyZoneLogo} alt={altText} width="300" />
+                <img src={tournamentImgSrc} alt={altText} width="300" />
               </>
             )}
           </div>
