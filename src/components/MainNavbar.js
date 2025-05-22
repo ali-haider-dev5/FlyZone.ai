@@ -66,6 +66,7 @@ const MainNavbar = () => {
   const signin = t("header.signin");
   const registrations = t("header.registrations");
   const forums = t("header.forums");
+  const blogs = t("header.blog");
   return (
     <div className="main-navbar p-0">
       <div className="container">
@@ -236,6 +237,14 @@ const MainNavbar = () => {
                   to="/registrations"
                 >
                   {registrations}
+                </Link>
+                 <Link
+                  className={`nav-anchor ${
+                    location.pathname === "/registrations" && "active-link"
+                  }`}
+                  to="/blogs"
+                >
+                  {blogs}
                 </Link>
                 <Link
                   className={`nav-anchor ${
