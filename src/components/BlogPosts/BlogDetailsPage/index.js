@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 import {
   BlogDetailMainPostsWrapper,
   HeadlineWrapper,
@@ -22,6 +22,7 @@ import { BlogPostSideCardWrapper, SideImageWrapper } from "../style";
   );
 
 const BlogDetailPage = () => {
+  const navigate = useNavigate();
   const { id } = useParams();
   const [showAll, setShowAll] = useState(false);
 
@@ -55,7 +56,7 @@ const BlogDetailPage = () => {
           />
           <BlogSidePostsWrapper>
             {(showAll ? blogs : blogs.slice(0, 3))?.map((blog, index) => (
-              <BlogPostSideCardWrapper key={blog.id || index}>
+              <BlogPostSideCardWrapper key={blog.id || index}  onClick={() => navigate(`/blogs/${blog.id}`)}>
                 <SideImageWrapper>
                   <img src={blog.titlePhotoUrl || BlogImg} alt="Blog Post" />
                 </SideImageWrapper>
