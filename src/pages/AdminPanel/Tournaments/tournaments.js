@@ -10,7 +10,7 @@ import {
   useCreateTournamentForAdminMutation,
   useDeleteTournamentForAdminMutation,
 } from "../../../features/tournaments/api";
-import { FileUpload } from '../../../components/FileUpload/index'
+import { FileUpload } from "../../../components/FileUpload/index";
 import Modal from "../../../components/Modal";
 import Input from "../../../components/Input";
 import Button from "../../../components/Button";
@@ -19,7 +19,8 @@ import TournamentsWrapper from "./style";
 
 const Tournaments = () => {
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
-  const [createTournament, { isLoading: isCreating }] = useCreateTournamentForAdminMutation();
+  const [createTournament, { isLoading: isCreating }] =
+    useCreateTournamentForAdminMutation();
   const [deleteTournamentAPI] = useDeleteTournamentForAdminMutation();
   const [showTournament, setShowTournament] = useState([]);
   const [deleteTournament, setDeleteTournament] = useState(false);
@@ -36,7 +37,7 @@ const Tournaments = () => {
 
   const navigate = useNavigate();
 
-  const TournamentCard = ({ image ,  name, description, navigateTo, id }) => (
+  const TournamentCard = ({ image, name, description, navigateTo, id }) => (
     <div className="col-lg-4 col-md-6 d-flex">
       <span className="position-relative tournament-box">
         <div
@@ -60,7 +61,7 @@ const Tournaments = () => {
 
   const handleImageUpload = (url) => {
     setImageUrl(url);
-};
+  };
 
   const onSubmit = async (data) => {
     try {
@@ -123,7 +124,6 @@ const Tournaments = () => {
       <span className="loader"></span>
     </div>
   );
-
 
   return (
     <>
@@ -217,10 +217,7 @@ const Tournaments = () => {
             )}
 
             <AddEventWrapper>
-              <FileUpload
-               isMulti={false}
-                onImageUploaded ={handleImageUpload}
-              />
+              <FileUpload isMulti={false} onImageUploaded={handleImageUpload} />
             </AddEventWrapper>
 
             <div className="d-flex justify-content-end gap-4 my-3">
@@ -230,7 +227,12 @@ const Tournaments = () => {
                 width="150px"
                 onClick={() => setAddTournament(false)}
               />
-              <Button text="Add Tournament" type="submit" width="250px" loading={isCreating} />
+              <Button
+                text="Add Tournament"
+                type="submit"
+                width="250px"
+                loading={isCreating}
+              />
             </div>
           </form>
         </div>

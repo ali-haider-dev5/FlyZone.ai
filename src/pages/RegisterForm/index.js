@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import Line from "../../assets/images/line.png";
 import "react-toastify/dist/ReactToastify.css";
+import { useEvent } from "../Events/DynamicEvent/EventContext";
+import { useLocation } from "react-router-dom";
 
 const Register = () => {
   const {
@@ -14,6 +16,15 @@ const Register = () => {
   } = useForm();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const location = useLocation();
+  const eventFromState = location.state?.event;
+
+  const event = useEvent()?.event || eventFromState;
+
+  console.log("event", event);
+
+  const isRegistrationClosed =
+    event?.endDate && new Date(event.endDate) < new Date();
 
   const onSubmit = async (data) => {
     setLoading(true);
@@ -148,9 +159,13 @@ const Register = () => {
                     <button
                       className="service-btn"
                       type="submit"
-                      disabled={loading}
+                      disabled={loading || isRegistrationClosed}
                     >
-                      {loading ? "Loading...." : "Register Now"}
+                      {isRegistrationClosed
+                        ? "Registration Closed"
+                        : loading
+                        ? "Loading..."
+                        : "Register Now"}
                     </button>
                   </div>
                 </div>

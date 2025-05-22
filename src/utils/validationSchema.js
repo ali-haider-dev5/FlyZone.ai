@@ -16,27 +16,27 @@ export const getValidationSchema = (formType) => {
           .required("Password is required"),
       });
 
-      case "register":
-        return yup.object({
-          firstName: yup.string().trim().required("First Name is required"),
-          lastName: yup.string().trim().required("Last Name is required"),
-          email: yup
-            .string()
-            .trim()
-            .email("Invalid email format")
-            .required("Email is required"),
-          password: yup
-            .string()
-            .trim()
-            .min(6, "Password must be at least 6 characters")
-            .required("Password is required"),
-          password_confirmation: yup
-            .string()
-            .trim()
-            .oneOf([yup.ref("password")], "Passwords must match")
-            .required("Confirm Password is required"),
-        });
-      
+    case "register":
+      return yup.object({
+        firstName: yup.string().trim().required("First Name is required"),
+        lastName: yup.string().trim().required("Last Name is required"),
+        email: yup
+          .string()
+          .trim()
+          .email("Invalid email format")
+          .required("Email is required"),
+        password: yup
+          .string()
+          .trim()
+          .min(6, "Password must be at least 6 characters")
+          .required("Password is required"),
+        password_confirmation: yup
+          .string()
+          .trim()
+          .oneOf([yup.ref("password")], "Passwords must match")
+          .required("Confirm Password is required"),
+      });
+
     case "tournament":
       return yup.object({
         tournament_category: yup.string().required("Tournament is required"),
@@ -56,18 +56,21 @@ export const getValidationSchema = (formType) => {
           .max(10, "Maximum 10 team members allowed")
           .required("Number of team members is required"),
       });
-      case "tournamentEdit":
-        return yup.object().shape({
-          boat_name: yup.string().required("Boat name is required"),
-          email: yup.string().email("Invalid email").required("Email is required"),
-          captain_name: yup.string().required("Captain name is required"),
-          angler_name: yup.string().required("Event name is required"),
-          city: yup.string().required("City is required"),
-          phone: yup.string().required("Phone is required"),
-          state: yup.string().required("State is required"),
-          address: yup.string().required("Address is required"),
-        });
-  
+    case "tournamentEdit":
+      return yup.object().shape({
+        boat_name: yup.string().required("Boat name is required"),
+        email: yup
+          .string()
+          .email("Invalid email")
+          .required("Email is required"),
+        captain_name: yup.string().required("Captain name is required"),
+        angler_name: yup.string().required("Event name is required"),
+        city: yup.string().required("City is required"),
+        phone: yup.string().required("Phone is required"),
+        state: yup.string().required("State is required"),
+        address: yup.string().required("Address is required"),
+      });
+
     case "category":
       return yup.object({
         title: yup.string().trim().required("Title is required"),
@@ -87,6 +90,74 @@ export const getValidationSchema = (formType) => {
     //     title: yup.string().trim().required("Title is required"),
     //     description: yup.string().trim().required("Description is required"),
     //   });
+    case "tournamentEvent":
+      return yup.object({
+        name: yup.string().trim().required("Event name is required"),
+        description: yup.string().trim().required("Description is required"),
+        startDate: yup.string().required("Start date is required"),
+        endDate: yup.string().required("End date is required"),
+        imageURL: yup.string().required("Image URL is required"),
+        tournamentImageURL: yup
+          .string()
+          .required("Tournament image URL is required"),
+        parentTournament: yup
+          .string()
+          .required("Tournament Category reference is required")
+          .matches(/^[0-9a-fA-F]{24}$/, "Invalid tournament category ID"),
+
+        scheduleOfEvents: yup
+          .array()
+          .of(
+            yup.object({
+              label: yup.string().required("Schedule Label is required"),
+              value: yup.string().required("Schedule Value is required"),
+            })
+          )
+          .min(1, "At least one schedule event is required"),
+
+        eventDays: yup
+          .array()
+          .of(
+            yup.object({
+              date: yup.string().required("Event Date is required"),
+              linesIn: yup.string().required("Event Lines In is required"),
+              linesOut: yup.string().required("Event Lines Out is required"),
+              boatsBack: yup.string().required("Event Boats Back is required"),
+              scaleOpen: yup.string().required("Event Scale is required"),
+            })
+          )
+          .min(1, "At least one event day is required"),
+
+        awardsCeremony: yup
+          .array()
+          .of(
+            yup.object({
+              label: yup.string().required("Awards Label is required"),
+              value: yup.string().required("Awards Value is required"),
+            })
+          )
+          .min(1, "At least one awards field is required"),
+
+        dinnerCeremony: yup
+          .array()
+          .of(
+            yup.object({
+              label: yup.string().required("Dinner Label is required"),
+              value: yup.string().required("Dinner Value is required"),
+            })
+          )
+          .min(1, "At least one dinner field is required"),
+
+        rules: yup
+          .array()
+          .of(
+            yup.object({
+              label: yup.string().required("Rules Label is required"),
+              value: yup.string().required("Rules Value is required"),
+            })
+          )
+          .min(1, "At least one rules field is required"),
+      });
     default:
       return yup.object({});
   }

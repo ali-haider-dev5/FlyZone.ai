@@ -1,106 +1,174 @@
-import React from "react";
+import { useEffect } from "react";
 import EventsNavbar from "../../../components/EventsNavbar";
-import ChubClayOpenImage from "../../../assets/images/Chub-Cay-Open.png";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
-import AwardLine from "../../../assets/images/award-dinner.svg";
 import DaySchedule from "../../../components/DaySchedule";
 import { useLocation } from "react-router-dom";
-import { formatDateRange } from '../../../utils/helpers'
-const ChubClayOpen = () => {
+import { formatDateRange } from "../../../utils/helpers";
+import { useTranslation } from "react-i18next";
+import { useGetEventBySlugMutation } from "../../../features/user/api";
+import { useEvent } from "./EventContext";
+import AwardLine from "../../../assets/images/award-dinner.svg";
+
+const EventInformation = () => {
+  const { t } = useTranslation();
   const location = useLocation();
-  const event = location?.state?.event;
+  const parts = location.pathname.split("/");
+  const slug = parts[2];
+  const [fetchBySlug] = useGetEventBySlugMutation();
+  const { event, setEvent } = useEvent();
+
+  const validScheduleItems = Array.isArray(event?.scheduleOfEvents)
+    ? event.scheduleOfEvents.filter(
+        (item) => item?.label?.trim() && item?.value?.trim()
+      )
+    : [];
+
+  useEffect(() => {
+    const loadEvent = async () => {
+      try {
+        const response = await fetchBySlug(slug).unwrap();
+
+        console.log("Event response", response);
+        if (response?.success && response.tournament) {
+          setEvent(response.tournament);
+        }
+      } catch (err) {
+        console.error("Error fetching event by slug:", err);
+      }
+    };
+    loadEvent();
+  }, [slug]);
+
+  if (!event) {
+    return (
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "700px" }}
+      >
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div>
+    <div className="">
       <section className="whoo-open-hero-section">
-        <img className="wahoo-bg" src={EventInformationBg} alt="fish" />
-        <EventsNavbar basePath="/events" links="chubClayOpen" />
+        <img className="wahoo-bg" src={EventInformationBg} alt="background" />
+        <EventsNavbar />
         <TournamentInfo
-         title= {event?.name}
-          imgSrc={ChubClayOpenImage}
-          altText={ChubClayOpenImage}
-          date={formatDateRange(event?.startDate , event?.endDate)}
-          description=
-          {event?.description?.split("\n").map((line, idx) => (
-            <p
-              key={idx}
-              dangerouslySetInnerHTML={{
-                __html: line
-                  .replace(/(Chub Cay Marina and Resort)/g, "<strong>$1</strong>")
-                  .replace(/(March 27 to March 29, 2025,)/g, "<b>$1</b>")
-              }}
-            />
+          title={event.name}
+          imgSrc={event.imageURL}
+          tournamentImgSrc={event.tournamentImageURL}
+          altText={event.name}
+          date={formatDateRange(event.startDate, event.endDate)}
+          description={event.description.split("\n").map((line, idx) => (
+            <p key={idx} dangerouslySetInnerHTML={{ __html: line }} />
           ))}
         />
       </section>
-      <section className="schedule-section">
-        <div className="container add-z-index">
-          <div className="row g-4">
-            <p id="chub-classic-para">
-              <span>{t('secureYourSpotToday')}</span> and make memories that will
-              last a lifetime.{" "}
-              <b>Let's make this Chub Cay Open a real adventure!</b>
-            </p>
+      {(event.scheduleOfEvents?.length > 2 ||
+        (Array.isArray(event.eventDays) && event.eventDays.length > 0) ||
+        (Array.isArray(event.awardsCeremony) &&
+          event.awardsCeremony.length > 0)) && (
+        <section className="schedule-section">
+          <div className="container add-z-index">
+            <div className="row g-4">
+              <p id="chub-classic-para">
+                <span>{t("secureYourSpotToday")}</span> and make memories that
+                will last a lifetime.{" "}
+                <b>Let's make this {event.name} adventure!</b>
+              </p>
 
-            <DaySchedule
-              title="Schedule Of Events"
-              date="March 27th to March 29th, 2025"
-              events={[
-                {
-                  time: "4:00PM – 6:00PM",
-                  text: "Registration and Bag Pick up",
-                },
-                { time: "6:00PM", text: "Captain’s Meeting" },
-              ]}
-            />
+              {/* Schedule of Events (if valid) */}
+              {validScheduleItems.length >= 2 && (
+                <DaySchedule
+                  title="Schedule Of Events"
+                  date={validScheduleItems[0]?.value}
+                  events={validScheduleItems.map((item) => ({
+                    time: (
+                      <span dangerouslySetInnerHTML={{ __html: item.label }} />
+                    ),
+                    text: item.label,
+                  }))}
+                />
+              )}
 
-            <DaySchedule
-              title="Day 1 Fishing"
-              date="Friday, March 28th 2025"
-              events={[
-                { time: "8:00AM", text: "Call for 'Lines In'" },
-                { time: "3:00PM", text: "Lines OUT" },
-                {
-                  time: "5:00PM",
-                  text: "All boats must be back in channel marker lines",
-                },
-                { time: "5:30PM", text: "Scale closes" },
-              ]}
-            />
+              {/* Fishing Days (if valid) */}
+              {Array.isArray(event.eventDays) &&
+                event.eventDays.length > 0 &&
+                event.eventDays.map((day, idx) => {
+                  const validEvents = [
+                    day.linesIn && {
+                      time: day.linesIn,
+                      text: "Call for 'Lines In'",
+                    },
+                    day.linesOut && { time: day.linesOut, text: "Lines OUT" },
+                    day.boatsBack && {
+                      time: day.boatsBack,
+                      text: "All boats must be back in channel marker lines",
+                    },
+                    day.scaleOpen && {
+                      time: day.scaleOpen,
+                      text: "Scale closes",
+                    },
+                  ].filter(Boolean);
 
-            <DaySchedule
-              title="Day 2 Fishing"
-              date="Saturday, March 29th 2025"
-              events={[
-                { time: "8:00AM", text: "Call for 'Lines In'" },
-                { time: "3:00PM", text: "Lines OUT" },
-                {
-                  time: "5:00PM",
-                  text: "All boats must be back in channel marker lines",
-                },
-                { time: "5:30PM", text: "Scale closes" },
-              ]}
-            />
+                  return validEvents.length > 0 ? (
+                    <DaySchedule
+                      key={idx}
+                      title={`Day ${idx + 1} Fishing`}
+                      date={day.date}
+                      events={validEvents}
+                    />
+                  ) : null;
+                })}
+            </div>
           </div>
-          <div className="text-center mt-5">
-            <p className="award-text">Awards ceremony 7:00PM</p>
+
+          {/* Awards Ceremony (if valid) */}
+          {Array.isArray(event.awardsCeremony) &&
+            event.awardsCeremony.length > 0 &&
+            event.awardsCeremony.some((item) => item?.value?.trim()) && (
+              <div className="award-dinner container">
+                <p className="award-text">
+                  <strong>Awards Ceremony: </strong>
+                  {event.awardsCeremony
+                    .filter((item) => item?.value?.trim())
+                    .map((item, index) => (
+                      <div
+                        key={index}
+                        className="text-black"
+                        dangerouslySetInnerHTML={{ __html: item.value }}
+                      />
+                    ))}
+                </p>
+              </div>
+            )}
+        </section>
+      )}
+      {Array.isArray(event.dinnerCeremony) &&
+        event.dinnerCeremony.length > 0 &&
+        event.dinnerCeremony.some((item) => item?.value?.trim()) && (
+          <div className=" award-dinner container">
+            <h1>Dinner</h1>
+            <img src={AwardLine} alt="decorative line" />
+            <div className="mt-5">
+              {event.dinnerCeremony
+                .filter((item) => item?.value?.trim())
+                .map((item, index) => (
+                  <div
+                    key={index}
+                    dangerouslySetInnerHTML={{ __html: item.value }}
+                  />
+                ))}
+            </div>
           </div>
-        </div>
-      </section>
-      <div className="award-dinner container">
-        <h1>Dinner</h1>
-        <img src={AwardLine} alt="no-line" />
-        <p className="mt-5">
-          <b className="bold-text">6:00 p.m. – 9:00 p.m.</b> Complimentary
-          buffet dinner for tournament entrants at{" "}
-          <b className="bold-text">Clubhouse Restaurant</b>. In order to best
-          accommodate everyone, a maximum of <b>6 GUESTS PER BOAT </b> are
-          welcome to attend. Dinner starts at
-          <b className="bold-text"> 6:00 p.m. until 9:00 p.m.</b>
-        </p>
-      </div>
+        )}
     </div>
   );
 };
 
-export default ChubClayOpen;
+export default EventInformation;
