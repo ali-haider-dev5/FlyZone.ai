@@ -17,8 +17,33 @@ export const blogApi = createApi({
         method: "GET",
       }),
     }),
+    AddBlogDetails: builder.mutation({
+      query: (body) => ({
+        url: `blog/create-blog`,
+        method: "POST",
+        body,
+      }),
+    }),
+    EditBlogDetails: builder.mutation({
+      query: ({ id, ...body }) => ({
+        url: `/blog/update-blog/${id}`,
+        method: "PUT",
+        body,
+      }),
+    }),
+    deleteBlog: builder.mutation({
+  query: (id) => ({
+    url: `/blog/delete-blog/${id}`,
+    method: "DELETE",
+  }),
+}),
   }),
 });
 
-export const { useGetAllBlogMutation,useGetBlogDetailsMutation } = blogApi;
-
+export const {
+  useGetAllBlogMutation,
+  useGetBlogDetailsMutation,
+  useAddBlogDetailsMutation,
+  useEditBlogDetailsMutation,
+  useDeleteBlogMutation
+} = blogApi;

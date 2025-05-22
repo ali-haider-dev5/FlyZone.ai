@@ -11,15 +11,23 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
 
   useEffect(() => {
     if (!defaultImages || (Array.isArray(defaultImages) && defaultImages.length === 0)) {
-      return; // do nothing if defaultImages is undefined or empty
+      return;
     }
   
-    if (isMulti) {
-      setPreview(defaultImages);
-    } else {
-      setPreview(defaultImages?.[0] || null);
-    }
-  }, [defaultImages, isMulti]);
+   if (isMulti) {
+  if (Array.isArray(defaultImages)) {
+    setPreview(defaultImages);
+  } else {
+    setPreview([defaultImages])
+  }
+} else {
+  if (typeof defaultImages === "string") {
+    setPreview(defaultImages); 
+  } else if (Array.isArray(defaultImages)) {
+    setPreview(defaultImages[0] || null);
+  }
+}
+  }, [defaultImages, isMulti]); 
   
   const onDrop = useCallback(
     async (acceptedFiles) => {
@@ -35,7 +43,11 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
             const response = await uploadImage({ data: formData, token });
             const url = response?.data?.url;
             if (url) {
-              const fullUrl = `https://api.flyzone.ai${url}`;
+                 const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+              const fullUrl = `${uploadUrl}${url}`;
               uploadedUrls.push(fullUrl);
             }
           } catch (err) {
@@ -44,7 +56,6 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
         }
 
         if (uploadedUrls.length > 0) {
-          // Merge with existing previews and notify parent with full array
           setPreview((prev) => {
             const newArray = [...prev, ...uploadedUrls];
             onImageUploaded(newArray);
@@ -60,7 +71,11 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
           const response = await uploadImage({ data: formData, token });
           const url = response?.data?.url;
           if (url) {
-            const fullUrl = `https://api.flyzone.ai${url}`;
+                       const uploadUrl = process.env.REACT_APP_DEV_URL.replace(
+            /\/api\/?$/,
+            ""
+          );
+            const fullUrl = `${uploadUrl}${url}`;
             setPreview(fullUrl);
             onImageUploaded(fullUrl);
           }
@@ -101,6 +116,7 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
                 <img
                   key={index}
                   src={imgUrl}
+                  height="160px"
                   alt={`preview-${index}`}
                   className="img-preview"
                 />
@@ -111,7 +127,7 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
           {!isMulti && preview && (
             <div className="img-preview-wrapper">
               <p className="text-sm text-gray-600">Image Preview:</p>
-              <img src={preview} alt="preview" className="img-preview" />
+              <img src={preview} alt="preview"   height="160px" className="img-preview" />
             </div>
           )}
 

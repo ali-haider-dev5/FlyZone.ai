@@ -31,11 +31,12 @@ gap: 4px;
 `;
 
 export const CategoryWrapper = Styled.div`
-width:30%;
 border-radius:100px;
 background-color:${(props) => props.bg || "#FF6A00"};
 color: #ffffff;
 text-align:center;
+    padding: 4px 16px;
+    font-size: 12px;
 `;
 
 export const BlogPostSideCardWrapper = Styled.div`
@@ -47,6 +48,7 @@ flex-direction: column;
 justify-content:center;
 padding:10px;
 width: 100%;
+cursor:pointer;
  @media (max-width: 1020px) {
     width: 100%;
   }
@@ -144,3 +146,32 @@ export const StyledLink = Styled(Link)`
    color:${(props) => props.bg || "#FF6A00"};
   }
 `;
+export const DeleteIcon= Styled.div`
+    background-color:#cc000029;
+    width:32px;
+    height: 32px;
+    border-radius:50px;
+    display: flex;
+    align-items:center;
+    justify-content:center;
+    cursor: pointer;
+    svg{
+      color:#c00;
+
+    }
+  `;
+  export const EditIcon= Styled.div`
+    background-color:#007bff40;
+    width:32px;
+    height: 32px;
+    border-radius:50px;
+    display: flex;
+    align-items:center;
+    justify-content:center;
+    cursor: pointer;
+    svg{
+      color:#007bff;
+
+    }
+  `;
+  
