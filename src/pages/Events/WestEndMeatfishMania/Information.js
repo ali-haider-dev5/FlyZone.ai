@@ -32,7 +32,7 @@ const Information = () => {
       <section className="whoo-open-hero-section">
         <EventsNavbar basePath="/events" links="westEndMeatFishMania" />
         <div class="text-center mt-5 d-block d-lg-none d-md-none">
-          <a class="register-top-show" href="/west-end-meat-fish/register/3">{t('register')}</a>
+          <a class="register-top-show" href="/west-end-meat-fish/register">{t('register')}</a>
         </div>
         <TournamentInfo
           title={event?.name}

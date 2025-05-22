@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
@@ -12,10 +12,11 @@ import { FileUpload } from "../../../../components/FileUpload/index";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import Modal from "../../../../components/Modal";
 import AddFieldModalContent from "../../../../components/Tournament/AddFieldModalContent";
+import DynamicFields from "../../../../components/Tournament/DynamicInputFields";
+import AddCustomSectionModal from "../../../../components/Tournament/CustomSectionModal";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-import DynamicFields from "../../../../components/Tournament/DynamicInputFields";
-
+import { EditorWrapper } from "./style";
 // Input Field
 export const InputField = ({
   label,
@@ -48,7 +49,14 @@ const TimeInput = ({ label, placeholder, extraProps = {} }) => (
 );
 
 // Schedule Wrapper
-const ScheduleSection = ({ title, children, notVisible, onAdd, onRemove }) => (
+const ScheduleSection = ({
+  title,
+  children,
+  notVisible,
+  onAdd,
+  onRemove,
+  isCustom = false,
+}) => (
   <div className="event-box">
     <h5>{title}</h5>
     {children}
@@ -57,9 +65,11 @@ const ScheduleSection = ({ title, children, notVisible, onAdd, onRemove }) => (
         <div className="cursor-pointer" onClick={onAdd}>
           <FiPlus /> Add Information
         </div>
-        <div className="text-underline" onClick={onRemove}>
-          Remove Section
-        </div>
+        {isCustom && (
+          <div className="text-underline" onClick={onRemove}>
+            Remove Section
+          </div>
+        )}
       </div>
     )}
   </div>
@@ -137,11 +147,17 @@ const Index = () => {
   const [showAwardsModal, setShowAwardsModal] = useState(false);
   const [dinnerCustomFields, setDinnerCustomFields] = useState([]);
   const [rulesCustomFields, setRulesCustomFields] = useState([]);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDinnerModal, setShowDinnerModal] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
   const [tournamentLogo, setTournamentLogo] = useState("");
-  const [eventLogos, setEventLogos] = useState([]);
+  const [eventLogo, setEventLogo] = useState("");
+  const [customSections, setCustomSections] = useState([]);
+  const [showCustomSectionModal, setShowCustomSectionModal] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState(null);
+  const [showCustomFieldModal, setShowCustomFieldModal] = useState(false);
+
   const [eventDays, setEventDays] = useState([
     {
       id: 1,
@@ -153,7 +169,6 @@ const Index = () => {
     },
   ]);
   const [lastId, setLastId] = useState(1);
-  const [uploadedImageUrl, setUploadedImageUrl] = useState(null);
   const [schedule, setSchedule] = useState({
     date: "",
     registrationTime: "",
@@ -161,6 +176,10 @@ const Index = () => {
   });
 
   const [awardsTime, setAwardsTime] = useState("");
+  const [showSchedule, setShowSchedule] = useState(true);
+  const [showAwards, setShowAwards] = useState(true);
+  const [showDinner, setShowDinner] = useState(true);
+  const [showRules, setShowRules] = useState(true);
 
   const [dinner, setDinner] = useState({
     time: "",
@@ -169,14 +188,64 @@ const Index = () => {
   const [rules, setRules] = useState({
     description: "",
   });
-  const { register, handleSubmit, reset } = useForm();
+  const { register, handleSubmit, reset, watch, setValue } = useForm({
+    mode: "onChange",
+  });
   const pathSegments = location.pathname.split("/");
   const tournamentId = pathSegments[5];
+  const validateDynamicFields = (formValues) => {
+    const { name, description, startDate, endDate } = formValues;
+    if (!name || name.trim() === "") {
+      toast.error("Event name is required.");
+      return false;
+    }
+
+    if (!startDate) {
+      toast.error("Start date is required.");
+      return false;
+    }
+
+    if (!endDate) {
+      toast.error("End date is required.");
+      return false;
+    }
+
+    if (new Date(endDate) < new Date(startDate)) {
+      toast.error("End date must be after start date.");
+      return false;
+    }
+    if (!description || description.trim().length < 10) {
+      toast.error("Description must be at least 10 characters.");
+      return false;
+    }
+    if (!eventLogo || !tournamentLogo) {
+      toast.error("Please upload both event and tournament logos.");
+      return false;
+    }
+
+    const invalidDay = eventDays.some(
+      (d) =>
+        !d.date || !d.linesIn || !d.linesOut || !d.boatsBack || !d.scaleOpen
+    );
+    if (invalidDay) {
+      toast.error("All Event Day fields must be filled out.");
+      return false;
+    }
+
+    if (
+      !schedule.date ||
+      !schedule.registrationTime ||
+      !schedule.captainsMeetingTime
+    ) {
+      toast.error("Schedule of Events is incomplete.");
+      return false;
+    }
+
+    return true;
+  };
 
   const onSubmit = async (data) => {
-    console.log("tornament logo", tournamentLogo);
-    console.log("tornament logo", data);
-
+    if (!validateDynamicFields(data)) return;
     setIsSubmitting(true);
     try {
       const finalPayload = {
@@ -184,36 +253,9 @@ const Index = () => {
         description: data.description,
         startDate: data.startDate,
         endDate: data.endDate,
-        parentTournamentId: tournamentId,
-        imageURL: tournamentLogo,
-
-        // imageUrl: [
-        //   ...(tournamentLogo
-        //     ? [{ title: "Tournament Logo", imageUrl: tournamentLogo }]
-        //     : []),
-        //   ...eventLogos.map((url) => ({
-        //     title: "Event Logo",
-        //     imageUrl: typeof url === "string" ? url : url[0],
-        //   })),
-        // ],
-        scheduleOfEvents: [
-          {
-            label: "Date",
-            value: schedule.date,
-          },
-          {
-            label: "Registration and Bag Pick up Time",
-            value: schedule.registrationTime,
-          },
-          {
-            label: "Captain’s Meeting",
-            value: schedule.captainsMeetingTime,
-          },
-          ...scheduleCustomFields.map(({ label, value }) => ({
-            label,
-            value,
-          })),
-        ],
+        parentTournament: tournamentId,
+        imageURL: eventLogo,
+        tournamentImageURL: tournamentLogo,
         eventDays: eventDays.map((day) => ({
           date: day.date,
           linesIn: day.linesIn,
@@ -221,48 +263,89 @@ const Index = () => {
           boatsBack: day.boatsBack,
           scaleOpen: day.scaleOpen,
         })),
+
+        scheduleOfEvents: [
+          {
+            label: "Date",
+            value: schedule.date,
+            inputType: "date",
+          },
+          {
+            label: "Registration and Bag Pick up Time",
+            value: schedule.registrationTime,
+            inputType: "input",
+          },
+          {
+            label: "Captain’s Meeting",
+            value: schedule.captainsMeetingTime,
+            inputType: "input",
+          },
+          ...scheduleCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
+        ],
+
         awardsCeremony: [
           {
             label: "Time",
             value: awardsTime,
+            inputType: "input",
           },
-          ...awardsCustomFields.map(({ label, value }) => ({ label, value })),
+          ...awardsCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
         ],
+
         dinnerCeremony: [
           {
             label: "Time",
             value: dinner.time,
+            inputType: "input",
           },
           {
             label: "Description",
             value: dinner.description,
+            inputType: "editor",
           },
-          ...dinnerCustomFields.map(({ label, value }) => ({ label, value })),
+          ...dinnerCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
         ],
+
         rules: [
           {
             label: "Description",
             value: rules.description,
+            inputType: "editor",
           },
-          ...rulesCustomFields.map(({ label, value }) => ({ label, value })),
+          ...rulesCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
         ],
+        optionalFields: customSections.map((section) => ({
+          title: section.title,
+          fields: section.fields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
+        })),
       };
 
-      // const prodPayload = {
-      //   name: data.name,
-      //   description: data.description,
-      //   startDate: data.startDate,
-      //   endDate: data.endDate,
-      //   parentTournamentId: tournamentId,
-      //   ImageURL: tournamentLogo,
-      // };
-      console.log("payload", finalPayload);
       const res = await createTournamentEvent(finalPayload).unwrap();
-      console.log(res);
-      if (res.success === true) {
+      if (res?.success === true) {
         toast.success("Event created successfully!");
         reset();
-        setUploadedImageUrl([]);
+        setTournamentLogo("");
+        setEventLogo("");
         setSchedule({
           date: "",
           registrationTime: "",
@@ -286,6 +369,7 @@ const Index = () => {
         setDinnerCustomFields([]);
         setRules({ description: "" });
         setRulesCustomFields([]);
+        setCustomSections([]);
       }
     } catch (error) {
       toast.error("All field are required");
@@ -333,22 +417,19 @@ const Index = () => {
     setRules((prev) => ({ ...prev, [field]: value }));
   };
 
-  // Function to handle image upload
-  const handleImageUpload = (url) => {
-    if (Array.isArray(url)) {
-      setUploadedImageUrl(url.map((u) => (Array.isArray(u) ? u[0] : u)));
-    } else {
-      setUploadedImageUrl([url]);
-    }
-  };
-
   const handleAddScheduleField = (field) => {
     setScheduleCustomFields((prev) => [...prev, field]);
     setShowFieldModal(false);
   };
 
   const handleRemoveScheduleField = () => {
-    setScheduleCustomFields((prev) => prev.slice(0, -1));
+    setSchedule({
+      date: "",
+      registrationTime: "",
+      captainsMeetingTime: "",
+    });
+    setScheduleCustomFields([]);
+    setShowSchedule(false);
   };
   const handleAddAwardsField = (field) => {
     setAwardsCustomFields((prev) => [...prev, field]);
@@ -356,7 +437,9 @@ const Index = () => {
   };
 
   const handleRemoveAwardsField = () => {
-    setAwardsCustomFields((prev) => prev.slice(0, -1));
+    setAwardsTime("");
+    setAwardsCustomFields([]);
+    setShowAwards(false);
   };
 
   // Dinner
@@ -366,7 +449,9 @@ const Index = () => {
   };
 
   const handleRemoveDinnerField = () => {
-    setDinnerCustomFields((prev) => prev.slice(0, -1));
+    setDinner({ time: "", description: "" });
+    setDinnerCustomFields([]);
+    setShowDinner(false);
   };
 
   // Rules
@@ -376,7 +461,26 @@ const Index = () => {
   };
 
   const handleRemoveRulesField = () => {
-    setRulesCustomFields((prev) => prev.slice(0, -1));
+    setRules({ description: "" });
+    setRulesCustomFields([]);
+    setShowRules(false);
+  };
+
+  const handleAddCustomSection = (newSection) => {
+    setCustomSections((prev) => [...prev, newSection]);
+    setShowCustomSectionModal(false);
+  };
+
+  const handleAddCustomField = (newField) => {
+    setCustomSections((prevSections) =>
+      prevSections.map((section) =>
+        section.id === activeSectionId
+          ? { ...section, fields: [...section.fields, newField] }
+          : section
+      )
+    );
+    setShowCustomFieldModal(false);
+    setActiveSectionId(null);
   };
   return (
     <AddEventWrapper>
@@ -395,39 +499,123 @@ const Index = () => {
         </div>
 
         <div className="row">
-          <div className="col-md-6">
+          <div className="col-md-12">
             <div className="event-box">
               <h5>Basic Information</h5>
               <InputField
                 label="Event Name"
                 placeholder="Write Event Name Here"
-                extraProps={register("name", { required: "Name is required" })}
+                extraProps={register("name")}
               />
+
               <InputField label="Date">
                 <>
-                  <input
-                    type="date"
-                    {...register("startDate", {
-                      required: "Start date is required",
-                    })}
-                  />
+                  <input type="date" {...register("startDate")} />
                   <span>to</span>
-                  <input
-                    type="date"
-                    {...register("endDate", {
-                      required: "End date is required",
-                    })}
-                  />
+                  <input type="date" {...register("endDate")} />
                 </>
               </InputField>
+
               <InputWrapper marginBottom="0">
                 <label>Description</label>
-                <textarea
-                  rows="5"
-                  placeholder="Write description here"
-                  {...register("description", {
-                    required: "Description is required",
-                  })}
+                <CKEditor
+                  editor={ClassicEditor}
+                  data={watch("description") || " "}
+                  config={{
+                    placeholder: "Write description here...",
+                    heading: {
+                      options: [
+                        {
+                          model: "paragraph",
+                          title: "Paragraph",
+                          class: "ck-heading_paragraph",
+                        },
+                        {
+                          model: "heading1",
+                          view: "h1",
+                          title: "Heading 1",
+                          class: "ck-heading_heading1",
+                        },
+                        {
+                          model: "heading2",
+                          view: "h2",
+                          title: "Heading 2",
+                          class: "ck-heading_heading2",
+                        },
+                        {
+                          model: "heading3",
+                          view: "h3",
+                          title: "Heading 3",
+                          class: "ck-heading_heading3",
+                        },
+                        {
+                          model: "heading4",
+                          view: "h4",
+                          title: "Heading 4",
+                          class: "ck-heading_heading4",
+                        },
+                        {
+                          model: "heading5",
+                          view: "h5",
+                          title: "Heading 5",
+                          class: "ck-heading_heading5",
+                        },
+                        {
+                          model: "heading6",
+                          view: "h6",
+                          title: "Heading 6",
+                          class: "ck-heading_heading6",
+                        },
+                      ],
+                    },
+                    toolbar: [
+                      "undo",
+                      "redo",
+                      "|",
+                      "heading",
+                      "|",
+                      "bold",
+                      "italic",
+                      "|",
+                      "link",
+                      "|",
+                      "bulletedList",
+                      "numberedList",
+                      "|",
+                      "blockQuote",
+                      "|",
+                      "insertTable",
+                      "|",
+                      "outdent",
+                      "indent",
+                      "|",
+                      "alignment",
+                      "|",
+                      "formatPainter",
+                      "|",
+                      "mediaEmbed",
+                    ],
+                    removePlugins: [
+                      "Image",
+                      "ImageCaption",
+                      "ImageStyle",
+                      "ImageToolbar",
+                      "ImageUpload",
+                      "ImageInsert",
+                      "Base64UploadAdapter",
+                      "CKFinderUploadAdapter",
+                      "EasyImage",
+                      "CKBox",
+                      "CKFinder",
+                    ],
+                  }}
+                  onReady={(editor) => {
+                    editor.ui.view.editable.element.style.minHeight = "125px";
+                  }}
+                  onChange={(_, editor) => {
+                    const html = editor.getData();
+                    setValue("description", html);
+                  }}
                 />
               </InputWrapper>
             </div>
@@ -440,71 +628,70 @@ const Index = () => {
               />
             </ScheduleSection>
           </div>
-
-          {/* <div className="col-md-6">
+          <div className="col-md-6">
             <ScheduleSection title="Upload Event Logo" notVisible>
               <FileUpload
-                isMulti={true}
-                onImageUploaded={(urls) =>
-                  setEventLogos(Array.isArray(urls) ? urls : [urls])
-                }
+                isMulti={false}
+                onImageUploaded={(url) => setEventLogo(url)}
               />
             </ScheduleSection>
-          </div> */}
+          </div>
         </div>
       </form>
 
       {/* Schedule of Events */}
-      <div className="row">
-        <div className="col-md-12">
-          <ScheduleSection
-            title="Schedule of Events"
-            onAdd={() => setShowFieldModal(true)}
-            onRemove={handleRemoveScheduleField}
-          >
-            <InputField label="Date" type="date">
-              <input
-                type="date"
-                value={schedule.date}
-                onChange={(e) => handleScheduleChange("date", e.target.value)}
+      {showSchedule && (
+        <div className="row">
+          <div className="col-md-12">
+            <ScheduleSection
+              title="Schedule of Events"
+              onAdd={() => setShowFieldModal(true)}
+              onRemove={handleRemoveScheduleField}
+            >
+              <InputField label="Date" type="date">
+                <input
+                  type="date"
+                  value={schedule.date}
+                  onChange={(e) => handleScheduleChange("date", e.target.value)}
+                />
+              </InputField>
+              <TimeInput
+                label="Registration and Bag Pick up Time"
+                placeholder="6:00PM"
+                extraProps={{
+                  value: schedule.registrationTime,
+                  onChange: (e) =>
+                    handleScheduleChange("registrationTime", e.target.value),
+                }}
               />
-            </InputField>
-            <TimeInput
-              label="Registration and Bag Pick up Time"
-              placeholder="6:00PM"
-              extraProps={{
-                value: schedule.registrationTime,
-                onChange: (e) =>
-                  handleScheduleChange("registrationTime", e.target.value),
-              }}
-            />
-            <TimeInput
-              label="Captain’s Meeting"
-              placeholder="6:00PM"
-              extraProps={{
-                value: schedule.captainsMeetingTime,
-                onChange: (e) =>
-                  handleScheduleChange("captainsMeetingTime", e.target.value),
-              }}
-            />
+              <TimeInput
+                label="Captain’s Meeting"
+                placeholder="6:00PM"
+                extraProps={{
+                  value: schedule.captainsMeetingTime,
+                  onChange: (e) =>
+                    handleScheduleChange("captainsMeetingTime", e.target.value),
+                }}
+              />
 
-            <DynamicFields
-              fields={scheduleCustomFields}
-              onChange={setScheduleCustomFields}
-            />
-          </ScheduleSection>
-          <Modal
-            show={showFieldModal}
-            handleClose={() => setShowFieldModal(false)}
-            handleSave={() => {}}
-            header
-            footer={false}
-            headerTitle="Add Schedule Field"
-          >
-            <AddFieldModalContent onSave={handleAddScheduleField} />
-          </Modal>
+              <DynamicFields
+                fields={scheduleCustomFields}
+                onChange={setScheduleCustomFields}
+              />
+            </ScheduleSection>
+            <Modal
+              show={showFieldModal}
+              handleClose={() => setShowFieldModal(false)}
+              handleSave={() => {}}
+              header
+              footer={false}
+              headerTitle="Add Schedule Field"
+            >
+              <AddFieldModalContent onSave={handleAddScheduleField} />
+            </Modal>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Event Days */}
       <div className="event-box">
@@ -528,109 +715,492 @@ const Index = () => {
         </div>
       </div>
 
-      {/* Awards and Dinner */}
-      <ScheduleSection
-        title="Awards ceremony"
-        onAdd={() => setShowAwardsModal(true)}
-        onRemove={handleRemoveAwardsField}
-      >
-        <TimeInput
-          label="Time"
-          placeholder="6:00PM"
-          extraProps={{
-            value: awardsTime,
-            onChange: (e) => setAwardsTime(e.target.value),
-          }}
-        />
-        <DynamicFields
-          fields={awardsCustomFields}
-          onChange={setAwardsCustomFields}
-        />
-        <Modal
-          show={showAwardsModal}
-          handleClose={() => setShowAwardsModal(false)}
-          handleSave={() => {}}
-          header
-          footer={false}
-          headerTitle="Add Awards Field"
+      {showAwards && (
+        <ScheduleSection
+          title="Awards ceremony"
+          onAdd={() => setShowAwardsModal(true)}
+          onRemove={handleRemoveAwardsField}
         >
-          <AddFieldModalContent onSave={handleAddAwardsField} />
-        </Modal>
-      </ScheduleSection>
-
-      <ScheduleSection
-        title="Dinner"
-        onAdd={() => setShowDinnerModal(true)}
-        onRemove={handleRemoveDinnerField}
-      >
-        <TimeInput
-          label="Time"
-          placeholder="6:00PM"
-          extraProps={{
-            value: dinner.time,
-            onChange: (e) => handleDinnerChange("time", e.target.value),
-          }}
-        />
-        <InputWrapper marginBottom="0">
-          <label>Description</label>
-          <textarea
-            rows="5"
-            placeholder="Write Event Name Here"
-            value={dinner.description}
-            onChange={(e) => handleDinnerChange("description", e.target.value)}
+          <TimeInput
+            label="Time"
+            placeholder="6:00PM"
+            extraProps={{
+              value: awardsTime,
+              onChange: (e) => setAwardsTime(e.target.value),
+            }}
           />
-        </InputWrapper>
-
-        <DynamicFields
-          fields={dinnerCustomFields}
-          onChange={setDinnerCustomFields}
-        />
-        <Modal
-          show={showDinnerModal}
-          handleClose={() => setShowDinnerModal(false)}
-          handleSave={() => {}}
-          header
-          footer={false}
-          headerTitle="Add Dinner Field"
-        >
-          <AddFieldModalContent onSave={handleAddDinnerField} />
-        </Modal>
-      </ScheduleSection>
-      <ScheduleSection
-        title="Rules"
-        onAdd={() => setShowRulesModal(true)}
-        onRemove={handleRemoveRulesField}
-      >
-        <InputWrapper marginBottom="0">
-          <label>Description</label>
-          <textarea
-            rows="5"
-            placeholder="Write Rules Here"
-            value={rules.description}
-            onChange={(e) => handleRulesChange("description", e.target.value)}
+          <DynamicFields
+            fields={awardsCustomFields}
+            onChange={setAwardsCustomFields}
           />
-        </InputWrapper>
-
-        <DynamicFields
-          fields={rulesCustomFields}
-          onChange={setRulesCustomFields}
-        />
-        <Modal
-          show={showRulesModal}
-          handleClose={() => setShowRulesModal(false)}
-          handleSave={() => {}}
-          header
-          footer={false}
-          headerTitle="Add Rules Field"
+          <Modal
+            show={showAwardsModal}
+            handleClose={() => setShowAwardsModal(false)}
+            handleSave={() => {}}
+            header
+            footer={false}
+            headerTitle="Add Awards Field"
+          >
+            <AddFieldModalContent onSave={handleAddAwardsField} />
+          </Modal>
+        </ScheduleSection>
+      )}
+      {showDinner && (
+        <ScheduleSection
+          title="Dinner"
+          onAdd={() => setShowDinnerModal(true)}
+          onRemove={handleRemoveDinnerField}
         >
-          <AddFieldModalContent onSave={handleAddRulesField} />
-        </Modal>
-      </ScheduleSection>
+          <TimeInput
+            label="Time"
+            placeholder="6:00PM"
+            extraProps={{
+              value: dinner.time,
+              onChange: (e) => handleDinnerChange("time", e.target.value),
+            }}
+          />
+          <InputWrapper marginBottom="0">
+            <label>Description</label>
+            <CKEditor
+              editor={ClassicEditor}
+              data={dinner.description || ""}
+              config={{
+                placeholder: "Write Dinner Description Here",
+                heading: {
+                  options: [
+                    {
+                      model: "paragraph",
+                      title: "Paragraph",
+                      class: "ck-heading_paragraph",
+                    },
+                    {
+                      model: "heading1",
+                      view: "h1",
+                      title: "Heading 1",
+                      class: "ck-heading_heading1",
+                    },
+                    {
+                      model: "heading2",
+                      view: "h2",
+                      title: "Heading 2",
+                      class: "ck-heading_heading2",
+                    },
+                    {
+                      model: "heading3",
+                      view: "h3",
+                      title: "Heading 3",
+                      class: "ck-heading_heading3",
+                    },
+                    {
+                      model: "heading4",
+                      view: "h4",
+                      title: "Heading 4",
+                      class: "ck-heading_heading4",
+                    },
+                    {
+                      model: "heading5",
+                      view: "h5",
+                      title: "Heading 5",
+                      class: "ck-heading_heading5",
+                    },
+                    {
+                      model: "heading6",
+                      view: "h6",
+                      title: "Heading 6",
+                      class: "ck-heading_heading6",
+                    },
+                  ],
+                },
+                toolbar: [
+                  "undo",
+                  "redo",
+                  "|",
+                  "heading",
+                  "|",
+                  "bold",
+                  "italic",
+                  "|",
+                  "link",
+                  "|",
+                  "bulletedList",
+                  "numberedList",
+                  "|",
+                  "blockQuote",
+                  "|",
+                  "insertTable",
+                  "|",
+                  "outdent",
+                  "indent",
+                  "|",
+                  "alignment",
+                  "|",
+                  "formatPainter",
+                  "|",
+                  "mediaEmbed",
+                ],
+                removePlugins: [
+                  "Image",
+                  "ImageCaption",
+                  "ImageStyle",
+                  "ImageToolbar",
+                  "ImageUpload",
+                  "ImageInsert",
+                  "Base64UploadAdapter",
+                  "CKFinderUploadAdapter",
+                  "EasyImage",
+                  "CKBox",
+                  "CKFinder",
+                ],
+              }}
+              onReady={(editor) => {
+                editor.ui.view.editable.element.style.minHeight = "125px";
+              }}
+              onChange={(_, editor) =>
+                handleDinnerChange("description", editor.getData())
+              }
+            />
+          </InputWrapper>
+
+          <DynamicFields
+            fields={dinnerCustomFields}
+            onChange={setDinnerCustomFields}
+          />
+          <Modal
+            show={showDinnerModal}
+            handleClose={() => setShowDinnerModal(false)}
+            handleSave={() => {}}
+            header
+            footer={false}
+            headerTitle="Add Dinner Field"
+          >
+            <AddFieldModalContent onSave={handleAddDinnerField} />
+          </Modal>
+        </ScheduleSection>
+      )}
+      {showRules && (
+        <ScheduleSection
+          title="Rules"
+          onAdd={() => setShowRulesModal(true)}
+          onRemove={handleRemoveRulesField}
+        >
+          <InputWrapper marginBottom="0">
+            <label>Description</label>
+            <CKEditor
+              editor={ClassicEditor}
+              data={rules.description || ""}
+              config={{
+                placeholder: "Write Rules Here",
+                heading: {
+                  options: [
+                    {
+                      model: "paragraph",
+                      title: "Paragraph",
+                      class: "ck-heading_paragraph",
+                    },
+                    {
+                      model: "heading1",
+                      view: "h1",
+                      title: "Heading 1",
+                      class: "ck-heading_heading1",
+                    },
+                    {
+                      model: "heading2",
+                      view: "h2",
+                      title: "Heading 2",
+                      class: "ck-heading_heading2",
+                    },
+                    {
+                      model: "heading3",
+                      view: "h3",
+                      title: "Heading 3",
+                      class: "ck-heading_heading3",
+                    },
+                    {
+                      model: "heading4",
+                      view: "h4",
+                      title: "Heading 4",
+                      class: "ck-heading_heading4",
+                    },
+                    {
+                      model: "heading5",
+                      view: "h5",
+                      title: "Heading 5",
+                      class: "ck-heading_heading5",
+                    },
+                    {
+                      model: "heading6",
+                      view: "h6",
+                      title: "Heading 6",
+                      class: "ck-heading_heading6",
+                    },
+                  ],
+                },
+                toolbar: [
+                  "undo",
+                  "redo",
+                  "|",
+                  "heading",
+                  "|",
+                  "bold",
+                  "italic",
+                  "|",
+                  "link",
+                  "|",
+                  "bulletedList",
+                  "numberedList",
+                  "|",
+                  "blockQuote",
+                  "|",
+                  "insertTable",
+                  "|",
+                  "outdent",
+                  "indent",
+                  "|",
+                  "alignment",
+                  "|",
+                  "formatPainter",
+                  "|",
+                  "mediaEmbed",
+                ],
+                removePlugins: [
+                  "Image",
+                  "ImageCaption",
+                  "ImageStyle",
+                  "ImageToolbar",
+                  "ImageUpload",
+                  "ImageInsert",
+                  "Base64UploadAdapter",
+                  "CKFinderUploadAdapter",
+                  "EasyImage",
+                  "CKBox",
+                  "CKFinder",
+                ],
+              }}
+              onReady={(editor) => {
+                editor.ui.view.editable.element.style.minHeight = "125px";
+              }}
+              onChange={(_, editor) =>
+                handleRulesChange("description", editor.getData())
+              }
+            />
+          </InputWrapper>
+
+          <DynamicFields
+            fields={rulesCustomFields}
+            onChange={setRulesCustomFields}
+          />
+          <Modal
+            show={showRulesModal}
+            handleClose={() => setShowRulesModal(false)}
+            handleSave={() => {}}
+            header
+            footer={false}
+            headerTitle="Add Rules Field"
+          >
+            <AddFieldModalContent onSave={handleAddRulesField} />
+          </Modal>
+        </ScheduleSection>
+      )}
+      {customSections.map((section) => (
+        <ScheduleSection
+          key={section.id}
+          title={section.title}
+          onAdd={() => {
+            setActiveSectionId(section.id);
+            setShowCustomFieldModal(true);
+          }}
+          onRemove={() =>
+            setCustomSections((prev) => prev.filter((s) => s.id !== section.id))
+          }
+        >
+          {section.fields.map((field, idx) => (
+            <div className="mb-3" key={idx}>
+              {field.type === "editor" ? (
+                <EditorWrapper>
+                  <label>{field.label}</label>
+                  <CKEditor
+                    editor={ClassicEditor}
+                    data={field.value || ""}
+                    config={{
+                      placeholder: `Write ${field.label} Here`,
+                      heading: {
+                        options: [
+                          {
+                            model: "paragraph",
+                            title: "Paragraph",
+                            class: "ck-heading_paragraph",
+                          },
+                          {
+                            model: "heading1",
+                            view: "h1",
+                            title: "Heading 1",
+                            class: "ck-heading_heading1",
+                          },
+                          {
+                            model: "heading2",
+                            view: "h2",
+                            title: "Heading 2",
+                            class: "ck-heading_heading2",
+                          },
+                          {
+                            model: "heading3",
+                            view: "h3",
+                            title: "Heading 3",
+                            class: "ck-heading_heading3",
+                          },
+                          {
+                            model: "heading4",
+                            view: "h4",
+                            title: "Heading 4",
+                            class: "ck-heading_heading4",
+                          },
+                          {
+                            model: "heading5",
+                            view: "h5",
+                            title: "Heading 5",
+                            class: "ck-heading_heading5",
+                          },
+                          {
+                            model: "heading6",
+                            view: "h6",
+                            title: "Heading 6",
+                            class: "ck-heading_heading6",
+                          },
+                        ],
+                      },
+                      toolbar: [
+                        "undo",
+                        "redo",
+                        "|",
+                        "heading",
+                        "|",
+                        "bold",
+                        "italic",
+                        "|",
+                        "link",
+                        "|",
+                        "bulletedList",
+                        "numberedList",
+                        "|",
+                        "blockQuote",
+                        "|",
+                        "insertTable",
+                        "|",
+                        "outdent",
+                        "indent",
+                        "|",
+                        "alignment",
+                        "|",
+                        "formatPainter",
+                        "|",
+                        "mediaEmbed",
+                      ],
+                      removePlugins: [
+                        "Image",
+                        "ImageCaption",
+                        "ImageStyle",
+                        "ImageToolbar",
+                        "ImageUpload",
+                        "ImageInsert",
+                        "Base64UploadAdapter",
+                        "CKFinderUploadAdapter",
+                        "EasyImage",
+                        "CKBox",
+                        "CKFinder",
+                      ],
+                    }}
+                    onReady={(editor) => {
+                      editor.ui.view.editable.element.style.minHeight = "125px";
+                    }}
+                    onChange={(_, editor) => {
+                      const updatedSections = [...customSections];
+                      const targetSection = updatedSections.find(
+                        (s) => s.id === section.id
+                      );
+                      targetSection.fields[idx].value = editor.getData();
+                      setCustomSections(updatedSections);
+                    }}
+                  />
+                </EditorWrapper>
+              ) : (
+                <InputField
+                  label={field.label}
+                  placeholder={`Write ${field.label} Here`}
+                  extraProps={{
+                    value: field.value,
+                    onChange: (e) => {
+                      const updatedSections = [...customSections];
+                      const targetSection = updatedSections.find(
+                        (s) => s.id === section.id
+                      );
+                      targetSection.fields[idx].value = e.target.value;
+                      setCustomSections(updatedSections);
+                    },
+                  }}
+                />
+              )}
+            </div>
+          ))}
+        </ScheduleSection>
+      ))}
+      <Modal
+        show={showCustomFieldModal}
+        handleClose={() => {
+          setShowCustomFieldModal(false);
+          setActiveSectionId(null);
+        }}
+        onSave={(newField) => {
+          setCustomSections((prev) =>
+            prev.map((section) =>
+              section.id === activeSectionId
+                ? { ...section, fields: [...section.fields, newField] }
+                : section
+            )
+          );
+          setShowCustomFieldModal(false);
+          setActiveSectionId(null);
+        }}
+        header
+        footer={false}
+        headerTitle="Add Custom Field"
+      >
+        <AddFieldModalContent onSave={handleAddCustomField} />
+      </Modal>
+
+      <Modal
+        show={showCustomSectionModal}
+        handleClose={() => setShowCustomSectionModal(false)}
+        handleSave={() => {}}
+        header
+        footer={false}
+        headerTitle="Create New Section"
+      >
+        <AddCustomSectionModal onSave={handleAddCustomSection} />
+      </Modal>
 
       {/* Divider */}
-      <div className="d-flex justify-content-center align-items-center my-4">
+      <div className=" d-flex flex-row justify-content-between px-4  my-4">
         <button
-          className="btn btn-outline-primary load-more-btnn m-auto d-flex align-items-center gap-2"
+          className="btn btn-outline-primary load-more-btnn  d-flex align-items-center gap-2"
+          onClick={() => setShowCustomSectionModal(true)}
+          type="button"
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? (
+            <span
+              className="spinner-border spinner-border-sm"
+              role="status"
+              aria-hidden="true"
+            ></span>
+          ) : (
+            <span>
+              <FiPlus />
+              Add Section
+            </span>
+          )}
+        </button>
+        <button
+          className="btn btn-outline-primary load-more-btnn  d-flex align-items-center gap-2"
           onClick={handleSubmit(onSubmit)}
           type="button"
           disabled={isSubmitting}
@@ -646,13 +1216,6 @@ const Index = () => {
           )}
         </button>
       </div>
-      {/* <div className="add-divider">
-        <div className="add-divider-left"></div>
-        <button className="btn add-section-button">
-          <FiPlus /> Add Section
-        </button>
-        <div className="add-divider-right"></div>
-      </div> */}
     </AddEventWrapper>
   );
 };

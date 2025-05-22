@@ -40,9 +40,12 @@ export default function EventsModal({ event, onClose }) {
   const { t } = useTranslation();
   const [eventdata, setEventData] = useState(null);
   const [getEvents] = useCreateTournamentCategoryForAdminMutation();
+
+  console.log("")
   const fetchEvents = async () => {
     try {
       const response = await getEvents(event.id);
+      console.log("events", response);
       if (response?.data?.events) {
         setEventData(response.data.events);
       }
@@ -84,7 +87,7 @@ export default function EventsModal({ event, onClose }) {
                   <img
                     src={event.imageURL}
                     alt={event.name}
-                    width={asset.width || "100%"} // fallback to 100%
+                    width={asset.width || "100%"} 
                   />
                 </div>
                 <p className="card-text">

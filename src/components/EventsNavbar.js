@@ -1,175 +1,115 @@
-import React, { useState, useEffect } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
-import Menu from "../assets/images/menu.png";
-import Close from "../assets/images/close.png";
-import { useGetOneUserMutation } from "../features/user/api";
-const EventsNavbar = ({ links }) => {
+import { useEvent } from "../pages/Events/DynamicEvent/EventContext";
+
+const EventsNavbar = () => {
   const { t } = useTranslation();
   const location = useLocation();
-  const [GetUserProfile] = useGetOneUserMutation();
-  const [userProfile, setUserProfile] = useState(null);
-  const token = localStorage.getItem("authToken");
-  const user = JSON.parse(localStorage.getItem("user"));
+  const { slug } = useParams();
+  const { event } = useEvent();
 
-  const fetchUser = async () => {
-    try {
-      const profileRes = await GetUserProfile({ token, id: user.id });
-      if (profileRes?.data?.user) {
-        setUserProfile(profileRes.data.user);
+  const base = `/tournaments/${slug}`;
 
-      }
-    } catch (error) {
-      console.error(error);
+  const registerLink = (() => {
+    if (!event || !slug) return null;
+
+    const westEndSlug = "west-end-meatfish-mania";
+
+    if (slug === westEndSlug) {
+      return `/west-end-meat-fish/register/${event.id}`;
     }
-  };
 
+    return `/register`;
+  })();
 
-  useEffect(() => {
-    fetchUser()
-  }, [])
+  const tabs = [
+    { path: `${base}`, label: t("information") },
+    { path: `${base}/rules`, label: t("rules") },
+    { path: `${base}/gallery`, label: t("gallery") },
+  ];
 
-  const isBurunuRegistered =
-    userProfile?.registeredEventsAsCaptain?.some(
-      (event) => event.eventSlug === "burunu-boma"
-    ) ||
-    userProfile?.registeredEventsAsTeamMember?.some(
-      (event) => event.eventSlug === "burunu-boma"
-    );
+  const standardFields = new Set([
+    "name",
+    "id",
+    "description",
+    "startDate",
+    "endDate",
+    "slug",
+    "parentTournament",
+    "createdAt",
+    "updatedAt",
+    "__v",
+    "imageURL",
+    "tournamentImageURL",
+    "awardsCeremony",
+    "dinnerCeremony",
+    "eventDays",
+    "scheduleOfEvents",
+    "rules",
+    "optionalFields",
+  ]);
 
+  const customTabs = Object.keys(event || {})
+    .filter((key) => !standardFields.has(key))
+    .map((key) => ({
+      path: `${base}/${key.toLowerCase()}`,
+      label: t(key),
+    }));
 
-  const navLinks = {
-    wahoo: [
-      { path: "/tournaments/blue-marlin-cove-wahoo-open", label:t('information') },
-      { path: "/tournaments/blue-marlin-cove-wahoo-open/rules", label: t('rules') },
-      {
-        path: "/tournaments/blue-marlin-cove-wahoo-open/resort-and-marina",
-        label: t('ResortMarina'),
-      }, {
-        path: "/tournaments/blue-marlin-cove-wahoo-open/gallery",
-        label: t('gallery'),
-      },
-    ],
-    championship: [
-      { path: "/tournaments/blue-marlin-cove-championship", label: t('information') },
-      {
-        path: "/tournaments/blue-marlin-cove-championship/resort-and-marina",
-        label:  t('ResortMarina'),
-      },
-      { path: "/tournaments/blue-marlin-cove-championship/rules", label: t('rules') },
+  if (event?.optionalFields?.length > 0) {
+    event.optionalFields.forEach((section) => {
+      if (section.title?.trim()) {
+        customTabs.push({
+          path: `${base}/${section.title.toLowerCase().replace(/\s+/g, "-")}`,
+          label: t(section.title),
+        });
+      }
+    });
+  }
 
-      { path: "/tournaments/blue-marlin-cove-championship/gallery", label: t('gallery')  },
-    ],
-    chubClayInvitational: [
-      { path: "/tournaments/chub-cay-invitational-2025", label: t('information') },
-      { path: "/tournaments/chub-cay-invitational-2025/rules", label: t('rules') },
-      {
-        path: "/tournaments/chub-cay-invitational-2025/gallery",
-        label: t('gallery') ,
-      },
-      // { path: "/forums", label: "Forum" },
-    ],
-    chubClayOpen: [
-      { path: "/tournaments/chub-cay-open-2025", label: t('information') },
-      { path: "/tournaments/chub-cay-open-2025/rules", label:t('rules') },
-      {
-        path: "/tournaments/chub-cay-open-2025/gallery",
-        label: t('gallery') ,
-      },
-      // { path: "/forums", label: "Forum" },
-    ],
-    chubClayClassic: [
-      { path: "/tournaments/chub-cay-classic-2025", label: t('information') },
-      { path: "/tournaments/chub-cay-classic-2025/rules", label: t('rules') },
-      {
-        path: "/tournaments/chub-cay-classic-2025/gallery",
-        label: t('gallery') ,
-      },
-      // { path: "/forums", label: "Forum" },
-    ],
-
-    westEndMeatFishMania: [
-      { path: `/tournaments/west-end-meatfish-mania`, label: t('information') },
-      { path: "/tournaments/west-end-meatfish-mania/rules", label: t('rules') },
-      {
-        path: "/tournaments/west-end-meatfish-mania/optional",
-        label: t('optional'),
-      },
-      {
-        path: "/tournaments/west-end-meatfish-mania/gallery",
-        label: t('gallery') ,
-      },
-      // { path: "/forums", label: "Forum" },
-    ],
-    burunuBoma: [
-      { path: `/tournaments/burunu-boma`, label: t('information') },
-      { path: "/tournaments/burunu-boma/rules", label: t('rules')},
-      ...(isBurunuRegistered
-        ? [{ path: `/tournaments/burunu-boma/details`, label: t('details') }]
-        : []),
-      // { path: "/forums", label: "Forum" },
-    ],
-  };
-  const selectedLinks = navLinks[links] || [];
   return (
-    <div className="container events-navbar">
+    <div className="container events-navbar ">
       <div className="nav">
         <nav className="navbar navbar-expand-lg">
           <Link className="nav-anchor" to="/">
-            <img src={Logo} alt="flyzone" width="190" />
+            <img src={Logo} alt="logo" width="190" />
           </Link>
-          <button
-            className="navbar-toggler custom-toggler collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarScroll"
-            aria-controls="navbarScroll"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <div className="custom-toggler-icon">
-              <span className="menu-icon">
-                <img src={Menu} alt="Menu" width="50" />
-              </span>
-              <span className="close-icon">
-                <img src={Close} alt="Close" width="30" />
-              </span>
-            </div>
-          </button>
-          {/* Navbar links */}
-          <div className="collapse navbar-collapse" id="navbarScroll">
-            <ul className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
-              <div className="nav-links">
-                {selectedLinks.map((link) => (
+
+          <div className="collapse navbar-collapse">
+            <div className="nav-links ms-auto">
+              {[...tabs, ...customTabs].map((tab) => {
+                const isActive = location.pathname === tab.path;
+                return (
                   <Link
-                    key={link.path}
-                    className={`nav-anchor mx-2 ${location.pathname === link.path ? "active-link" : ""
-                      }`}
-                    to={link.path}
+                    key={tab.path}
+                    to={tab.path}
+                    className={`nav-anchor mx-2 ${
+                      isActive ? "active-link" : ""
+                    }`}
                   >
-                    {link.label}
+                    {tab.label}
                   </Link>
-                ))}
-                {links !== "wahoo" && links !== "championship" && links !== "burunuBoma" && (
-                  <a
-                    className={`nav-btn ${location.pathname.includes("masnia")
-                      ? "disabled-button"
-                      : ""
-                      }`}
-                    href={
-                      links === "westEndMeatFishMania"
-                        ? location.pathname.includes("west-end")
-                          ? "/west-end-meat-fish/register/3"
-                          : "/west-end-meat-fish/register/3"
-                        : "/register"
-                    }
-                  >
-                    {t('register')}
-                  </a>
-                )}
-              </div>
-            </ul>
+                );
+              })}
+              {/* {registerLink && (
+                <a
+                  className={`nav-btn  ? "disabled-button" : ""
+                `}
+                  href={registerLink}
+                  // onClick={(e) => {
+                  //   if (isRegistrationClosed) e.preventDefault();
+                  // }}
+                >
+                  {t("register")}
+                </a>
+              )} */}
+              {registerLink && (
+                <Link to={registerLink} state={{ event }} className="nav-btn">
+                  {t("register")}
+                </Link>
+              )}
+            </div>
           </div>
         </nav>
       </div>

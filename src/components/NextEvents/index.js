@@ -178,7 +178,7 @@ const NextEvents = () => {
                 className="btn btn-outline-primary learn-more-btnn"
                 onClick={() => setExpanded(!expanded)}
               >
-                {expanded ? t('showLess') : t('loadMore')}
+                {expanded ? t("showLess") : t("loadMore")}
               </button>
             </div>
           )}
