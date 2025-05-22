@@ -18,7 +18,7 @@ const StyledSelect = styled(Select)`
 
   .react-select__menu {
     font-size: 14px;
-    z-index: 9999;
+    z-index: 999;
   }
 
   .react-select__option {

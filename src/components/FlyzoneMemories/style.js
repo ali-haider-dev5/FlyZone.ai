@@ -82,7 +82,7 @@ export const FlyzoneMemoriesWrpper = Styled.div`
 .memories-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   border-radius: 12px;
 }
     

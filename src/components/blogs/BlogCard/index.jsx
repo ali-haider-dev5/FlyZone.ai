@@ -54,7 +54,7 @@ export const BlogCards = ({
 
       </div>
       <ProfileWrapper>
-        <Avatar size="30" name={profileName} src={profileImg} round={true} />
+        <Avatar name={profileName} src={profileImg} round={true} size="30"/>
         <div className="d-flex flex-column justify-content-center px-2">
           <div className="profile-name">{profileName}</div>
           <div className="date">{date}</div>

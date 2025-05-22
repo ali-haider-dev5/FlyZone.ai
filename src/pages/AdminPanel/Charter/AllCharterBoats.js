@@ -1,95 +1,85 @@
+// CharterYourBoat.js
+
 import React, { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "../../../components/Profile/CharterYourBoat/style";
 import { AddEventWrapper } from "../Tournaments/AddEvent/style";
 import {
   useAllBoatQuery,
+  useAllAvailableBoatQuery,
 } from "../../../features/charterYourBoat/api";
 import { IoMdArrowBack } from "react-icons/io";
-import BoatForm from "../../../components/Profile/CharterYourBoat/BoatForm";
-import CaptainInformation from "../../../components/Profile/CharterYourBoat/CaptainInformation";
-import Select from "../../../components/Select";
-
-import { useSelector } from "react-redux";
-import { selectUser } from "../../../features/user/userSlice";
-import { selectCharterBoats } from "../../../features/charterYourBoat/charterYourBoatSlice";
-import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 import { ToastContainer } from "react-toastify";
+import Select from "../../../components/Select";
+import Button from "../../../components/Button";
+import CaptainInformation from "../../../components/Profile/CharterYourBoat/CaptainInformation";
+import BoatList from "./BoatList";
+import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 
 function CharterYourBoat() {
-  // UI state
-  const [showBoatForm, setShowBoatForm] = useState(false);
   const [showCaptainInfo, setShowCaptainInfo] = useState(false);
   const [selectedBoat, setSelectedBoat] = useState(null);
-  const [getData, setGetData] = useState(null);
-  const [selectedStatus, setSelectedStatus] = useState(null);
+  const [selectedStatus, setSelectedStatus] = useState(null); 
+  const [listType, setListType] = useState("new"); 
 
-  // Redux selectors
-  const { user } = useSelector(selectUser);
-  const charterBoats = useSelector(selectCharterBoats);
+  const {
+    data: allBoatData,
+    error: allBoatError, 
+    refetch: refetchAllBoats,
+  } = useAllBoatQuery();
 
-  // Status options
+  const {
+    data: tournamentBoatData,
+    error: tournamentBoatError, 
+    refetch: refetchTournamentBoats,
+  } = useAllAvailableBoatQuery(undefined, { skip: listType !== "tournament" });
+
+  // Determine the correct data source based on listType
+  const rawListings =
+    listType === "tournament"
+      ? tournamentBoatData?.boatAvailabilityRequest
+      : allBoatData?.listings;
+
+  useEffect(() => {
+    if (listType === "tournament") {
+      refetchTournamentBoats();
+    } else {
+      refetchAllBoats();
+    }
+  }, [listType, refetchTournamentBoats, refetchAllBoats]);
+
   const statusOptions = [
     { id: 0, name: "ALL" },
-    { id: 1, name: "Pending" },
-    { id: 2, name: "Accepted" },
-    { id: 3, name: "Rejected" },
+    { id: 1, name: "pending" },
+    { id: 2, name: "approved" },
+    { id: 3, name: "rejected" },
   ];
 
-
-  const { data: allBoatData, error: boatError, refetch } = useAllBoatQuery();
-
-useEffect(() => {
-  if (boatError) {
-    console.error("Boat API error:", boatError);
-  }
-}, [boatError]);
-
-  // Effect to sync data from queries to local state
-  useEffect(() => {
-    if (allBoatData) setGetData(allBoatData);
-  }, [ allBoatData, charterBoats]);
-  // Filter boats by status
-  const filteredBoats = selectedStatus
-    ? getData?.listings?.filter((boat) => boat.status === selectedStatus)
-    : getData?.listings;
-
-  // Map status to CSS class names for styling
-  const getStatusClass = (status) => {
-    switch (status) {
-      case "Rejected":
-        return "status-rejected";
-      case "Pending":
-        return "status-pending";
-      case "Accepted":
-        return "status-accepted";
-      default:
-        return "";
-    }
-  };
-
-  // Prepare options for Select component
-  const userOptions = statusOptions.map((status) => ({
-    value: status.id,
-    label: status.name,
-  }));
-
-  // Handle status filter change
   const handleStatusChange = (selectedOption) => {
     setSelectedStatus(
       selectedOption?.label === "ALL" ? null : selectedOption?.label
     );
   };
 
-  // Show boat details (captain info)
-  const handleSeeDetails = (boat) => {
-    setSelectedBoat(boat);
+  const handleSeeDetails = (boatEntry) => {
+    setSelectedBoat(boatEntry);
     setShowCaptainInfo(true);
   };
 
-  // Go back from captain info view
   const handleBack = () => {
     setShowCaptainInfo(false);
+    setSelectedBoat(null);
   };
+
+  const userOptions = statusOptions.map((status) => ({
+    value: status.id,
+    label: status.name,
+  }));
+
+  const listings = rawListings || [];
+  const filteredData = listings.filter((item) => {
+    const itemStatus = item.status;
+    return selectedStatus ? itemStatus === selectedStatus : true;
+  });
 
   return (
     <>
@@ -103,93 +93,95 @@ useEffect(() => {
 
       <div className="charter-your-boat-banner bg-white rounded mt-4">
         <CharterYourBoatWrapper>
+          <div className="d-flex mx-4 gap-2 mt-4">
+            <Button
+              onClick={() => {
+                setListType("new");
+                setSelectedStatus(null);
+                setShowCaptainInfo(false);
+              }}
+              text="All New Boat List"
+            />
+            <Button
+              onClick={() => {
+                setListType("tournament");
+                setSelectedStatus(null);
+                setShowCaptainInfo(false);
+              }}
+              text="All Tournament Boat List"
+            />
+          </div>
           <AddEventWrapper>
-            {!getData || !getData.listings ? (
-              <div className="charter-your-boats-card d-flex flex-column justify-content-center ">
-                  <div className="charter-your-boats-card-content">
-                    <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center justify-content-center">
-                      <div className="charter-your-boat-img w-100">
-                        <img
-                          src={MyTeamImage}
-                          alt="No boats"
-                          className="w-100"
-                        />
-                      </div>
-                      <div className="charter-your-boat-card-text">
-                        You have no boat to charter.
-                      </div>
-                     
-                    </div>
-                  </div>
+            {showCaptainInfo ? (
+              // ========= CAPTAIN INFO VIEW =========
+              <div className="px-3 py-2">
+                <div
+                  onClick={handleBack}
+                  style={{ cursor: "pointer", width: "fit-content" }}
+                  className="mb-2"
+                >
+                  {" "}
+                  {/* Added margin for spacing */}
+                  <IoMdArrowBack size={24} />
                 </div>
+                <CaptainInformation
+                  boat={selectedBoat}
+                  handleBack={handleBack}
+                  refetchBoats={
+                    listType === "tournament"
+                      ? refetchTournamentBoats
+                      : refetchAllBoats
+                  }
+                  listType={listType}
+                />
+              </div>
             ) : (
-              // Your existing boat list rendering goes here
+              // ========= LIST VIEW (WITH SELECT ALWAYS VISIBLE) =========
               <>
-               {showCaptainInfo ? (
-                  <div className="px-3 py-2">
-                    <div onClick={handleBack} style={{ cursor: "pointer" }}>
-                      <IoMdArrowBack size={24} />
-                    </div>
-                    <CaptainInformation
-                      boat={selectedBoat}
-                      handleBack={handleBack}
-                      refetchBoats={refetch}
-                    />
-                  </div>
-                ) : (
-                  <>
-                    <div className="d-flex justify-content-end p-4">
-                      <Select
-                        options={userOptions}
-                        value={userOptions.find((option) => option.label === (selectedStatus || "ALL"))}
-                        onChange={handleStatusChange}
-                        placeholder="Choose Status..."
-                      />
-                    </div>
-                    <div className="d-flex flex-column">
-                      <div className="charter-your-boat-card d-flex flex-column justify-content-center">
-                        <div className="charter-your-boat-container mb-2 bg-transparent d-flex flex-column flex-lg-row gap-4 flex-wrap justify-content-center align-content-center">
-                          {filteredBoats && filteredBoats?.length > 0 ? (
-                            filteredBoats.map((boat) => (
-                              <div key={boat.id}>
-                                <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative">
-                                  <div className="charter-your-boat-img-card">
-                                    <img src={boat.images[0]} alt="Boat" />
-                                  </div>
-                                  <div className="charter-your-boat-name d-flex flex-column w-100">
-                                    <div className="charter-your-boat-row d-flex justify-content-between">
-                                      <div>{boat.boatName}</div>
-                                      <div
-                                        className={`charter-your-boat-date ${getStatusClass(
-                                          boat.status
-                                        )}`}
-                                      >
-                                        {boat.status}
-                                      </div>
-                                    </div>
-                                    <div
-                                      className="charter-your-boat-details"
-                                      style={{
-                                        cursor: "pointer",
-                                        color: "#0584fa",
-                                      }}
-                                      onClick={() => handleSeeDetails(boat)}
-                                    >
-                                      See Details Here
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            ))
-                          ) : (
-                            <div className="no-boat-found-text text-center p-4">
-                              No boat found.
-                            </div>
-                          )}
+                <div className="d-flex justify-content-end p-4">
+                  <Select
+                    options={userOptions}
+                    value={userOptions.find(
+                      (option) => option.label === (selectedStatus || "ALL")
+                    )}
+                    onChange={handleStatusChange}
+                    placeholder="Choose Status..."
+                  />
+                </div>
+
+                {!filteredData || filteredData.length === 0 ? (
+                  <div className="charter-your-boats-card d-flex flex-column justify-content-center">
+                    <div className="charter-your-boats-card-content">
+                      <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center justify-content-center">
+                        <div
+                          className="charter-your-boat-img w-100"
+                          style={{
+                            maxWidth: "200px",
+                            margin: "0 auto 20px auto",
+                          }}
+                        >
+                          <img
+                            src={MyTeamImage}
+                            alt="No boats found"
+                            className="w-100 h-auto"
+                          />{" "}
+                        </div>
+                        <div className="charter-your-boat-card-text text-center">
+                          {selectedStatus && listings.length > 0 
+                            ? `No boats match the status "${selectedStatus}".`
+                            : listType === "new"
+                            ? "You have no new boats to charter."
+                            : "You have no tournament boats to charter."}
                         </div>
                       </div>
                     </div>
-                  </>
+                  </div>
+                ) : (
+                  <BoatList
+                    boats={filteredData}
+                    onSeeDetails={handleSeeDetails}
+                    listType={listType}
+                  />
                 )}
               </>
             )}

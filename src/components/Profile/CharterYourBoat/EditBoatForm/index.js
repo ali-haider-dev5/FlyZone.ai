@@ -67,7 +67,6 @@ function EditBoatForm({ eventInfo , handleBack }) {
       fishTypes: eventInfo?.fishTypes || [],
       fishingTechniques: eventInfo?.fishingTechniques || [],
       amenities: eventInfo?.amenities || [],
-      pricing: eventInfo?.pricing || "",
       comments: eventInfo?.comments || "",
     },
   });
@@ -99,7 +98,6 @@ function EditBoatForm({ eventInfo , handleBack }) {
 
   const onSubmit = async (data) => {
     const eventIds = selectedOption ? [selectedOption.value] : [];
-    console.log(eventIds);
 
     try {
       const payload = {
@@ -213,7 +211,7 @@ function EditBoatForm({ eventInfo , handleBack }) {
           </div>
         </div>
 
-        <div className="row p-4 pt-0">
+        {/* <div className="row p-4 pt-0">
           <div className="col-md-12">
             <h5>Available For</h5>
             <Select
@@ -225,7 +223,7 @@ function EditBoatForm({ eventInfo , handleBack }) {
               disableWidth={true}
             />
           </div>
-        </div>
+        </div> */}
 
         <div className="row p-4 pt-0">
           <div className="col-md-12">
@@ -331,13 +329,13 @@ function EditBoatForm({ eventInfo , handleBack }) {
         </div>
 
         <div className="row p-4 pt-0">
-          <div className="col-md-12">
+          {/* <div className="col-md-12">
             <h5>Pricing</h5>
             <InputField
               placeholder="Enter Rental Price"
               extraProps={register("pricing")}
             />
-          </div>
+          </div> */}
           <div className="col-md-12">
             <h5>Any Comments?</h5>
             <InputField

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { InputWrapper } from "../../../../pages/AdminPanel/Tournaments/AddEvent/style";
 import { FileUpload } from "../../../../components/FileUpload/index";
 import { useForm } from "react-hook-form";
@@ -7,25 +7,36 @@ import { Stepper } from "react-form-stepper";
 import { IoMdArrowBack } from "react-icons/io";
 import { useCreateBoatMutation } from "../../../../features/charterYourBoat/api";
 import Select from "../../../../components/Select";
-import { useSelector } from "react-redux";
+import { useSelector , useDispatch } from "react-redux";
 import { selectUser } from "../../../../features/user/userSlice";
 import { ToastContainer, toast } from "react-toastify";
 import { setCharterBoats } from "../../../../features/charterYourBoat/charterYourBoatSlice";
-import { useDispatch } from "react-redux";
+import { getValidationSchema } from "../../../../utils/validationSchema";
+import { yupResolver } from "@hookform/resolvers/yup";
 const InputField = ({
   label,
   type = "text",
   placeholder,
   children,
   extraProps = {},
+  error = null,
 }) => (
   <InputWrapper>
-    <label>{label}</label>
+    <label style={{ color: "inherit" }}>{label}</label>
     {children ? (
       <span className="d-flex gap-3 align-items-center">{children}</span>
     ) : (
-      <input type={type} placeholder={placeholder} {...extraProps} />
+      <input
+        type={type}
+        placeholder={placeholder}
+        {...extraProps}
+        style={{
+          borderColor: error ? "red" : undefined,
+          outlineColor: error ? "red" : undefined,
+        }}
+      />
     )}
+    {error && <small style={{ color: "red", marginTop: 4 }}>{error}</small>}
   </InputWrapper>
 );
 
@@ -45,22 +56,28 @@ const ScheduleSection = ({ title, children, notVisible }) => (
 );
 
 function BoatForm({ showBoatForm, eventInfo }) {
-  const [formStep, setFormStep] = useState(0);
-  const steps = ["Boat Information", "Availability", "Fishing Info", "Pricing"];
+   const [formStep, setFormStep] = useState(0);
+  const steps = ["Boat Information", "Fishing Info", "Pricing"];
   const [createBoat, { isLoading: isUploading }] = useCreateBoatMutation();
   const dispatch = useDispatch();
   const { user } = useSelector(selectUser);
+  const schema = getValidationSchema("boatForm");
   const [selectedOption, setSelectedOption] = useState(null);
-  
   const userOptions = eventInfo?.map((data) => ({
     value: data.id,
     label: data.name,
-  }));
+  })) || [];
 
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    formState: { errors },
+  } = useForm({ resolver: yupResolver(schema) });
 
-  const { register, handleSubmit } = useForm();
   const [imageUrl, setImageUrl] = useState([]);
-  const TOTAL_STEPS = 4;
+  const TOTAL_STEPS = 3
+
   const handleImageUpload = (uploaded) => {
     if (Array.isArray(uploaded)) {
       setImageUrl(uploaded);
@@ -90,7 +107,7 @@ function BoatForm({ showBoatForm, eventInfo }) {
           showBoatForm(false);
         }
       } catch (err) {
-        toast.error("Upload failed:", err.message);
+        toast.error("Upload failed: " + err.message);
       }
     }
   };
@@ -98,9 +115,39 @@ function BoatForm({ showBoatForm, eventInfo }) {
   const nextStep = () => {
     setFormStep((prevStep) => prevStep + 1);
   };
+
   const handleBack = () => {
-    showBoatForm(false);
+    if (formStep === 0) {
+      showBoatForm(false);
+    } else {
+      setFormStep((prevStep) => prevStep - 1);
+    }
   };
+
+  const stepFields = {
+    0: [
+      "boatName",
+      "boatCategory",
+      "capacity",
+      "boatLength",
+      "yearBuilt",
+      "boatManufacturer",
+      "engineModel",
+      "poweredBy",
+      "maxCruisingSpeed",
+    ],
+    1: ["selectedOption"],
+    2: ["fishTypes", "fishingTechniques", "amenities"],
+    3: ["pricing", "comments"],
+  };
+
+  const handleContinue = async () => {
+    const valid = await trigger(stepFields[formStep]);
+    if (valid) {
+      setFormStep((prev) => prev + 1);
+    }
+  };
+
 
   return (
     <>
@@ -149,14 +196,15 @@ function BoatForm({ showBoatForm, eventInfo }) {
         {formStep >= 0 && (
           <div className="row">
             <div className="col-md-6">
-              <div className="p-4">
-                <h5>Basic Information</h5>
+              <div className="p-3 pt-1">
+                <h5 className="mb-3">Basic Information</h5>
                 <div className="row">
                   <div className="col-md-6">
                     <InputField
                       label="Boat Name"
                       placeholder="Write Boat Name"
                       extraProps={register("boatName")}
+                      error={errors.boatName?.message}
                     />
                   </div>
                   <div className="col-md-6">
@@ -164,6 +212,7 @@ function BoatForm({ showBoatForm, eventInfo }) {
                       label="Boat Category"
                       placeholder="Sportfishing Boats"
                       extraProps={register("boatCategory")}
+                      error={errors.boatCategory?.message}
                     />
                   </div>
                 </div>
@@ -173,6 +222,7 @@ function BoatForm({ showBoatForm, eventInfo }) {
                       label="Capacity"
                       placeholder="8 Persons"
                       extraProps={register("capacity")}
+                      error={errors.capacity?.message}
                     />
                   </div>
                   <div className="col-md-6">
@@ -180,24 +230,26 @@ function BoatForm({ showBoatForm, eventInfo }) {
                       label="Boat Length"
                       placeholder="32 ft"
                       extraProps={register("boatLength")}
+                      error={errors.boatLength?.message}
                     />
                   </div>
                 </div>
                 <div className="row">
                   <div className="col-md-6">
                     <InputField
+                      type="number"
                       label="Year Built"
                       placeholder="2022"
                       extraProps={register("yearBuilt")}
+                      error={errors.yearBuilt?.message}
                     />
                   </div>
                   <div className="col-md-6">
                     <InputField
                       label="Boat Manufacturer"
                       placeholder="Arabian Craft"
-                      extraProps={register("boatManufacturer", {
-                        required: true,
-                      })}
+                      extraProps={register("boatManufacturer")}
+                      error={errors.boatManufacturer?.message}
                     />
                   </div>
                 </div>
@@ -207,6 +259,7 @@ function BoatForm({ showBoatForm, eventInfo }) {
                       label="Engine Model"
                       placeholder="2022"
                       extraProps={register("engineModel")}
+                      error={errors.engineModel?.message}
                     />
                   </div>
                   <div className="col-md-6">
@@ -214,6 +267,7 @@ function BoatForm({ showBoatForm, eventInfo }) {
                       label="Powered By"
                       placeholder="2 X 150Hp"
                       extraProps={register("poweredBy")}
+                      error={errors.poweredBy?.message}
                     />
                   </div>
                 </div>
@@ -221,43 +275,47 @@ function BoatForm({ showBoatForm, eventInfo }) {
                   label="Max Cruising Speed"
                   placeholder="60 kmh"
                   extraProps={register("maxCruisingSpeed")}
+                  error={errors.maxCruisingSpeed?.message}
                 />
               </div>
             </div>
 
-            <div className="col-md-6 bg-white">
-              <ScheduleSection
-                title="Upload Photo"
-                notVisible
-                className=" bg-white"
-              >
-                <FileUpload
+            <div className="col-md-5">
+             <label className="fw-semibold fs-5">Upload Photo</label>
+             <FileUpload
                   isMulti={true}
                   onImageUploaded={handleImageUpload}
                 />
-              </ScheduleSection>
+              {/* <ScheduleSection
+                title=""
+                notVisible
+                className=" bg-white"
+              >
+                 
+              </ScheduleSection> */}
             </div>
           </div>
         )}
-        {formStep >= 1 && (
+        {/* {formStep >= 1 && (
           <>
             <div className="row p-4 pt-0">
               <div className="col-md-12">
                 <h5>Available For</h5>
-                <Select
-                isMulti={false}
+                <Select3
+                  isMulti={false}
                   options={userOptions}
                   value={selectedOption}
                   onChange={setSelectedOption}
                   placeholder="Choose events"
                   disableWidth={true}
+                  className="z-3"
                 />
               </div>
             </div>
           </>
-        )}
+        )} */}
 
-        {formStep >= 2 && (
+        {formStep >= 1 && (
           <>
             <div className="row p-4 pt-0">
               <div className="col-md-12">
@@ -356,34 +414,47 @@ function BoatForm({ showBoatForm, eventInfo }) {
             </div>
           </>
         )}
-        {formStep >= 3 && (
+        {formStep >= 2 && (
           <>
             <div className="row p-4 pt-0">
-              <div className="col-md-12">
+              {/* <div className="col-md-12">
                 <h5>Pricing</h5>
                 <InputField
+                  type="number"
                   placeholder="Enter Rental Price"
                   extraProps={register("pricing")}
+                  error={errors.pricing?.message}
                 />
-              </div>
+              </div> */}
               <div className="col-md-12">
                 <h5>Any Comments?</h5>
                 <InputField
                   placeholder="Write anything you want to say about this."
                   extraProps={register("comments")}
+                  error={errors.comments?.message}
                 />
               </div>
             </div>
           </>
         )}
         <div className="see-boats justify-content-center">
+          {formStep < TOTAL_STEPS - 1 && (
         <button
-            type="submit"
-            disabled={isUploading}
-          >
-            {formStep === TOTAL_STEPS - 1 ? "Submit" : "Continue"}
-          </button>
-
+          type="button"
+          onClick={handleContinue}
+          disabled={isUploading}
+        >
+          Continue
+        </button>
+      )}
+      {formStep === TOTAL_STEPS - 1 && (
+        <button
+          type="submit"
+          disabled={isUploading}
+        >
+          {isUploading ? "Submitting..." : "Submit"}
+        </button>
+      )}
         </div>
       </form>
       <ToastContainer />
