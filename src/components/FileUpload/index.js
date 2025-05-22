@@ -96,7 +96,7 @@ export const FileUpload = ({ onImageUploaded, isMulti, defaultImages }) => {
     <div>
       <div
         {...getRootProps()}
-        className={`mt-4 ${isDragActive ? "bg-gray-100" : "bg-white"}`}
+        className={`mt-3 ${isDragActive ? "bg-gray-100" : "bg-white"}`}
       >
         <input {...getInputProps()} />
         <div className="upload-box text-center">

@@ -107,7 +107,7 @@ const AddEventWrapper = Styled.div`
   padding: 4px 10px;
 }
 
-.status-accepted {
+.status-approved {
   background-color: #d4edda; 
   color: #155724;
   font-weight: bold;

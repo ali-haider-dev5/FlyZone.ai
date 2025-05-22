@@ -920,7 +920,7 @@ body {
     font-size: 36.56px;
     text-align: center;
   }
-  a{
+  a {
     text-decoration: none !important;
   }
   span {
@@ -2343,7 +2343,7 @@ body {
   border-radius: 10.99px;
 }
 
-.table-responsive{
+.table-responsive {
   overflow-x: auto;
   height: 100%;
 }
@@ -3689,10 +3689,10 @@ input:checked + .slider:before {
 
 .service-image {
   object-fit: cover;
-  height:100%;
-  max-width:100%;
-  width:100%;
-  border-radius:16px;
+  height: 100%;
+  max-width: 100%;
+  width: 100%;
+  border-radius: 16px;
 }
 .service-image-wrapper {
   height: 100%;
@@ -3780,52 +3780,52 @@ input:checked + .slider:before {
   padding: 8px 20px;
   border-radius: 6px;
 }
-.btn-text{
+.btn-text {
   color: #0584fa;
   font-size: 14px;
   margin-top: 24px;
   margin-bottom: 24px;
 }
-.btn-text:hover{
+.btn-text:hover {
   box-shadow: none;
-  transform:0
+  transform: 0;
 }
-.like-button{
+.like-button {
   background-color: transparent;
   border-radius: 8px;
   padding: 8px 16px;
-  color:#fff;
+  color: #fff;
   display: flex;
-  gap:4px;
+  gap: 4px;
   align-items: center;
 }
-.comment-button{
+.comment-button {
   background-color: #000;
   border-radius: 8px;
   padding: 8px 16px;
-  color:#fff;
+  color: #fff;
   display: flex;
-  gap:4px;
+  gap: 4px;
   align-items: center;
 }
-.comment-button:hover{
+.comment-button:hover {
   background-color: #000;
-  color:#fff;
+  color: #fff;
 }
-.reply-button{
+.reply-button {
   background-color: #000;
   border-radius: 4px;
   padding: 4px 16px;
-  color:#fff;
+  color: #fff;
   display: flex;
-  gap:4px;
+  gap: 4px;
   align-items: center;
 }
-.like-button:hover{
+.like-button:hover {
   background-color: #000;
-  color:#fff;
+  color: #fff;
 }
-.white-box{
+.white-box {
   width: 24px;
   height: 24px;
   background-color: #fff;
@@ -3834,26 +3834,26 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
 }
-.comment-section{
-  background-color: #F5F5F5;
+.comment-section {
+  background-color: #f5f5f5;
   padding: 16px;
   border-radius: 8px;
   position: relative;
 }
-.reply-text-button{
-  font-size:12px;
+.reply-text-button {
+  font-size: 12px;
   cursor: pointer;
   display: inline-block;
-  min-width:30px;
-  padding:2px 16px;
+  min-width: 30px;
+  padding: 2px 16px;
 }
-.reply-text-button:hover{
+.reply-text-button:hover {
   background-color: #000000c4;
   border-radius: 50px;
-  color:#fff;
-  min-width:30px;
+  color: #fff;
+  min-width: 30px;
 }
-.reply-comment{
+.reply-comment {
   border-radius: 8px;
   margin-left: 26px;
 }
@@ -3862,20 +3862,21 @@ input:checked + .slider:before {
   margin-top: 8px;
   margin-bottom: 8px;
 } */
- .cont{
+.cont {
   font-size: 12px;
- }
- .comment-reply p{
+}
+.comment-reply p {
   margin-top: 10px;
   font-size: 14px;
- }
-.box-shadow-added{
-  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+}
+.box-shadow-added {
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
   border-radius: 12px;
   padding: 12px;
   position: relative;
 }
-.delete-comment{
+.delete-comment {
   position: absolute;
   right: 11px;
   width: 24px;
@@ -3885,9 +3886,9 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-    top: 0;
+  top: 0;
 }
-.white-space{
+.white-space {
   white-space: nowrap;
 }
 
@@ -3904,22 +3905,20 @@ input:checked + .slider:before {
 .load-more-btn {
   padding: 8px 20px;
   background-color: white;
-  border: 1px solid #0584FA !important;
+  border: 1px solid #0584fa !important;
   border-radius: 6px;
   font-weight: 600;
   font-size: 11px;
-  color: #0584FA;
-  box-shadow: 0.76px 0px #1018280D !important;
+  color: #0584fa;
+  box-shadow: 0.76px 0px #1018280d !important;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .load-more-btn:hover {
   box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
-  background-color: #0584FA;
+  background-color: #0584fa;
   color: #ffffff;
-
-
 }
 
 .line {
@@ -3928,43 +3927,42 @@ input:checked + .slider:before {
   margin-bottom: 10px;
   color: #344054;
 }
-.upload-image{
-    position: absolute;
-    right: 40px;
-    top: 28px;
+.upload-image {
+  position: absolute;
+  right: 40px;
+  top: 28px;
 }
-.upload-image svg{
-    position: absolute;
-    right: -17px;
-    top: 42px;
-    cursor: pointer;
-    font-size: 24px;
+.upload-image svg {
+  position: absolute;
+  right: -17px;
+  top: 42px;
+  cursor: pointer;
+  font-size: 24px;
 }
-.upload-image input{
-    width: 15px;
-    opacity: 0;
-    height: 10px;
-    top: 49px;
-    position: absolute;
-    cursor: pointer;
+.upload-image input {
+  width: 15px;
+  opacity: 0;
+  height: 10px;
+  top: 49px;
+  position: absolute;
+  cursor: pointer;
 }
-.textarea-comment{
+.textarea-comment {
   resize: none;
 }
-.uploads-image{
+.uploads-image {
   object-fit: cover;
   border-radius: 8px;
 }
-.reply-image{
+.reply-image {
   border-radius: 8px;
   width: 300px;
   height: 300px;
 }
-.padding-left{
+.padding-left {
   padding-left: 72px;
-
 }
-.image-edit-box{
+.image-edit-box {
   width: 100%;
   height: 250px;
   object-fit: contain;
@@ -3982,4 +3980,27 @@ input:checked + .slider:before {
 .like-button.liked {
   background-color: #007bff;
   color: white;
+}
+
+.input-error {
+  border: 1px solid red;
+}
+.btn-available {
+  border-radius: 5px;
+  padding-inline: 20px;
+  border: 0.5px solid #0584fa;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(180deg, #0771ef 0%, #15aafc 100%);
+  outline: none;
+}
+
+.btn-available:hover,
+.btn-available:focus,
+.btn-available:active {
+  color: white;
+  border: 0.5px solid #0584fa;
+  background: linear-gradient(180deg, #0771ef 0%, #15aafc 100%);
+  box-shadow: none;
+  outline: none;
 }
