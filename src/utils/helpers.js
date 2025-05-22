@@ -20,7 +20,6 @@ export const getTokenFromLocalStorage = () => {
   }
 };
 
-
 export const IsAdminLoggedIn = () => {
   const user = JSON.parse(localStorage.getItem("user"));
 
@@ -28,14 +27,8 @@ export const IsAdminLoggedIn = () => {
     return false;
   }
 
-  if (user?.role === "admin") {
-    return true;
-  } else {
-    return false;
-  }
+  return user?.role === "admin";
 };
-
-
 
 export const getCurrentDate = () => {
   const now = new Date();
@@ -59,12 +52,11 @@ export const convertToFormData = (dataObj) => {
   return formData;
 };
 
-
 export const formatDateRange = (startDateStr, endDateStr) => {
   const startDate = new Date(startDateStr);
   const endDate = new Date(endDateStr);
 
-  const month = startDate.toLocaleString('en-US', { month: 'long' });
+  const month = startDate.toLocaleString("en-US", { month: "long" });
   const year = startDate.getFullYear();
 
   const startDay = startDate.getDate();
@@ -77,4 +69,29 @@ export const formatDateRange = (startDateStr, endDateStr) => {
   }
 
   return `${month} ${getOrdinal(startDay)} to ${getOrdinal(endDay)}, ${year}`;
-}
+};
+
+export const formatFullDate = (isoDateStr) => {
+  const date = new Date(isoDateStr);
+
+  const getOrdinalSuffix = (n) => {
+    const s = ["th", "st", "nd", "rd"];
+    const v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  };
+
+  const parts = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  })
+    .formatToParts(date)
+    .reduce((acc, part) => {
+      if (part.type !== "literal") acc[part.type] = part.value;
+      return acc;
+    }, {});
+
+  const dayWithSuffix = getOrdinalSuffix(Number(parts.day));
+  return `${parts.weekday}, ${parts.month} ${dayWithSuffix} ${parts.year}`;
+};

@@ -4,7 +4,7 @@ import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
 import DaySchedule from "../../../components/DaySchedule";
 import { useLocation } from "react-router-dom";
-import { formatDateRange } from "../../../utils/helpers";
+import { formatDateRange, formatFullDate } from "../../../utils/helpers";
 import { useTranslation } from "react-i18next";
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 import { useEvent } from "./EventContext";
@@ -29,7 +29,6 @@ const EventInformation = () => {
       try {
         const response = await fetchBySlug(slug).unwrap();
 
-        console.log("Event response", response);
         if (response?.success && response.tournament) {
           setEvent(response.tournament);
         }
@@ -86,13 +85,17 @@ const EventInformation = () => {
               {validScheduleItems.length >= 2 && (
                 <DaySchedule
                   title="Schedule Of Events"
-                  date={validScheduleItems[0]?.value}
-                  events={validScheduleItems.map((item) => ({
-                    time: (
-                      <span dangerouslySetInnerHTML={{ __html: item.label }} />
-                    ),
-                    text: item.label,
-                  }))}
+                  date={formatDateRange(event.startDate, event.endDate)}
+                  events={validScheduleItems
+                    .filter((item) => item.label !== "Date")
+                    .map((item) => ({
+                      time: (
+                        <span
+                          dangerouslySetInnerHTML={{ __html: item.value }}
+                        />
+                      ),
+                      text: item.label,
+                    }))}
                 />
               )}
 
@@ -120,7 +123,7 @@ const EventInformation = () => {
                     <DaySchedule
                       key={idx}
                       title={`Day ${idx + 1} Fishing`}
-                      date={day.date}
+                      date={formatFullDate(day.date)}
                       events={validEvents}
                     />
                   ) : null;
