@@ -16,6 +16,7 @@ export { default as WahooOpenGallery } from "./Events/WahoOpen/Gallery";
 export { default as EventInformation } from "./Events/DynamicEvent/Information";
 export { default as EventRules } from "./Events/DynamicEvent/Rules";
 export { default as EventGallery } from "./Events/DynamicEvent/Gallery";
+export { default as EventOptional } from "./Events/DynamicEvent/DynamicOptional";
 
 // ChampionShip
 export { default as ChampionShip } from "./Events/ChampionShip/ChampionShip";

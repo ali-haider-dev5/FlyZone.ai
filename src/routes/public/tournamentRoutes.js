@@ -21,14 +21,10 @@ const EventRules = lazy(() =>
 );
 const EventOptional = lazy(() =>
   import("../../pages").then((module) => ({
-    default: module.DynamicEventOptional,
+    default: module.EventOptional,
   }))
 );
-const EventResortAndMarina = lazy(() =>
-  import("../../pages").then((module) => ({
-    default: module.DynamicEventResortAndMarina,
-  }))
-);
+
 const TeamDetails = lazy(() =>
   import("../../pages").then((module) => ({ default: module.TeamDetails }))
 );
@@ -86,7 +82,7 @@ const TournamentRoutes = () => (
       path="/tournaments/:slug/:customField"
       element={
         <EventProvider>
-          <EventResortAndMarina />
+          <EventOptional />
         </EventProvider>
       }
     />

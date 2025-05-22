@@ -1,26 +1,29 @@
-import { useState, useCallback  , useEffect} from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useDropzone } from "react-dropzone";
 import UploadIcon from "../../assets/icons/upload-file-icon.svg";
 import { useUploadImageMutation } from "../../features/user/api";
 
-export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
+export const FileUpload = ({ onImageUploaded, isMulti, defaultImages }) => {
   const [uploadImage, { isLoading: isUploading }] = useUploadImageMutation();
   const token = localStorage.getItem("authToken");
 
   const [preview, setPreview] = useState(isMulti ? [] : null);
 
   useEffect(() => {
-    if (!defaultImages || (Array.isArray(defaultImages) && defaultImages.length === 0)) {
-      return; // do nothing if defaultImages is undefined or empty
+    if (
+      !defaultImages ||
+      (Array.isArray(defaultImages) && defaultImages.length === 0)
+    ) {
+      return;
     }
-  
+
     if (isMulti) {
       setPreview(defaultImages);
     } else {
       setPreview(defaultImages?.[0] || null);
     }
   }, [defaultImages, isMulti]);
-  
+
   const onDrop = useCallback(
     async (acceptedFiles) => {
       if (!acceptedFiles || acceptedFiles.length === 0) return;
@@ -117,7 +120,7 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
 
           <div className="d-flex gap-2">
             <img src={UploadIcon} alt="upload-icon" />
-            Drag and Drop Files here or{' '}
+            Drag and Drop Files here or{" "}
             <span className="choose-file cursor-pointer">choose file</span>
           </div>
         </div>
@@ -147,7 +150,7 @@ export const FileUpload = ({ onImageUploaded, isMulti , defaultImages }) => {
 
       {!isMulti && preview && (
         <div className="mt-4 text-sm text-green-600">
-          Uploaded Image URL: {' '}
+          Uploaded Image URL:{" "}
           <a href={preview} target="_blank" rel="noopener noreferrer">
             {preview}
           </a>

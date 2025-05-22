@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
+import { useEffect } from "react";
 import EventsNavbar from "../../../components/EventsNavbar";
 import EventInformationBg from "../../../assets/images/event-informat-bg.png";
 import TournamentInfo from "../../../components/TornamentInfo";
@@ -28,6 +28,8 @@ const EventInformation = () => {
     const loadEvent = async () => {
       try {
         const response = await fetchBySlug(slug).unwrap();
+
+        console.log("Event response", response);
         if (response?.success && response.tournament) {
           setEvent(response.tournament);
         }
@@ -37,8 +39,6 @@ const EventInformation = () => {
     };
     loadEvent();
   }, [slug]);
-
-  console.log("Events", event);
 
   if (!event) {
     return (
@@ -87,12 +87,12 @@ const EventInformation = () => {
                 <DaySchedule
                   title="Schedule Of Events"
                   date={validScheduleItems[0]?.value}
-                  events={validScheduleItems
-                    .slice(1, 3) // Only take next two valid ones
-                    .map((item) => ({
-                      time: item.value,
-                      text: item.label,
-                    }))}
+                  events={validScheduleItems.map((item) => ({
+                    time: (
+                      <span dangerouslySetInnerHTML={{ __html: item.label }} />
+                    ),
+                    text: item.label,
+                  }))}
                 />
               )}
 
@@ -137,8 +137,13 @@ const EventInformation = () => {
                   <strong>Awards Ceremony: </strong>
                   {event.awardsCeremony
                     .filter((item) => item?.value?.trim())
-                    .map((item) => item.value)
-                    .join(", ")}
+                    .map((item, index) => (
+                      <div
+                        key={index}
+                        className="text-black"
+                        dangerouslySetInnerHTML={{ __html: item.value }}
+                      />
+                    ))}
                 </p>
               </div>
             )}
@@ -154,9 +159,10 @@ const EventInformation = () => {
               {event.dinnerCeremony
                 .filter((item) => item?.value?.trim())
                 .map((item, index) => (
-                  <p key={index} className="award-text">
-                    {item.value}
-                  </p>
+                  <div
+                    key={index}
+                    dangerouslySetInnerHTML={{ __html: item.value }}
+                  />
                 ))}
             </div>
           </div>

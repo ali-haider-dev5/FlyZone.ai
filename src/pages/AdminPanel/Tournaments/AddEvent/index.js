@@ -12,10 +12,11 @@ import { FileUpload } from "../../../../components/FileUpload/index";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import Modal from "../../../../components/Modal";
 import AddFieldModalContent from "../../../../components/Tournament/AddFieldModalContent";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
-import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import DynamicFields from "../../../../components/Tournament/DynamicInputFields";
 import AddCustomSectionModal from "../../../../components/Tournament/CustomSectionModal";
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import { EditorWrapper } from "./style";
 // Input Field
 export const InputField = ({
   label,
@@ -48,7 +49,14 @@ const TimeInput = ({ label, placeholder, extraProps = {} }) => (
 );
 
 // Schedule Wrapper
-const ScheduleSection = ({ title, children, notVisible, onAdd, onRemove }) => (
+const ScheduleSection = ({
+  title,
+  children,
+  notVisible,
+  onAdd,
+  onRemove,
+  isCustom = false,
+}) => (
   <div className="event-box">
     <h5>{title}</h5>
     {children}
@@ -57,9 +65,11 @@ const ScheduleSection = ({ title, children, notVisible, onAdd, onRemove }) => (
         <div className="cursor-pointer" onClick={onAdd}>
           <FiPlus /> Add Information
         </div>
-        <div className="text-underline" onClick={onRemove}>
-          Remove Section
-        </div>
+        {isCustom && (
+          <div className="text-underline" onClick={onRemove}>
+            Remove Section
+          </div>
+        )}
       </div>
     )}
   </div>
@@ -137,6 +147,7 @@ const Index = () => {
   const [showAwardsModal, setShowAwardsModal] = useState(false);
   const [dinnerCustomFields, setDinnerCustomFields] = useState([]);
   const [rulesCustomFields, setRulesCustomFields] = useState([]);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDinnerModal, setShowDinnerModal] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
@@ -144,6 +155,8 @@ const Index = () => {
   const [eventLogo, setEventLogo] = useState("");
   const [customSections, setCustomSections] = useState([]);
   const [showCustomSectionModal, setShowCustomSectionModal] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState(null);
+  const [showCustomFieldModal, setShowCustomFieldModal] = useState(false);
 
   const [eventDays, setEventDays] = useState([
     {
@@ -175,13 +188,7 @@ const Index = () => {
   const [rules, setRules] = useState({
     description: "",
   });
-  const {
-    register,
-    handleSubmit,
-    reset,
-    watch,
-    formState: { errors },
-  } = useForm({
+  const { register, handleSubmit, reset, watch, setValue } = useForm({
     mode: "onChange",
   });
   const pathSegments = location.pathname.split("/");
@@ -249,24 +256,6 @@ const Index = () => {
         parentTournament: tournamentId,
         imageURL: eventLogo,
         tournamentImageURL: tournamentLogo,
-        scheduleOfEvents: [
-          {
-            label: "Date",
-            value: schedule.date,
-          },
-          {
-            label: "Registration and Bag Pick up Time",
-            value: schedule.registrationTime,
-          },
-          {
-            label: "Captain’s Meeting",
-            value: schedule.captainsMeetingTime,
-          },
-          ...scheduleCustomFields.map(({ label, value }) => ({
-            label,
-            value,
-          })),
-        ],
         eventDays: eventDays.map((day) => ({
           date: day.date,
           linesIn: day.linesIn,
@@ -274,36 +263,85 @@ const Index = () => {
           boatsBack: day.boatsBack,
           scaleOpen: day.scaleOpen,
         })),
+
+        scheduleOfEvents: [
+          {
+            label: "Date",
+            value: schedule.date,
+            inputType: "date",
+          },
+          {
+            label: "Registration and Bag Pick up Time",
+            value: schedule.registrationTime,
+            inputType: "input",
+          },
+          {
+            label: "Captain’s Meeting",
+            value: schedule.captainsMeetingTime,
+            inputType: "input",
+          },
+          ...scheduleCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
+        ],
+
         awardsCeremony: [
           {
             label: "Time",
             value: awardsTime,
+            inputType: "input",
           },
-          ...awardsCustomFields.map(({ label, value }) => ({ label, value })),
+          ...awardsCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
         ],
+
         dinnerCeremony: [
           {
             label: "Time",
             value: dinner.time,
+            inputType: "input",
           },
           {
             label: "Description",
             value: dinner.description,
+            inputType: "editor",
           },
-          ...dinnerCustomFields.map(({ label, value }) => ({ label, value })),
+          ...dinnerCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
         ],
+
         rules: [
           {
             label: "Description",
             value: rules.description,
+            inputType: "editor",
           },
-          ...rulesCustomFields.map(({ label, value }) => ({ label, value })),
+          ...rulesCustomFields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
         ],
+        optionalFields: customSections.map((section) => ({
+          title: section.title,
+          fields: section.fields.map(({ label, value, type }) => ({
+            label,
+            value,
+            inputType: type === "editor" ? "editor" : "input",
+          })),
+        })),
       };
 
       const res = await createTournamentEvent(finalPayload).unwrap();
-      console.log(res);
-      if (res.success === true) {
+      if (res?.success === true) {
         toast.success("Event created successfully!");
         reset();
         setTournamentLogo("");
@@ -331,6 +369,7 @@ const Index = () => {
         setDinnerCustomFields([]);
         setRules({ description: "" });
         setRulesCustomFields([]);
+        setCustomSections([]);
       }
     } catch (error) {
       toast.error("All field are required");
@@ -431,6 +470,18 @@ const Index = () => {
     setCustomSections((prev) => [...prev, newSection]);
     setShowCustomSectionModal(false);
   };
+
+  const handleAddCustomField = (newField) => {
+    setCustomSections((prevSections) =>
+      prevSections.map((section) =>
+        section.id === activeSectionId
+          ? { ...section, fields: [...section.fields, newField] }
+          : section
+      )
+    );
+    setShowCustomFieldModal(false);
+    setActiveSectionId(null);
+  };
   return (
     <AddEventWrapper>
       <ToastContainer />
@@ -467,10 +518,104 @@ const Index = () => {
 
               <InputWrapper marginBottom="0">
                 <label>Description</label>
-                <textarea
-                  rows="5"
-                  placeholder="Write description here"
-                  {...register("description")}
+                <CKEditor
+                  editor={ClassicEditor}
+                  data={watch("description") || " "}
+                  config={{
+                    placeholder: "Write description here...",
+                    heading: {
+                      options: [
+                        {
+                          model: "paragraph",
+                          title: "Paragraph",
+                          class: "ck-heading_paragraph",
+                        },
+                        {
+                          model: "heading1",
+                          view: "h1",
+                          title: "Heading 1",
+                          class: "ck-heading_heading1",
+                        },
+                        {
+                          model: "heading2",
+                          view: "h2",
+                          title: "Heading 2",
+                          class: "ck-heading_heading2",
+                        },
+                        {
+                          model: "heading3",
+                          view: "h3",
+                          title: "Heading 3",
+                          class: "ck-heading_heading3",
+                        },
+                        {
+                          model: "heading4",
+                          view: "h4",
+                          title: "Heading 4",
+                          class: "ck-heading_heading4",
+                        },
+                        {
+                          model: "heading5",
+                          view: "h5",
+                          title: "Heading 5",
+                          class: "ck-heading_heading5",
+                        },
+                        {
+                          model: "heading6",
+                          view: "h6",
+                          title: "Heading 6",
+                          class: "ck-heading_heading6",
+                        },
+                      ],
+                    },
+                    toolbar: [
+                      "undo",
+                      "redo",
+                      "|",
+                      "heading",
+                      "|",
+                      "bold",
+                      "italic",
+                      "|",
+                      "link",
+                      "|",
+                      "bulletedList",
+                      "numberedList",
+                      "|",
+                      "blockQuote",
+                      "|",
+                      "insertTable",
+                      "|",
+                      "outdent",
+                      "indent",
+                      "|",
+                      "alignment",
+                      "|",
+                      "formatPainter",
+                      "|",
+                      "mediaEmbed",
+                    ],
+                    removePlugins: [
+                      "Image",
+                      "ImageCaption",
+                      "ImageStyle",
+                      "ImageToolbar",
+                      "ImageUpload",
+                      "ImageInsert",
+                      "Base64UploadAdapter",
+                      "CKFinderUploadAdapter",
+                      "EasyImage",
+                      "CKBox",
+                      "CKFinder",
+                    ],
+                  }}
+                  onReady={(editor) => {
+                    editor.ui.view.editable.element.style.minHeight = "125px";
+                  }}
+                  onChange={(_, editor) => {
+                    const html = editor.getData();
+                    setValue("description", html);
+                  }}
                 />
               </InputWrapper>
             </div>
@@ -549,7 +694,6 @@ const Index = () => {
       )}
 
       {/* Event Days */}
-
       <div className="event-box">
         <div className="d-flex justify-content-between mb-3">
           <h5>Event Days</h5>
@@ -617,12 +761,102 @@ const Index = () => {
           />
           <InputWrapper marginBottom="0">
             <label>Description</label>
-            <textarea
-              rows="5"
-              placeholder="Write Event Name Here"
-              value={dinner.description}
-              onChange={(e) =>
-                handleDinnerChange("description", e.target.value)
+            <CKEditor
+              editor={ClassicEditor}
+              data={dinner.description || ""}
+              config={{
+                placeholder: "Write Dinner Description Here",
+                heading: {
+                  options: [
+                    {
+                      model: "paragraph",
+                      title: "Paragraph",
+                      class: "ck-heading_paragraph",
+                    },
+                    {
+                      model: "heading1",
+                      view: "h1",
+                      title: "Heading 1",
+                      class: "ck-heading_heading1",
+                    },
+                    {
+                      model: "heading2",
+                      view: "h2",
+                      title: "Heading 2",
+                      class: "ck-heading_heading2",
+                    },
+                    {
+                      model: "heading3",
+                      view: "h3",
+                      title: "Heading 3",
+                      class: "ck-heading_heading3",
+                    },
+                    {
+                      model: "heading4",
+                      view: "h4",
+                      title: "Heading 4",
+                      class: "ck-heading_heading4",
+                    },
+                    {
+                      model: "heading5",
+                      view: "h5",
+                      title: "Heading 5",
+                      class: "ck-heading_heading5",
+                    },
+                    {
+                      model: "heading6",
+                      view: "h6",
+                      title: "Heading 6",
+                      class: "ck-heading_heading6",
+                    },
+                  ],
+                },
+                toolbar: [
+                  "undo",
+                  "redo",
+                  "|",
+                  "heading",
+                  "|",
+                  "bold",
+                  "italic",
+                  "|",
+                  "link",
+                  "|",
+                  "bulletedList",
+                  "numberedList",
+                  "|",
+                  "blockQuote",
+                  "|",
+                  "insertTable",
+                  "|",
+                  "outdent",
+                  "indent",
+                  "|",
+                  "alignment",
+                  "|",
+                  "formatPainter",
+                  "|",
+                  "mediaEmbed",
+                ],
+                removePlugins: [
+                  "Image",
+                  "ImageCaption",
+                  "ImageStyle",
+                  "ImageToolbar",
+                  "ImageUpload",
+                  "ImageInsert",
+                  "Base64UploadAdapter",
+                  "CKFinderUploadAdapter",
+                  "EasyImage",
+                  "CKBox",
+                  "CKFinder",
+                ],
+              }}
+              onReady={(editor) => {
+                editor.ui.view.editable.element.style.minHeight = "125px";
+              }}
+              onChange={(_, editor) =>
+                handleDinnerChange("description", editor.getData())
               }
             />
           </InputWrapper>
@@ -651,11 +885,103 @@ const Index = () => {
         >
           <InputWrapper marginBottom="0">
             <label>Description</label>
-            <textarea
-              rows="5"
-              placeholder="Write Rules Here"
-              value={rules.description}
-              onChange={(e) => handleRulesChange("description", e.target.value)}
+            <CKEditor
+              editor={ClassicEditor}
+              data={rules.description || ""}
+              config={{
+                placeholder: "Write Rules Here",
+                heading: {
+                  options: [
+                    {
+                      model: "paragraph",
+                      title: "Paragraph",
+                      class: "ck-heading_paragraph",
+                    },
+                    {
+                      model: "heading1",
+                      view: "h1",
+                      title: "Heading 1",
+                      class: "ck-heading_heading1",
+                    },
+                    {
+                      model: "heading2",
+                      view: "h2",
+                      title: "Heading 2",
+                      class: "ck-heading_heading2",
+                    },
+                    {
+                      model: "heading3",
+                      view: "h3",
+                      title: "Heading 3",
+                      class: "ck-heading_heading3",
+                    },
+                    {
+                      model: "heading4",
+                      view: "h4",
+                      title: "Heading 4",
+                      class: "ck-heading_heading4",
+                    },
+                    {
+                      model: "heading5",
+                      view: "h5",
+                      title: "Heading 5",
+                      class: "ck-heading_heading5",
+                    },
+                    {
+                      model: "heading6",
+                      view: "h6",
+                      title: "Heading 6",
+                      class: "ck-heading_heading6",
+                    },
+                  ],
+                },
+                toolbar: [
+                  "undo",
+                  "redo",
+                  "|",
+                  "heading",
+                  "|",
+                  "bold",
+                  "italic",
+                  "|",
+                  "link",
+                  "|",
+                  "bulletedList",
+                  "numberedList",
+                  "|",
+                  "blockQuote",
+                  "|",
+                  "insertTable",
+                  "|",
+                  "outdent",
+                  "indent",
+                  "|",
+                  "alignment",
+                  "|",
+                  "formatPainter",
+                  "|",
+                  "mediaEmbed",
+                ],
+                removePlugins: [
+                  "Image",
+                  "ImageCaption",
+                  "ImageStyle",
+                  "ImageToolbar",
+                  "ImageUpload",
+                  "ImageInsert",
+                  "Base64UploadAdapter",
+                  "CKFinderUploadAdapter",
+                  "EasyImage",
+                  "CKBox",
+                  "CKFinder",
+                ],
+              }}
+              onReady={(editor) => {
+                editor.ui.view.editable.element.style.minHeight = "125px";
+              }}
+              onChange={(_, editor) =>
+                handleRulesChange("description", editor.getData())
+              }
             />
           </InputWrapper>
 
@@ -679,44 +1005,167 @@ const Index = () => {
         <ScheduleSection
           key={section.id}
           title={section.title}
+          onAdd={() => {
+            setActiveSectionId(section.id);
+            setShowCustomFieldModal(true);
+          }}
           onRemove={() =>
             setCustomSections((prev) => prev.filter((s) => s.id !== section.id))
           }
         >
           {section.fields.map((field, idx) => (
-            <InputWrapper key={idx}>
-              <label>{field.label}</label>
-              {field.type === "textarea" ? (
-                <textarea
-                  rows="4"
-                  className="form-control"
-                  value={field.value}
-                  onChange={(e) => {
-                    const updatedSections = [...customSections];
-                    updatedSections.find((s) => s.id === section.id).fields[
-                      idx
-                    ].value = e.target.value;
-                    setCustomSections(updatedSections);
-                  }}
-                />
+            <div className="mb-3" key={idx}>
+              {field.type === "editor" ? (
+                <EditorWrapper>
+                  <label>{field.label}</label>
+                  <CKEditor
+                    editor={ClassicEditor}
+                    data={field.value || ""}
+                    config={{
+                      placeholder: `Write ${field.label} Here`,
+                      heading: {
+                        options: [
+                          {
+                            model: "paragraph",
+                            title: "Paragraph",
+                            class: "ck-heading_paragraph",
+                          },
+                          {
+                            model: "heading1",
+                            view: "h1",
+                            title: "Heading 1",
+                            class: "ck-heading_heading1",
+                          },
+                          {
+                            model: "heading2",
+                            view: "h2",
+                            title: "Heading 2",
+                            class: "ck-heading_heading2",
+                          },
+                          {
+                            model: "heading3",
+                            view: "h3",
+                            title: "Heading 3",
+                            class: "ck-heading_heading3",
+                          },
+                          {
+                            model: "heading4",
+                            view: "h4",
+                            title: "Heading 4",
+                            class: "ck-heading_heading4",
+                          },
+                          {
+                            model: "heading5",
+                            view: "h5",
+                            title: "Heading 5",
+                            class: "ck-heading_heading5",
+                          },
+                          {
+                            model: "heading6",
+                            view: "h6",
+                            title: "Heading 6",
+                            class: "ck-heading_heading6",
+                          },
+                        ],
+                      },
+                      toolbar: [
+                        "undo",
+                        "redo",
+                        "|",
+                        "heading",
+                        "|",
+                        "bold",
+                        "italic",
+                        "|",
+                        "link",
+                        "|",
+                        "bulletedList",
+                        "numberedList",
+                        "|",
+                        "blockQuote",
+                        "|",
+                        "insertTable",
+                        "|",
+                        "outdent",
+                        "indent",
+                        "|",
+                        "alignment",
+                        "|",
+                        "formatPainter",
+                        "|",
+                        "mediaEmbed",
+                      ],
+                      removePlugins: [
+                        "Image",
+                        "ImageCaption",
+                        "ImageStyle",
+                        "ImageToolbar",
+                        "ImageUpload",
+                        "ImageInsert",
+                        "Base64UploadAdapter",
+                        "CKFinderUploadAdapter",
+                        "EasyImage",
+                        "CKBox",
+                        "CKFinder",
+                      ],
+                    }}
+                    onReady={(editor) => {
+                      editor.ui.view.editable.element.style.minHeight = "125px";
+                    }}
+                    onChange={(_, editor) => {
+                      const updatedSections = [...customSections];
+                      const targetSection = updatedSections.find(
+                        (s) => s.id === section.id
+                      );
+                      targetSection.fields[idx].value = editor.getData();
+                      setCustomSections(updatedSections);
+                    }}
+                  />
+                </EditorWrapper>
               ) : (
-                <input
-                  type={field.type}
-                  className="form-control"
-                  value={field.value}
-                  onChange={(e) => {
-                    const updatedSections = [...customSections];
-                    updatedSections.find((s) => s.id === section.id).fields[
-                      idx
-                    ].value = e.target.value;
-                    setCustomSections(updatedSections);
+                <InputField
+                  label={field.label}
+                  placeholder={`Write ${field.label} Here`}
+                  extraProps={{
+                    value: field.value,
+                    onChange: (e) => {
+                      const updatedSections = [...customSections];
+                      const targetSection = updatedSections.find(
+                        (s) => s.id === section.id
+                      );
+                      targetSection.fields[idx].value = e.target.value;
+                      setCustomSections(updatedSections);
+                    },
                   }}
                 />
               )}
-            </InputWrapper>
+            </div>
           ))}
         </ScheduleSection>
       ))}
+      <Modal
+        show={showCustomFieldModal}
+        handleClose={() => {
+          setShowCustomFieldModal(false);
+          setActiveSectionId(null);
+        }}
+        onSave={(newField) => {
+          setCustomSections((prev) =>
+            prev.map((section) =>
+              section.id === activeSectionId
+                ? { ...section, fields: [...section.fields, newField] }
+                : section
+            )
+          );
+          setShowCustomFieldModal(false);
+          setActiveSectionId(null);
+        }}
+        header
+        footer={false}
+        headerTitle="Add Custom Field"
+      >
+        <AddFieldModalContent onSave={handleAddCustomField} />
+      </Modal>
 
       <Modal
         show={showCustomSectionModal}
@@ -767,13 +1216,6 @@ const Index = () => {
           )}
         </button>
       </div>
-      {/* <div className="add-divider">
-        <div className="add-divider-left"></div>
-        <button className="btn add-section-button">
-          <FiPlus /> Add Section
-        </button>
-        <div className="add-divider-right"></div>
-      </div> */}
     </AddEventWrapper>
   );
 };

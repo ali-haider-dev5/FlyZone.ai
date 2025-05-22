@@ -149,6 +149,7 @@ const OurPodcast = () => {
   useEffect(() => {
     load();
   }, [load]);
+  
   useEffect(() => {
     if (!selected && all.length) {
       setSelected(all[0]);

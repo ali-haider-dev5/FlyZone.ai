@@ -15,21 +15,12 @@ const EventsNavbar = () => {
     if (!event || !slug) return null;
 
     const westEndSlug = "west-end-meatfish-mania";
-    const chubCaySlugs = new Set([
-      "chub-cay-classic-2025",
-      "chub-cay-open-2025",
-      "chub-cay-invitational-2025",
-    ]);
 
     if (slug === westEndSlug) {
       return `/west-end-meat-fish/register/${event.id}`;
     }
 
-    if (chubCaySlugs.has(slug)) {
-      return `/register`;
-    }
-
-    return null;
+    return `/register`;
   })();
 
   const tabs = [
@@ -56,6 +47,7 @@ const EventsNavbar = () => {
     "eventDays",
     "scheduleOfEvents",
     "rules",
+    "optionalFields",
   ]);
 
   const customTabs = Object.keys(event || {})
@@ -64,6 +56,17 @@ const EventsNavbar = () => {
       path: `${base}/${key.toLowerCase()}`,
       label: t(key),
     }));
+
+  if (event?.optionalFields?.length > 0) {
+    event.optionalFields.forEach((section) => {
+      if (section.title?.trim()) {
+        customTabs.push({
+          path: `${base}/${section.title.toLowerCase().replace(/\s+/g, "-")}`,
+          label: t(section.title),
+        });
+      }
+    });
+  }
 
   return (
     <div className="container events-navbar ">
