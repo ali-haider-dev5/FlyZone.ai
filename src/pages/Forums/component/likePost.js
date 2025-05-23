@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaThumbsUp, FaRegThumbsUp } from "react-icons/fa"; // Thumbs icons
 const LikedButton = ({ commentId, replyId, isLiked, initialCount, onLikeToggle }) => {
-  console.log(replyId,"replyId")
+  console.log(initialCount,"initialCount")
   const [liked, setLiked] = useState(isLiked);
   const [likeCount, setLikeCount] = useState(initialCount);
 
@@ -19,7 +19,7 @@ const LikedButton = ({ commentId, replyId, isLiked, initialCount, onLikeToggle }
       onClick={handleClick}
       style={{
         cursor: liked ? "not-allowed" : "pointer",
-        opacity: liked ? 0.6 : 1,
+        opacity: liked ? 1 : 1,
         userSelect: "none",
       }}
     >

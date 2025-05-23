@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { ToastContainer, toast } from "react-toastify";
 import { uploadImageToServer } from "../../utils/common";
@@ -337,15 +338,24 @@ export default function ForumDetail() {
   return (
     <>
       <ToastContainer />
-      <div className="container layout-space ">
+      <div className="container layout-space add-some-height">
         <div className="page-details">
           <CommentSection comments={comments} user={user} />
           <div className="main-forum-detail1 ">
             <div>
               <div className="d-flex align-items-center gap-3">
                 <div className="d-flex align-items-center gap-2">
-                  <img src={LikeIcon} alt="no-icon" />
-                  <span className="fw-semibold text-dark">910</span>
+                  <LikedButton
+                    commentId={comments.id}
+                    isLiked={comments.likes}
+                    initialCount={comments.likes?.length || 0}
+                    onLikeToggle={(id, liked) => {
+                      if (liked) {
+                        likeComment(id, null); // Like action
+                      }
+                      setRefreshTrigger((prev) => !prev); // Refresh UI
+                    }}
+                  />
                 </div>
                 <div className="divider" />
                 <div
@@ -359,9 +369,12 @@ export default function ForumDetail() {
                     }
                   }}
                 >
-                  <img src={commentIcon} alt="no-icon" />
-                  <span className="fw-semibold text-dark">
-                    {paginatedComments.length}
+                  <span className="d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer">
+                    <img src={commentIcon} alt="no-icon" />
+                    Comment
+                    <span className="fw-semibold text-primary">
+                      {paginatedComments.length}
+                    </span>
                   </span>
                 </div>
               </div>
@@ -649,7 +662,7 @@ export default function ForumDetail() {
                                       ) : (
                                         <div className="d-flex flex-row  justify-content-center align-items-center gap-2">
                                           <Avatar
-                                            src={user?.imageUrl}
+                                            src={reply.user?.imageUrl}
                                             size="40"
                                             name={user?.firstName}
                                             round={true}
@@ -773,36 +786,38 @@ export default function ForumDetail() {
                                           )}
                                         </div>
                                         <div className="d-flex">
-                                        {cmt.user.id === user.id &&
-                                          !reply?.isLikedByCurrentUser && (
-                                            <LikedButton
-                                              commentId={cmt.id}
-                                              replyId={reply.replyId} // Or reply.replyId if that's correct
-                                              isLiked={false}
-                                              initialCount={reply.likes?.length}
-                                              onLikeToggle={(
-                                                commentId,
-                                                liked,
-                                                replyId
-                                              ) => {
-                                                if (liked) {
-                                                  console.log(
-                                                    commentId,
-                                                    replyId,
-                                                    "commentId, replyId"
-                                                  );
-                                                  likeComment(
-                                                    commentId,
-                                                    replyId
-                                                  );
-                                                  setRefreshTrigger(
-                                                    (prev) => !prev
-                                                  );
+                                          {cmt.user.id === user.id &&
+                                            !reply?.isLikedByCurrentUser && (
+                                              <LikedButton
+                                                commentId={cmt.id}
+                                                replyId={reply.replyId} // Or reply.replyId if that's correct
+                                                isLiked={false}
+                                                initialCount={
+                                                  reply.likes?.length
                                                 }
-                                              }}
-                                            />
-                                          )}
-                                      </div>
+                                                onLikeToggle={(
+                                                  commentId,
+                                                  liked,
+                                                  replyId
+                                                ) => {
+                                                  if (liked) {
+                                                    console.log(
+                                                      commentId,
+                                                      replyId,
+                                                      "commentId, replyId"
+                                                    );
+                                                    likeComment(
+                                                      commentId,
+                                                      replyId
+                                                    );
+                                                    setRefreshTrigger(
+                                                      (prev) => !prev
+                                                    );
+                                                  }
+                                                }}
+                                              />
+                                            )}
+                                        </div>
                                       </div>
                                     </div>
                                   </div>

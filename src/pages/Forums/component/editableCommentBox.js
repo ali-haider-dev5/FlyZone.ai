@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import EmojiPicker from "emoji-picker-react";
 
 export default function EditableCommentBox({
   value,
@@ -9,6 +10,12 @@ export default function EditableCommentBox({
   onImageChange,
   updateLabel = "Update",
 }) {
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+
+  const handleEmojiClick = (emojiData) => {
+    onChange(value + emojiData.emoji);
+  };
+
   return (
     <div className="d-flex flex-column gap-2">
       <textarea
@@ -17,6 +24,21 @@ export default function EditableCommentBox({
         onChange={(e) => onChange(e.target.value)}
         rows={3}
       />
+
+      <div>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-secondary"
+          onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+        >
+          😊 Add Emoji
+        </button>
+        {showEmojiPicker && (
+          <div className="mt-2">
+            <EmojiPicker onEmojiClick={handleEmojiClick} />
+          </div>
+        )}
+      </div>
 
       {imagePreview && (
         <img

@@ -1562,9 +1562,7 @@ body {
 .rules-section {
   position: relative;
   padding: 40px 0px;
-  
 }
-
 
 .rules-section .rules-bg {
   position: absolute;
@@ -2918,6 +2916,10 @@ thead.background-row th {
 }
 .layout-space {
   margin-top: 173px;
+}
+.add-some-height{
+  min-height: 560px;
+  margin-bottom: 24px;
 }
 .add-z-index {
   position: relative;

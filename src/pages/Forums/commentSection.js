@@ -1,5 +1,6 @@
 import Avatar from "react-avatar";
 export default function ForumDetail({ comments, user }) {
+  console.log(comments,"comments")
   return (
     <>
       <div className="container layout-space">
@@ -14,7 +15,7 @@ export default function ForumDetail({ comments, user }) {
             <div className="forum-post d-flex flex-column mb-0">
               <div className="thread-section">
                 <Avatar
-                  src={user?.imageUrl}
+                  src={comments.user?.imageUrl}
                   size="40"
                   name={user?.firstName}
                   round={true}
@@ -56,9 +57,10 @@ export default function ForumDetail({ comments, user }) {
               </div>
                   <div className="">
                 <img
-                  src={comments?.user?.imageUrl}
-                  width="400"
+                  src={comments?.mediaUrl}
+                  height="400"
                   alt="thread image"
+                  className="object-fit-contain w-100 "
                 />
               </div>
             </div>

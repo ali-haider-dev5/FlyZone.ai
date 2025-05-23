@@ -162,7 +162,8 @@ export default function SubCategoryTable() {
       setIsUserLoggedIn(!!tokenValidation.token);
     };
     checkLoginStatus();
-  }, []);
+  }, []); 
+  console.log(categories,"categories")
 
   return (
     <>
@@ -214,12 +215,12 @@ export default function SubCategoryTable() {
                         }`}
                       >
                         <div className="forum-column-1">
-                          <h2>{forum.name}</h2>
-                          <p>
+                          <h2>{forum.title}</h2>
+                          {/* <p>
                             {forum.description.length > 70
                               ? forum.description.slice(0, 50) + "..."
                               : forum.description}
-                          </p>
+                          </p> */}
                         </div>
                         <div className="forum-column-2">
                           <h2>
