@@ -73,7 +73,7 @@ const handleConfirmDelete = async () => {
                 category={blog.category || "Uncategorized"}
                 image={blog.titlePhotoUrl || BlogPostImg}
                 headline={blog.heading || "Untitled"}
-                descriptionHtml={blog.descriptionHtml}
+                // descriptionHtml={blog.descriptionHtml}
                 paragraph={blog.shortDescription || ""}
                 editBlog={() => navigate(`/admin-dashboard/blogs/${blog.id}`)}
                 profileImg={blog.user?.imageUrl || ProfileImg}

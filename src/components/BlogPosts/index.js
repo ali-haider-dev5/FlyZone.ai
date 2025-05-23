@@ -17,6 +17,7 @@ import Avatar from "react-avatar";
 import { useDispatch, useSelector } from "react-redux";
 import { useGetAllBlogMutation } from "../../features/blog/api";
 import { setBlogs, selectBlogs } from "../../features/blog/blogPostSlice";
+import NoBlogSvg from '../../assets/images/no-blog.svg';
 
 export const BlogSideCard = ({
   category,
@@ -84,7 +85,7 @@ function BlogPosts() {
   }, [data, dispatch]);
 
   if (isLoading) return <p><Loader /></p>;
-  if (isError || !blogs?.length) return <p>No blogs available</p>;
+  if (isError || !blogs?.length) return <h3 div className="no-blog-box text-center"><img src={NoBlogSvg} /></h3>;
 
   const blogPosts = [...blogs].sort(
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
@@ -95,6 +96,8 @@ function BlogPosts() {
   const remainingPosts = blogPosts.slice(3);
 
   return (
+    <>
+    
     <div className="container-xxl mb-5">
       <div className="d-flex flex-column flex-md-row justify-content-between align-content-center gap-2">
         {firstPost && (
@@ -190,6 +193,7 @@ function BlogPosts() {
         </div>
       </GridWrapper>
     </div>
+    </>
   );
 }
 

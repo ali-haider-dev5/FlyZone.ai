@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import Avatar from "react-avatar";
+import EmojiPicker from 'emoji-picker-react';
 import { BsEmojiWink } from "react-icons/bs";
 import { IoIosAttach } from "react-icons/io";
 
@@ -13,6 +14,22 @@ export default function CommentInput({
   imageHandler,
   placeholder = "Type something...",
 }) {
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+
+  const toggleEmojiPicker = () => {
+    setShowEmojiPicker((prev) => !prev);
+  };
+
+  const handleEmojiClick = (emojiData) => {
+    const emoji = emojiData.emoji;
+    const newValue = value + emoji;
+    onChange({ target: { value: newValue } });
+  };
+  const handleSubmitClick = () => {
+  onSubmit();
+  setShowEmojiPicker(false);
+};
+
   return (
     <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
       <div className="d-flex align-items-start gap-3">
@@ -23,7 +40,7 @@ export default function CommentInput({
           round={true}
         />
         <div className="flex-grow-1 position-relative w-100">
-          <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border">
+          <div className="bg-light comennt-bar d-flex align-items-center px-3 py-2 border position-relative">
             <input
               className="form-control border-0 bg-transparent shadow-none px-0 py-1"
               placeholder={placeholder}
@@ -33,7 +50,7 @@ export default function CommentInput({
               style={{ resize: "none", overflow: "hidden", height: "32px" }}
             />
 
-            <button type="button" className="btn btn-link p-0 ms-2">
+            <button type="button" className="btn btn-link p-0 ms-2" onClick={toggleEmojiPicker}>
               <BsEmojiWink size={18} className="text-dark" />
             </button>
 
@@ -44,12 +61,18 @@ export default function CommentInput({
 
             <button
               className="btn btn-primary send-btn-color ms-2"
-              onClick={onSubmit}
+              onClick={handleSubmitClick}
               disabled={isLoading}
             >
               {isLoading ? "Uploading..." : "Send"}
             </button>
           </div>
+
+          {showEmojiPicker && (
+            <div style={{ position: "absolute", bottom: "50px", right: "10px", zIndex: 1000 }}>
+              <EmojiPicker onEmojiClick={handleEmojiClick} />
+            </div>
+          )}
         </div>
       </div>
     </div>
