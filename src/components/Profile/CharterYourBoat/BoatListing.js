@@ -16,9 +16,7 @@ import { Loader } from "../../Loader";
 import BoatForm from "./BoatForm";
 import { selectCharterBoats } from "../../../features/charterYourBoat/charterYourBoatSlice";
 import MyTeamImage from "../../../assets/images/MyTeamBg.png";
-import OccupiedBoats from "./BoatCard/OccupiedBoats ";
-import FreeToOccupyBoats from "./BoatCard/FreeToOccupyBoats";
-import PendingRequest from "./BoatCard/PendingRequest";
+import AllBoats from "./BoatCard/AllBoats";
 
 function BoatListing({
   type,
@@ -32,7 +30,8 @@ function BoatListing({
   const [getData, setGetData] = useState(null);
   const { user } = useSelector(selectUser);
   const charterBoats = useSelector(selectCharterBoats);
-  const [getAllTournamentEvents, { data: eventData }] = useGetAllTournamentEventForAdminMutation();
+  const [getAllTournamentEvents, { data: eventData }] =
+    useGetAllTournamentEventForAdminMutation();
   const [deleteBoat] = useDeleteBoatMutation();
 
   const {
@@ -56,34 +55,44 @@ function BoatListing({
   useEffect(() => {
     getAllTournamentEvents();
   }, [getAllTournamentEvents]);
-
   useEffect(() => {
     if (eventData?.tournaments) {
-      setEventInfo(eventData.tournaments);
+      setEventInfo(eventData.tournaments); // Assuming setEventInfo is a state setter
     }
 
-    if (getAllBoatError) {
-      const status = getAllBoatError.status;
-      const errorData = getAllBoatError.data;
+    if (allBoatData && allBoatData.listings) {
+      let filteredBoats;
 
-      if (status === 404 || (errorData && errorData.code === 404 && errorData.message === "No boat listings found for that captain")) {
-        setGetData({ listings: [] });
+      if (type === "all") {
+        filteredBoats = allBoatData.listings;
+      } else if (type === "approved") {
+        filteredBoats = allBoatData.listings.filter((boat) => {
+          const boatItselfIsApproved = boat.status === "approved";
+          const hasApprovedAvailabilityRequest =
+            Array.isArray(boat.availabilityRequest) &&
+            boat.availabilityRequest.some(
+              (request) => request.status === "approved"
+            );
+
+          return boatItselfIsApproved && hasApprovedAvailabilityRequest;
+        });
       } else {
-        console.error("Failed to fetch boat listings:", getAllBoatError);
-        setGetData({ listings: [] }); // Also set to empty on other errors to avoid showing stale data
+        filteredBoats = allBoatData.listings.filter(
+          (boat) => boat.status === type
+        );
       }
-    } else if (allBoatData) {
-      setGetData(allBoatData);
-    } else if (!boatLoading && !isFetching && !allBoatData && !getAllBoatError) {
-      setGetData({ listings: [] });
+      setGetData(filteredBoats);
+    } else {
+      setGetData([]);
     }
-  }, [eventData, allBoatData, getAllBoatError, boatLoading, isFetching, charterBoats]);
+  }, [eventData, allBoatData, type, setEventInfo, setGetData]);
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this boat?")) return;
     try {
-      await deleteBoat(id).unwrap();
-      toast.success("Boat Deleted Successfully!");
+      const data = await deleteBoat(id).unwrap();
+      if (data) {
+        toast.success("Boat Deleted Successfully!");
+      }
       refetch();
     } catch (err) {
       toast.error(err?.data?.message || "Failed to delete boat.");
@@ -91,58 +100,43 @@ function BoatListing({
     }
   };
 
-  let listTypeForCaptainInfo;
-  if (type === "pending") {
-    listTypeForCaptainInfo = "tournament";
-  } else {
-    listTypeForCaptainInfo = "new";
-  }
-
-  const occupiedBoatsList = getData?.listings ? getData.listings.filter(b => b.occupied) : [];
-  const freeBoatsList = getData?.listings ? getData.listings.filter(b => !b.occupied) : [];
-
   if (boatLoading && getData === null) {
     return <Loader />;
   }
 
   return (
     <CharterYourBoatWrapper>
-      <ToastContainer />
       <div className="charter-your-boat-banner border-0">
         <AddEventWrapper>
-          {/* General Empty State: Shows if no boats at all for "free" type */}
-          {!showCaptainInfo &&
-            !showBoatForm &&
-            type === "free" && 
-            (!getData?.listings || getData.listings.length === 0) && (
-              <div className="charter-your-boats-card d-flex flex-column justify-content-center">
-                <div className="charter-your-boats-card-content">
-                  <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
-                    <div
-                      className="charter-your-boat-img w-100"
-                      style={{ maxWidth: "200px", margin: "0 auto 20px auto" }}
+          {!showCaptainInfo && !showBoatForm && getData?.length === 0 && (
+            <div className="charter-your-boats-card d-flex flex-column justify-content-center">
+              <div className="charter-your-boats-card-content">
+                <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
+                  <div
+                    className="charter-your-boat-img w-100"
+                    style={{ maxWidth: "200px", margin: "0 auto 20px auto" }}
+                  >
+                    <img
+                      src={MyTeamImage}
+                      alt="No boats"
+                      className="w-100 h-auto"
+                    />
+                  </div>
+                  <div className="charter-your-boat-card-text">
+                    You have no boats listed.
+                  </div>
+                  <div className="see-boats mt-3">
+                    <button
+                      onClick={() => setShowBoatForm(true)}
+                      className="btn "
                     >
-                      <img
-                        src={MyTeamImage}
-                        alt="No boats"
-                        className="w-100 h-auto"
-                      />
-                    </div>
-                    <div className="charter-your-boat-card-text">
-                      You have no boats listed.
-                    </div>
-                    <div className="see-boats mt-3">
-                      <button
-                        onClick={() => setShowBoatForm(true)}
-                        className="btn "
-                      >
-                        Add Your Boat
-                      </button>
-                    </div>
+                      Add Your Boat
+                    </button>
                   </div>
                 </div>
               </div>
-            )}
+            </div>
+          )}
 
           {showBoatForm ? (
             <BoatForm
@@ -169,40 +163,27 @@ function BoatListing({
                   boat={selectedBoat}
                   handleBack={handleBack}
                   refetchBoats={refetch}
-                  listType={listTypeForCaptainInfo}
+                  isAdmin={false}
                 />
               </div>
             </>
           ) : (
             <>
               {(boatLoading || isFetching) && <Loader />}
-              
-              {!boatLoading && !isFetching && type === "occupied" && (
-                <OccupiedBoats
-                  boats={occupiedBoatsList}
+              {!boatLoading && !isFetching && getData && (
+                <AllBoats
+                  boats={getData}
                   handleDelete={handleDelete}
                   handleSeeDetails={handleSeeDetails}
+                  checkType={type}
+                   refetchBoats={refetch}
                 />
-              )}
-
-              {!boatLoading && !isFetching && type === "free" && 
-                // Only render FreeToOccupyBoats if there are listings.
-                // If getData.listings is empty, the general empty state above (for "free" type) handles it.
-                getData?.listings && getData.listings.length > 0 && (
-                <FreeToOccupyBoats
-                  boats={freeBoatsList}
-                  handleDelete={handleDelete}
-                  handleSeeDetails={handleSeeDetails}
-                />
-              )}
-            
-              {type === "pending" && (
-                <PendingRequest handleSeeDetails={handleSeeDetails} />
               )}
             </>
           )}
         </AddEventWrapper>
       </div>
+      <ToastContainer />
     </CharterYourBoatWrapper>
   );
 }

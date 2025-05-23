@@ -86,31 +86,39 @@ function BoatForm({ showBoatForm, eventInfo }) {
     }
   };
 
-  const onSubmit = async (data) => {
-    const eventIds = selectedOption ? [selectedOption.value] : [];
-    if (formStep < TOTAL_STEPS - 1) {
-      nextStep();
-    } else {
-      try {
-        const payload = {
-          ...data,
-          images: imageUrl,
-          eventId: eventIds,
-          userId: user?.id,
-        };
+const onSubmit = async (data) => {
+  const eventIds = selectedOption ? [selectedOption.value] : [];
+console.log(data);
+  if (formStep === TOTAL_STEPS - 1 && (!imageUrl || imageUrl.length === 0)) {
+    toast.error("Please upload at least one image.");
+    return;
+  }
 
-        const response = await createBoat(payload);
-        const data1 = response?.data;
+  if (formStep < TOTAL_STEPS - 1) {
+    nextStep();
+  } else {
+    try {
+      const payload = {
+        ...data,
+        images: imageUrl,
+        eventId: eventIds,
+        userId: user?.id,
+      };
+
+      const response = await createBoat(payload);
+      const data1 = response?.data;
+
+      if (response) {
         dispatch(setCharterBoats(data1?.boatListing));
-        if (response) {
-          toast.success("New Charter Boat Created");
-          showBoatForm(false);
-        }
-      } catch (err) {
-        toast.error("Upload failed: " + err.message);
-      }
+        toast.success("New Charter Boat Created");
+        showBoatForm(false);
+      } 
+    } catch (err) {
+      toast.error("Upload failed: " + err.message);
     }
-  };
+  }
+};
+
 
   const nextStep = () => {
     setFormStep((prevStep) => prevStep + 1);
@@ -228,7 +236,8 @@ function BoatForm({ showBoatForm, eventInfo }) {
                   <div className="col-md-6">
                     <InputField
                       label="Boat Length"
-                      placeholder="32 ft"
+                      type="number"
+                      placeholder="32"
                       extraProps={register("boatLength")}
                       error={errors.boatLength?.message}
                     />
@@ -258,6 +267,7 @@ function BoatForm({ showBoatForm, eventInfo }) {
                     <InputField
                       label="Engine Model"
                       placeholder="2022"
+                      type="number"
                       extraProps={register("engineModel")}
                       error={errors.engineModel?.message}
                     />
@@ -273,14 +283,15 @@ function BoatForm({ showBoatForm, eventInfo }) {
                 </div>
                 <InputField
                   label="Max Cruising Speed"
-                  placeholder="60 kmh"
+                  placeholder="60"
+                  type="number"
                   extraProps={register("maxCruisingSpeed")}
                   error={errors.maxCruisingSpeed?.message}
                 />
               </div>
             </div>
 
-            <div className="col-md-5">
+            <div className="col-md-5 px-4">
              <label className="fw-semibold fs-5">Upload Photo</label>
              <FileUpload
                   isMulti={true}

@@ -58,6 +58,33 @@ export const getValidationSchema = (formType) => {
           .required("Confirm Password is required"),
       });
 
+    case "boatForm":
+      return yup.object({
+        boatName: yup.string().trim().required("Boat Name is required"),
+        boatCategory: yup.string().trim().required("Boat Category is required"),
+        capacity: yup.string().trim().required("Capacity is required"),
+        boatLength: yup
+          .number()
+          .typeError("Boat Length must be a number")
+          .required("Boat Length is required"),
+        yearBuilt: yup
+          .number()
+          .typeError("Year Built must be a number")
+          .required("Year Built is required"),
+        boatManufacturer: yup
+          .string()
+          .trim()
+          .required("Boat Manufacturer is required"),
+        engineModel: yup
+          .number()
+          .typeError("Engine Model must be a number")
+          .required("Engine Model is required"),
+        poweredBy: yup.string().trim().required("Powered By is required"),
+        maxCruisingSpeed: yup
+          .string()
+          .required("Cruising Speed is required"),
+        comments: yup.string().trim().optional(),
+      });
     case "tournament":
       return yup.object({
         tournament_category: yup.string().required("Tournament is required"),

@@ -27,7 +27,7 @@ const Sidebar = ({ profileType, activeTab, setActiveTab }) => {
           "My Profile",
           "Tournaments",
           "My Team",
-          "Approval Request",
+          // "Approval Request",
           "Charter Your Boat",
         ]
       : ["My Profile", "Tournaments", "Charter Your Boat"];

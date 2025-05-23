@@ -41,35 +41,46 @@ const LeaderBoard = () => {
     label: x.name,
     id: x.id,
   }));
-  const fetchTournamentsEvents = async () => {
-    try {
-      const response = await getTournamentEventAPI();
-      if (response?.data?.tournaments) {
-        const blockedSlugs = [
-          "blue-marlin-cove-championship",
-          "blue-marlin-cove-wahoo-open",
-        ];
+const fetchTournamentsEvents = async () => {
+  try {
+    const response = await getTournamentEventAPI();
+    if (response?.data?.tournaments) {
+      const blockedSlugs = [
+        "blue-marlin-cove-championship",
+        "blue-marlin-cove-wahoo-open",
+        "west-end-meatfish-mania"
+      ];
 
-        const filteredEvents = response.data.tournaments.filter(
-          (event) => !blockedSlugs.includes(event.slug)
+      const filteredEvents = response.data.tournaments.filter(
+        (event) => !blockedSlugs.includes(event.slug)
+      );
+
+      setOptionsData(filteredEvents);
+
+      if (filteredEvents.length > 0) {
+        // Sort events by date descending (latest first)
+        const sortedByLatest = [...filteredEvents].sort((a, b) =>
+          new Date(b.startDate) - new Date(a.startDate)
         );
-        setOptionsData(filteredEvents);
-        if (filteredEvents.length > 0) {
-          const firstEvent = filteredEvents[4];
-          setSelectedOption({
-            label: firstEvent.name,
-            value: firstEvent.slug,
-            id: firstEvent.id,
-          });
-          getTournamentRecord(firstEvent);
-        }
 
-        setShowTournamentEvent(filteredEvents);
+        const latestEvent = sortedByLatest[0];
+
+        setSelectedOption({
+          label: latestEvent.name,
+          value: latestEvent.slug,
+          id: latestEvent.id,
+        });
+
+        getTournamentRecord(latestEvent);
       }
-    } catch (err) {
-      console.log(err);
+
+      setShowTournamentEvent(filteredEvents);
     }
-  };
+  } catch (err) {
+    console.log(err);
+  }
+};
+
 
   const getTournamentRecord = async (selected) => {
     setLoading(true);
