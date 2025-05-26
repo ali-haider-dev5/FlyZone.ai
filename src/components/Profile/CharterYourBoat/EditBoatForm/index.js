@@ -112,10 +112,11 @@ function EditBoatForm({ eventInfo , handleBack }) {
       });
       const data1 = response?.data;
       dispatch(setCharterBoats(data1?.boatListing));
-      if (response) {
+      if (data1.success) {
         toast.success(" Charter Boat Updated");
-        handleBack()
       }
+        handleBack()
+
     } catch (err) {
       toast.error("Upload failed: " + err.message);
     }
@@ -154,6 +155,7 @@ function EditBoatForm({ eventInfo , handleBack }) {
                 </div>
                 <div className="col-md-6">
                   <InputField
+                  type="number"
                     label="Boat Length"
                     placeholder="32 ft"
                     extraProps={register("boatLength")}
@@ -164,6 +166,7 @@ function EditBoatForm({ eventInfo , handleBack }) {
                 <div className="col-md-6">
                   <InputField
                     label="Year Built"
+                      type="number"
                     placeholder="2022"
                     extraProps={register("yearBuilt")}
                   />
@@ -181,6 +184,7 @@ function EditBoatForm({ eventInfo , handleBack }) {
                   <InputField
                     label="Engine Model"
                     placeholder="2022"
+                      type="number"
                     extraProps={register("engineModel")}
                   />
                 </div>
