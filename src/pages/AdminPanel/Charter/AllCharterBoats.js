@@ -36,10 +36,10 @@ function CharterYourBoat() {
   }, [listType, refetchTournamentBoats, refetchAllBoats]);
 
   const statusOptions = [
-    { id: 0, name: "ALL" },
-    { id: 1, name: "pending" },
-    { id: 2, name: "approved" },
-    { id: 3, name: "rejected" },
+    { id: 0, name: "All" },
+    { id: 1, name: "Pending" },
+    { id: 2, name: "Approved" },
+    { id: 3, name: "Rejected" },
   ];
 
   const handleStatusChange = (selectedOption) => {
@@ -147,7 +147,8 @@ function CharterYourBoat() {
             ) : (
               // ========= LIST VIEW (WITH SELECT ALWAYS VISIBLE) =========
               <>
-                <div className="d-flex justify-content-end p-4">
+              {listType === "tournament" && (
+                  <div className="d-flex justify-content-end p-4">
                   <Select
                     options={userOptions}
                     value={userOptions.find(
@@ -156,7 +157,8 @@ function CharterYourBoat() {
                     onChange={handleStatusChange}
                     placeholder="Choose Status..."
                   />
-                </div>
+                </div> ) }
+              
 
                 {!filteredData || filteredData.length === 0 ? (
                   <div className="charter-your-boats-card d-flex flex-column justify-content-center">
