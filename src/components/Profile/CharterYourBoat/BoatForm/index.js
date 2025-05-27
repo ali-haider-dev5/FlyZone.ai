@@ -38,7 +38,7 @@ const InputField = ({
   </InputWrapper>
 );
 
-function BoatForm({ showBoatForm , refetchBoatList }) {
+function BoatForm({ showBoatForm, refetchBoatList }) {
   const [formStep, setFormStep] = useState(0);
   const steps = ["Boat Information", "Fishing Info", "Pricing"];
   const [createBoat, { isLoading: isUploading }] = useCreateBoatMutation();
@@ -87,7 +87,7 @@ function BoatForm({ showBoatForm , refetchBoatList }) {
         if (response) {
           dispatch(setCharterBoats(data1?.boatListing));
           toast.success("New Charter Boat Created");
-          refetchBoatList()
+          refetchBoatList();
           showBoatForm(false);
         }
       } catch (err) {
@@ -320,14 +320,14 @@ function BoatForm({ showBoatForm , refetchBoatList }) {
                       <div className="form-check  ">
                         <input
                           type="checkbox"
-                          id={`fish-${index}`}
+                          id={`fish-${fish}`}
                           value={fish}
                           {...register("fishTypes")}
                           className="form-check-input"
                         />
                         <label
                           className="form-check-label"
-                          htmlFor={`fish-${index}`}
+                          htmlFor={`fish-${fish}`}
                         >
                           {fish}
                         </label>
@@ -352,14 +352,14 @@ function BoatForm({ showBoatForm , refetchBoatList }) {
                       <div className="form-check ">
                         <input
                           type="checkbox"
-                          id={`fish-${index}`}
+                          id={`fish-${fish}`}
                           value={fish}
                           {...register("fishingTechniques")}
                           className="form-check-input"
                         />
                         <label
                           className="form-check-label"
-                          htmlFor={`fish-${index}`}
+                          htmlFor={`fish-${fish}`}
                         >
                           {fish}
                         </label>
@@ -379,25 +379,30 @@ function BoatForm({ showBoatForm , refetchBoatList }) {
                     "Live Bait Well",
                     "Handline",
                     "Spearfishing",
-                  ].map((fish, index) => (
-                    <div className="col-md-3" key={index}>
-                      <div className="form-check ">
-                        <input
-                          type="checkbox"
-                          id={`fish-${index}`}
-                          value={fish}
-                          {...register("amenities")}
-                          className="form-check-input"
-                        />
-                        <label
-                          className="form-check-label"
-                          htmlFor={`fish-${index}`}
-                        >
-                          {fish}
-                        </label>
+                  ].map((amenity, index) => {
+                    const uniqueId = `amenity-${index}`; // Create a unique and safe ID
+                    return (
+                      <div className="col-md-3" key={uniqueId}>
+                        {" "}
+                        {/* Use the uniqueId or index for the key */}
+                        <div className="form-check ">
+                          <input
+                            type="checkbox"
+                            id={uniqueId}
+                            value={amenity}
+                            {...register("amenities")}
+                            className="form-check-input"
+                          />
+                          <label
+                            className="form-check-label"
+                            htmlFor={uniqueId}
+                          >
+                            {amenity}
+                          </label>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

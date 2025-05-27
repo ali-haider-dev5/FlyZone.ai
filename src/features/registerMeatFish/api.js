@@ -11,13 +11,17 @@ export const RegisterMeatFishApi = createApi({
         body: data,
       }),
     }),
-    UpdateRegisterUser: builder.mutation({
-      query: (userId , data) => ({
-        url: `/user/update?userId=${userId}`,
-        method: "PUT",
-        body: data,
-      }),
-    }),
+ UpdateRegisterUser: builder.mutation({
+  query: ({ userId, data }) => {
+    console.log("Update payload:", { userId, data });
+    return {
+      url: `/user/update?userId=${userId}`,
+      method: "PUT",
+      body: data,
+    };
+  },
+}),
+
     MeatFishRegisterTournament: builder.mutation({
       query: (data) => ({
         url: `/registration/west-and-meat-fish`,
