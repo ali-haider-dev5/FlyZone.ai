@@ -1,4 +1,3 @@
-// BoatListing.js
 import React, { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "./style";
 import { toast, ToastContainer } from "react-toastify";
@@ -10,11 +9,11 @@ import {
   useGetAllBoatQuery,
   useDeleteBoatMutation,
 } from "../../../features/charterYourBoat/api";
+import { useGetAvailabilityRequestByuserIdQuery } from "../../../features/AvailableRequest/api";
 import { useGetAllTournamentEventForAdminMutation } from "../../../features/tournaments/api";
 import CaptainInformation from "./CaptainInformation";
 import { Loader } from "../../Loader";
 import BoatForm from "./BoatForm";
-import { selectCharterBoats } from "../../../features/charterYourBoat/charterYourBoatSlice";
 import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 import AllBoats from "./BoatCard/AllBoats";
 
@@ -26,43 +25,55 @@ function BoatListing({
   setShowBoatForm,
 }) {
   const [eventInfo, setEventInfo] = useState([]);
-  const [selectedBoat, setSelectedBoat] = useState(null);
+  const [selectedBoatOrAvailability, setSelectedBoatOrAvailability] = useState(null);
+  const [detailsListType, setDetailsListType] = useState("new");
   const [getData, setGetData] = useState(null);
   const { user } = useSelector(selectUser);
-  const charterBoats = useSelector(selectCharterBoats);
-  const [getAllTournamentEvents, { data: eventData }] =
-    useGetAllTournamentEventForAdminMutation();
+  const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
   const [deleteBoat] = useDeleteBoatMutation();
+
+  useEffect(() => {
+    const fetchEventData = async () => {
+      try {
+        if (user?.id) {
+          const response = await getTournamentEventAPI(user.id).unwrap();
+          if (response?.tournaments) {
+            setEventInfo(response.tournaments);
+          }
+        }
+      } catch (error) {
+        console.error("Failed to fetch tournament events", error);
+      }
+    };
+    fetchEventData();
+  }, [user?.id, getTournamentEventAPI]);
 
   const {
     data: allBoatData,
-    error: getAllBoatError,
-    isLoading: boatLoading,
-    isFetching,
+    isLoading: boatLoadingInitial,
+    isFetching: boatFetching,
     refetch,
   } = useGetAllBoatQuery(user?.id, { skip: !user?.id });
 
-  const handleSeeDetails = (boatFromList) => {
-    setSelectedBoat(boatFromList);
+  const { data: userAvailabilityData, isLoading: availabilityLoading } =
+    useGetAvailabilityRequestByuserIdQuery(user?.id, {
+      skip: !(type === "approved" && user?.id),
+    });
+
+  const handleSeeDetails = (item, listContextType) => {
+    setSelectedBoatOrAvailability(item);
+    setDetailsListType(listContextType);
     setShowCaptainInfo(true);
   };
 
   const handleBack = () => {
     setShowCaptainInfo(false);
-    setSelectedBoat(null);
+    setSelectedBoatOrAvailability(null);
   };
 
   useEffect(() => {
-    getAllTournamentEvents();
-  }, [getAllTournamentEvents]);
-  useEffect(() => {
-    if (eventData?.tournaments) {
-      setEventInfo(eventData.tournaments); // Assuming setEventInfo is a state setter
-    }
-
     if (allBoatData && allBoatData.listings) {
       let filteredBoats;
-
       if (type === "all") {
         filteredBoats = allBoatData.listings;
       } else if (type === "approved") {
@@ -73,42 +84,65 @@ function BoatListing({
             boat.availabilityRequest.some(
               (request) => request.status === "approved"
             );
-
           return boatItselfIsApproved && hasApprovedAvailabilityRequest;
         });
+      } else if (type === "occupied") {
+        filteredBoats = allBoatData.listings.filter(
+          (boat) => boat.occupied === true
+        );
       } else {
         filteredBoats = allBoatData.listings.filter(
           (boat) => boat.status === type
         );
       }
       setGetData(filteredBoats);
-    } else {
+    } else if (!boatLoadingInitial && !boatFetching) {
       setGetData([]);
     }
-  }, [eventData, allBoatData, type, setEventInfo, setGetData]);
+  }, [allBoatData, type, boatLoadingInitial, boatFetching]);
 
   const handleDelete = async (id) => {
     try {
-      const data = await deleteBoat(id).unwrap();
-      if (data) {
-        toast.success("Boat Deleted Successfully!");
-      }
+      await deleteBoat(id).unwrap();
+      toast.success("Boat Deleted Successfully!");
       refetch();
     } catch (err) {
       toast.error(err?.data?.message || "Failed to delete boat.");
-      console.error("Failed to delete:", err);
     }
   };
+  
+  const isLoading = boatLoadingInitial && getData === null;
 
-  if (boatLoading && getData === null) {
-    return <Loader />;
+  const showNoDataMessage = () => {
+    if (showCaptainInfo || showBoatForm) return false;
+    if (isLoading || (type === "approved" && availabilityLoading && !userAvailabilityData) ) {
+        return false; // Still loading initial data sets
+    }
+
+    if (type === "approved") {
+      const mainListIsEmpty = !getData || getData.length === 0;
+      const availabilityListIsEmpty = !userAvailabilityData?.boatAvailabilityRequest || userAvailabilityData.boatAvailabilityRequest.length === 0;
+      return mainListIsEmpty && availabilityListIsEmpty;
+    }
+    return !getData || getData.length === 0;
+  };
+
+  let boatForCaptainInfo = selectedBoatOrAvailability;
+  let availabilityRequestForCaptainInfo = null;
+
+  if (selectedBoatOrAvailability && detailsListType === "tournament") {
+    boatForCaptainInfo = selectedBoatOrAvailability.boat;
+    availabilityRequestForCaptainInfo = selectedBoatOrAvailability;
   }
+
 
   return (
     <CharterYourBoatWrapper>
       <div className="charter-your-boat-banner border-0">
         <AddEventWrapper>
-          {!showCaptainInfo && !showBoatForm && getData?.length === 0 && (
+          {isLoading && <Loader />}
+
+          {!isLoading && showNoDataMessage() && (
             <div className="charter-your-boats-card d-flex flex-column justify-content-center">
               <div className="charter-your-boats-card-content">
                 <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
@@ -123,7 +157,7 @@ function BoatListing({
                     />
                   </div>
                   <div className="charter-your-boat-card-text">
-                    You have no boats listed.
+                    You have no boats listed for this category.
                   </div>
                   <div className="see-boats mt-3">
                     <button
@@ -138,13 +172,13 @@ function BoatListing({
             </div>
           )}
 
-          {showBoatForm ? (
+          {!isLoading && !showNoDataMessage() && showBoatForm ? (
             <BoatForm
               showBoatForm={setShowBoatForm}
               eventInfo={eventInfo}
               refetchBoatList={refetch}
             />
-          ) : showCaptainInfo ? (
+          ) : !isLoading && !showNoDataMessage() && showCaptainInfo && boatForCaptainInfo ? (
             <>
               <div className="px-3 py-2">
                 <div
@@ -160,25 +194,25 @@ function BoatListing({
                   <span style={{ marginLeft: "8px" }}>Back to list</span>
                 </div>
                 <CaptainInformation
-                  boat={selectedBoat}
+                  boat={boatForCaptainInfo}
+                  availabilityRequest={availabilityRequestForCaptainInfo}
+                  listType={detailsListType}
                   handleBack={handleBack}
                   refetchBoats={refetch}
                   isAdmin={false}
                 />
               </div>
             </>
-          ) : (
+          ) : !isLoading && !showNoDataMessage() && (getData || (type === "approved" && userAvailabilityData)) && (
             <>
-              {(boatLoading || isFetching) && <Loader />}
-              {!boatLoading && !isFetching && getData && (
-                <AllBoats
-                  boats={getData}
-                  handleDelete={handleDelete}
-                  handleSeeDetails={handleSeeDetails}
-                  checkType={type}
-                   refetchBoats={refetch}
-                />
-              )}
+              {(boatFetching && type !== "approved") && <Loader />}
+              <AllBoats
+                boats={getData}
+                handleDelete={handleDelete}
+                handleSeeDetails={handleSeeDetails}
+                checkType={type}
+                refetchBoats={refetch}
+              />
             </>
           )}
         </AddEventWrapper>

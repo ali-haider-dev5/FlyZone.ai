@@ -1,9 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { IoTrashOutline } from "react-icons/io5";
 import Modal from "../../../Modal";
 import Select from "../../../Select";
+import { useSelector } from "react-redux";
+import { selectUser } from "../../../../features/user/userSlice";
 import { toast, ToastContainer } from "react-toastify";
-import { useAvailableBoatMutation } from "../../../../features/charterYourBoat/api";
+import {
+  useCreateAvailabilityRequestMutation,
+  useGetAvailabilityRequestByuserIdQuery,
+  useDeleteAvailabilityRequestMutation,
+} from "../../../../features/AvailableRequest/api";
 import { useGetAllTournamentEventForAdminMutation } from "../../../../features/tournaments/api";
 
 const AllBoats = ({
@@ -17,17 +23,31 @@ const AllBoats = ({
   const [selectedBoatId, setSelectedBoatId] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [price, setPrice] = useState("");
-  const [availableBoat, { isLoading }] = useAvailableBoatMutation();
+  const { user } = useSelector(selectUser);
+  const [createRequestTrigger, { isLoading: isCreatingAvailability }] =
+    useCreateAvailabilityRequestMutation();
+  const [deleteAvailabilityRequestTrigger] =
+    useDeleteAvailabilityRequestMutation();
   const [getAllTournamentEvents, { data: eventData }] =
     useGetAllTournamentEventForAdminMutation();
-  const userOptions = eventData?.tournaments?.map((event) => ({
-    value: event.id,
-    label: event.name,
-  }));
+
+  const { data: availabileData, refetch: refetchAvailabilityData } =
+    useGetAvailabilityRequestByuserIdQuery(user?.id, { skip: !user?.id });
+
+  const hasFetchedEvents = useRef(false);
 
   useEffect(() => {
-    getAllTournamentEvents();
-  }, []);
+    if (user?.id && !hasFetchedEvents.current) {
+      getAllTournamentEvents(user.id);
+      hasFetchedEvents.current = true;
+    }
+  }, [user?.id, getAllTournamentEvents]);
+
+  const userOptions =
+    eventData?.tournaments?.map((event) => ({
+      value: event.id,
+      label: event.name,
+    })) || [];
 
   const handleOpenModal = (boatId) => {
     setSelectedBoatId(boatId);
@@ -36,38 +56,123 @@ const AllBoats = ({
 
   const handleConfirmAvailability = async () => {
     if (!selectedBoatId || !selectedEvent || !price) {
-      toast.error("All fields are required!");
+      toast.error("Event and Price fields are required!");
       return;
     }
+
     const payload = {
       boatId: selectedBoatId,
       eventId: selectedEvent.value,
       price: parseFloat(price),
+      listType: "tournament",
     };
 
     try {
-      const data = await availableBoat(payload).unwrap();
-      if (data.success) {
-        toast.success(data.message);
+      const responseData = await createRequestTrigger(payload).unwrap();
+      if (responseData.success) {
+        toast.success(
+          responseData.message || "Availability created successfully!"
+        );
+        refetchBoats();
+        refetchAvailabilityData();
+        resetModalState();
+      } else {
+        toast.error(
+          responseData.message || "Failed to create boat availability."
+        );
       }
-      refetchBoats();
-      setIsModalVisible(false);
-      setSelectedBoatId(null);
-      setSelectedEvent(null);
-      setPrice("");
     } catch (error) {
-      toast.error("Failed to update boat availability.");
+      toast.error(
+        error?.data?.message ||
+          error?.message ||
+          "Failed to create boat availability."
+      );
     }
   };
+
+  const resetModalState = () => {
+    setIsModalVisible(false);
+    setSelectedBoatId(null);
+    setSelectedEvent(null);
+    setPrice("");
+  };
+
+  const handleDeleteAvailable = async (id) => {
+    try {
+      const responseData = await deleteAvailabilityRequestTrigger(id).unwrap();
+      if (responseData) {
+        toast.success(
+          responseData.message || "Availability request deleted successfully!"
+        );
+        refetchAvailabilityData();
+      }
+    } catch (err) {
+      toast.error(
+        err?.data?.message || "Failed to delete availability request."
+      );
+    }
+  };
+
+  const renderBoatCard = (boatObject, idx) => (
+    <div key={boatObject.id || idx}>
+      <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-2">
+        {checkType === "pending" && (
+          <div
+            className="delete-icon position-absolute cursor-pointer"
+            onClick={() => handleDelete(boatObject.id)}
+          >
+            <IoTrashOutline />
+          </div>
+        )}
+        <div className="charter-your-boat-img-card">
+          <img src={boatObject.images[0]} alt="Boat" />
+        </div>
+        <div className="charter-your-boat-name d-flex flex-column w-100">
+          <div className="charter-your-boat-row d-flex justify-content-between">
+            <div className="charter-your-boat-date">{boatObject.boatName}</div>
+            <div className={`charter-your-boat-status status-${boatObject?.status}`}>
+              {boatObject?.status?.charAt(0).toUpperCase() +
+                boatObject?.status?.slice(1)}
+            </div>
+          </div>
+          <div
+            className="mt-2 charter-your-boat-details"
+            onClick={() => handleSeeDetails(boatObject, "new")}
+          >
+            See Details Here
+          </div>
+          <div
+            className={`mt-2 boat-btn ${
+              boatObject?.status !== "approved"
+                ? "disabled-style"
+                : "cursor-pointer"
+            }`}
+            onClick={
+              boatObject?.status === "approved"
+                ? () => handleOpenModal(boatObject.id)
+                : undefined
+            }
+            style={{
+              pointerEvents: boatObject?.status !== "approved" ? "none" : "auto",
+              opacity: boatObject?.status !== "approved" ? 0.6 : 1,
+            }}
+            aria-disabled={boatObject?.status !== "approved"}
+          >
+            Change Availability
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
       <Modal
         show={isModalVisible}
-        onHide={() => setIsModalVisible(false)}
+        onHide={resetModalState}
         centered
         size="md"
-        handleClose={() => setIsModalVisible(false)}
+        handleClose={resetModalState}
       >
         <div>
           <h4 className="mb-3 text-center">
@@ -84,7 +189,6 @@ const AllBoats = ({
                 disableWidth={false}
               />
             </div>
-
             <div className="mb-4">
               <label className="form-label">Price</label>
               <input
@@ -96,160 +200,87 @@ const AllBoats = ({
               />
             </div>
           </div>
-
           <div className="d-flex justify-content-center gap-3">
-            <button
-              className="btn btn-secondary"
-              onClick={() => setIsModalVisible(false)}
-            >
+            <button className="btn btn-secondary" onClick={resetModalState}>
               Cancel
             </button>
             <button
-              className=" btn-available"
+              className="btn-available"
               onClick={handleConfirmAvailability}
-              disabled={isLoading}
+              disabled={isCreatingAvailability}
             >
-              {isLoading ? "Processing..." : "Confirm"}
+              {isCreatingAvailability ? "Processing..." : "Confirm"}
             </button>
           </div>
         </div>
       </Modal>
-      {/* New Boats */}
 
       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
-        <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
-          {boats?.map((boat, idx) => (
-            <div key={boat.id || idx}>
-              <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-2">
-                {checkType === "pending" && (
-                  <div
-                    className="delete-icon position-absolute cursor-pointer"
-                    onClick={() => handleDelete(boat.id)}
-                  >
-                    <IoTrashOutline />
-                  </div>
-                )}
-
-                <div className="charter-your-boat-img-card">
-                  <img src={boat.images[0]} alt="Boat" />
-                </div>
-
-                <div className="charter-your-boat-name d-flex flex-column w-100">
-                  <div className="charter-your-boat-row d-flex justify-content-between">
-                    <div className="charter-your-boat-date">
-                      {boat.boatName}
-                    </div>
-                    <div
-                      className={`charter-your-boat-status status-${boat?.status}`}
-                    >
-                      {boat?.status?.charAt(0).toUpperCase() +
-                        boat?.status?.slice(1)}
-                    </div>
-                  </div>
-
-                  <div
-                    className="mt-2 charter-your-boat-details"
-                    onClick={() => handleSeeDetails(boat)}
-                  >
-                    See Details Here
-                  </div>
-
-                  <div
-                    className={`mt-2 boat-btn ${
-                      boat?.status !== "approved"
-                        ? "disabled-style"
-                        : "cursor-pointer"
-                    }`}
-                    onClick={
-                      boat?.status === "approved"
-                        ? () => handleOpenModal(boat.id)
-                        : undefined
-                    }
-                    style={{
-                      pointerEvents:
-                        boat?.status !== "approved" ? "none" : "auto",
-                      opacity: boat?.status !== "approved" ? 0.6 : 1,
-                    }}
-                    aria-disabled={boat?.status !== "approved"}
-                  >
-                    Change Availability
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/*  Availables Request */}
-      {checkType === "approved" && (
-        <div className="charter-your-boat-card d-flex flex-column justify-content-center">
-          <h2>All Available Request</h2>
+        {boats && boats.length > 0 && (
           <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
-            {boats?.map((boat, idx) => (
-              <div key={boat.id || idx}>
-                <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-2">
-                  {checkType === "pending" && (
-                    <div
-                      className="delete-icon position-absolute cursor-pointer"
-                      onClick={() => handleDelete(boat.id)}
-                    >
-                      <IoTrashOutline />
-                    </div>
-                  )}
-
-                  <div className="charter-your-boat-img-card">
-                    <img src={boat.images[0]} alt="Boat" />
-                  </div>
-
-                  <div className="charter-your-boat-name d-flex flex-column w-100">
-                    <div className="charter-your-boat-row d-flex justify-content-between">
-                      <div className="charter-your-boat-date">
-                        {boat.boatName}
-                      </div>
-                      <div
-                        className={`charter-your-boat-status status-${boat?.status}`}
-                      >
-                        {boat?.status?.charAt(0).toUpperCase() +
-                          boat?.status?.slice(1)}
-                      </div>
-                    </div>
-
-                    <div
-                      className="mt-2 charter-your-boat-details"
-                      onClick={() => handleSeeDetails(boat)}
-                    >
-                      See Details Here
-                    </div>
-
-                    <div
-                      className={`mt-2 boat-btn ${
-                        boat?.status !== "approved"
-                          ? "disabled-style"
-                          : "cursor-pointer"
-                      }`}
-                      onClick={
-                        boat?.status === "approved"
-                          ? () => handleOpenModal(boat.id)
-                          : undefined
-                      }
-                      style={{
-                        pointerEvents:
-                          boat?.status !== "approved" ? "none" : "auto",
-                        opacity: boat?.status !== "approved" ? 0.6 : 1,
-                      }}
-                      aria-disabled={boat?.status !== "approved"}
-                    >
-                      Change Availability
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+            {boats.map(renderBoatCard)}
           </div>
-        </div>
-      )}
-
+        )}
+        {checkType === "approved" && (
+          <>
+            <h3>Available Request</h3>
+            {availabileData?.boatAvailabilityRequest && availabileData.boatAvailabilityRequest.length > 0 ? (
+              <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
+                {availabileData.boatAvailabilityRequest.map(
+                  (availabilityItem, idx) => (
+                    <div key={availabilityItem.id || idx}>
+                      <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-2">
+                        <div
+                          className="delete-icon position-absolute cursor-pointer"
+                          onClick={() =>
+                            handleDeleteAvailable(availabilityItem.id)
+                          }
+                        >
+                          <IoTrashOutline />
+                        </div>
+                        <div className="charter-your-boat-img-card">
+                          <img
+                            src={availabilityItem.boat.images[0]}
+                            alt="Boat"
+                          />
+                        </div>
+                        <div className="charter-your-boat-name d-flex flex-column w-100">
+                          <div className="charter-your-boat-row d-flex justify-content-between">
+                            <div className="charter-your-boat-date">
+                              {availabilityItem.boat.boatName}
+                            </div>
+                            <div
+                              className={`charter-your-boat-status status-${availabilityItem?.status}`}
+                            >
+                              {availabilityItem?.status
+                                ?.charAt(0)
+                                .toUpperCase() +
+                                availabilityItem?.status?.slice(1)}
+                            </div>
+                          </div>
+                          <div
+                            className="mt-2 charter-your-boat-details"
+                            onClick={() =>
+                              handleSeeDetails(
+                                availabilityItem,
+                                "tournament"
+                              )
+                            }
+                          >
+                            See Details Here
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                )}
+              </div>
+            ) : (
+              checkType === "approved" && <p>No availability requests found for this category.</p> 
+            )}
+          </>
+        )}
+      </div>
       <ToastContainer />
     </>
   );

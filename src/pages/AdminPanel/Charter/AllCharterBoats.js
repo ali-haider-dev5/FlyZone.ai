@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "../../../components/Profile/CharterYourBoat/style";
 import { AddEventWrapper } from "../Tournaments/AddEvent/style";
-import {
-  useAllBoatQuery,
-  useAllAvailableBoatQuery,
-} from "../../../features/charterYourBoat/api";
+import { useAllBoatQuery } from "../../../features/charterYourBoat/api";
+import { useGetAvailabilityRequestsQuery } from "../../../features/AvailableRequest/api";
 import { IoMdArrowBack } from "react-icons/io";
 import { ToastContainer } from "react-toastify";
 import Select from "../../../components/Select";
@@ -18,11 +16,11 @@ function CharterYourBoat() {
   const [selectedBoat, setSelectedBoat] = useState(null);
   const [selectedStatus, setSelectedStatus] = useState(null);
   const [listType, setListType] = useState("new");
-
   const { data: allBoatData, refetch: refetchAllBoats } = useAllBoatQuery();
-
   const { data: tournamentBoatData, refetch: refetchTournamentBoats } =
-    useAllAvailableBoatQuery(undefined, { skip: listType !== "tournament" });
+    useGetAvailabilityRequestsQuery(undefined, {
+      skip: listType !== "tournament",
+    });
 
   const rawListings =
     listType === "tournament"
@@ -86,10 +84,8 @@ function CharterYourBoat() {
       <span className="caption">
         Here you can charter your boats for a tournament.
       </span>
-
       <div className="charter-your-boat-banner bg-white rounded mt-4">
         <CharterYourBoatWrapper>
-       
           <TeamDetailsTabsWrapper>
             <div className="team-details-tabs-main">
               <ul

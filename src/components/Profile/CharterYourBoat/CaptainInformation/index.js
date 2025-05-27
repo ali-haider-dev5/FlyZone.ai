@@ -4,16 +4,15 @@ import { InputWrapper } from "../../../../pages/AdminPanel/Tournaments/AddEvent/
 import {
   useGetOneBoatQuery,
   useStatusBoatMutation,
-  useAllAvailableBoatByIdQuery,
-  useUpdateAvailableBoatMutation,
 } from "../../../../features/charterYourBoat/api";
+import { useUpdateAvailabilityRequestMutation } from "../../../../features/AvailableRequest/api";
+import { useGetAvailabilityRequestByIdQuery } from "../../../../features/AvailableRequest/api";
 import { useDispatch } from "react-redux";
 import EditBoatForm from "../EditBoatForm";
 import Select from "../../../../components/Select";
 import Modal from "../../../../components/Modal";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { Loader } from "../../../Loader";
-import "react-toastify/dist/ReactToastify.css";
 import { setCharterBoats } from "../../../../features/charterYourBoat/charterYourBoatSlice";
 
 const InputField = ({
@@ -51,7 +50,7 @@ const CaptainInformation = ({
 }) => {
   const dispatch = useDispatch();
   const [updateBoatStatus] = useStatusBoatMutation();
-  const [updateAvailableStatus] = useUpdateAvailableBoatMutation();
+  const [updateAvailableStatus] = useUpdateAvailabilityRequestMutation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [eventDetail, setEventDetail] = useState(null);
@@ -74,8 +73,9 @@ const CaptainInformation = ({
     isLoading: loadingAvailable,
     isFetching: fetchingAvailable,
     refetch: refetchAvailable,
-  } = useAllAvailableBoatByIdQuery(idForQuery, { skip: !isTournament });
+  } = useGetAvailabilityRequestByIdQuery(idForQuery, { skip: !isTournament });
 
+  console.log(isTournament);
   const data = isTournament
     ? availableData?.boatAvailabilityRequest
     : tournamentData?.listing;
@@ -142,7 +142,6 @@ const CaptainInformation = ({
 
   return (
     <>
-      <ToastContainer />
       <CaptainInformationWrapper>
         <Modal
           show={isModalVisible}
@@ -203,6 +202,7 @@ const CaptainInformation = ({
         {editMode ? (
           <EditBoatForm
             eventInfo={eventDetail}
+            listType={listType}
             handleBack={() => {
               setEditMode(false);
               refetch();
@@ -213,6 +213,21 @@ const CaptainInformation = ({
             <div className="col-lg-6 row">
               <h5>Basic Information</h5>
               <div className="row">
+                {eventDetail?.event?.name && (
+                  <div className="col-md-12">
+                    <InputField
+                      label="Event Name"
+                      value={eventDetail.event.name}
+                    />
+                  </div>
+                )}
+
+                {eventDetail?.price && (
+                  <div className="col-md-12">
+                    <InputField label="Price" value={eventDetail.price} />
+                  </div>
+                )}
+
                 <div className="col-md-6">
                   <InputField
                     label="Boat Name"
@@ -225,20 +240,21 @@ const CaptainInformation = ({
                     value={eventDetail?.id || eventDetail?.boat?.boat}
                   />
                 </div>
-              </div>
-                 <div className="col-md-12">
+                <div className="col-md-6">
                   <InputField
                     label="Category"
-                    value={eventDetail?.boatCategory || eventDetail?.boat?.category}
+                    value={
+                      eventDetail?.boatCategory || eventDetail?.boat?.category
+                    }
                   />
                 </div>
-                <div className="col-md-12">
+                <div className="col-md-6">
                   <InputField
                     label="Comments"
                     value={eventDetail?.comments || eventDetail?.boat?.comments}
                   />
                 </div>
-           
+              </div>
 
               {[
                 { title: "Fish Types", list: eventDetail?.fishTypes },
