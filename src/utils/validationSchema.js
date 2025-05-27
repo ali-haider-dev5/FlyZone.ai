@@ -1,5 +1,5 @@
 import * as yup from "yup";
-
+const currentYear = new Date().getFullYear();
 export const getValidationSchema = (formType) => {
   switch (formType) {
     case "login":
@@ -37,27 +37,6 @@ export const getValidationSchema = (formType) => {
           .required("Confirm Password is required"),
       });
 
-    case "register":
-      return yup.object({
-        firstName: yup.string().trim().required("First Name is required"),
-        lastName: yup.string().trim().required("Last Name is required"),
-        email: yup
-          .string()
-          .trim()
-          .email("Invalid email format")
-          .required("Email is required"),
-        password: yup
-          .string()
-          .trim()
-          .min(6, "Password must be at least 6 characters")
-          .required("Password is required"),
-        password_confirmation: yup
-          .string()
-          .trim()
-          .oneOf([yup.ref("password")], "Passwords must match")
-          .required("Confirm Password is required"),
-      });
-
     case "boatForm":
       return yup.object({
         boatName: yup.string().trim().required("Boat Name is required"),
@@ -70,20 +49,22 @@ export const getValidationSchema = (formType) => {
         yearBuilt: yup
           .number()
           .typeError("Year Built must be a number")
-          .required("Year Built is required"),
+          .required("Year Built is required")
+          .min(2000, "Year must be 2000 or later")
+          .max(currentYear, `Year cannot be later than ${currentYear}`),
         boatManufacturer: yup
           .string()
-          .trim()
           .required("Boat Manufacturer is required"),
         engineModel: yup
           .number()
           .typeError("Engine Model must be a number")
           .required("Engine Model is required"),
         poweredBy: yup.string().trim().required("Powered By is required"),
-        maxCruisingSpeed: yup
-          .string()
-          .required("Cruising Speed is required"),
+        maxCruisingSpeed: yup.string().required("Cruising Speed is required"),
         comments: yup.string().trim().optional(),
+        zipCode: yup.string().required("Zip Code is required"),
+        country: yup.string().required("Country is required"),
+        state: yup.string().required("State is required"),
       });
     case "tournament":
       return yup.object({
@@ -103,20 +84,6 @@ export const getValidationSchema = (formType) => {
           .min(1, "At least 1 team member required")
           .max(10, "Maximum 10 team members allowed")
           .required("Number of team members is required"),
-      });
-    case "tournamentEdit":
-      return yup.object().shape({
-        boat_name: yup.string().required("Boat name is required"),
-        email: yup
-          .string()
-          .email("Invalid email")
-          .required("Email is required"),
-        captain_name: yup.string().required("Captain name is required"),
-        angler_name: yup.string().required("Event name is required"),
-        city: yup.string().required("City is required"),
-        phone: yup.string().required("Phone is required"),
-        state: yup.string().required("State is required"),
-        address: yup.string().required("Address is required"),
       });
 
     case "tournamentEdit":

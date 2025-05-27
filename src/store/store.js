@@ -13,6 +13,7 @@ import FishTypesReducer from "../features/FishTypes/FishTypesSlice";
 import SocialEventsReducer from "../features/FlyzoneMemories/FlyzoneMemories";
 import charterBoatReducer from "../features/charterYourBoat/charterYourBoatSlice";
 import blogReducer from '../features/blog/blogPostSlice'
+import availableReducer from "../features/AvailableRequest/availableRequestSlice";
 
 // APIs
 import { userApi } from "../features/user/api";
@@ -26,6 +27,7 @@ import { FishTypeApi } from "../features/FishTypes/api";
 import { SocialEventsApi } from "../features/FlyzoneMemories/api";
 import { charterBoatApi } from "../features/charterYourBoat/api";
 import { blogApi } from "../features/blog/api";
+import { availabilityRequestApi } from "../features/AvailableRequest/api";
 
 // Combine all reducers
 const rootReducer = combineReducers({
@@ -39,6 +41,8 @@ const rootReducer = combineReducers({
   SocialEvents: SocialEventsReducer,
   charterBoat: charterBoatReducer,
   blog: blogReducer,
+  available: availableReducer,
+
   [userApi.reducerPath]: userApi.reducer,
   [TournamentApi.reducerPath]: TournamentApi.reducer,
   [ForumApi.reducerPath]: ForumApi.reducer,
@@ -50,6 +54,8 @@ const rootReducer = combineReducers({
   [FishTypeApi.reducerPath]: FishTypeApi.reducer,
   [charterBoatApi.reducerPath]: charterBoatApi.reducer,
   [blogApi.reducerPath]: blogApi.reducer,
+  [availabilityRequestApi.reducerPath]: availabilityRequestApi.reducer,
+
 });
 
 // Persist config
@@ -73,7 +79,9 @@ const store = configureStore({
       .concat(RegistrationApi.middleware)
       .concat(podcastApi.middleware)
       .concat(charterBoatApi.middleware)
-      .concat(blogApi.middleware),
+      .concat(blogApi.middleware)
+      .concat(availabilityRequestApi.middleware),
+
   devTools: true,
 });
 

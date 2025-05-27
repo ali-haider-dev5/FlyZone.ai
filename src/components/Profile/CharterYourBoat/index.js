@@ -2,6 +2,7 @@ import { useState } from "react";
 import { TeamDetailsTabsWrapper } from "../MyTeam/TeamDetails/style";
 import BoatListing from "./BoatListing";
 import { CharterYourBoatWrapper } from "./style";
+import { ToastContainer } from "react-toastify";
 
 function BoatTabs() {
   const [activeTab, setActiveTab] = useState("all");
@@ -38,7 +39,7 @@ function BoatTabs() {
                 id="pills-tab"
                 role="tablist"
               >
-                  <li className="nav-item" style={{ flex: 1 }}>
+                <li className="nav-item" style={{ flex: 1 }}>
                   <button
                     className={`nav-link ${
                       activeTab === "all" ? "active" : ""
@@ -90,6 +91,7 @@ function BoatTabs() {
           />
         </div>
       </CharterYourBoatWrapper>
+      <ToastContainer />
     </TeamDetailsTabsWrapper>
   );
 }
