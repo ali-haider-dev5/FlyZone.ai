@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { useGetAllTournamentForAdminMutation,useGetAllTournamentEventForAdminMutation } from '../../features/tournaments/api'
+import {
+  useGetAllTournamentForAdminMutation,
+  useGetAllTournamentEventForAdminMutation,
+} from "../../features/tournaments/api";
 import { useNavigate } from "react-router-dom";
 import WahooOpenRegistration from "./BlueMarlineCove/WahooOpenRegistration";
 import ChubCayRegistration from "./ChubClay/ChubCayRegistration";
 import WestEndMeatRegistration from "./WestEndMeat/WestEndMeatRegistration";
 import BurunuBomaRegistration from "./BurunuBoma/BurunuBomaRegistration";
-import Select from '../../components/Select'
+import Select from "../../components/Select";
 import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
-import { checkIsUserLoggedIn } from '../../utils/common';
+import { checkIsUserLoggedIn } from "../../utils/common";
 
 import "../../assets/css/dashboard.css";
 
@@ -20,7 +23,7 @@ const TournamentRegistration = () => {
 
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const fetchTournamentsEvents = async () => {
     try {
       const response = await getTournamentEventAPI();
@@ -29,16 +32,21 @@ const TournamentRegistration = () => {
       } else {
       }
     } catch (err) {
+      console.log(err);
     }
   };
   const fetchTournaments = async () => {
     try {
       const response = await getTournamentAPI();
       if (response?.data?.tournaments) {
-        setShowTournament(response.data.tournaments);
-      } else {
+        const filteredTournaments = response.data.tournaments.filter(
+          (tournament) => tournament.slug !== "west-end-meat"
+        );
+        setShowTournament(filteredTournaments);
+        console.log(filteredTournaments);
       }
     } catch (err) {
+      console.log(err);
     }
   };
 
@@ -59,17 +67,15 @@ const TournamentRegistration = () => {
   };
   const renderTournamentComponent = () => {
     const Component = tournamentComponents[tournament];
-    return Component && showTournamentEvent 
-      ? <Component tournament={selectedTournament} />
-      : null;
-  };
-  
+    return Component && showTournamentEvent ? (
+      <Component tournament={selectedTournament} />
+    ) : null;
+  };  
 
   const options = showTournament.map((x) => ({
     value: x.name.toLowerCase().replace(/\s+/g, "_"),
     label: x.name,
   }));
-
 
   return (
     <div>
@@ -86,13 +92,12 @@ const TournamentRegistration = () => {
 
             // Find the full tournament object by the transformed name
             const fullTournament = showTournamentEvent.find(
-              t => t.name.toLowerCase().replace(/\s+/g, "_") === value
+              (t) => t.name.toLowerCase().replace(/\s+/g, "_") === value
             );
             setSelectedTournament(fullTournament);
           }}
-          value={options.find(option => option.value === tournament)}
+          value={options.find((option) => option.value === tournament)}
         />
-
       </div>
       {renderTournamentComponent()}
     </div>

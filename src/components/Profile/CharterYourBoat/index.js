@@ -2,9 +2,10 @@ import { useState } from "react";
 import { TeamDetailsTabsWrapper } from "../MyTeam/TeamDetails/style";
 import BoatListing from "./BoatListing";
 import { CharterYourBoatWrapper } from "./style";
+import { ToastContainer } from "react-toastify";
 
 function BoatTabs() {
-  const [activeTab, setActiveTab] = useState("pending");
+  const [activeTab, setActiveTab] = useState("all");
   const [showCaptainInfo, setShowCaptainInfo] = useState(false);
   const [showBoatForm, setShowBoatForm] = useState(false);
 
@@ -41,6 +42,16 @@ function BoatTabs() {
                 <li className="nav-item" style={{ flex: 1 }}>
                   <button
                     className={`nav-link ${
+                      activeTab === "all" ? "active" : ""
+                    }`}
+                    onClick={() => handleTabChange("all")}
+                  >
+                    All Boat
+                  </button>
+                </li>
+                <li className="nav-item" style={{ flex: 1 }}>
+                  <button
+                    className={`nav-link ${
                       activeTab === "pending" ? "active" : ""
                     }`}
                     onClick={() => handleTabChange("pending")}
@@ -51,9 +62,9 @@ function BoatTabs() {
                 <li className="nav-item" style={{ flex: 1 }}>
                   <button
                     className={`nav-link ${
-                      activeTab === "free" ? "active" : ""
+                      activeTab === "approved" ? "active" : ""
                     }`}
-                    onClick={() => handleTabChange("free")}
+                    onClick={() => handleTabChange("approved")}
                   >
                     Free To Occupy
                   </button>
@@ -80,6 +91,7 @@ function BoatTabs() {
           />
         </div>
       </CharterYourBoatWrapper>
+      <ToastContainer />
     </TeamDetailsTabsWrapper>
   );
 }

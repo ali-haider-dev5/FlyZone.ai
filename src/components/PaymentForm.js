@@ -4,7 +4,7 @@ import { FaInfoCircle } from "react-icons/fa";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import axios from "axios";
 import { toast } from "react-toastify";
-import '../App.css'
+import "../App.css";
 
 function PaymentForm() {
   const stripe = useStripe();
@@ -43,7 +43,7 @@ function PaymentForm() {
       payment_method: selectedOption,
       token: null,
       currency: "USD",
-      eventId: event_id
+      eventId: event_id,
     };
 
     if (selectedOption === "card") {
@@ -54,7 +54,9 @@ function PaymentForm() {
         return;
       }
 
-      const { error: stripeError, token } = await stripe.createToken(cardElement);
+      const { error: stripeError, token } = await stripe.createToken(
+        cardElement
+      );
       if (stripeError) {
         setError(stripeError.message);
         setLoading(false);
@@ -95,9 +97,6 @@ function PaymentForm() {
     }
   };
 
-
-
-
   return (
     <div className="container mt-3 event-payment-card">
       <div className="row justify-content-center">
@@ -127,19 +126,43 @@ function PaymentForm() {
                     <div className="mb-3 d-flex justify-content-between">
                       <label>Total</label>
                       <span>${total.toFixed(2)}</span>
-                    </div></>)}
+                    </div>
+                  </>
+                )}
                 <h2 className="card-title  mb-4">Select Payment Method</h2>
                 <div className="d-flex justify-content-between mb-3 radio-payment">
                   <label className="d-flex align-items-center gap-2 text-nowrap">
-                    <input type="radio" checked={selectedOption === "cash"} name="cash" onChange={(event) => setSelectedOption(event.target.value)} value="cash" /> Cash/Cheque
+                    <input
+                      type="radio"
+                      checked={selectedOption === "cash"}
+                      name="cash"
+                      onChange={(event) =>
+                        setSelectedOption(event.target.value)
+                      }
+                      value="cash"
+                    />{" "}
+                    Cash/Cheque
                   </label>
                   <label className="d-flex align-items-center gap-2 text-nowrap info-icon">
-                    <input type="radio" checked={selectedOption === "card"} value="card" onChange={(event) => setSelectedOption(event.target.value)} /> Card Payment <FaInfoCircle />
-                    <span className="tooltip-texts">Payment on Card charge 4% convenience fee</span>
+                    <input
+                      type="radio"
+                      checked={selectedOption === "card"}
+                      value="card"
+                      onChange={(event) =>
+                        setSelectedOption(event.target.value)
+                      }
+                    />{" "}
+                    Card Payment
                   </label>
-
                 </div>
-                {selectedOption === "card" &&
+                <div className="mb-3">
+
+                <FaInfoCircle />{" "}
+                <span className="tooltip-texts mt-2 mb-2">
+                  Payment on Card charge 4% convenience fee
+                </span>
+                </div>
+                {selectedOption === "card" && (
                   <div className="mb-3">
                     <label className="form-label">Card Details</label>
                     <div className="form-control" style={{ padding: "10px" }}>
@@ -161,12 +184,16 @@ function PaymentForm() {
                       />
                     </div>
                   </div>
-                }
-
+                )}
                 {error && <div className="alert alert-danger">{error}</div>}
-                {success && <div className="alert alert-success">{success}</div>}
-
-                <button type="submit" className="btn btn-primary w-100" disabled={!stripe || loading || selectedOption === ""}>
+                {success && (
+                  <div className="alert alert-success">{success}</div>
+                )}
+                <button
+                  type="submit"
+                  className="btn btn-primary w-100"
+                  disabled={!stripe || loading || selectedOption === ""}
+                >
                   {loading ? "Processing..." : "Pay"}
                 </button>
               </form>

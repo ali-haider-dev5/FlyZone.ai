@@ -175,3 +175,4 @@ const EventInformation = () => {
 };
 
 export default EventInformation;
+

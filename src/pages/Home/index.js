@@ -77,7 +77,7 @@ export default function Home() {
                 />
                 <motion.img
                   src={Start1}
-                  alt="Get Started Buttone Arrow"
+                  alt="Get Started Button Arrow"
                   className="start-1"
                   style={{
                     width: "auto",

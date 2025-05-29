@@ -13,8 +13,8 @@ const MainContent = ({ profileType, activeTab }) => {
       return <Tournaments profileType={profileType} />;
     case "My Team":
       return <MyTeam />;
-    case "Approval Request":
-      return <ApprovalRequest />;
+    // case "Approval Request":
+    //   return <ApprovalRequest />;
     case "Charter Your Boat":
       return <CharterYourBoat />;
     default:

@@ -1,39 +1,27 @@
-// CharterYourBoat.js
-
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "../../../components/Profile/CharterYourBoat/style";
 import { AddEventWrapper } from "../Tournaments/AddEvent/style";
-import {
-  useAllBoatQuery,
-  useAllAvailableBoatQuery,
-} from "../../../features/charterYourBoat/api";
+import { useAllBoatQuery } from "../../../features/charterYourBoat/api";
+import { useGetAvailabilityRequestsQuery } from "../../../features/AvailableRequest/api";
 import { IoMdArrowBack } from "react-icons/io";
 import { ToastContainer } from "react-toastify";
 import Select from "../../../components/Select";
-import Button from "../../../components/Button";
 import CaptainInformation from "../../../components/Profile/CharterYourBoat/CaptainInformation";
 import BoatList from "./BoatList";
 import MyTeamImage from "../../../assets/images/MyTeamBg.png";
+import { TeamDetailsTabsWrapper } from "../../../components/Profile/MyTeam/TeamDetails/style";
 
 function CharterYourBoat() {
   const [showCaptainInfo, setShowCaptainInfo] = useState(false);
   const [selectedBoat, setSelectedBoat] = useState(null);
-  const [selectedStatus, setSelectedStatus] = useState(null); 
-  const [listType, setListType] = useState("new"); 
+  const [selectedStatus, setSelectedStatus] = useState(null);
+  const [listType, setListType] = useState("new");
+  const { data: allBoatData, refetch: refetchAllBoats } = useAllBoatQuery();
+  const { data: tournamentBoatData, refetch: refetchTournamentBoats } =
+    useGetAvailabilityRequestsQuery(undefined, {
+      skip: listType !== "tournament",
+    });
 
-  const {
-    data: allBoatData,
-    error: allBoatError, 
-    refetch: refetchAllBoats,
-  } = useAllBoatQuery();
-
-  const {
-    data: tournamentBoatData,
-    error: tournamentBoatError, 
-    refetch: refetchTournamentBoats,
-  } = useAllAvailableBoatQuery(undefined, { skip: listType !== "tournament" });
-
-  // Determine the correct data source based on listType
   const rawListings =
     listType === "tournament"
       ? tournamentBoatData?.boatAvailabilityRequest
@@ -48,10 +36,10 @@ function CharterYourBoat() {
   }, [listType, refetchTournamentBoats, refetchAllBoats]);
 
   const statusOptions = [
-    { id: 0, name: "ALL" },
-    { id: 1, name: "pending" },
-    { id: 2, name: "approved" },
-    { id: 3, name: "rejected" },
+    { id: 0, name: "All" },
+    { id: 1, name: "Pending" },
+    { id: 2, name: "Approved" },
+    { id: 3, name: "Rejected" },
   ];
 
   const handleStatusChange = (selectedOption) => {
@@ -81,6 +69,12 @@ function CharterYourBoat() {
     return selectedStatus ? itemStatus === selectedStatus : true;
   });
 
+  const handleTabChange = (tab) => {
+    setListType(tab);
+    setSelectedStatus(null);
+    setShowCaptainInfo(false);
+  };
+
   return (
     <>
       <ToastContainer />
@@ -90,27 +84,41 @@ function CharterYourBoat() {
       <span className="caption">
         Here you can charter your boats for a tournament.
       </span>
-
       <div className="charter-your-boat-banner bg-white rounded mt-4">
         <CharterYourBoatWrapper>
-          <div className="d-flex mx-4 gap-2 mt-4">
-            <Button
-              onClick={() => {
-                setListType("new");
-                setSelectedStatus(null);
-                setShowCaptainInfo(false);
-              }}
-              text="All New Boat List"
-            />
-            <Button
-              onClick={() => {
-                setListType("tournament");
-                setSelectedStatus(null);
-                setShowCaptainInfo(false);
-              }}
-              text="All Tournament Boat List"
-            />
-          </div>
+          <TeamDetailsTabsWrapper>
+            <div className="team-details-tabs-main">
+              <ul
+                className="nav nav-pills mb-3 d-flex flex-row chat-header-tabs team-details-header m-4"
+                id="pills-tab"
+                role="tablist"
+              >
+                <li className="nav-item" style={{ flex: 1 }}>
+                  <button
+                    className={`nav-link ${listType === "new" ? "active" : ""}`}
+                    onClick={() => handleTabChange("new")}
+                    role="tab"
+                    aria-selected={listType === "new"}
+                  >
+                    New Boat Requests
+                  </button>
+                </li>
+                <li className="nav-item" style={{ flex: 1 }}>
+                  <button
+                    className={`nav-link ${
+                      listType === "tournament" ? "active" : ""
+                    }`}
+                    onClick={() => handleTabChange("tournament")}
+                    role="tab"
+                    aria-selected={listType === "tournament"}
+                  >
+                    Availability Boat Requests
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </TeamDetailsTabsWrapper>
+
           <AddEventWrapper>
             {showCaptainInfo ? (
               // ========= CAPTAIN INFO VIEW =========
@@ -133,12 +141,14 @@ function CharterYourBoat() {
                       : refetchAllBoats
                   }
                   listType={listType}
+                  isAdmin={true}
                 />
               </div>
             ) : (
               // ========= LIST VIEW (WITH SELECT ALWAYS VISIBLE) =========
               <>
-                <div className="d-flex justify-content-end p-4">
+              {listType === "tournament" && (
+                  <div className="d-flex justify-content-end p-4">
                   <Select
                     options={userOptions}
                     value={userOptions.find(
@@ -147,7 +157,8 @@ function CharterYourBoat() {
                     onChange={handleStatusChange}
                     placeholder="Choose Status..."
                   />
-                </div>
+                </div> ) }
+              
 
                 {!filteredData || filteredData.length === 0 ? (
                   <div className="charter-your-boats-card d-flex flex-column justify-content-center">
@@ -167,7 +178,7 @@ function CharterYourBoat() {
                           />{" "}
                         </div>
                         <div className="charter-your-boat-card-text text-center">
-                          {selectedStatus && listings.length > 0 
+                          {selectedStatus && listings.length > 0
                             ? `No boats match the status "${selectedStatus}".`
                             : listType === "new"
                             ? "You have no new boats to charter."

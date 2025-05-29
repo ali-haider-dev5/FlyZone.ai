@@ -99,9 +99,9 @@ export const FileUpload = ({ onImageUploaded, isMulti, defaultImages }) => {
         className={`mt-3 ${isDragActive ? "bg-gray-100" : "bg-white"}`}
       >
         <input {...getInputProps()} />
-        <div className="upload-box text-center">
+        <div className="upload-box text-center ">
           {isUploading && (
-            <div className="text-center">
+            <div className="text-center mt-3">
               <div className="loader-container">
                 <span className="loader"></span>
               </div>

@@ -61,6 +61,17 @@ export const charterBoatApi = createApi({
       invalidatesTags: [{ type: "BoatAvailabilityRequests", id: "LIST" }],
     }),
 
+     updateAvailableBoat: builder.mutation({
+      query: ({ data, id }) => ({
+        url: `/boat-availability-request/${id}`,
+        method: "PUT",
+        body: data,
+      }),
+      invalidatesTags: (result, error, { id }) => [
+        { type: "BoatAvailabilityRequests", id },
+        { type: "BoatAvailabilityRequests", id: "LIST" },
+      ],
+    }),
     deleteAvailableBoat: builder.mutation({
       query: (id) => ({
         url: `/boat-availability-request/${id}`,
@@ -71,6 +82,14 @@ export const charterBoatApi = createApi({
         { type: "BoatAvailabilityRequests", id },
       ],
     }),
+
+     allAvailableBoatById: builder.query({
+      query: (id) => ({
+        url: `/boat-availability-request/id/${id}`,
+        method: "GET",
+      }),
+    }),
+
 
     allAvailableBoat: builder.query({
       query: () => ({
@@ -105,12 +124,14 @@ export const charterBoatApi = createApi({
         method: "PATCH",
         body: data,
       }),
+      
       invalidatesTags: (result, error, { id }) => [
         { type: "Boat", id },
         { type: "Boat", id: "LIST1" },
         { type: "Boat", id: "LIST_ALL_BOATS" },
       ],
     }),
+
 
     deleteBoat: builder.mutation({
       query: (id) => ({
@@ -138,4 +159,6 @@ export const {
   useDeleteBoatMutation,
   useDeleteAvailableBoatMutation,
   useStatusBoatMutation,
+  useAllAvailableBoatByIdQuery,
+  useUpdateAvailableBoatMutation
 } = charterBoatApi;

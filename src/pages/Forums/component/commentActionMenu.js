@@ -27,12 +27,13 @@ export default function CommentActionMenu({
         margin: "0",
         zIndex: 999,
         minWidth: "150px",
+        cursor:'pointer'
       }}
     >
       {!showConfirm ? (
         <>
           <li style={{ padding: "8px 16px", cursor: "pointer" }} onClick={onReport}>
-            Report Comment
+            Report
           </li>
           <li style={{ padding: "8px 16px", cursor: "pointer" }} onClick={onEdit}>
             Edit

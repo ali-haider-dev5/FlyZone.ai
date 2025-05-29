@@ -17,7 +17,7 @@ import { Helmet } from "react-helmet";
 import { useTranslation } from "react-i18next";
 
 const TournamentRegistrationsRecords = () => {
-    const {t} =useTranslation();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [tournament, setTournament] = useState(null);
   const [showRecords, setShowRecords] = useState(null);
@@ -33,7 +33,7 @@ const TournamentRegistrationsRecords = () => {
   const optionsDataEvents = optionsData.map((x) => ({
     value: x.slug,
     label: x.name,
-    id: x.id
+    id: x.id,
   }));
 
   const handlePageClick = (selected) => {
@@ -43,7 +43,7 @@ const TournamentRegistrationsRecords = () => {
   let dummyEventNames = [
     "Chub Cay Classic 2025",
     "Chub Cay Invitational 2025",
-    "Chub Cay Open 2025"
+    "Chub Cay Open 2025",
   ];
 
   const getTournamentRecord = async (id, label) => {
@@ -53,13 +53,15 @@ const TournamentRegistrationsRecords = () => {
         const filteredDummyData = registerDummyData.filter(
           (item) => item.tournament_category === label
         );
-        setShowRecords(filteredDummyData); 
-        setFilteredRecords(filteredDummyData); 
+        setShowRecords(filteredDummyData);
+        setFilteredRecords(filteredDummyData);
       } else {
         // Normal event, fetch from API
         const response = await EventId(id);
         if (response?.data?.registeredTeams) {
-          const captains = response.data.registeredTeams.map((team) => team.captain);
+          const captains = response.data.registeredTeams.map(
+            (team) => team.captain
+          );
           setShowRecords(captains);
           setFilteredRecords(captains);
         } else {
@@ -81,18 +83,32 @@ const TournamentRegistrationsRecords = () => {
     try {
       const response = await AllTournamentEvents();
       if (response) {
-        const blockedSlugs = ['blue-marlin-cove-championship', 'blue-marlin-cove-wahoo-open'];
+        const blockedSlugs = [
+          "blue-marlin-cove-championship",
+          "blue-marlin-cove-wahoo-open",
+          "west-end-meatfish-mania",
+        ];
+
+        // Filter out blocked events
         const upcomingEvents = response.data.tournaments.filter(
           (event) => !blockedSlugs.includes(event.slug)
         );
-        setOptionData(upcomingEvents);
 
-        if (upcomingEvents.length > 0) {
+        // Sort by latest startDate (or use createdAt/updatedAt if available)
+        const sortedEvents = [...upcomingEvents].sort(
+          (a, b) => new Date(b.startDate) - new Date(a.startDate)
+        );
+
+        setOptionData(sortedEvents);
+
+        if (sortedEvents.length > 0) {
+          const latestEvent = sortedEvents[0];
           const firstEvent = {
-            value: upcomingEvents[4]?.slug,
-            label: upcomingEvents[4]?.name,
-            id: upcomingEvents[4]?.id
+            value: latestEvent.slug,
+            label: latestEvent.name,
+            id: latestEvent.id,
           };
+
           setSelectedOption(firstEvent);
           setTournament(firstEvent.value);
 
@@ -110,26 +126,23 @@ const TournamentRegistrationsRecords = () => {
   const handleDropdownChange = (selected) => {
     setSelectedOption(selected);
     setTournament(selected.value);
-    getTournamentRecord(selected.id, selected.label); // Pass both id and label
+    getTournamentRecord(selected.id, selected.label);
   };
 
   useEffect(() => {
     AllTournamentEventsRecord();
   }, []);
 
-
   useEffect(() => {
     setFilteredRecords(showRecords);
     setPageNumber(0);
   }, [showRecords, tournament]);
 
-
-
   const getTableHeaders = (label) => {
     if (dummyEventNames?.some((name) => label?.includes(name))) {
       return [
         { Header: "No", accessor: "index" },
-        { Header: "Team Name", accessor: "team_name" }, 
+        { Header: "Team Name", accessor: "team_name" },
         {
           Header: "Captain Name",
           accessor: "captain_name",
@@ -142,13 +155,14 @@ const TournamentRegistrationsRecords = () => {
         },
       ];
     }
-      return [
+    return [
       { Header: "No", accessor: "index" },
       { Header: "Team Name", accessor: "firstName" },
       {
         Header: "Captain Name",
         accessor: "captainName",
-        Cell: ({ row }) => `${row.original.firstName || ""} ${row.original.lastName || ""}`,
+        Cell: ({ row }) =>
+          `${row.original.firstName || ""} ${row.original.lastName || ""}`,
       },
       {
         Header: "Boat Name",
@@ -157,9 +171,8 @@ const TournamentRegistrationsRecords = () => {
       },
     ];
   };
-  
+
   const RegisterTableHeader = getTableHeaders(selectedOption?.label);
-  
 
   // const isChubCay = tournament.includes("Chub Cay");
   // const RegisterTableHeader = [
@@ -175,34 +188,34 @@ const TournamentRegistrationsRecords = () => {
   //     accessor: "boatName",
   //     Cell: ({ value }) => value || "N/A",
   //   },
-    // ...(!isChubCay
-    //   ? [
-    //     {
-    //       Header: "Heaviest 10",
-    //       accessor: "heaviest_10",
-    //       Cell: ({ value }) =>
-    //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-    //     },
-    //     {
-    //       Header: "Daily Heaviest Fish",
-    //       accessor: "daily_heaviest_fish",
-    //       Cell: ({ value }) =>
-    //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-    //     },
-    //     {
-    //       Header: "Daily Aggregate",
-    //       accessor: "daily_aggregate",
-    //       Cell: ({ value }) =>
-    //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-    //     },
-    //     {
-    //       Header: "Overall Heaviest Fish",
-    //       accessor: "overall_heavy_fish",
-    //       Cell: ({ value }) =>
-    //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-    //     },
-    //   ]
-    //   : []),
+  // ...(!isChubCay
+  //   ? [
+  //     {
+  //       Header: "Heaviest 10",
+  //       accessor: "heaviest_10",
+  //       Cell: ({ value }) =>
+  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
+  //     },
+  //     {
+  //       Header: "Daily Heaviest Fish",
+  //       accessor: "daily_heaviest_fish",
+  //       Cell: ({ value }) =>
+  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
+  //     },
+  //     {
+  //       Header: "Daily Aggregate",
+  //       accessor: "daily_aggregate",
+  //       Cell: ({ value }) =>
+  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
+  //     },
+  //     {
+  //       Header: "Overall Heaviest Fish",
+  //       accessor: "overall_heavy_fish",
+  //       Cell: ({ value }) =>
+  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
+  //     },
+  //   ]
+  //   : []),
   // ];
 
   const startIndex = pageNumber * itemsPerPage;
@@ -216,25 +229,25 @@ const TournamentRegistrationsRecords = () => {
 
   return (
     <>
-        <Helmet>
-            <title> Team Registrations for Events & Tournaments | FlyZone</title>
-            <meta
-              name="description"
-              content=" Register your team for upcoming events with FlyZone. View registered teams, manage entries, and stay updated on tournament schedules, formats, rules, and details."
-            />
-            <link rel="canonical" href="https://flyzone.ai/marketing" />
-            <meta
-              name="keywords"
-              content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience"
-            />
-            <meta property="og:url" content="https://flyzone.ai/managed-it" />
-            <meta property="og:type" content="website" />
-          </Helmet>
+      <Helmet>
+        <title> Team Registrations for Events & Tournaments | FlyZone</title>
+        <meta
+          name="description"
+          content=" Register your team for upcoming events with FlyZone. View registered teams, manage entries, and stay updated on tournament schedules, formats, rules, and details."
+        />
+        <link rel="canonical" href="https://flyzone.ai/marketing" />
+        <meta
+          name="keywords"
+          content="AI, IT Solutions, Sports, Entertainment, Engagement, Operations, Security, Fan Experience"
+        />
+        <meta property="og:url" content="https://flyzone.ai/managed-it" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <ToastContainer />
       <div className="w-100">
         <div className="header layout-space gallery-section">
           <div className="fw-bold text-center">
-            <h1>{t('registeredTeams')}</h1>
+            <h1>{t("registeredTeams")}</h1>
             <div className="d-flex justify-content-center">
               <img className="img-line m-0" src={Line} alt="line" />
             </div>
@@ -252,7 +265,7 @@ const TournamentRegistrationsRecords = () => {
         </div>
         <div className="content-section container register-team-page leaderboard-page">
           <div className="container mt-2">
-            <h1 className="title fs-4">{t('registeredTeams')}</h1>
+            <h1 className="title fs-4">{t("registeredTeams")}</h1>
 
             {loading ? (
               <div className="loader-container">
@@ -262,6 +275,7 @@ const TournamentRegistrationsRecords = () => {
               <>
                 <div className="table-row my-2">
                   <Table
+                   tableType ={"ToggleRemove"}
                     columns={RegisterTableHeader}
                     data={currentItems}
                     isEditable={false}

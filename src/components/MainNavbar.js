@@ -240,7 +240,7 @@ const MainNavbar = () => {
                 </Link>
                  <Link
                   className={`nav-anchor ${
-                    location.pathname === "/registrations" && "active-link"
+                    location.pathname === "/blogs" && "active-link"
                   }`}
                   to="/blogs"
                 >
