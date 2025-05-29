@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import  { useState, useEffect } from "react";
 import {
   useGetAllTournamentForAdminMutation,
   useGetAllTournamentEventForAdminMutation,
@@ -10,26 +9,24 @@ import ChubCayRegistration from "./ChubClay/ChubCayRegistration";
 import WestEndMeatRegistration from "./WestEndMeat/WestEndMeatRegistration";
 import BurunuBomaRegistration from "./BurunuBoma/BurunuBomaRegistration";
 import Select from "../../components/Select";
-import { getTokenFromLocalStorage, IsAdminLoggedIn } from "../../utils/helpers";
 import { checkIsUserLoggedIn } from "../../utils/common";
-
 import "../../assets/css/dashboard.css";
 
 const TournamentRegistration = () => {
-  const [tournament, setTournament] = useState("chub_cay");
+  const [tournament, setTournament] = useState("burunu_boma");
   const [showTournament, setShowTournament] = useState([]);
   const [showTournamentEvent, setShowTournamentEvent] = useState([]);
   const [selectedTournament, setSelectedTournament] = useState(null);
-
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
   const navigate = useNavigate();
+
+
   const fetchTournamentsEvents = async () => {
     try {
       const response = await getTournamentEventAPI();
       if (response?.data?.tournaments) {
         setShowTournamentEvent(response.data.tournaments);
-      } else {
       }
     } catch (err) {
       console.log(err);
@@ -43,18 +40,28 @@ const TournamentRegistration = () => {
           (tournament) => tournament.slug !== "west-end-meat"
         );
         setShowTournament(filteredTournaments);
-        console.log(filteredTournaments);
       }
     } catch (err) {
       console.log(err);
     }
   };
+useEffect(() => {
+  pageInitialization();
+  fetchTournaments();
+  fetchTournamentsEvents();
+}, []);
 
-  useEffect(() => {
-    pageInitialization();
-    fetchTournaments();
-    fetchTournamentsEvents();
-  }, []);
+useEffect(() => {
+  if (showTournament.length > 0 && showTournamentEvent.length > 0) {
+    const latest = showTournament[1];
+    const value = latest.name.toLowerCase().replace(/\s+/g, "_");
+    setTournament(value);
+    const fullTournament = showTournamentEvent.find(
+      (t) => t.name.toLowerCase().replace(/\s+/g, "_") === value
+    );
+    setSelectedTournament(fullTournament);
+  }
+}, [showTournament, showTournamentEvent]);
 
   const pageInitialization = async () => {
     await checkIsUserLoggedIn(navigate);
@@ -89,8 +96,6 @@ const TournamentRegistration = () => {
           onChange={(selected) => {
             const value = selected.value;
             setTournament(value);
-
-            // Find the full tournament object by the transformed name
             const fullTournament = showTournamentEvent.find(
               (t) => t.name.toLowerCase().replace(/\s+/g, "_") === value
             );

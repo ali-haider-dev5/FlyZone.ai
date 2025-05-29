@@ -1,12 +1,13 @@
-import React from "react";
 import { Link, useLocation, useNavigate, Outlet } from "react-router-dom";
 // Icons
 import { CiTrophy, CiViewTable } from "react-icons/ci";
+import { GrScorecard } from "react-icons/gr";
 import { FaWpforms } from "react-icons/fa6";
 import { FaRegPlusSquare } from "react-icons/fa";
 import { BiColumns } from "react-icons/bi";
 import { GiFishingBoat } from "react-icons/gi";
 import { PiArticle } from "react-icons/pi";
+import { IoLogOutOutline } from "react-icons/io5";
 // Assets & Styles
 import Logo from "../assets/images/logo-light.png";
 import "../assets/css/dashboard.css";
@@ -29,26 +30,31 @@ const DashboardLayout = () => {
 
   const sidebarLinks = [
     {
+      id: "leaderboard",
       to: "/admin-dashboard/leaderboard",
       label: "Leaderboard",
       icon: <CiViewTable />,
     },
     {
+      id: "registration",
       to: "/admin-dashboard/registration",
       label: "Registration",
       icon: <FaRegPlusSquare />,
     },
     {
+      id: "forum-uploads",
       to: "/admin-dashboard/forum-uploads",
       label: "Forums Uploads",
       icon: <FaWpforms />,
     },
     {
+      id: "applicants",
       to: "/admin-dashboard/applicants",
       label: "Applicants",
       icon: <BiColumns />,
     },
     {
+      id: "tournaments",
       to: [
         "/admin-dashboard/tournaments",
         "/admin-dashboard/tournaments/tournaments-details",
@@ -58,14 +64,29 @@ const DashboardLayout = () => {
       icon: <CiTrophy />,
     },
     {
+      id: "blogs",
       to: "/admin-dashboard/blogs",
       label: "Blogs",
       icon: <PiArticle />,
     },
     {
+      id: "boats",
       to: "/admin-dashboard/boats",
       label: "Charter",
       icon: <GiFishingBoat />,
+    },
+    {
+      id: "scoring",
+      to: "/admin-dashboard/scoring",
+      label: "Scoring",
+      icon: <GrScorecard />,
+    },
+    {
+      id: "logout",
+      label: "Logout",
+      icon: <IoLogOutOutline />,
+      action: logoutHandler,
+      isButton: true,
     },
   ];
 
@@ -80,28 +101,29 @@ const DashboardLayout = () => {
             </a>
             <span className="sidebar-content">
               <ul>
-                {sidebarLinks.map(({ to, label, icon }, index) => (
-                  <li key={index}>
-                    <Link
-                      to={Array.isArray(to) ? to[0] : to}
-                      className={isActive(to) ? "active-link" : ""}
-                    >
-                      {icon} {label}
-                    </Link>
+                {sidebarLinks.map((item) => (
+                  <li key={item.id}>
+                    {item.isButton ? (
+                      <button
+                        onClick={item.action}
+                        className="btn w-100 logout-button"
+                      >
+                        {item.icon} {item.label}
+                      </button>
+                    ) : (
+                      <Link
+                        to={Array.isArray(item.to) ? item.to[0] : item.to}
+                        className={isActive(item.to) ? "active-link" : ""}
+                      >
+                        {item.icon} {item.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
-              <hr />
-              <button
-                onClick={logoutHandler}
-                className="btn w-100 logout-button"
-              >
-                Logout
-              </button>
             </span>
           </div>
         </div>
-        {/* Main content outlet */}
         <div className="main-content">
           <Outlet />
         </div>

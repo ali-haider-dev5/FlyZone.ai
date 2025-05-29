@@ -5,7 +5,6 @@ import { useGetAllRegisterTournamentMutation } from "../../features/Registration
 import { ToastContainer, toast } from "react-toastify";
 import ReactPaginate from "react-paginate";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
-import Tick_Blue_Icon from "../../assets/images/tick-blue-icon.png";
 import Line from "../../assets/images/line.png";
 import Select from "../../components/Select";
 import "../../assets/css/dashboard.css";
@@ -102,7 +101,7 @@ const TournamentRegistrationsRecords = () => {
         setOptionData(sortedEvents);
 
         if (sortedEvents.length > 0) {
-          const latestEvent = sortedEvents[0];
+          const latestEvent = sortedEvents[1];
           const firstEvent = {
             value: latestEvent.slug,
             label: latestEvent.name,
@@ -173,50 +172,6 @@ const TournamentRegistrationsRecords = () => {
   };
 
   const RegisterTableHeader = getTableHeaders(selectedOption?.label);
-
-  // const isChubCay = tournament.includes("Chub Cay");
-  // const RegisterTableHeader = [
-  //   { Header: "No", accessor: "index" },
-  //   { Header: "Team Name", accessor: "firstName" },
-  //   {
-  //     Header: "Captain Name",
-  //     accessor: "captainName",
-  //     Cell: ({ row }) => `${row.original.firstName || ""} ${row.original.lastName || ""}`,
-  //   },
-  //   {
-  //     Header: "Boat Name",
-  //     accessor: "boatName",
-  //     Cell: ({ value }) => value || "N/A",
-  //   },
-  // ...(!isChubCay
-  //   ? [
-  //     {
-  //       Header: "Heaviest 10",
-  //       accessor: "heaviest_10",
-  //       Cell: ({ value }) =>
-  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-  //     },
-  //     {
-  //       Header: "Daily Heaviest Fish",
-  //       accessor: "daily_heaviest_fish",
-  //       Cell: ({ value }) =>
-  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-  //     },
-  //     {
-  //       Header: "Daily Aggregate",
-  //       accessor: "daily_aggregate",
-  //       Cell: ({ value }) =>
-  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-  //     },
-  //     {
-  //       Header: "Overall Heaviest Fish",
-  //       accessor: "overall_heavy_fish",
-  //       Cell: ({ value }) =>
-  //         value ? <img src={Tick_Blue_Icon} alt="✔" /> : <>--</>,
-  //     },
-  //   ]
-  //   : []),
-  // ];
 
   const startIndex = pageNumber * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;

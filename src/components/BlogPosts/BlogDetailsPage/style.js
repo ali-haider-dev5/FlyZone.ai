@@ -2,7 +2,6 @@ import Styled from "styled-components";
 
 export const BlogDetailMainPostsWrapper = Styled.div`
 width:100%;
-height: 530px;
 margin: 8px 0px;
 
  

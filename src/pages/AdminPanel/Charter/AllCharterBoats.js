@@ -37,15 +37,18 @@ function CharterYourBoat() {
 
   const statusOptions = [
     { id: 0, name: "All" },
-    { id: 1, name: "Pending" },
-    { id: 2, name: "Approved" },
-    { id: 3, name: "Rejected" },
+    { id: 1, name: "pending" },
+    { id: 2, name: "approved" },
+    { id: 3, name: "rejected" },
   ];
 
   const handleStatusChange = (selectedOption) => {
-    setSelectedStatus(
-      selectedOption?.label === "ALL" ? null : selectedOption?.label
-    );
+    const value = selectedOption?.label?.toLowerCase();
+    if (value === "all") {
+      setSelectedStatus(null);
+    } else {
+      setSelectedStatus(value);
+    }
   };
 
   const handleSeeDetails = (boatEntry) => {
@@ -64,10 +67,12 @@ function CharterYourBoat() {
   }));
 
   const listings = rawListings || [];
-  const filteredData = listings.filter((item) => {
-    const itemStatus = item.status;
-    return selectedStatus ? itemStatus === selectedStatus : true;
-  });
+  const filteredData =
+    selectedStatus === null
+      ? listings
+      : listings.filter(
+          (item) => item.status?.toLowerCase() === selectedStatus
+        );
 
   const handleTabChange = (tab) => {
     setListType(tab);
@@ -123,14 +128,24 @@ function CharterYourBoat() {
             {showCaptainInfo ? (
               // ========= CAPTAIN INFO VIEW =========
               <div className="px-3 py-2">
-                <div
+                {/* <div
                   onClick={handleBack}
                   style={{ cursor: "pointer", width: "fit-content" }}
                   className="mb-2"
                 >
-                  {" "}
-                  {/* Added margin for spacing */}
                   <IoMdArrowBack size={24} />
+                </div> */}
+                <div
+                  onClick={handleBack}
+                  style={{
+                    cursor: "pointer",
+                    marginBottom: "1rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                  }}
+                >
+                  <IoMdArrowBack size={24} />{" "}
+                  <span style={{ marginLeft: "8px" }}>Back to list</span>
                 </div>
                 <CaptainInformation
                   boat={selectedBoat}
@@ -147,18 +162,18 @@ function CharterYourBoat() {
             ) : (
               // ========= LIST VIEW (WITH SELECT ALWAYS VISIBLE) =========
               <>
-              {listType === "tournament" && (
-                  <div className="d-flex justify-content-end p-4">
+                <div className="d-flex justify-content-end p-4">
                   <Select
                     options={userOptions}
                     value={userOptions.find(
-                      (option) => option.label === (selectedStatus || "ALL")
+                      (option) =>
+                        option.label.toLowerCase() ===
+                        (selectedStatus || "all").toLowerCase()
                     )}
                     onChange={handleStatusChange}
                     placeholder="Choose Status..."
                   />
-                </div> ) }
-              
+                </div>
 
                 {!filteredData || filteredData.length === 0 ? (
                   <div className="charter-your-boats-card d-flex flex-column justify-content-center">

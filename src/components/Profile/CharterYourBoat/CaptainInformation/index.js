@@ -191,7 +191,7 @@ const CaptainInformation = ({
         ) : (
           <div className="text-end">
             <button
-              className="btn btn-outline-primary load-more-btn mb-3"
+              className="btn btn-outline-primary mb-3 me-2"
               onClick={() => setEditMode(!editMode)}
             >
               {editMode ? "Cancel Edit" : "Edit Your Boat"}

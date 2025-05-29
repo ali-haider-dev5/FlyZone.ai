@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import OurPodcastWrapper from "./style";
 import {
   useGetPodcastsMutation,
@@ -290,7 +290,7 @@ const OurPodcast = () => {
               items={others}
               onSelect={setSelected}
               tileClass={
-                "podcast-tiles d-flex flex-column flex-lg-row justify-content-between align-items-center gap-5 gap-lg-0"
+                "podcast-tiles container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-5 gap-lg-0"
               }
             />
 
