@@ -10,6 +10,8 @@ display:flex;
 flex-direction: column;
 padding:10px;
 cursor:pointer;
+max-height: 632px;
+overflow: auto;
 
  @media (max-width: 768px) {
     width: 100%;
