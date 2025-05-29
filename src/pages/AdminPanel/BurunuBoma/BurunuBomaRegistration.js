@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import Table from "../../../components/admin/table";
-import Button from '../../../components/Button';
+import Button from "../../../components/Button";
 import DeleteModal from "./DeleteTeam";
 import AddModal from "./AddModel";
 import EditModal from "./EditModel";
 import { useGetAllRegisterTournamentMutation } from "../../../features/Registration/api";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import { BiSolidEdit } from "react-icons/bi";
 import { BiSolidTrash } from "react-icons/bi";
 import { BsClipboard2Plus } from "react-icons/bs";
@@ -18,23 +18,20 @@ const ChubCayRegistration = ({ tournament }) => {
   const [selectedData, setSelectedData] = useState(null);
   const [deletingRecordId, setDeletingRecordId] = useState(null);
   const [showRecords, setShowRecords] = useState([]);
-  const [registeredTeam,setRegisteredTeam]=useState([])
+  const [registeredTeam, setRegisteredTeam] = useState([]);
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
-  const [GetAllRegisterTournament,{ isLoading: isFetching }] = useGetAllRegisterTournamentMutation();
+  const [GetAllRegisterTournament, { isLoading: isFetching }] =
+    useGetAllRegisterTournamentMutation();
 
-  console.log(tournament, 'Here is the tournament data');
   // Fetch tournament records
   const getTournamentRecord = async () => {
     try {
       const response = await GetAllRegisterTournament(tournament.id);
       if (response?.data) {
-        setRegisteredTeam(response?.data.registeredTeams)
-
-        // const filteredData = tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay")
-        // setShowRecords(tournamentData[0].filter((tournament)=>tournament.tournament_category === "Chub Cay"));
+        setRegisteredTeam(response?.data.registeredTeams);
       }
     } catch (err) {
-      toast.error("Something went wrong while fetching data.");
+      console.log(err);
     }
   };
 
@@ -76,11 +73,18 @@ const ChubCayRegistration = ({ tournament }) => {
   };
 
   const columns = [
-    "No", "Team Name", "Email", "Captain Name", "Boat Name", "Angler Name", "Members", "Actions"
+    "No",
+    "Team Name",
+    "Email",
+    "Captain Name",
+    "Boat Name",
+    "Angler Name",
+    "Members",
+    "Actions",
   ];
   const renderRow = (record, index) => {
-    console.log("Rendering record:", record); 
-  
+    console.log("Rendering record:", record);
+
     return (
       <tr key={index}>
         <th scope="row">{index + 1}</th>
@@ -92,14 +96,19 @@ const ChubCayRegistration = ({ tournament }) => {
         <td>{record.teamMembers.length || "N/A"}</td>
         <td className="image-pointer">
           <div className="d-flex gap-2 disabled-svg">
-            <BiSolidEdit onClick={() => handleEditClick(record)} className="fs-4 text-success disabled-svg"  />
-            <BiSolidTrash onClick={() => showDeleteModalHandler(record.id)} className="fs-4 text-danger disabled-svg" />
+            <BiSolidEdit
+              onClick={() => handleEditClick(record)}
+              className="fs-4 text-success disabled-svg"
+            />
+            <BiSolidTrash
+              onClick={() => showDeleteModalHandler(record.id)}
+              className="fs-4 text-danger disabled-svg"
+            />
           </div>
         </td>
       </tr>
     );
   };
-  
 
   return (
     <>
@@ -108,13 +117,30 @@ const ChubCayRegistration = ({ tournament }) => {
         {/* <Button startIcon={<BsClipboard2Plus />} text="Add Tournament" className="d-flex gap-2 align-items-center" onClick={handleCreateRegister} /> */}
       </div>
 
-
       <div className="mt-4">
-        <Table columns={columns} data={registeredTeam} renderRow={renderRow} loading={isFetching} />
+        <Table
+          columns={columns}
+          data={registeredTeam}
+          renderRow={renderRow}
+          loading={isFetching}
+        />
       </div>
-      <AddModal show={showModal} onClose={handleCloseModal} refreshData={getTournamentRecord} />
-      <EditModal show={showEditModal} onClose={handleCloseEditModal} data={selectedData} refreshData={getTournamentRecord} />
-      <DeleteModal show={showConfirmDeleteModal} onClose={handleCloseDeleteModal} data={deletingRecordId} refreshData={getTournamentRecord}
+      <AddModal
+        show={showModal}
+        onClose={handleCloseModal}
+        refreshData={getTournamentRecord}
+      />
+      <EditModal
+        show={showEditModal}
+        onClose={handleCloseEditModal}
+        data={selectedData}
+        refreshData={getTournamentRecord}
+      />
+      <DeleteModal
+        show={showConfirmDeleteModal}
+        onClose={handleCloseDeleteModal}
+        data={deletingRecordId}
+        refreshData={getTournamentRecord}
       />
     </>
   );

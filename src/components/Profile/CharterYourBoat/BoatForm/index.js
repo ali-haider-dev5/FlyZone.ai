@@ -137,8 +137,19 @@ function BoatForm({ showBoatForm, refetchBoatList }) {
 
   return (
     <>
-      <div onClick={handleBack} className="mx-3 mt-2">
-        <IoMdArrowBack />
+      <div className="px-3 py-2 mt-2">
+        <div
+          onClick={handleBack}
+          style={{
+            cursor: "pointer",
+            marginBottom: "1rem",
+            display: "inline-flex",
+            alignItems: "center",
+          }}
+        >
+          <IoMdArrowBack size={24} />{" "}
+          <span style={{ marginLeft: "8px" }}>Back to list</span>
+        </div>
       </div>
       <Stepper activeStep={formStep}>
         {steps.map((label, index) => (

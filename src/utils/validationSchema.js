@@ -1,6 +1,6 @@
 import * as yup from "yup";
 const currentYear = new Date().getFullYear();
-export const getValidationSchema = (formType) => {
+export const getValidationSchema = (formType , options = {}) => {
   switch (formType) {
     case "login":
       return yup.object({
@@ -188,6 +188,95 @@ export const getValidationSchema = (formType) => {
           )
           .min(1, "At least one rules field is required"),
       });
+      
+    case "scoringRule":
+      const { scoringMode } = options; 
+
+      const fishNameValidation = yup.string().trim().required("Fish name is required.");
+
+      const weightFields = {
+        minWeight: yup.number().when("useWeight", {
+          is: true,
+          then: (schema) => schema.required("Min weight is required.")
+            .typeError("Min weight must be a number.")
+            .min(0, "Weight values cannot be negative."),
+          otherwise: (schema) => schema.nullable().optional().transform(v => v === '' || v == null || isNaN(v) ? null : Number(v)),
+        }),
+        maxWeight: yup.number().when("useWeight", {
+          is: true,
+          then: (schema) => schema.required("Max weight is required.")
+            .typeError("Max weight must be a number.")
+            .min(0, "Weight values cannot be negative.")
+            .test(
+              'maxWeight-greater',
+              'Max weight must be greater than Min weight.',
+              function (value) {
+                const { minWeight } = this.parent;
+                if (typeof value === 'number' && typeof minWeight === 'number') {
+                  return value > minWeight;
+                }
+                return true; 
+              }
+            ),
+          otherwise: (schema) => schema.nullable().optional().transform(v => v === '' || v == null || isNaN(v) ? null : Number(v)),
+        }),
+      };
+
+      const lengthFields = {
+        minLength: yup.number().when("useLength", {
+          is: true,
+          then: (schema) => schema.required("Min length is required.")
+            .typeError("Min length must be a number.")
+            .min(0, "Length values cannot be negative."),
+          otherwise: (schema) => schema.nullable().optional().transform(v => v === '' || v == null || isNaN(v) ? null : Number(v)),
+        }),
+        maxLength: yup.number().when("useLength", {
+          is: true,
+          then: (schema) => schema.required("Max length is required.")
+            .typeError("Max length must be a number.")
+            .min(0, "Length values cannot be negative.")
+            .test(
+              'maxLength-greater',
+              'Max length must be greater than Min length.',
+              function (value) {
+                const { minLength } = this.parent;
+                if (typeof value === 'number' && typeof minLength === 'number') {
+                  return value > minLength;
+                }
+                return true; // Let other rules catch type errors
+              }
+            ),
+          otherwise: (schema) => schema.nullable().optional().transform(v => v === '' || v == null || isNaN(v) ? null : Number(v)),
+        }),
+      };
+
+      let scoringSchemaObject = yup.object({
+        ruleName: yup.string().trim().required("Scoring rule name is required."),
+        fishName: scoringMode === "weight" || scoringMode === "type" ? fishNameValidation : yup.string().optional(),
+        useWeight: yup.boolean().optional(), // Only relevant for 'weight' mode
+        useLength: yup.boolean().optional(), // Only relevant for 'weight' mode
+        score: scoringMode === "weight"
+          ? yup.number().required("A valid score is required.").typeError("Score must be a number.")
+          : yup.number().nullable().optional().transform(v => v === '' || v == null || isNaN(v) ? null : Number(v)),
+        fishPoints: scoringMode === "type"
+          ? yup.number().required("Valid fish points are required.").typeError("Fish points must be a number.")
+          : yup.number().nullable().optional().transform(v => v === '' || v == null || isNaN(v) ? null : Number(v)),
+        ...(scoringMode === "weight" ? weightFields : {}),
+        ...(scoringMode === "weight" ? lengthFields : {}),
+      });
+
+      if (scoringMode === "weight") {
+        scoringSchemaObject = scoringSchemaObject.test(
+          'at-least-one-measurement',
+          "Please select at least one measurement type (Weight or Length).",
+          function (value) {
+            return value.useWeight || value.useLength;
+          }
+        );
+      }
+
+      return scoringSchemaObject;
+
     default:
       return yup.object({});
   }
