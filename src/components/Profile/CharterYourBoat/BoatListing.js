@@ -25,7 +25,8 @@ function BoatListing({
   setShowBoatForm,
 }) {
   const [eventInfo, setEventInfo] = useState([]);
-  const [selectedBoatOrAvailability, setSelectedBoatOrAvailability] = useState(null);
+  const [selectedBoatOrAvailability, setSelectedBoatOrAvailability] =
+    useState(null);
   const [detailsListType, setDetailsListType] = useState("new");
   const [getData, setGetData] = useState(null);
   const { user } = useSelector(selectUser);
@@ -110,18 +111,23 @@ function BoatListing({
       toast.error(err?.data?.message || "Failed to delete boat.");
     }
   };
-  
+
   const isLoading = boatLoadingInitial && getData === null;
 
   const showNoDataMessage = () => {
     if (showCaptainInfo || showBoatForm) return false;
-    if (isLoading || (type === "approved" && availabilityLoading && !userAvailabilityData) ) {
-        return false; // Still loading initial data sets
+    if (
+      isLoading ||
+      (type === "approved" && availabilityLoading && !userAvailabilityData)
+    ) {
+      return false; // Still loading initial data sets
     }
 
     if (type === "approved") {
       const mainListIsEmpty = !getData || getData.length === 0;
-      const availabilityListIsEmpty = !userAvailabilityData?.boatAvailabilityRequest || userAvailabilityData.boatAvailabilityRequest.length === 0;
+      const availabilityListIsEmpty =
+        !userAvailabilityData?.boatAvailabilityRequest ||
+        userAvailabilityData.boatAvailabilityRequest.length === 0;
       return mainListIsEmpty && availabilityListIsEmpty;
     }
     return !getData || getData.length === 0;
@@ -134,7 +140,6 @@ function BoatListing({
     boatForCaptainInfo = selectedBoatOrAvailability.boat;
     availabilityRequestForCaptainInfo = selectedBoatOrAvailability;
   }
-
 
   return (
     <CharterYourBoatWrapper>
@@ -178,9 +183,12 @@ function BoatListing({
               eventInfo={eventInfo}
               refetchBoatList={refetch}
             />
-          ) : !isLoading && !showNoDataMessage() && showCaptainInfo && boatForCaptainInfo ? (
+          ) : !isLoading &&
+            !showNoDataMessage() &&
+            showCaptainInfo &&
+            boatForCaptainInfo ? (
             <>
-              <div className="px-3 py-2">
+              <div className="px-3 py-2 mt-2">
                 <div
                   onClick={handleBack}
                   style={{
@@ -203,17 +211,21 @@ function BoatListing({
                 />
               </div>
             </>
-          ) : !isLoading && !showNoDataMessage() && (getData || (type === "approved" && userAvailabilityData)) && (
-            <>
-              {(boatFetching && type !== "approved") && <Loader />}
-              <AllBoats
-                boats={getData}
-                handleDelete={handleDelete}
-                handleSeeDetails={handleSeeDetails}
-                checkType={type}
-                refetchBoats={refetch}
-              />
-            </>
+          ) : (
+            !isLoading &&
+            !showNoDataMessage() &&
+            (getData || (type === "approved" && userAvailabilityData)) && (
+              <>
+                {boatFetching && type !== "approved" && <Loader />}
+                <AllBoats
+                  boats={getData}
+                  handleDelete={handleDelete}
+                  handleSeeDetails={handleSeeDetails}
+                  checkType={type}
+                  refetchBoats={refetch}
+                />
+              </>
+            )
           )}
         </AddEventWrapper>
       </div>
