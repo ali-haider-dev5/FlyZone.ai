@@ -24,7 +24,7 @@ const InputField = ({
   className = "",
   extraProps = {},
 }) => (
-  <InputWrapper>
+  <InputWrapper className={className}>
     <label>{label}</label>
     {children ? (
       <span className="d-flex gap-3 align-items-center">{children}</span>
@@ -75,7 +75,6 @@ const CaptainInformation = ({
     refetch: refetchAvailable,
   } = useGetAvailabilityRequestByIdQuery(idForQuery, { skip: !isTournament });
 
-  console.log(isTournament);
   const data = isTournament
     ? availableData?.boatAvailabilityRequest
     : tournamentData?.listing;
@@ -115,6 +114,10 @@ const CaptainInformation = ({
 
   const submitStatusUpdate = async (statusLabel, comment) => {
     const idToUpdate = eventDetail?.id;
+    if (!idToUpdate) {
+        toast.error("Cannot update status: Item ID is missing.");
+        return;
+    }
     try {
       const payload = { status: statusLabel, rejectionComment: comment };
       const mutationFunc = isTournament
@@ -124,51 +127,67 @@ const CaptainInformation = ({
       const response = await mutationFunc({ data: payload, id: idToUpdate });
       if (response.data) {
         toast.success(`Status updated to "${statusLabel}" successfully.`);
-        dispatch(setCharterBoats(response.data.listings));
+        if (response.data.listings) {
+          dispatch(setCharterBoats(response.data.listings));
+        }
         refetchBoats();
         refetch();
+      } else if (response.error) {
+         toast.error(response.error?.data?.message || "Failed to update status.");
       }
     } catch (err) {
       console.error("Error updating status", err);
-      toast.error("Failed to update status. Please try again.");
+      toast.error(err?.data?.message || "Failed to update status. Please try again.");
     }
   };
 
   if (isLoading || isFetching) return <Loader />;
-  if (!eventDetail) return <p>No boat data available.</p>;
+  if (!eventDetail) return <div className="p-4 text-center">No boat data available.</div>;
 
-  const displayImage =
-    eventDetail?.images?.[0] || eventDetail?.boat?.images?.[0];
+  const allImages = eventDetail?.images || eventDetail?.boat?.images || [];
+  const mainImage = allImages.length > 0 ? allImages[0] : null;
+  const thumbnailImages = allImages.length > 1 ? allImages.slice(1) : [];
 
   return (
     <>
       <CaptainInformationWrapper>
         <Modal
           show={isModalVisible}
-          onHide={() => setIsModalVisible(false)}
+          onHide={() => {
+            setIsModalVisible(false);
+            setPendingStatusUpdate(null);
+            setRejectionComment("");
+          }}
           centered
           size="md"
+          header
+          headerTitle="Provide Rejection Reason"
         >
           <div>
-            <h5>Rejection Comment</h5>
             <textarea
               rows="4"
               value={rejectionComment}
               onChange={(e) => setRejectionComment(e.target.value)}
-              placeholder="Enter reason for rejection"
-              className="w-100 p-2 border border-gray-300 rounded mt-4 mb-3"
+              placeholder="Enter reason for rejection..."
+              className="form-control mt-2 mb-3"
             />
-            <div className="d-flex justify-content-center mt-3 gap-3">
+            <div className="d-flex justify-content-end mt-3 gap-2">
               <button
+                type="button"
                 className="btn btn-outline-secondary"
-                onClick={() => setIsModalVisible(false)}
+                onClick={() => {
+                  setIsModalVisible(false);
+                  setPendingStatusUpdate(null);
+                  setRejectionComment("");
+                }}
               >
                 Cancel
               </button>
               <button
-                className="btn load-more-btn btn-outline-primary"
+                type="button"
+                className="btn btn-primary"
                 onClick={handleRejectionSubmit}
-                disabled={isSubmitting}
+                disabled={isSubmitting || !rejectionComment.trim()}
               >
                 {isSubmitting ? "Submitting..." : "Submit Rejection"}
               </button>
@@ -184,19 +203,23 @@ const CaptainInformation = ({
               value={userOptions.find(
                 (opt) => opt.label === eventDetail?.status
               )}
-              placeholder="Choose Status..."
+              placeholder="Update Status..."
               disableWidth={false}
+              className="status-select"
             />
           </div>
         ) : (
-          <div className="text-end">
-            <button
-              className="btn btn-outline-primary mb-3 me-2"
-              onClick={() => setEditMode(!editMode)}
-            >
-              {editMode ? "Cancel Edit" : "Edit Your Boat"}
-            </button>
-          </div>
+          eventDetail?.status !== "approved" && (
+            <div className="text-end mb-3">
+              <button
+                type="button"
+                className="btn btn-outline-primary me-2"
+                onClick={() => setEditMode(!editMode)}
+              >
+                {editMode ? "Cancel Edit" : "Edit Your Boat"}
+              </button>
+            </div>
+          )
         )}
 
         {editMode ? (
@@ -209,10 +232,10 @@ const CaptainInformation = ({
             }}
           />
         ) : (
-          <div className="row mb-3 mx-2">
-            <div className="col-lg-6 row">
-              <h5>Basic Information</h5>
-              <div className="row">
+          <div className="row mb-3 mx-0">
+            <div className="col-lg-6">
+              <h5 className="mb-3">Basic Information</h5>
+              <div className="row g-3">
                 {eventDetail?.event?.name && (
                   <div className="col-md-12">
                     <InputField
@@ -221,23 +244,21 @@ const CaptainInformation = ({
                     />
                   </div>
                 )}
-
                 {eventDetail?.price && (
                   <div className="col-md-12">
-                    <InputField label="Price" value={eventDetail.price} />
+                    <InputField label="Price" value={`$${eventDetail.price}`} />
                   </div>
                 )}
-
                 <div className="col-md-6">
                   <InputField
                     label="Boat Name"
-                    value={eventDetail?.boatName || eventDetail?.boat?.boat}
+                    value={eventDetail?.boatName || eventDetail?.boat?.boatName}
                   />
                 </div>
                 <div className="col-md-6">
                   <InputField
                     label="Boat ID"
-                    value={eventDetail?.id || eventDetail?.boat?.boat}
+                    value={eventDetail?.id || eventDetail?.boat?.id}
                   />
                 </div>
                 <div className="col-md-6">
@@ -283,16 +304,39 @@ const CaptainInformation = ({
               )}
             </div>
 
-            <div className="col-12 col-lg-6 mt-3 mt-lg-0">
-              {displayImage && (
-                <div className="mb-2">
+            <div className="col-lg-6 mt-4 mt-lg-0">
+              {mainImage && (
+                <div className="mb-3">
                   <img
-                    src={displayImage}
-                    alt="Main Boat"
+                    src={mainImage}
+                    alt="Main Boat Image"
                     className="object-fit-cover w-100 h-100 rounded"
                     style={{ maxHeight: "400px" }}
                   />
                 </div>
+              )}
+
+              {thumbnailImages.length > 0 && (
+                <div className="d-flex flex-wrap gap-2 mt-2">
+                  {thumbnailImages.map((imgSrc, index) => (
+                    <img
+                      key={index}
+                      src={imgSrc}
+                      alt={`Boat Thumbnail ${index + 1}`}
+                      className="object-fit-cover rounded"
+                      style={{
+                        width: "100px",
+                        height: "75px",
+                        cursor: "pointer"
+                      }}
+                      onClick={() => { /* Optional: Implement a lightbox or main image swap */ }}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {!mainImage && thumbnailImages.length === 0 && (
+                <p>No images available.</p>
               )}
             </div>
           </div>
