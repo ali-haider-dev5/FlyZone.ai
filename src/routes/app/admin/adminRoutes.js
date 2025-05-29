@@ -62,6 +62,10 @@ const AdminRoutes = () => (
       path="/admin-dashboard/registration"
       element={<TournamentRegistration />}
     />
+    <Route
+      path="/admin-dashboard/registration"
+      element={<TournamentRegistration />}
+    />
     <Route path="/admin-dashboard/leaderboard" element={<LeaderBoard />} />
     <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
     <Route path="/admin-dashboard/applicants" element={<Applicants />} />
@@ -85,6 +89,8 @@ const AdminRoutes = () => (
     <Route path="/admin-dashboard/blogs/create" element={<BlogAdd />} />
     <Route path="/admin-dashboard/blogs/:id" element={<BlogDetail />} />
     <Route path="/admin-dashboard/boats" element={<Boats />} />
+    <Route path="/admin-dashboard/scoring" element={<Scorings />} />
+    <Route path="/admin-dashboard/scoring/add-score" element={<AddScoring />} />
     <Route path="/admin-dashboard/scoring" element={<Scorings />} />
     <Route path="/admin-dashboard/scoring/add-score" element={<AddScoring />} />
   </>
