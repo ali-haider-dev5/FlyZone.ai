@@ -48,5 +48,13 @@ input,textarea{
   font-size:14px;
   resize:none;
 }
+img{
+   max-width: 100%;
+  height: auto;
+  max-height: 400px; 
+  display: block;
+  margin: 0 auto;
+  width: auto;
+}
 `
 export {AddBlogWrapper,InputWrapper};
