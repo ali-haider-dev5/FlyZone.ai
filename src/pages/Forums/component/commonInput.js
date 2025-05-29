@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Avatar from "react-avatar";
 import EmojiPicker from 'emoji-picker-react';
 import { BsEmojiWink } from "react-icons/bs";
@@ -15,6 +15,8 @@ export default function CommentInput({
   placeholder = "Type something...",
 }) {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const emojiPickerRef = useRef(null);
+  const emojiButtonRef = useRef(null);
 
   const toggleEmojiPicker = () => {
     setShowEmojiPicker((prev) => !prev);
@@ -25,10 +27,29 @@ export default function CommentInput({
     const newValue = value + emoji;
     onChange({ target: { value: newValue } });
   };
+
   const handleSubmitClick = () => {
-  onSubmit();
-  setShowEmojiPicker(false);
-};
+    onSubmit();
+    setShowEmojiPicker(false);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        emojiPickerRef.current &&
+        !emojiPickerRef.current.contains(event.target) &&
+        emojiButtonRef.current &&
+        !emojiButtonRef.current.contains(event.target)
+      ) {
+        setShowEmojiPicker(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
@@ -50,7 +71,12 @@ export default function CommentInput({
               style={{ resize: "none", overflow: "hidden", height: "32px" }}
             />
 
-            <button type="button" className="btn btn-link p-0 ms-2" onClick={toggleEmojiPicker}>
+            <button
+              type="button"
+              className="btn btn-link p-0 ms-2"
+              onClick={toggleEmojiPicker}
+              ref={emojiButtonRef}
+            >
               <BsEmojiWink size={18} className="text-dark" />
             </button>
 
@@ -69,7 +95,15 @@ export default function CommentInput({
           </div>
 
           {showEmojiPicker && (
-            <div style={{ position: "absolute", bottom: "50px", right: "10px", zIndex: 1000 }}>
+            <div
+              ref={emojiPickerRef}
+              style={{
+                position: "absolute",
+                bottom: "50px",
+                right: "10px",
+                zIndex: 1000,
+              }}
+            >
               <EmojiPicker onEmojiClick={handleEmojiClick} />
             </div>
           )}

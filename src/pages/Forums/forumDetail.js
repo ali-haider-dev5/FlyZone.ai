@@ -1,21 +1,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { ToastContainer, toast } from "react-toastify";
 import { uploadImageToServer } from "../../utils/common";
 import axios from "axios";
+import { useSelector } from "react-redux";
 import Avatar from "react-avatar";
-import { MdEdit } from "react-icons/md";
-import { IoSend } from "react-icons/io5";
-import ReactPaginate from "react-paginate";
+import { BsThreeDotsVertical } from "react-icons/bs";
 import { useSocket } from "./socket";
 import {
-  useGetByIdThreadsMutation,
-  useCreateCommentMutation,
   useGetOneThreadCommentsMutation,
-  useGetThreadRepliesCommentsMutation,
-  useCommentDeleteMutation,
 } from "../../features/forum/api";
 import {
   getTokenFromLocalStorage,
@@ -23,15 +17,8 @@ import {
 } from "../../utils/helpers";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
-import ThreadPic from "../../assets/images/thread-pic.svg";
-import LikeSvg from "../../assets/images/like-svg.svg";
-import ChatBot_Image from "../../assets/images/chatbot-icon.png";
 import LikeIcon from "../../assets/icons/like-icon.svg";
-import LikeComment from "../../assets/icons/like-comment.svg";
 import commentIcon from "../../assets/icons/comment-icon.svg";
-import { useSelector } from "react-redux";
-import threadImg from "../../assets/images/thread.jpg";
-import { BsThreeDotsVertical } from "react-icons/bs";
 import CommentSection from "./commentSection";
 import CommentInput from "./component/commonInput";
 import EditableCommentBox from "./component/editableCommentBox";
@@ -58,7 +45,6 @@ export default function ForumDetail() {
   const token = localStorage.getItem("authToken");
   const [editedReplyImage, setEditedReplyImage] = useState(null);
   const [editedReplyImagePreview, setEditedReplyImagePreview] = useState(null);
-  const [thread, setThread] = useState([]);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [showReplyInput, setShowReplyInput] = useState(false);
   const [uploadImageUrl, setUploadImageUrl] = useState("");
@@ -66,15 +52,10 @@ export default function ForumDetail() {
   const [imagePreview, setImagePreview] = useState(null);
   const [image, setImage] = useState(null);
   const [loadingImageFile, setLoadingImageFile] = useState(false);
-  const [comment, setComment] = useState("");
   const [comments, setComments] = useState([]);
   const [newComments, setNewComments] = useState([]);
   const [reply, setReply] = useState("");
-  const [GetThreadById] = useGetByIdThreadsMutation();
   const [GetComments] = useGetOneThreadCommentsMutation();
-  const [DeleteComments] = useCommentDeleteMutation();
-  const [GetAllComments] = useGetThreadRepliesCommentsMutation();
-  const [createComment] = useCreateCommentMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
   const [threadIds, setThreadIds] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
@@ -90,8 +71,7 @@ export default function ForumDetail() {
   const [replyImageUrl, setReplyImageUrl] = useState("");
   const [loadingReplyImage, setLoadingReplyImage] = useState(false);
   const [isUpdatingComment, setIsUpdatingComment] = useState(false);
-  const [editedCommentImagePreview, setEditedCommentImagePreview] =
-    useState(null);
+  const [editedCommentImagePreview, setEditedCommentImagePreview] = useState(null);
   const menuRef = useRef();
   const menuRefReply = useRef();
   const [editedReplyContent, setEditedReplyContent] = useState("");
@@ -248,12 +228,6 @@ export default function ForumDetail() {
     };
   }, []);
 
-  const handleMenuClick = (id) => {
-    setIsOpenId((prev) => (prev === id ? null : id));
-  };
-  const handleReplyMenu = (id) => {
-    setIsOpenReplyId((prev) => (prev === id ? null : id));
-  };
   const handleUpdateReply = async (replyId, commentId) => {
     try {
       let imageUrl = null;
@@ -334,7 +308,7 @@ export default function ForumDetail() {
       setIsUpdatingComment(false);
     }
   };
-  console.log(newComments, "newComments");
+
   return (
     <>
       <ToastContainer />
@@ -351,9 +325,9 @@ export default function ForumDetail() {
                     initialCount={comments.likes?.length || 0}
                     onLikeToggle={(id, liked) => {
                       if (liked) {
-                        likeComment(id, null); // Like action
+                        likeComment(id, null);
                       }
-                      setRefreshTrigger((prev) => !prev); // Refresh UI
+                      setRefreshTrigger((prev) => !prev);
                     }}
                   />
                 </div>
@@ -436,7 +410,7 @@ export default function ForumDetail() {
                                       user.role === "admin") && (
                                       <div
                                         className="delete-comment"
-                                        onClick={() => handleMenuClick(cmt.id)}
+                                        onClick={() => setIsOpenId((prev) => (prev === cmt.id ? null : cmt.id)) }
                                       >
                                         <BsThreeDotsVertical />
                                       </div>
@@ -458,7 +432,6 @@ export default function ForumDetail() {
                                         setIsOpenId(false);
                                       }}
                                       onReport={() => {
-                                        // Add report logic here
                                         setIsOpenId(false);
                                       }}
                                     />
@@ -527,8 +500,8 @@ export default function ForumDetail() {
                                     initialCount={cmt.likes.length}
                                     onLikeToggle={(id, liked) => {
                                       if (liked) {
-                                        likeComment(id, null); // Send like once
-                                        setRefreshTrigger((prev) => !prev); // Refresh UI
+                                        likeComment(id, null);
+                                        setRefreshTrigger((prev) => !prev);
                                       }
                                     }}
                                   />
@@ -681,9 +654,7 @@ export default function ForumDetail() {
                                                 >
                                                   <BsThreeDotsVertical
                                                     onClick={() =>
-                                                      handleReplyMenu(
-                                                        reply.replyId
-                                                      )
+                                                      setIsOpenReplyId((prev) => (prev === reply.replyId ? null : reply.replyId))
                                                     }
                                                   />
                                                   <CommentActionMenu
@@ -712,7 +683,6 @@ export default function ForumDetail() {
                                                       setIsOpenReplyId(false);
                                                     }}
                                                     onReport={() => {
-                                                      // Add reply report logic
                                                       setIsOpenReplyId(false);
                                                     }}
                                                   />
@@ -790,7 +760,7 @@ export default function ForumDetail() {
                                             !reply?.isLikedByCurrentUser && (
                                               <LikedButton
                                                 commentId={cmt.id}
-                                                replyId={reply.replyId} // Or reply.replyId if that's correct
+                                                replyId={reply.replyId}
                                                 isLiked={false}
                                                 initialCount={
                                                   reply.likes?.length
@@ -829,28 +799,6 @@ export default function ForumDetail() {
                     </div>
                   </div>
                 ))}
-
-              {comments.length > commentsPerPage && (
-                <ReactPaginate
-                  previousLabel={<FaAngleLeft />}
-                  nextLabel={<FaAngleRight />}
-                  breakLabel={"..."}
-                  pageCount={Math.ceil(comments.length / commentsPerPage)}
-                  marginPagesDisplayed={2}
-                  pageRangeDisplayed={3}
-                  onPageChange={handlePageClick}
-                  containerClassName={"pagination"}
-                  pageClassName={"page-item"}
-                  pageLinkClassName={"page-link"}
-                  previousClassName={"page-item"}
-                  previousLinkClassName={"page-link"}
-                  nextClassName={"page-item"}
-                  nextLinkClassName={"page-link"}
-                  breakClassName={"page-item"}
-                  breakLinkClassName={"page-link"}
-                  activeClassName={"active"}
-                />
-              )}
             </div>
           </div>
         </div>

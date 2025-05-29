@@ -1,16 +1,21 @@
 import React, { useEffect, useState } from "react";
-import Modal from "../../../components/Modal/index.js";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { GridWrapper } from "../../BlogPosts/style";
-import BlogPostImg from "../../../assets/images/blog-post-1.png";
-import ProfileImg from "../../../assets/images/GalleryImage1.jpeg";
-import { BlogCards } from "../BlogCard";
+//react redux
 import {
   useGetAllBlogMutation,
   useDeleteBlogMutation,
 } from "../../../features/blog/api";
 import { setBlogs, selectBlogs } from "../../../features/blog/blogPostSlice";
+//component
+import { BlogCards } from "../BlogCard";
+import Modal from "../../../components/Modal/index.js";
+//Images
+import BlogPostImg from "../../../assets/images/blog-post-1.png";
+import ProfileImg from "../../../assets/images/GalleryImage1.jpeg";
+import NoBlogSvg from '../../../assets/images/no-blog.svg';
+//style 
+import { GridWrapper } from "../../BlogPosts/style";
 
 const BlogList = () => {
   const navigate = useNavigate();
@@ -39,8 +44,9 @@ const BlogList = () => {
         <Loader />
       </p>
     );
-  if (isError) return <p>Failed to load blogs.</p>;
+  if (isError) return <p><img src={NoBlogSvg} alt="no-blog here" /></p>;
   if (!blogs?.length) return <p>No blogs found.</p>;
+
 const handleConfirmDelete = async () => {
   try {
     await deleteBlog(selectedBlogId).unwrap();
@@ -55,8 +61,6 @@ const handleConfirmDelete = async () => {
     console.error("Failed to delete blog:", error);
   }
 };
-
-  
 
   return (
     <>

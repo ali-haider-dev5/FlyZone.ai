@@ -15,18 +15,20 @@ import {
 } from "../../../features/blog/api";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import { useUploadImageMutation } from "../../../features/user/api";
 
 const EditBlog = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const user = useSelector((s) => s.user?.user);
-
-  const [imageUpload, setImageUpload] = useState("");
+  const token = localStorage.getItem("authToken");
+  const [isImageUploading, setIsImageUploading] = useState(false);
+  const [uploadImage] = useUploadImageMutation();
   const [editorData, setEditorData] = useState("");
+  const [imageUpload, setImageUpload] = useState("");
 
   const [getBlogDetails, { data: blogDetailData }] =
     useGetBlogDetailsMutation();
-  const [addBlogDetails] = useAddBlogDetailsMutation();
   const [editBlogDetails] = useEditBlogDetailsMutation();
 
   const {
@@ -38,10 +40,10 @@ const EditBlog = () => {
   } = useForm();
 
   const blogData = blogDetailData?.blog;
+
   useEffect(() => {
     if (id) getBlogDetails(id);
   }, [id]);
-
   useEffect(() => {
     if (blogData) {
       reset({
@@ -52,10 +54,54 @@ const EditBlog = () => {
       setImageUpload(blogData.titlePhotoUrl || "");
     }
   }, [blogData, reset]);
+
+  function MyCustomUploadAdapterPlugin(editor) {
+    editor.plugins.get("FileRepository").createUploadAdapter = (loader) => {
+      return new MyUploadAdapter(loader);
+    };
+  }
+
+  class MyUploadAdapter {
+    constructor(loader) {
+      this.loader = loader;
+    }
+
+    async upload() {
+      const file = await this.loader.file;
+      const formData = new FormData();
+      formData.append("file", file);
+
+      try {
+        setIsImageUploading(true);
+        const response = await uploadImage({ data: formData, token });
+        const relativeUrl = response?.data?.url || response?.url;
+        if (!relativeUrl) {
+
+          throw new Error("No image URL returned");
+        }
+
+        const baseUrl = process.env.REACT_APP_DEV_URL?.replace(/\/api\/?$/, "");
+        const fullUrl = relativeUrl.startsWith("http")
+          ? relativeUrl
+          : `${baseUrl}${relativeUrl}`;
+
+
+        return {
+          default: fullUrl,
+        };
+      } catch (err) {
+        throw err;
+      } finally {
+        setIsImageUploading(false)
+      }
+    }
+
+    abort() {}
+  }
+
   const handleCKEditorChange = (event, editor) => {
     const data = editor.getData();
     setEditorData(data);
-    setValue("content", data);
   };
 
   const onSubmit = async (data) => {
@@ -67,29 +113,26 @@ const EditBlog = () => {
 
     const payload = {
       ...data,
-      id, // include blog id for update
+      id,
       slug,
       userId: user?.id,
       descriptionHtml: editorData,
       titlePhotoUrl: imageUpload,
     };
-
     try {
-      const response = await editBlogDetails(payload).unwrap(); // ideally this should be updateBlogDetails
-      console.log("Updated:", response);
-      navigate("/admin-dashboard/blogs"); // or wherever you redirect
+      const response = await editBlogDetails(payload).unwrap();
+      navigate("/admin-dashboard/blogs");
     } catch (error) {
-      console.error("Update failed:", error);
     }
   };
-  console.log(imageUpload, "imageUpload");
+
   return (
     <AddBlogWrapper>
       <div className="d-flex gap-2 align-items-center">
         <IoArrowBack className="cursor-pointer" onClick={() => navigate(-1)} />
         <h4>Edit a Blog</h4>
       </div>
-      <span className="caption">Here you can Edit the blog.</span>
+      <span className="caption">Here you can edit the blog.</span>
       <div className="divider" />
 
       <form onSubmit={handleSubmit(onSubmit)}>
@@ -127,6 +170,7 @@ const EditBlog = () => {
                   data={editorData}
                   config={{
                     placeholder: "Write full blog content here...",
+                    extraPlugins: [MyCustomUploadAdapterPlugin],
                   }}
                   onReady={(editor) => {
                     editor.ui.view.editable.element.style.minHeight = "400px";
@@ -139,7 +183,7 @@ const EditBlog = () => {
               <button
                 type="submit"
                 className="btn btn-primary mt-3 w-100"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isImageUploading}
               >
                 {isSubmitting ? "Updating..." : "Update Blog"}
               </button>
