@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import {baseQuery} from '../../utils/common';
+import { baseQuery } from "../../utils/common";
 
 export const TournamentApi = createApi({
   reducerPath: "Tournament",
@@ -30,7 +30,7 @@ export const TournamentApi = createApi({
 
     DeleteTournament: builder.mutation({
       query: (data) => ({
-        url: `/tournaments/${data}`, 
+        url: `/tournaments/${data}`,
         method: "DELETE",
       }),
     }),
@@ -91,10 +91,10 @@ export const TournamentApi = createApi({
       query: (data) => ({
         url: `/tournament/create-tournament-event`,
         method: "POST",
-        body:data
+        body: data,
       }),
     }),
-    
+
     CreateTournamentCategoryForAdmin: builder.mutation({
       query: (id) => ({
         url: `/tournament/get-tournament-category/${id}`,
@@ -111,6 +111,19 @@ export const TournamentApi = createApi({
       query: (id) => ({
         url: `/tournament/get-all-tournament-events`,
         method: "GET",
+      }),
+    }),
+    GetTournamentEventById: builder.mutation({
+      query: (id) => ({
+        url: `/tournament/get-tournament-event/${id}`,
+        method: "GET",
+      }),
+    }),
+    UpdateTournamentEventById: builder.mutation({
+      query: ({ id, ...payload }) => ({
+        url: `/tournament/update-tournament-event?id=${encodeURIComponent(id)}`,
+        method: "PUT",
+        body: payload,
       }),
     }),
   }),
@@ -132,4 +145,6 @@ export const {
   useCreateTournamentEventForAdminMutation,
   useGetAllTournamentEventMutation,
   useGetAllTournamentEventForAdminMutation,
+  useGetTournamentEventByIdMutation,
+  useUpdateTournamentEventByIdMutation,
 } = TournamentApi;

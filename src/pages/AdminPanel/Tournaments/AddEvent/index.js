@@ -24,9 +24,14 @@ export const InputField = ({
   placeholder,
   children,
   extraProps = {},
+  required = false,
 }) => (
   <InputWrapper>
-    <label>{label}</label>
+    <div className="d-flex flex-row align-items-center gap-2">
+      <label>{label}</label>
+      {required && <div style={{ color: "red" }}>*</div>}
+    </div>
+
     {children ? (
       <span className="d-flex gap-3 align-items-center">{children}</span>
     ) : (
@@ -36,9 +41,17 @@ export const InputField = ({
 );
 
 // Time Input
-const TimeInput = ({ label, placeholder, extraProps = {} }) => (
+const TimeInput = ({
+  label,
+  placeholder,
+  required = false,
+  extraProps = {},
+}) => (
   <InputWrapper>
-    <label>{label}</label>
+    <div className="d-flex flex-row align-items-center gap-2">
+      <label>{label}</label>
+      {required && <div style={{ color: "red" }}>*</div>}
+    </div>
     <span className="d-flex gap-3 align-items-center">
       <input placeholder={placeholder} {...extraProps} />
       <span className="clock-icon">
@@ -56,9 +69,13 @@ const ScheduleSection = ({
   onAdd,
   onRemove,
   isCustom = false,
+  required = false,
 }) => (
   <div className="event-box">
-    <h5>{title}</h5>
+    <div className="d-flex flex-row align-items-center gap-2">
+      <h5>{title}</h5>
+      {required && <div style={{ color: "red" }}>*</div>}
+    </div>
     {children}
     {!notVisible && (
       <div className="action-box d-flex justify-content-between">
@@ -76,7 +93,14 @@ const ScheduleSection = ({
 );
 
 // Day Fishing Block
-const DayFishingSection = ({ id, index, onRemove, data, onChange }) => {
+const DayFishingSection = ({
+  id,
+  index,
+  onRemove,
+  data,
+  onChange,
+  required = false,
+}) => {
   const handleInputChange = (field, value) => {
     onChange(id, field, value);
   };
@@ -91,7 +115,12 @@ const DayFishingSection = ({ id, index, onRemove, data, onChange }) => {
             onClick={() => onRemove(id)}
           />
         </div>
-        <InputField label="Day" type="date" placeholder="Pick a date">
+        <InputField
+          label="Day"
+          type="date"
+          placeholder="Pick a date"
+          required={true}
+        >
           <input
             type="date"
             value={data.date}
@@ -102,6 +131,7 @@ const DayFishingSection = ({ id, index, onRemove, data, onChange }) => {
           <TimeInput
             label="Call for 'Lines In'"
             placeholder="6:00PM"
+            required={true}
             extraProps={{
               value: data.linesIn,
               onChange: (e) => handleInputChange("linesIn", e.target.value),
@@ -110,6 +140,7 @@ const DayFishingSection = ({ id, index, onRemove, data, onChange }) => {
           <TimeInput
             label="Lines Out"
             placeholder="6:00PM"
+            required={true}
             extraProps={{
               value: data.linesOut,
               onChange: (e) => handleInputChange("linesOut", e.target.value),
@@ -119,6 +150,7 @@ const DayFishingSection = ({ id, index, onRemove, data, onChange }) => {
         <TimeInput
           label="All boats must be back"
           placeholder="6:00PM"
+          required={true}
           extraProps={{
             value: data.boatsBack,
             onChange: (e) => handleInputChange("boatsBack", e.target.value),
@@ -127,6 +159,7 @@ const DayFishingSection = ({ id, index, onRemove, data, onChange }) => {
         <TimeInput
           label="Scale open"
           placeholder="5:30PM"
+          required={true}
           extraProps={{
             value: data.scaleOpen,
             onChange: (e) => handleInputChange("scaleOpen", e.target.value),
@@ -195,50 +228,46 @@ const Index = () => {
   const tournamentId = pathSegments[5];
   const validateDynamicFields = (formValues) => {
     const { name, description, startDate, endDate } = formValues;
-    if (!name || name.trim() === "") {
-      toast.error("Event name is required.");
-      return false;
+
+    if (!name?.trim()) return toast.error("Event name is required.");
+    if (!startDate) return toast.error("Start date is required.");
+    if (!endDate) return toast.error("End date is required.");
+    if (new Date(endDate) < new Date(startDate))
+      return toast.error("End date must be after start date.");
+    if (!description || description.trim().length < 10)
+      return toast.error("Description must be at least 10 characters.");
+    if (!eventLogo) return toast.error("Event logo is required.");
+    if (!tournamentLogo) return toast.error("Tournament logo is required.");
+
+    if (!schedule.date) return toast.error("Schedule date is required.");
+    if (!schedule.registrationTime)
+      return toast.error("Registration time is required.");
+    if (!schedule.captainsMeetingTime)
+      return toast.error("Captain’s Meeting time is required.");
+
+    for (let i = 0; i < eventDays.length; i++) {
+      const day = eventDays[i];
+      if (
+        !day.date ||
+        !day.linesIn ||
+        !day.linesOut ||
+        !day.boatsBack ||
+        !day.scaleOpen
+      ) {
+        return toast.error(`All fields are required for Day ${i + 1}`);
+      }
     }
 
-    if (!startDate) {
-      toast.error("Start date is required.");
-      return false;
+    if (showDinner && (!dinner.time || !dinner.description?.trim())) {
+      return toast.error("Dinner time and description are required.");
     }
 
-    if (!endDate) {
-      toast.error("End date is required.");
-      return false;
+    if (showRules && !rules.description?.trim()) {
+      return toast.error("Rules description is required.");
     }
 
-    if (new Date(endDate) < new Date(startDate)) {
-      toast.error("End date must be after start date.");
-      return false;
-    }
-    if (!description || description.trim().length < 10) {
-      toast.error("Description must be at least 10 characters.");
-      return false;
-    }
-    if (!eventLogo || !tournamentLogo) {
-      toast.error("Please upload both event and tournament logos.");
-      return false;
-    }
-
-    const invalidDay = eventDays.some(
-      (d) =>
-        !d.date || !d.linesIn || !d.linesOut || !d.boatsBack || !d.scaleOpen
-    );
-    if (invalidDay) {
-      toast.error("All Event Day fields must be filled out.");
-      return false;
-    }
-
-    if (
-      !schedule.date ||
-      !schedule.registrationTime ||
-      !schedule.captainsMeetingTime
-    ) {
-      toast.error("Schedule of Events is incomplete.");
-      return false;
+    if (showAwards && !awardsTime) {
+      return toast.error("Awards time is required.");
     }
 
     return true;
@@ -268,22 +297,22 @@ const Index = () => {
           {
             label: "Date",
             value: schedule.date,
-            inputType: "date",
+            type: "date",
           },
           {
             label: "Registration and Bag Pick up Time",
             value: schedule.registrationTime,
-            inputType: "input",
+            type: "input",
           },
           {
             label: "Captain’s Meeting",
             value: schedule.captainsMeetingTime,
-            inputType: "input",
+            type: "input",
           },
           ...scheduleCustomFields.map(({ label, value, type }) => ({
             label,
             value,
-            inputType: type === "editor" ? "editor" : "input",
+            type: type === "editor" ? "editor" : "input",
           })),
         ],
 
@@ -291,12 +320,12 @@ const Index = () => {
           {
             label: "Time",
             value: awardsTime,
-            inputType: "input",
+            type: "input",
           },
           ...awardsCustomFields.map(({ label, value, type }) => ({
             label,
             value,
-            inputType: type === "editor" ? "editor" : "input",
+            type: type === "editor" ? "editor" : "input",
           })),
         ],
 
@@ -304,17 +333,17 @@ const Index = () => {
           {
             label: "Time",
             value: dinner.time,
-            inputType: "input",
+            type: "input",
           },
           {
             label: "Description",
             value: dinner.description,
-            inputType: "editor",
+            type: "editor",
           },
           ...dinnerCustomFields.map(({ label, value, type }) => ({
             label,
             value,
-            inputType: type === "editor" ? "editor" : "input",
+            type: type === "editor" ? "editor" : "input",
           })),
         ],
 
@@ -322,12 +351,12 @@ const Index = () => {
           {
             label: "Description",
             value: rules.description,
-            inputType: "editor",
+            type: "editor",
           },
           ...rulesCustomFields.map(({ label, value, type }) => ({
             label,
             value,
-            inputType: type === "editor" ? "editor" : "input",
+            type: type === "editor" ? "editor" : "input",
           })),
         ],
         optionalFields: customSections.map((section) => ({
@@ -335,7 +364,7 @@ const Index = () => {
           fields: section.fields.map(({ label, value, type }) => ({
             label,
             value,
-            inputType: type === "editor" ? "editor" : "input",
+            type: type === "editor" ? "editor" : "input",
           })),
         })),
       };
@@ -372,7 +401,6 @@ const Index = () => {
         setCustomSections([]);
       }
     } catch (error) {
-      toast.error("All field are required");
       console.error("Event creation failed:", error);
     } finally {
       setIsSubmitting(false);
@@ -495,7 +523,22 @@ const Index = () => {
             />
             Add New Event
           </h4>
-          <Button startIcon={<FiPlus />} type="submit" text="Create Event" />
+          <Button
+            onClick={handleSubmit(onSubmit)}
+            startIcon={<FiPlus />}
+            type="submit"
+            text="Create Event"
+          >
+            {isSubmitting ? (
+              <span
+                className="spinner-border spinner-border-sm"
+                role="status"
+                aria-hidden="true"
+              ></span>
+            ) : (
+              <span>Create Event</span>
+            )}
+          </Button>
         </div>
 
         <div className="row">
@@ -506,9 +549,10 @@ const Index = () => {
                 label="Event Name"
                 placeholder="Write Event Name Here"
                 extraProps={register("name")}
+                required={true}
               />
 
-              <InputField label="Date">
+              <InputField label="Date" required={true}>
                 <>
                   <input type="date" {...register("startDate")} />
                   <span>to</span>
@@ -517,7 +561,10 @@ const Index = () => {
               </InputField>
 
               <InputWrapper marginBottom="0">
-                <label>Description</label>
+                <div className="d-flex flex-row align-items-center gap-2">
+                  <label>Description</label>
+                  <div style={{ color: "red" }}>*</div>
+                </div>
                 <CKEditor
                   editor={ClassicEditor}
                   data={watch("description") || " "}
@@ -621,7 +668,11 @@ const Index = () => {
             </div>
           </div>
           <div className="col-md-6">
-            <ScheduleSection title="Upload Tournament Logo" notVisible>
+            <ScheduleSection
+              title="Upload Tournament Logo"
+              notVisible
+              required={true}
+            >
               <FileUpload
                 isMulti={false}
                 onImageUploaded={(url) => setTournamentLogo(url)}
@@ -629,7 +680,11 @@ const Index = () => {
             </ScheduleSection>
           </div>
           <div className="col-md-6">
-            <ScheduleSection title="Upload Event Logo" notVisible>
+            <ScheduleSection
+              title="Upload Event Logo"
+              notVisible
+              required={true}
+            >
               <FileUpload
                 isMulti={false}
                 onImageUploaded={(url) => setEventLogo(url)}
@@ -648,7 +703,7 @@ const Index = () => {
               onAdd={() => setShowFieldModal(true)}
               onRemove={handleRemoveScheduleField}
             >
-              <InputField label="Date" type="date">
+              <InputField label="Date" type="date" required={true}>
                 <input
                   type="date"
                   value={schedule.date}
@@ -658,6 +713,7 @@ const Index = () => {
               <TimeInput
                 label="Registration and Bag Pick up Time"
                 placeholder="6:00PM"
+                required={true}
                 extraProps={{
                   value: schedule.registrationTime,
                   onChange: (e) =>
@@ -672,6 +728,7 @@ const Index = () => {
                   onChange: (e) =>
                     handleScheduleChange("captainsMeetingTime", e.target.value),
                 }}
+                required={true}
               />
 
               <DynamicFields
@@ -710,6 +767,7 @@ const Index = () => {
               data={day}
               onRemove={handleRemoveDay}
               onChange={handleDayChange}
+              required={true}
             />
           ))}
         </div>
@@ -728,6 +786,7 @@ const Index = () => {
               value: awardsTime,
               onChange: (e) => setAwardsTime(e.target.value),
             }}
+            required={true}
           />
           <DynamicFields
             fields={awardsCustomFields}
@@ -758,6 +817,7 @@ const Index = () => {
               value: dinner.time,
               onChange: (e) => handleDinnerChange("time", e.target.value),
             }}
+            required={true}
           />
           <InputWrapper marginBottom="0">
             <label>Description</label>
@@ -1005,6 +1065,7 @@ const Index = () => {
         <ScheduleSection
           key={section.id}
           title={section.title}
+          isCustom={true}
           onAdd={() => {
             setActiveSectionId(section.id);
             setShowCustomFieldModal(true);
@@ -1126,6 +1187,7 @@ const Index = () => {
                 <InputField
                   label={field.label}
                   placeholder={`Write ${field.label} Here`}
+                  required={true}
                   extraProps={{
                     value: field.value,
                     onChange: (e) => {

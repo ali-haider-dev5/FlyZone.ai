@@ -11,13 +11,11 @@ import { useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
 import { IoTrashOutline } from "react-icons/io5";
 import Button from "../../../../components/Button";
-import TournamentPic from "../../../../assets/images/cub-cay-open.svg";
 import TournamentsWrapper from "../style";
 
 const TournamentsDetails = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [deleteTournament, setDeleteTournament] = useState("");
   const [deleteTournamentEventId, setDeleteTournamentEventId] = useState("");
   const [deleteTournamentEvent, setDeleteTournamentEvent] = useState(false);
   const [GetTournamentCategory, { isLoading: isFetching }] =
@@ -67,9 +65,16 @@ const TournamentsDetails = () => {
       <div className="tournament-box">
         <img src={imageURL} w alt="no-tournament-pic" />
         <h2>{name}</h2>
-        <p>{description}</p>
+        <p dangerouslySetInnerHTML={{ __html: description }} />
         <div className="d-flex gap-3">
-          <Button text="View Tournament" />
+          <Button
+            onClick={() =>
+              navigate(
+                `/admin-dashboard/tournaments/tournaments-details/view-event/${id}`
+              )
+            }
+            text="View Event"
+          />
           <div
             className="trash-icon"
             onClick={() => {
@@ -151,7 +156,7 @@ const TournamentsDetails = () => {
             <Button
               text="Cancel"
               width="100%"
-              onClick={() => setDeleteTournament(false)}
+              onClick={() => setDeleteTournamentEvent(false)}
             />
           </div>
         </Modal>
