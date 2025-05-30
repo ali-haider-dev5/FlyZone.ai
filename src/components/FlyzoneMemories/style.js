@@ -196,14 +196,14 @@ export const CommentWrpper = styled.div`
   }
 
   .comment-banner button {
-    background-color: #0493fb !important;
-    border-radius: 3.87px;
-    font-size: 15.48px;
-    font-weight: 500;
-    border: none;
-    padding: 10px;
-    color: #ffffff;
-  }
+  background-color: #0056b3;
+  border-radius: 3.87px;
+  font-size: 15.48px;
+  font-weight: 500;
+  border: none;
+  padding: 10px;
+  color: #ffffff;
+}
 
   .comment-banner button:hover {
     background-color: #bdbdbd;

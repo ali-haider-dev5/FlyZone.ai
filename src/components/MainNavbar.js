@@ -96,7 +96,7 @@ const MainNavbar = () => {
 
           {/* Navbar links, aligned to the right */}
           <div className="collapse navbar-collapse" id="navbarScroll">
-            <ul className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
+            <div className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
               <div className="nav-links">
                 <Link
                   className={`nav-anchor ${
@@ -153,6 +153,7 @@ const MainNavbar = () => {
 </li> */}
 
                 {/* Dropdown */}
+                <ul className="header-ul">
                 <li className="dropdown nav-anchor">
                   <span
                     className="nav-anchor dropdown-toggle"
@@ -212,6 +213,7 @@ const MainNavbar = () => {
                     ))}
                   </ul>
                 </li>
+                </ul>
 
                 <Link
                   className={`nav-anchor ${
@@ -377,6 +379,7 @@ const MainNavbar = () => {
                           </li>
                         </ul>
                       </li> */}
+                      <ul className="header-ul">
                       <li className="dropdown">
                         <a
                           className="nav-anchor "
@@ -433,6 +436,7 @@ const MainNavbar = () => {
                           </li>
                         </ul>
                       </li>
+                      </ul>
                     </div>
                   </>
                 ) : (
@@ -448,7 +452,7 @@ const MainNavbar = () => {
                   </>
                 )}
               </div>
-            </ul>
+            </div>
           </div>
         </nav>
       </div>

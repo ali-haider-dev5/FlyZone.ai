@@ -92,13 +92,26 @@ body {
   display: inline;
 }
 
-.events-navbar .active-link {
+/* .events-navbar .active-link {
   color: #0584fa;
 }
 
 .events-navbar .nav-btn.active-link {
   background-color: #0584fa;
   color: #fff;
+} */
+.events-navbar .active-link {
+  /* color: #0056b3 !important; */
+}
+
+.events-navbar .nav-btn.active-link {
+  background-color: #0366d6;
+  color: #fff; /* White text on dark blue has high contrast */
+}
+.header-ul{
+  margin-bottom: 0;
+    list-style: none;
+    padding-left: 0px;
 }
 
 .fixed-navbar {
@@ -177,7 +190,7 @@ body {
 }
 
 .main-navbar .active-link {
-  color: #0584fa;
+ color: #0366d6;
 }
 
 .main-navbar .nav-btn.active-link {
