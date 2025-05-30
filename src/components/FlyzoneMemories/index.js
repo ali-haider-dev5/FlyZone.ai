@@ -84,7 +84,7 @@ export default function FlyzoneMemories() {
       const data = response?.data?.socialEvents;
       setMemories(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error("Failed to fetch social events:", error);
+      // console.error("Failed to fetch social events:", error);
     }
   };
 

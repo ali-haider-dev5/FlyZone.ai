@@ -1,14 +1,14 @@
 import React from "react";
 import Select from "react-select";
 import styled from "styled-components";
+import { useId } from "react";
 
-// Styled component outside the component
 const StyledSelect = styled(Select)`
   .react-select__control {
     min-height: 42px !important;
     font-size: 14px;
-    border-radius:6px;
-     ${(props) =>
+    border-radius: 6px;
+    ${(props) =>
       props.$disableWidth
         ? ""
         : `
@@ -26,23 +26,43 @@ const StyledSelect = styled(Select)`
   }
 `;
 
-const App = ({options=[],onChange,value,label,loading,defaultValue,placeholder ,  isMulti , disableWidth  }) => {
-
+const App = ({
+  options = [],
+  onChange,
+  value,
+  label,
+  loading,
+  defaultValue,
+  placeholder,
+  isMulti,
+  disableWidth,
+  id,
+}) => {
+  const generatedId = useId();
+  const selectId = id || generatedId;
+  const labelId = `${selectId}-label`;
 
   return (
     <>
-  {label && <label className="mb-2">{label}</label> }
-    <StyledSelect
-      classNamePrefix="react-select"
-      value={value}
-      defaultValue={defaultValue}
-      onChange={onChange}
-      options={options}
-      isLoading={loading}
-      placeholder={placeholder}
-      isMulti={isMulti} 
-      $disableWidth={disableWidth}
-    />
+      {label && (
+        <label id={labelId} htmlFor={selectId} className="mb-2">
+          {label}
+        </label>
+      )}
+      <StyledSelect
+        inputId={selectId} //
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={!label ? placeholder || "Dropdown" : undefined}
+        classNamePrefix="react-select"
+        value={value}
+        defaultValue={defaultValue}
+        onChange={onChange}
+        options={options}
+        isLoading={loading}
+        placeholder={placeholder}
+        isMulti={isMulti}
+        $disableWidth={disableWidth}
+      />
     </>
   );
 };

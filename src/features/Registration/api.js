@@ -1,5 +1,4 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { DevbaseUrl } from "../../apis/base"; 
 import { baseQuery } from "../../utils/common"; 
 export const RegistrationApi = createApi({
   reducerPath: "TournamentApi",

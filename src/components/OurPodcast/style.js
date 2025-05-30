@@ -187,7 +187,7 @@ margin-inline:auto;
     }
 
       .comment-banner button{
-       background-color: #0493FB;
+      background-color: #0056b3;
       border-radius: 3.87px;
       font-size: 15.48px;
       font-weight: 500;
