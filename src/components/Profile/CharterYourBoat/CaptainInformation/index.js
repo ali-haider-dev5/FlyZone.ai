@@ -41,7 +41,13 @@ const InputField = ({
   </InputWrapper>
 );
 
-const CaptainInformation = ({ boat, handleBack, listType, isAdmin }) => {
+const CaptainInformation = ({
+  boat,
+  handleBack,
+  listType,
+  isAdmin,
+  refetchBoats,
+}) => {
   const dispatch = useDispatch();
   const [updateBoatStatus] = useStatusBoatMutation();
   const [updateAvailableStatus] = useUpdateAvailabilityRequestMutation();
@@ -227,7 +233,8 @@ const CaptainInformation = ({ boat, handleBack, listType, isAdmin }) => {
             listType={listType}
             handleBack={() => {
               setEditMode(false);
-              refetch();
+              refetchBoats();
+              handleBack();
             }}
           />
         ) : (
@@ -308,7 +315,7 @@ const CaptainInformation = ({ boat, handleBack, listType, isAdmin }) => {
                 <div className="mb-3">
                   <img
                     src={mainImage}
-                    alt="Main Boat Image"
+                    alt="Main Boat"
                     className="object-fit-cover w-100 h-100 rounded"
                     style={{ maxHeight: "400px" }}
                   />

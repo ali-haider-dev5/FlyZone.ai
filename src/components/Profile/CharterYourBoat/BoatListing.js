@@ -149,18 +149,14 @@ function BoatListing({
           {isLoading && <Loader />}
 
           {!isLoading && showNoDataMessage() && (
-            <div className="charter-your-boats-card d-flex flex-column justify-content-center">
+            <div className="charter-your-boats-card d-flex flex-column justify-content-center pb-5">
               <div className="charter-your-boats-card-content">
                 <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
                   <div
-                    className="charter-your-boat-img w-100"
-                    style={{ maxWidth: "200px", margin: "0 auto 20px auto" }}
+                    className="charter-your-boat-img "
+                    // style={{ maxWidth: "200px", margin: "0 auto 20px auto" }}
                   >
-                    <img
-                      src={MyTeamImage}
-                      alt="No boats"
-                      className="w-100 h-auto"
-                    />
+                    <img src={MyTeamImage} alt="No boats" className="w-100" />
                   </div>
                   <div className="charter-your-boat-card-text">
                     You have no boats listed for this category.
@@ -182,7 +178,7 @@ function BoatListing({
             <BoatForm
               showBoatForm={setShowBoatForm}
               eventInfo={eventInfo}
-              // refetchBoatList={refetch}
+              refetchBoatList={() => setRefetchTrigger((prev) => prev + 1)}
             />
           ) : !isLoading &&
             !showNoDataMessage() &&
@@ -208,6 +204,7 @@ function BoatListing({
                   listType={detailsListType}
                   handleBack={handleBack}
                   isAdmin={false}
+                  refetchBoats={() => setRefetchTrigger((prev) => prev + 1)}
                 />
               </div>
             </>

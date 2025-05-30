@@ -56,11 +56,12 @@ export const formatDateRange = (startDateStr, endDateStr) => {
   const startDate = new Date(startDateStr);
   const endDate = new Date(endDateStr);
 
-  const month = startDate.toLocaleString("en-US", { month: "long" });
-  const year = startDate.getFullYear();
+  const startMonth = startDate.toLocaleString("en-US", { month: "long" });
+  const endMonth = endDate.toLocaleString("en-US", { month: "long" });
 
   const startDay = startDate.getDate();
   const endDay = endDate.getDate();
+  const year = endDate.getFullYear();
 
   function getOrdinal(n) {
     const s = ["th", "st", "nd", "rd"];
@@ -68,7 +69,15 @@ export const formatDateRange = (startDateStr, endDateStr) => {
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
   }
 
-  return `${month} ${getOrdinal(startDay)} to ${getOrdinal(endDay)}, ${year}`;
+  if (startMonth === endMonth) {
+    return `${startMonth} ${getOrdinal(startDay)} to ${getOrdinal(
+      endDay
+    )}, ${year}`;
+  } else {
+    return `${startMonth} ${getOrdinal(startDay)} to ${getOrdinal(
+      endDay
+    )} ${endMonth}, ${year}`;
+  }
 };
 
 export const formatFullDate = (isoDateStr) => {
