@@ -4,13 +4,7 @@ import { MyProfileWrapper } from "./style";
 import { FaCamera } from "react-icons/fa";
 import Avatar from "react-avatar";
 import ProfileImage from "../../../assets/images/profile/profile.svg";
-import {
-  FaUser,
-  FaBirthdayCake,
-  FaMapMarkerAlt,
-  FaEnvelope,
-  FaPhoneAlt,
-} from "react-icons/fa";
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 
 import {
   useUpdateUserMutation,
@@ -18,10 +12,17 @@ import {
 } from "../../../features/user/api";
 import { setUser } from "../../../features/user/userSlice";
 import { ToastContainer, toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 function MyProfile() {
   const token = useSelector((state) => state?.user?.token);
-  const userProfile = useSelector((state) => state?.user?.user);
+  const navigate = useNavigate();
+
+  const { userProfile, isAuthLoading } = useSelector((state) => ({
+    userProfile: state?.user?.user,
+    isAuthLoading: state?.user?.loading || false,
+  }));
+
   const [isEditing, setIsEditing] = useState(false);
   const [updateUser, { isLoading: isUpdating }] = useUpdateUserMutation();
   const [uploadImage, { isLoading: isUploading }] = useUploadImageMutation();
@@ -34,10 +35,11 @@ function MyProfile() {
     address: "",
     city: "",
     state: "",
-    zip: "",
-    phone: "",
+    zipCode: "",
+    phoneNo: "",
     boatName: "",
   });
+
   useEffect(() => {
     if (userProfile) {
       setFormValues({
@@ -53,6 +55,27 @@ function MyProfile() {
       });
     }
   }, [userProfile]);
+
+  useEffect(() => {
+    if (!isAuthLoading && !userProfile) {
+      navigate("/login");
+    }
+  }, [userProfile, isAuthLoading, navigate]);
+
+  if (isAuthLoading) {
+    return (
+      <MyProfileWrapper>
+        <div
+          className="d-flex justify-content-center align-items-center"
+          style={{ height: "50vh" }}
+        >
+          <div className="spinner-border" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </MyProfileWrapper>
+    );
+  }
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormValues((prev) => ({ ...prev, [name]: value }));
@@ -60,6 +83,10 @@ function MyProfile() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!userProfile) {
+      toast.error("You must be logged in to update your profile.");
+      return;
+    }
     try {
       const response = await updateUser({
         data: formValues,
@@ -75,6 +102,7 @@ function MyProfile() {
       setIsEditing(false);
     } catch (err) {
       console.error("Error updating profile:", err);
+      toast.error("Failed to update profile.");
       setIsEditing(false);
     }
   };
@@ -83,62 +111,76 @@ function MyProfile() {
     const file = e.target.files[0];
     if (!file) return;
 
+    if (!userProfile) {
+      toast.error("You must be logged in to update your image.");
+      return;
+    }
+
     const formData = new FormData();
     formData.append("file", file);
 
     try {
-      const response = await uploadImage({ data: formData, token }).unwrap();
-      const uploadedImageUrl = response?.url || response?.data?.url;
+      const uploadResponse = await uploadImage({
+        data: formData,
+        token,
+      }).unwrap();
+      const uploadedImageUrl = uploadResponse?.url || uploadResponse?.data?.url;
 
       if (uploadedImageUrl) {
         const baseUrl = "https://api.flyzone.ai";
         const fullImageUrl = `${baseUrl}${uploadedImageUrl}`;
 
-        const response = await updateUser({
+        const updateResponse = await updateUser({
           data: { imageUrl: fullImageUrl },
           token,
-          userId: userProfile.id,
+          userId: userProfile.id, 
         });
-        if (response.data.success) {
-          const storedUser = JSON.parse(localStorage.getItem("user"));
-          if (storedUser) {
-            const updatedUser = {
-              ...storedUser,
-              imageUrl: fullImageUrl,
-            };
 
-            localStorage.setItem("user", JSON.stringify(updatedUser));
-            toast.success(response?.data.message);
-            dispatch(setUser({ user: updatedUser }));
-          }
+        if (updateResponse.data.success) {
+          const updatedUser = {
+            ...userProfile,   
+            imageUrl: fullImageUrl,
+          };
+          localStorage.setItem("user", JSON.stringify(updatedUser));
+          toast.success(updateResponse?.data.message);
+          dispatch(setUser({ user: updatedUser }));
         }
       }
     } catch (err) {
       console.error("Error uploading or updating image:", err);
+      toast.error("Failed to update profile image.");
     }
   };
 
   const profileDetails = [
-    // { icon: <FaUser color="#0584FA" size={20} />, text: "Male" },
-    // {
-    //   icon: <FaBirthdayCake color="#0584FA" size={20} />,
-    //   text: "Born June 26, 1980",
-    // },
-
     {
       icon: <FaEnvelope color="#0584FA" size={20} />,
-      text: userProfile.email,
+      text: userProfile?.email,
     },
     {
       icon: <FaPhoneAlt color="#0584FA" size={20} />,
-      text: userProfile.phoneNo,
+      text: userProfile?.phoneNo,
     },
     {
       icon: <FaMapMarkerAlt color="#0584FA" size={20} />,
-      text: userProfile.address,
+      text: userProfile?.address,
       isLast: true,
     },
   ];
+  if (!userProfile) {
+    return (
+      <MyProfileWrapper>
+        <div
+          className="d-flex justify-content-center align-items-center"
+          style={{ height: "50vh" }}
+        >
+          <div className="spinner-border" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </MyProfileWrapper>
+    );
+  }
 
   return (
     <MyProfileWrapper>
@@ -156,8 +198,8 @@ function MyProfile() {
                 <Avatar
                   size="120"
                   className="profile-avatar"
-                  name={`${userProfile.firstName} ${userProfile.lastName}`}
-                  src={userProfile.imageUrl || ProfileImage}
+                  name={`${userProfile?.firstName} ${userProfile?.lastName}`}
+                  src={userProfile?.imageUrl || ProfileImage}
                   round={true}
                 />
                 <input
@@ -166,11 +208,14 @@ function MyProfile() {
                   ref={fileInputRef}
                   className="position-absolute top-0 start-0 w-100 h-100 opacity-0 cursor-pointer"
                   onChange={handleImageChange}
+                  disabled={isUploading}
                 />
                 <div className="overlay">
                   <div
                     className="overlay-content"
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() =>
+                      !isUploading && fileInputRef.current?.click()
+                    }
                   >
                     <FaCamera size={20} />
                     <div>Click to change the photo</div>
@@ -178,7 +223,7 @@ function MyProfile() {
                 </div>
 
                 {isUploading && (
-                  <div className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50">
+                  <div className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-50 rounded-circle">
                     <div className="spinner-border text-light" role="status">
                       <span className="visually-hidden">Uploading...</span>
                     </div>
@@ -187,7 +232,7 @@ function MyProfile() {
               </div>
             </div>
 
-            <div className="profile-name">{`${userProfile.firstName} ${userProfile.lastName}`}</div>
+            <div className="profile-name">{`${userProfile?.firstName} ${userProfile?.lastName}`}</div>
 
             <div className="profile-info w-100">
               {profileDetails.map(({ icon, text, isLast }, index) => (
@@ -198,7 +243,7 @@ function MyProfile() {
                   }`}
                 >
                   <div className="icon">{icon}</div>
-                  <div className="text">{text}</div>
+                  <div className="text">{text || "N/A"}</div>
                 </div>
               ))}
             </div>
@@ -218,7 +263,7 @@ function MyProfile() {
                       onChange={handleChange}
                       type={field === "email" ? "email" : "text"}
                       className="form-control"
-                      placeholder={field}
+                      placeholder={field.replace(/([A-Z])/g, " $1")}
                       disabled={!isEditing || field === "email"}
                     />
                   </div>
@@ -227,8 +272,11 @@ function MyProfile() {
               <div className="update-profile">
                 <button type="submit" disabled={!isEditing || isUpdating}>
                   {isUpdating ? (
-                    <div class="d-flex justify-content-center">
-                      <div class="spinner-border" role="status"></div>
+                    <div className="d-flex justify-content-center">
+                      <div
+                        className="spinner-border spinner-border-sm"
+                        role="status"
+                      ></div>
                     </div>
                   ) : (
                     "Update Profile"
