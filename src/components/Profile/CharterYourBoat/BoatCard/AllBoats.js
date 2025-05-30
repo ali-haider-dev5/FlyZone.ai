@@ -212,6 +212,23 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
       </Modal>
 
       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
+        {checkType === "approved" && (
+          <>
+            <h3>Free to occupy Boats</h3>
+            <div className="charter-your-boat-container mb-2 text-center">
+              <div className="charter-your-boats-card d-flex flex-column justify-content-center ">
+                <div className="charter-your-boats-card-content">
+                  <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
+                    <div className="charter-your-boat-img "></div>
+                    <div className="charter-your-boat-card-text">
+                      You have no boats listed for this category.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
         {boats && boats.length > 0 && (
           <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
             {boats.map(renderBoatCard)}

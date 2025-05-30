@@ -176,20 +176,14 @@ function CharterYourBoat() {
                 </div>
 
                 {!filteredData || filteredData.length === 0 ? (
-                  <div className="charter-your-boats-card d-flex flex-column justify-content-center">
+                  <div className="charter-your-boats-card d-flex flex-column justify-content-center pb-5">
                     <div className="charter-your-boats-card-content">
                       <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center justify-content-center">
-                        <div
-                          className="charter-your-boat-img w-100"
-                          style={{
-                            maxWidth: "200px",
-                            margin: "0 auto 20px auto",
-                          }}
-                        >
+                        <div className="charter-your-boat-img w-100">
                           <img
                             src={MyTeamImage}
                             alt="No boats found"
-                            className="w-100 h-auto"
+                            className="w-100"
                           />{" "}
                         </div>
                         <div className="charter-your-boat-card-text text-center">

@@ -160,7 +160,7 @@ function EditBoatForm({ eventInfo, handleBack, listType }) {
     <>
       {listType === "tournament" ? (
         <>
-          <EditAvailableForm eventInfo={eventInfo} handleBack={handleBack} />
+          <EditAvailableForm eventInfo={eventInfo} handleBack={handleBack}  />
         </>
       ) : (
         <>

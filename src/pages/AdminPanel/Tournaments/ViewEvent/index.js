@@ -370,6 +370,8 @@ const Index = () => {
             date: d.date,
             linesIn: d.linesIn,
             linesOut: d.linesOut,
+            boatsBack: d.boatsBack,
+            scaleOpen: d.scaleOpen,
           })),
         }),
 
