@@ -115,8 +115,11 @@ const CaptainInformation = ({
   const submitStatusUpdate = async (statusLabel, comment) => {
     const idToUpdate = eventDetail?.id;
     if (!idToUpdate) {
-      toast.error("Cannot update status: Item ID is missing.");
-      return;
+
+
+        toast.error("Cannot update status: Item ID is missing.");
+        return;
+
     }
     try {
       const payload = { status: statusLabel, rejectionComment: comment };
@@ -133,21 +136,20 @@ const CaptainInformation = ({
         refetchBoats();
         refetch();
       } else if (response.error) {
-        toast.error(
-          response.error?.data?.message || "Failed to update status."
-        );
+
+         toast.error(response.error?.data?.message || "Failed to update status.");
       }
     } catch (err) {
       console.error("Error updating status", err);
-      toast.error(
-        err?.data?.message || "Failed to update status. Please try again."
-      );
+      toast.error(err?.data?.message || "Failed to update status. Please try again.");
+
     }
   };
 
   if (isLoading || isFetching) return <Loader />;
-  if (!eventDetail)
-    return <div className="p-4 text-center">No boat data available.</div>;
+
+  if (!eventDetail) return <div className="p-4 text-center">No boat data available.</div>;
+
 
   const allImages = eventDetail?.images || eventDetail?.boat?.images || [];
   const mainImage = allImages.length > 0 ? allImages[0] : null;
@@ -332,11 +334,10 @@ const CaptainInformation = ({
                       style={{
                         width: "100px",
                         height: "75px",
-                        cursor: "pointer",
+
+                        cursor: "pointer"
                       }}
-                      onClick={() => {
-                        /* Optional: Implement a lightbox or main image swap */
-                      }}
+                      onClick={() => { /* Optional: Implement a lightbox or main image swap */ }}
                     />
                   ))}
                 </div>
