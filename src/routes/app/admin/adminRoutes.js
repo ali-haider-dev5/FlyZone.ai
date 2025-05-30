@@ -33,6 +33,10 @@ const TournamentsDetails = lazy(() =>
 const AddEvent = lazy(() =>
   import("../../../pages/AdminPanel/Tournaments/AddEvent")
 );
+const ViewEvent = lazy(() =>
+  import("../../../pages/AdminPanel/Tournaments/ViewEvent")
+);
+
 const Blogs = lazy(() =>
   import("../../../pages/AdminPanel/Blogs/AllBlogsPage.js")
 );
@@ -60,6 +64,8 @@ const AdminRoutes = () => (
       path="/admin-dashboard/registration"
       element={<TournamentRegistration />}
     />
+
+
     <Route path="/admin-dashboard/leaderboard" element={<LeaderBoard />} />
     <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
     <Route path="/admin-dashboard/applicants" element={<Applicants />} />
@@ -74,12 +80,20 @@ const AdminRoutes = () => (
       path="/admin-dashboard/tournaments/tournaments-details/add-event/:id"
       element={<AddEvent />}
     />
+    <Route
+      path="/admin-dashboard/tournaments/tournaments-details/view-event/:id"
+      element={<ViewEvent />}
+    />
+
+
     <Route path="/admin-dashboard/blogs" element={<Blogs />} />
     <Route path="/admin-dashboard/blogs/create" element={<BlogAdd />} />
     <Route path="/admin-dashboard/blogs/:id" element={<BlogDetail />} />
     <Route path="/admin-dashboard/boats" element={<Boats />} />
+  
     <Route path="/admin-dashboard/scoring" element={<Scorings />} />
     <Route path="/admin-dashboard/scoring/add-score" element={<AddScoring />} />
+
   </>
 );
 
