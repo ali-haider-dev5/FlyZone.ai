@@ -12,13 +12,7 @@ import {
 } from "../../../../features/AvailableRequest/api";
 import { useGetAllTournamentEventForAdminMutation } from "../../../../features/tournaments/api";
 
-const AllBoats = ({
-  boats,
-  handleDelete,
-  handleSeeDetails,
-  checkType,
-  refetchBoats,
-}) => {
+const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedBoatId, setSelectedBoatId] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
@@ -73,7 +67,6 @@ const AllBoats = ({
         toast.success(
           responseData.message || "Availability created successfully!"
         );
-        refetchBoats();
         refetchAvailabilityData();
         resetModalState();
       } else {
@@ -130,7 +123,9 @@ const AllBoats = ({
         <div className="charter-your-boat-name d-flex flex-column w-100">
           <div className="charter-your-boat-row d-flex justify-content-between">
             <div className="charter-your-boat-date">{boatObject.boatName}</div>
-            <div className={`charter-your-boat-status status-${boatObject?.status}`}>
+            <div
+              className={`charter-your-boat-status status-${boatObject?.status}`}
+            >
               {boatObject?.status?.charAt(0).toUpperCase() +
                 boatObject?.status?.slice(1)}
             </div>
@@ -153,7 +148,8 @@ const AllBoats = ({
                 : undefined
             }
             style={{
-              pointerEvents: boatObject?.status !== "approved" ? "none" : "auto",
+              pointerEvents:
+                boatObject?.status !== "approved" ? "none" : "auto",
               opacity: boatObject?.status !== "approved" ? 0.6 : 1,
             }}
             aria-disabled={boatObject?.status !== "approved"}
@@ -224,7 +220,8 @@ const AllBoats = ({
         {checkType === "approved" && (
           <>
             <h3>Available Request</h3>
-            {availabileData?.boatAvailabilityRequest && availabileData.boatAvailabilityRequest.length > 0 ? (
+            {availabileData?.boatAvailabilityRequest &&
+            availabileData.boatAvailabilityRequest.length > 0 ? (
               <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
                 {availabileData.boatAvailabilityRequest.map(
                   (availabilityItem, idx) => (
@@ -247,7 +244,7 @@ const AllBoats = ({
                         <div className="charter-your-boat-name d-flex flex-column w-100">
                           <div className="charter-your-boat-row d-flex justify-content-between">
                             <div className="charter-your-boat-date">
-                              {availabilityItem.boat.boatName}
+                              {availabilityItem.boat.boat}
                             </div>
                             <div
                               className={`charter-your-boat-status status-${availabilityItem?.status}`}
@@ -261,10 +258,7 @@ const AllBoats = ({
                           <div
                             className="mt-2 charter-your-boat-details"
                             onClick={() =>
-                              handleSeeDetails(
-                                availabilityItem,
-                                "tournament"
-                              )
+                              handleSeeDetails(availabilityItem, "tournament")
                             }
                           >
                             See Details Here
@@ -276,7 +270,9 @@ const AllBoats = ({
                 )}
               </div>
             ) : (
-              checkType === "approved" && <p>No availability requests found for this category.</p> 
+              checkType === "approved" && (
+                <p>No availability requests found for this category.</p>
+              )
             )}
           </>
         )}

@@ -6,7 +6,7 @@ import { IoMdArrowBack } from "react-icons/io";
 import { selectUser } from "../../../features/user/userSlice";
 import { AddEventWrapper } from "../../../pages/AdminPanel/Tournaments/AddEvent/style";
 import {
-  useGetAllBoatQuery,
+  useGetAllBoatMutation,
   useDeleteBoatMutation,
 } from "../../../features/charterYourBoat/api";
 import { useGetAvailabilityRequestByuserIdQuery } from "../../../features/AvailableRequest/api";
@@ -31,7 +31,10 @@ function BoatListing({
   const [getData, setGetData] = useState(null);
   const { user } = useSelector(selectUser);
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
+  const [loading, setLoading] = useState(false);
   const [deleteBoat] = useDeleteBoatMutation();
+  const [boatList, setBoatList] = useState([]);
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
 
   useEffect(() => {
     const fetchEventData = async () => {
@@ -49,12 +52,7 @@ function BoatListing({
     fetchEventData();
   }, [user?.id, getTournamentEventAPI]);
 
-  const {
-    data: allBoatData,
-    isLoading: boatLoadingInitial,
-    isFetching: boatFetching,
-    refetch,
-  } = useGetAllBoatQuery(user?.id, { skip: !user?.id });
+  const [allBoatData] = useGetAllBoatMutation();
 
   const { data: userAvailabilityData, isLoading: availabilityLoading } =
     useGetAvailabilityRequestByuserIdQuery(user?.id, {
@@ -66,53 +64,56 @@ function BoatListing({
     setDetailsListType(listContextType);
     setShowCaptainInfo(true);
   };
-
   const handleBack = () => {
     setShowCaptainInfo(false);
     setSelectedBoatOrAvailability(null);
   };
 
   useEffect(() => {
-    if (allBoatData && allBoatData.listings) {
-      let filteredBoats;
-      if (type === "all") {
-        filteredBoats = allBoatData.listings;
-      } else if (type === "approved") {
-        filteredBoats = allBoatData.listings.filter((boat) => {
-          const boatItselfIsApproved = boat.status === "approved";
-          const hasApprovedAvailabilityRequest =
-            Array.isArray(boat.availabilityRequest) &&
-            boat.availabilityRequest.some(
-              (request) => request.status === "approved"
-            );
-          return boatItselfIsApproved && hasApprovedAvailabilityRequest;
-        });
-      } else if (type === "occupied") {
-        filteredBoats = allBoatData.listings.filter(
-          (boat) => boat.occupied === true
-        );
-      } else {
-        filteredBoats = allBoatData.listings.filter(
-          (boat) => boat.status === type
-        );
+    const getData = async () => {
+      if (!user?.id) return;
+      try {
+        setLoading(true); // start loading
+        const response = await allBoatData(user.id).unwrap();
+        const boats = response?.listings || [];
+
+        let filteredBoats = boats;
+        if (type === "approved") {
+          filteredBoats = boats.filter((boat) => {
+            const approved = boat.status === "approved";
+            const hasApprovedAvailability =
+              Array.isArray(boat.availabilityRequest) &&
+              boat.availabilityRequest.some((req) => req.status === "approved");
+            return approved && hasApprovedAvailability;
+          });
+        } else if (type === "occupied") {
+          filteredBoats = boats.filter((boat) => boat.occupied === true);
+        } else if (type !== "all") {
+          filteredBoats = boats.filter((boat) => boat.status === type);
+        }
+
+        setBoatList(filteredBoats);
+        setGetData(filteredBoats);
+      } catch (error) {
+        console.error("Error fetching boats:", error);
+      } finally {
+        setLoading(false); // end loading
       }
-      setGetData(filteredBoats);
-    } else if (!boatLoadingInitial && !boatFetching) {
-      setGetData([]);
-    }
-  }, [allBoatData, type, boatLoadingInitial, boatFetching]);
+    };
+
+    getData();
+  }, [user?.id, type, refetchTrigger]);
 
   const handleDelete = async (id) => {
     try {
       await deleteBoat(id).unwrap();
       toast.success("Boat Deleted Successfully!");
-      refetch();
+      setRefetchTrigger((prev) => prev + 1); // 👈 Triggers re-fetch
     } catch (err) {
       toast.error(err?.data?.message || "Failed to delete boat.");
     }
   };
-
-  const isLoading = boatLoadingInitial && getData === null;
+  const isLoading = loading;
 
   const showNoDataMessage = () => {
     if (showCaptainInfo || showBoatForm) return false;
@@ -137,7 +138,7 @@ function BoatListing({
   let availabilityRequestForCaptainInfo = null;
 
   if (selectedBoatOrAvailability && detailsListType === "tournament") {
-    boatForCaptainInfo = selectedBoatOrAvailability.boat;
+    boatForCaptainInfo = selectedBoatOrAvailability;
     availabilityRequestForCaptainInfo = selectedBoatOrAvailability;
   }
 
@@ -181,7 +182,7 @@ function BoatListing({
             <BoatForm
               showBoatForm={setShowBoatForm}
               eventInfo={eventInfo}
-              refetchBoatList={refetch}
+              // refetchBoatList={refetch}
             />
           ) : !isLoading &&
             !showNoDataMessage() &&
@@ -206,26 +207,23 @@ function BoatListing({
                   availabilityRequest={availabilityRequestForCaptainInfo}
                   listType={detailsListType}
                   handleBack={handleBack}
-                  refetchBoats={refetch}
                   isAdmin={false}
                 />
               </div>
             </>
           ) : (
             !isLoading &&
-            !showNoDataMessage() &&
-            (getData || (type === "approved" && userAvailabilityData)) && (
-              <>
-                {boatFetching && type !== "approved" && <Loader />}
-                <AllBoats
-                  boats={getData}
-                  handleDelete={handleDelete}
-                  handleSeeDetails={handleSeeDetails}
-                  checkType={type}
-                  refetchBoats={refetch}
-                />
-              </>
+            !showNoDataMessage() && (
+              <AllBoats
+                boats={boatList}
+                handleDelete={handleDelete}
+                handleSeeDetails={handleSeeDetails}
+                checkType={type}
+              />
             )
+            // (boatList || (type === "approved" && userAvailabilityData)) && (
+            //   <>{/* {boatFetching && type !== "approved" && <Loader />} */}</>
+            // )
           )}
         </AddEventWrapper>
       </div>
