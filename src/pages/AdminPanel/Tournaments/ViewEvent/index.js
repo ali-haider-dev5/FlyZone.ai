@@ -242,8 +242,9 @@ const Index = () => {
           setSchedule({
             date: isoDate,
             registrationTime:
-              t.scheduleOfEvents.find((e) => e.label.includes("Registration"))
-                ?.value || "",
+              t.scheduleOfEvents.find((e) =>
+                e.label.includes("Registration and Bag Pick up Time")
+              )?.value || "",
             captainsMeetingTime:
               t.scheduleOfEvents.find((e) => e.label.includes("Captain"))
                 ?.value || "",
@@ -253,9 +254,11 @@ const Index = () => {
             t.scheduleOfEvents
               .filter(
                 (e) =>
-                  !["Date", "Registration", "Captain’s Meeting"].includes(
-                    e.label
-                  )
+                  ![
+                    "Date",
+                    "Registration and Bag Pick up Time",
+                    "Captain’s Meeting",
+                  ].includes(e.label)
               )
               .map((e) => ({
                 label: e.label,
@@ -343,13 +346,21 @@ const Index = () => {
 
         ...(schedule.date && {
           scheduleOfEvents: [
-            { label: "Date", value: schedule.date },
-            { label: "Registration", value: schedule.registrationTime },
-            { label: "Captain’s Meeting", value: schedule.captainsMeetingTime },
+            { label: "Date", value: schedule.date, type: "input" },
+            {
+              label: "Registration and Bag Pick up Time",
+              value: schedule.registrationTime,
+              type: "input",
+            },
+            {
+              label: "Captain’s Meeting",
+              value: schedule.captainsMeetingTime,
+              type: "input",
+            },
             ...scheduleCustomFields.map((f) => ({
               label: f.label,
               value: f.value,
-              inputType: f.inputType || "input",
+              type: f.type || "input",
             })),
           ],
         }),
@@ -364,11 +375,11 @@ const Index = () => {
 
         ...(awardsTime && {
           awardsCeremony: [
-            { label: "Time", value: awardsTime },
+            { label: "Time", value: awardsTime, type: "input" },
             ...awardsCustomFields.map((f) => ({
               label: f.label,
               value: f.value,
-              inputType: f.inputType || "input",
+              type: f.type || "input",
             })),
           ],
         }),
@@ -376,14 +387,22 @@ const Index = () => {
         ...(dinner.time || dinner.description || dinnerCustomFields.length > 0
           ? {
               dinnerCeremony: [
-                ...(dinner.time ? [{ label: "Time", value: dinner.time }] : []),
+                ...(dinner.time
+                  ? [{ label: "Time", value: dinner.time, type: "input" }]
+                  : []),
                 ...(dinner.description
-                  ? [{ label: "Description", value: dinner.description }]
+                  ? [
+                      {
+                        label: "Description",
+                        value: dinner.description,
+                        type: "editor",
+                      },
+                    ]
                   : []),
                 ...dinnerCustomFields.map((f) => ({
                   label: f.label,
                   value: f.value,
-                  inputType: f.inputType || "input",
+                  type: f.type || "input",
                 })),
               ],
             }
@@ -393,12 +412,18 @@ const Index = () => {
           ? {
               rules: [
                 ...(rules.description
-                  ? [{ label: "Description", value: rules.description }]
+                  ? [
+                      {
+                        label: "Description",
+                        value: rules.description,
+                        type: "editor",
+                      },
+                    ]
                   : []),
                 ...rulesCustomFields.map((f) => ({
                   label: f.label,
                   value: f.value,
-                  inputType: f.inputType || "input",
+                  type: f.type || "input",
                 })),
               ],
             }
@@ -406,9 +431,6 @@ const Index = () => {
 
         ...(customSections.length > 0 && { optionalFields: customSections }),
       };
-
-      console.log("Event logo", eventLogo);
-      console.log("Tournament logo", tournamentLogo);
 
       await updateEvent({ id, ...payload }).unwrap();
       toast.success("Event updated successfully");

@@ -820,7 +820,10 @@ const Index = () => {
             required={true}
           />
           <InputWrapper marginBottom="0">
-            <label>Description</label>
+            <div className="d-flex flex-row align-items-center gap-2">
+              <label>Description</label>
+              <div style={{ color: "red" }}>*</div>
+            </div>
             <CKEditor
               editor={ClassicEditor}
               data={dinner.description || ""}
@@ -944,7 +947,10 @@ const Index = () => {
           onRemove={handleRemoveRulesField}
         >
           <InputWrapper marginBottom="0">
-            <label>Description</label>
+            <div className="d-flex flex-row align-items-center gap-2">
+              <label>Description</label>
+              <div style={{ color: "red" }}>*</div>
+            </div>
             <CKEditor
               editor={ClassicEditor}
               data={rules.description || ""}
@@ -1187,8 +1193,7 @@ const Index = () => {
                 <InputField
                   label={field.label}
                   placeholder={`Write ${field.label} Here`}
-                  required={true}
-                  extraProps={{
+Registration and Bag Pick up Time                  extraProps={{
                     value: field.value,
                     onChange: (e) => {
                       const updatedSections = [...customSections];
