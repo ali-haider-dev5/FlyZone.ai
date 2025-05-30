@@ -41,13 +41,7 @@ const InputField = ({
   </InputWrapper>
 );
 
-const CaptainInformation = ({
-  boat,
-  handleBack,
-  refetchBoats,
-  listType,
-  isAdmin,
-}) => {
+const CaptainInformation = ({ boat, handleBack, listType, isAdmin }) => {
   const dispatch = useDispatch();
   const [updateBoatStatus] = useStatusBoatMutation();
   const [updateAvailableStatus] = useUpdateAvailabilityRequestMutation();
@@ -115,11 +109,8 @@ const CaptainInformation = ({
   const submitStatusUpdate = async (statusLabel, comment) => {
     const idToUpdate = eventDetail?.id;
     if (!idToUpdate) {
-
-
-        toast.error("Cannot update status: Item ID is missing.");
-        return;
-
+      toast.error("Cannot update status: Item ID is missing.");
+      return;
     }
     try {
       const payload = { status: statusLabel, rejectionComment: comment };
@@ -133,23 +124,24 @@ const CaptainInformation = ({
         if (response.data.listings) {
           dispatch(setCharterBoats(response.data.listings));
         }
-        refetchBoats();
         refetch();
       } else if (response.error) {
-
-         toast.error(response.error?.data?.message || "Failed to update status.");
+        toast.error(
+          response.error?.data?.message || "Failed to update status."
+        );
       }
     } catch (err) {
       console.error("Error updating status", err);
-      toast.error(err?.data?.message || "Failed to update status. Please try again.");
-
+      toast.error(
+        err?.data?.message || "Failed to update status. Please try again."
+      );
     }
   };
 
   if (isLoading || isFetching) return <Loader />;
 
-  if (!eventDetail) return <div className="p-4 text-center">No boat data available.</div>;
-
+  if (!eventDetail)
+    return <div className="p-4 text-center">No boat data available.</div>;
 
   const allImages = eventDetail?.images || eventDetail?.boat?.images || [];
   const mainImage = allImages.length > 0 ? allImages[0] : null;
@@ -259,7 +251,7 @@ const CaptainInformation = ({
                 <div className="col-md-6">
                   <InputField
                     label="Boat Name"
-                    value={eventDetail?.boatName || eventDetail?.boat?.boatName}
+                    value={eventDetail?.boatName || eventDetail?.boat?.boat}
                   />
                 </div>
                 <div className="col-md-6">
@@ -335,9 +327,11 @@ const CaptainInformation = ({
                         width: "100px",
                         height: "75px",
 
-                        cursor: "pointer"
+                        cursor: "pointer",
                       }}
-                      onClick={() => { /* Optional: Implement a lightbox or main image swap */ }}
+                      onClick={() => {
+                        /* Optional: Implement a lightbox or main image swap */
+                      }}
                     />
                   ))}
                 </div>
