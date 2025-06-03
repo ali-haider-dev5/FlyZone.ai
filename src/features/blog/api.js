@@ -7,7 +7,7 @@ export const blogApi = createApi({
   endpoints: (builder) => ({
     getAllBlog: builder.mutation({
       query: () => ({
-        url: "/blog/get-blogs", // <-- relative to baseUrl
+        url: "/blog/get-blogs",
         method: "GET",
       }),
     }),
@@ -37,9 +37,15 @@ export const blogApi = createApi({
         method: "DELETE",
       }),
     }),
-     getAllRSS: builder.mutation({
+    getAllRSS: builder.mutation({
       query: (id) => ({
         url: `/blog/get-rss-fields/true`,
+        method: "GET",
+      }),
+    }),
+    getRSSById: builder.mutation({
+      query: (id) => ({
+        url: `/blog/get-rss-field/${id}`,
         method: "GET",
       }),
     }),
@@ -53,4 +59,5 @@ export const {
   useEditBlogDetailsMutation,
   useDeleteBlogMutation,
   useGetAllRSSMutation,
+  useGetRSSByIdMutation,
 } = blogApi;

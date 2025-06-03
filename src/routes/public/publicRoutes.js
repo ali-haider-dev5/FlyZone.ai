@@ -1,9 +1,7 @@
-import React from "react";
 import { Route } from "react-router-dom";
 import AuthRoutes from "./authRoutes";
 import ForumRoutes from "./formRoutes";
 import TournamentRoutes from "./tournamentRoutes";
-import { lazy } from "react";
 
 import {
   Home,
@@ -20,6 +18,7 @@ import Managed from "../../pages/ServicePage/managedItPage";
 import PodcastPage from "../../pages/Podcast";
 import BlogPage from "../../pages/Blogs";
 import BlogDetailPage from "../../components/BlogPosts/BlogDetailsPage";
+import RssBlogDetailPage from "../../components/BlogPosts/RssBlogDetailsPage";
 
 const PublicRoutes = () => (
   <>
@@ -36,6 +35,7 @@ const PublicRoutes = () => (
     <Route path="/podcasts" element={<PodcastPage />} />
     <Route path="/blogs" element={<BlogPage />} />
     <Route path="/blogs/:id" element={<BlogDetailPage />} />
+    <Route path="/rss-blogs/:id" element={<RssBlogDetailPage />} />
 
     {AuthRoutes()}
     {ForumRoutes()}

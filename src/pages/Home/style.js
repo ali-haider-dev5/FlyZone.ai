@@ -1,12 +1,21 @@
 import styled from "styled-components";
+import { Link } from "react-router-dom";
 
-export const HeroSection = styled.div`
+export const HeroSection = styled(Link)`
   position: relative;
   color: white;
   display: flex;
   align-items: flex-end;
   border-radius: 12px;
   width: 70%;
+
+  &:visited,
+  &:active,
+  &:focus {
+    color: white;
+    text-decoration: none;
+  }
+
   img {
     object-fit: cover;
     width: 100%;
@@ -67,5 +76,18 @@ export const HeroCards = styled.div`
 
   p {
     font-size: 12px;
+  }
+`;
+
+export const HeroCardLink = styled(Link)`
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+
+  &:visited,
+  &:active,
+  &:focus {
+    color: inherit;
+    text-decoration: none;
   }
 `;

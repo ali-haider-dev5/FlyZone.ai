@@ -21,6 +21,10 @@ const ChubCayDatails = lazy(() =>
 const LeaderBoard = lazy(() =>
   import("../../../pages/AdminPanel/LeaderBoard.js")
 );
+
+const PaymentDetails = lazy(() =>
+  import("../../../pages/AdminPanel/PaymentDetails")
+);
 const Tournaments = lazy(() =>
   import("../../../pages/AdminPanel/Tournaments/tournaments.js")
 );
@@ -71,6 +75,11 @@ const AdminRoutes = () => (
       element={<TournamentRegistration />}
     />
     <Route path="/admin-dashboard/leaderboard" element={<LeaderBoard />} />
+    <Route
+      path="/admin-dashboard/payment-details"
+      element={<PaymentDetails />}
+    />
+
     <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
     <Route path="/admin-dashboard/applicants" element={<Applicants />} />
     <Route path="/admin-dashboard/events" element={<EventsUpload />} />
@@ -89,19 +98,18 @@ const AdminRoutes = () => (
       element={<ViewEvent />}
     />
 
-
     <Route path="/admin-dashboard/blogs" element={<Blogs />} />
     <Route path="/admin-dashboard/blogs/create" element={<BlogAdd />} />
     <Route path="/admin-dashboard/blogs/:id" element={<BlogDetail />} />
     <Route path="/admin-dashboard/boats" element={<Boats />} />
-  
+
     <Route path="/admin-dashboard/scoring" element={<Scorings />} />
     <Route path="/admin-dashboard/scoring/add-score" element={<AddScoring />} />
-    <Route path="/admin-dashboard/scoring/details/:id" element={<ViewScoring />} />
+    <Route
+      path="/admin-dashboard/scoring/details/:id"
+      element={<ViewScoring />}
+    />
     <Route path="/admin-dashboard/scoring/edit/:id" element={<EditScoring />} />
-
-
-
   </>
 );
 
