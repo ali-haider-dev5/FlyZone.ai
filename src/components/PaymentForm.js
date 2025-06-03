@@ -156,11 +156,10 @@ function PaymentForm() {
                   </label>
                 </div>
                 <div className="mb-3">
-
-                <FaInfoCircle />{" "}
-                <span className="tooltip-texts mt-2 mb-2">
-                  Payment on Card charge 4% convenience fee
-                </span>
+                  <FaInfoCircle />{" "}
+                  <span className="tooltip-texts mt-2 mb-2">
+                    Payment on Card charge 4% convenience fee
+                  </span>
                 </div>
                 {selectedOption === "card" && (
                   <div className="mb-3">

@@ -4,6 +4,7 @@ import { Typewriter } from "../../utils/motion";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 
 import LeaderBoard from "../LeaderBoard/index";
 import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
@@ -11,7 +12,13 @@ import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
 import { useGetAllRSSMutation } from "../../features/blog/api";
 
-import { HeroSection, HeroSub, HeroCards, OverlayContent } from "./style";
+import {
+  HeroSection,
+  HeroSub,
+  HeroCards,
+  OverlayContent,
+  HeroCardLink,
+} from "./style";
 
 import "../../assets/css/LeaderBoard.css";
 import BackgroundImg from "../../assets/images/background-banner.jpg";
@@ -149,33 +156,32 @@ export default function Home() {
       {/* <div className="main-hero-section layout-space">
         <div className="container-xxl d-flex flex-column flex-sm-row gap-2">
           {firstRss && (
-            <HeroSection>
-              <img
-                src={firstRss.thumbnail || BannerImg2}
-                alt={firstRss.title}
-                className=""
-              />
+            <HeroSection to={`/rss-blogs/${firstRss.id}`}>
+              <img src={firstRss.imageUrl || BannerImg2} alt={firstRss.title} />
               <OverlayContent>
                 <h1>{firstRss.title}</h1>
-                <p>{firstRss.description}</p>
+                <p dangerouslySetInnerHTML={{ __html: firstRss.description }} />
               </OverlayContent>
             </HeroSection>
           )}
 
           <HeroSub>
             {remainingRss.map((item, index) => (
-              <HeroCards key={index}>
-                <img
-                  src={item.thumbnail || BannerImg2}
-                  alt={item.title}
-                  className="banner-img"
-                />
-                <p>{item.description}</p>
-              </HeroCards>
+              <HeroCardLink to={`/rss-blogs/${item.id}`} key={index}>
+                <HeroCards>
+                  <img
+                    src={item.imageUrl || BannerImg2}
+                    alt={item.title}
+                    className="banner-img "
+                  />
+                  <p>{item.description}</p>
+                </HeroCards>
+              </HeroCardLink>
             ))}
           </HeroSub>
         </div>
       </div> */}
+
       <div>
         <StayHookedOnNextEvents />
       </div>

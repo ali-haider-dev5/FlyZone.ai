@@ -22,6 +22,12 @@ export const RegistrationApi = createApi({
         method: "GET",
       }),
     }),
+    getAllPaymentDetails: builder.mutation({
+      query: () => ({
+        url: `/get-all-payments`,
+        method: "GET",
+      }),
+    }),
 
     // registerForTournament: builder.mutation({
     //   query: (eventId) => ({
@@ -58,4 +64,5 @@ export const {
   useGetAllRegisterTournamentMutation,
   useGetAllAvailableBoatsMutation,
   useGetAlldynamicRegisterTournamentMutation,
+  useGetAllPaymentDetailsMutation,
 } = RegistrationApi;

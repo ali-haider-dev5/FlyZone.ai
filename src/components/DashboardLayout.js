@@ -8,6 +8,7 @@ import { BiColumns } from "react-icons/bi";
 import { GiFishingBoat } from "react-icons/gi";
 import { PiArticle } from "react-icons/pi";
 import { IoLogOutOutline } from "react-icons/io5";
+import { MdOutlinePayment } from "react-icons/md";
 // Assets & Styles
 import Logo from "../assets/images/logo-light.png";
 import "../assets/css/dashboard.css";
@@ -46,6 +47,12 @@ const DashboardLayout = () => {
       to: "/admin-dashboard/forum-uploads",
       label: "Forums Uploads",
       icon: <FaWpforms />,
+    },
+    {
+      id: "payment-details",
+      to: "/admin-dashboard/payment-details",
+      label: "Payment Details",
+      icon: <MdOutlinePayment />,
     },
     {
       id: "applicants",

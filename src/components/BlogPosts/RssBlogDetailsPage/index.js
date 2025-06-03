@@ -1,0 +1,116 @@
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import {
+  BlogDetailMainPostsWrapper,
+  HeadlineWrapper,
+  ParagraphWrapper,
+  BlogSidePostsWrapper,
+  SideHeadlineWrapper,
+  ParagraphImgWrapper,
+} from "./style";
+import BlogImg from "../../../assets/images/blog-post-1.png";
+import {
+  useGetBlogDetailsMutation,
+  useGetAllBlogMutation,
+} from "../../../features/blog/api";
+import { BlogPostSideCardWrapper, SideImageWrapper } from "../style";
+import {
+  useGetAllRSSMutation,
+  useGetRSSByIdMutation,
+} from "../../../features/blog/api";
+
+const Loader = () => (
+  <div className="loader-container">
+    <span className="loader"></span>
+  </div>
+);
+
+const RssBlogDetailPage = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [showAll, setShowAll] = useState(false);
+  const [allRssBlogs, setAllRssBlogs] = useState([]);
+  const [rssBlogDetail, setRssBlogDetail] = useState(null);
+
+  const [getAllRSS, { isLoading: isAllRssLoading }] = useGetAllRSSMutation();
+  const [getRSSById, { isLoading: isDetailLoading }] = useGetRSSByIdMutation();
+
+  useEffect(() => {
+    const fetchAllRss = async () => {
+      try {
+        const response = await getAllRSS().unwrap();
+        setAllRssBlogs(response?.rssFields || []);
+      } catch (error) {
+        console.error("Error fetching all RSS blogs:", error);
+      }
+    };
+
+    fetchAllRss();
+  }, [getAllRSS]);
+
+  useEffect(() => {
+    const fetchBlogDetail = async () => {
+      try {
+        const response = await getRSSById(id).unwrap();
+        setRssBlogDetail(response?.rssField || null);
+      } catch (error) {
+        console.error("Error fetching blog detail:", error);
+      }
+    };
+
+    if (id) fetchBlogDetail();
+  }, [id, getRSSById]);
+
+  const filteredBlogs = allRssBlogs.filter(
+    (blog) => String(blog.id) !== String(id)
+  );
+  if (isAllRssLoading || isDetailLoading || !rssBlogDetail) return <Loader />;
+
+  return (
+    <div className="service-page py-5">
+      <BlogDetailMainPostsWrapper>
+        <img src={rssBlogDetail.imageUrl || BlogImg} alt="Blog" />
+      </BlogDetailMainPostsWrapper>
+
+      <div className="container-xxl">
+        <HeadlineWrapper>{rssBlogDetail.title}</HeadlineWrapper>
+        <div className="d-flex flex-column flex-md-row ">
+          <ParagraphWrapper
+            lineClamp={3}
+            dangerouslySetInnerHTML={{ __html: rssBlogDetail.content }}
+          />
+
+          <BlogSidePostsWrapper>
+            {(showAll ? filteredBlogs : filteredBlogs.slice(0, 2))?.map(
+              (blog, index) => (
+                <BlogPostSideCardWrapper
+                  key={blog.id || index}
+                  onClick={() => navigate(`/rss-blogs/${blog.id}`)}
+                >
+                  <SideImageWrapper>
+                    <img src={blog.imageUrl || BlogImg} alt="Blog Post" />
+                  </SideImageWrapper>
+                  <div>
+                    <SideHeadlineWrapper>{blog.title}</SideHeadlineWrapper>
+                  </div>
+                </BlogPostSideCardWrapper>
+              )
+            )}
+
+            {filteredBlogs.length > 2 && (
+              <button
+                className="btn btn-outline-primary see-all-btn"
+                onClick={() => setShowAll(!showAll)}
+              >
+                {showAll ? "Show Less" : "View All"}
+              </button>
+            )}
+          </BlogSidePostsWrapper>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RssBlogDetailPage;

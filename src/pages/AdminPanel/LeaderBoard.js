@@ -11,7 +11,7 @@ import { BrunuBomaregisteredTeams } from "../../utils/BrunuBomaDummyData";
 const LeaderBoard = () => {
   const [loading, setLoading] = useState(false);
   const [tournament, setTournament] = useState("");
-  const [registeredTeam, setRegisteredTeam] = useState  ([]);
+  const [registeredTeam, setRegisteredTeam] = useState([]);
 
   const [selectedOption, setSelectedOption] = useState(null);
   const [optionsData, setOptionsData] = useState([]);
