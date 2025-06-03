@@ -87,7 +87,7 @@ const TournamentRoutes = () => (
       }
     />
     <Route
-      path="/west-end-meat-fish/register/:id"
+      path="/register/:id"
       element={
         <EventProvider>
           <WestEndMeatFishMadnessRegistration />

@@ -1,16 +1,21 @@
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "../../utils/motion";
 import { useTranslation } from "react-i18next";
-
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet";
 
 import LeaderBoard from "../LeaderBoard/index";
-import "../../assets/css/LeaderBoard.css";
 import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
 import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
-import { Helmet } from "react-helmet";
+import { useGetAllRSSMutation } from "../../features/blog/api";
 
+import { HeroSection, HeroSub, HeroCards, OverlayContent } from "./style";
+
+import "../../assets/css/LeaderBoard.css";
+import BackgroundImg from "../../assets/images/background-banner.jpg";
+import BannerImg2 from "../../assets/images/banner-background.svg";
 import HomeMain from "../../assets/images/HomeMain.png";
 import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
 import Start1 from "../../assets/images/start-heo-img-1.png";
@@ -19,8 +24,32 @@ import Start2 from "../../assets/images/start-heo-img-2.png";
 export default function Home() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const [allBlogRss, setAllBlogRss] = useState([]);
+  const [getAllRSS] = useGetAllRSSMutation();
+
   const line1 = t("detail.line1");
   const line2 = t("detail.line2");
+
+  useEffect(() => {
+    const allRss = async () => {
+      try {
+        const response = await getAllRSS().unwrap();
+        setAllBlogRss(response.rssFields || []);
+        console.log("RSS Response:", response);
+      } catch (error) {
+        console.error("Error fetching RSS:", error);
+      }
+    };
+    allRss();
+  }, []);
+
+  const sortedRss = [...allBlogRss].sort(
+    (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+  );
+
+  const firstRss = sortedRss.length > 0 ? sortedRss[0] : null;
+  const remainingRss = sortedRss.length > 1 ? sortedRss.slice(1) : [];
+
   return (
     <div>
       <Helmet>
@@ -29,7 +58,7 @@ export default function Home() {
         </title>
         <meta
           name="description"
-          content=" Discover FlyZone's AI-driven IT solutions tailored for the sports and entertainment industry, enhancing engagement, operations, security, and fan experience."
+          content="Discover FlyZone's AI-driven IT solutions tailored for the sports and entertainment industry, enhancing engagement, operations, security, and fan experience."
         />
         <link rel="canonical" href="https://flyzone.ai/" />
         <meta
@@ -39,26 +68,27 @@ export default function Home() {
         <meta property="og:url" content="https://flyzone.ai/" />
         <meta property="og:type" content="website" />
       </Helmet>
+
       <div className="main-hero-section layout-space ">
         <div className="container ">
-        <div className="row">
+          <div className="row">
             <div className="col-lg-6 col-md-12">
               <div className="hero-details-box">
                 <h1 className="title">
                   <Typewriter text={t("welcome")} className="mb-0" />
                 </h1>
                 <h2 className="sub-title">
-                  {line1}<br></br> {line2}
+                  {line1}
+                  <br /> {line2}
                 </h2>
-                <p className="des">
-                 {t("description")}
-                </p>
+                <p className="des">{t("description")}</p>
                 <button className="btn" onClick={() => navigate("/contact-us")}>
                   <span className="me-3"> {t("getStarted")}</span>
                   <img src={GetStartedButtonArrowImage} alt="" />
                 </button>
               </div>
             </div>
+
             <div className="col-lg-6 col-md-12">
               <div className="img-box">
                 <motion.img
@@ -77,15 +107,9 @@ export default function Home() {
                 />
                 <motion.img
                   src={Start1}
-                  alt="Get Started Button Arrow"
+                  alt="Start1"
                   className="start-1"
-                  style={{
-                    width: "auto",
-                    height: "auto",
-                  }}
-                  animate={{
-                    x: ["0px", "10px", "0px"],
-                  }}
+                  animate={{ x: ["0px", "10px", "0px"] }}
                   transition={{
                     repeat: Infinity,
                     repeatType: "loop",
@@ -95,15 +119,9 @@ export default function Home() {
                 />
                 <motion.img
                   src={Start1}
-                  alt="Get Started Buttone Arrow"
+                  alt="Start2"
                   className="start-2"
-                  style={{
-                    width: "auto",
-                    height: "auto",
-                  }}
-                  animate={{
-                    x: ["0px", "10px", "0px"],
-                  }}
+                  animate={{ x: ["0px", "10px", "0px"] }}
                   transition={{
                     repeat: Infinity,
                     repeatType: "loop",
@@ -113,15 +131,9 @@ export default function Home() {
                 />
                 <motion.img
                   src={Start2}
-                  alt="Get Started Buttone Arrow"
+                  alt="Start3"
                   className="start-3"
-                  style={{
-                    width: "auto",
-                    height: "auto",
-                  }}
-                  animate={{
-                    x: ["0px", "10px", "0px"],
-                  }}
+                  animate={{ x: ["0px", "10px", "0px"] }}
                   transition={{
                     repeat: Infinity,
                     repeatType: "loop",
@@ -134,63 +146,49 @@ export default function Home() {
           </div>
         </div>
       </div>
+      {/* <div className="main-hero-section layout-space">
+        <div className="container-xxl d-flex flex-column flex-sm-row gap-2">
+          {firstRss && (
+            <HeroSection>
+              <img
+                src={firstRss.thumbnail || BannerImg2}
+                alt={firstRss.title}
+                className=""
+              />
+              <OverlayContent>
+                <h1>{firstRss.title}</h1>
+                <p>{firstRss.description}</p>
+              </OverlayContent>
+            </HeroSection>
+          )}
 
-      {/* Section to be replaced  */}
-      {/* <div className="main-hero-section layout-space ">
-        <div className="container-xxl d-flex flex-column flex-sm-row gap-2 ">
-          <HeroSection bg={BackgroundImg}>
-            <img src={BackgroundImg} alt="" className=""></img>
-            <OverlayContent>
-              <h1>In Sports And Entertainment With AI-Driven Experiences</h1>
-              <p>
-                In Sports And Entertainment With AI-Driven Experiences In Sports
-                And Entertainment With AI-Driven Experiences
-              </p>
-            </OverlayContent>
-          </HeroSection>
           <HeroSub>
-            <HeroCards>
-              <img src={BannerImg2} alt="Banner" className="banner-img"></img>
-              <p>
-                in Sports and Entertainment with AI-Driven Experiences in Sports
-                and Entertainment with AI-Driven Experiences 
-              </p>
-            </HeroCards>
-            <HeroCards>
-              <img src={BannerImg2} alt="Banner" className="banner-img"></img>
-              <p>
-                in Sports and Entertainment with AI-Driven Experiences in Sports
-                and Entertainment with AI-Driven Experiences 
-              </p>
-            </HeroCards>
-            <HeroCards>
-              <img src={BannerImg2} alt="Banner" className="banner-img"></img>
-              <p>
-                in Sports and Entertainment with AI-Driven Experiences in Sports
-                and Entertainment with AI-Driven Experiences 
-              </p>
-            </HeroCards>
+            {remainingRss.map((item, index) => (
+              <HeroCards key={index}>
+                <img
+                  src={item.thumbnail || BannerImg2}
+                  alt={item.title}
+                  className="banner-img"
+                />
+                <p>{item.description}</p>
+              </HeroCards>
+            ))}
           </HeroSub>
         </div>
       </div> */}
-
-      {/* <div className="my-5">
-        <UpcomingEvents />
-      </div> */}
-
       <div>
         <StayHookedOnNextEvents />
       </div>
 
-      <div className="container bg-overlay  ">
+      <div className="container bg-overlay">
         <div className="container text-center pt-5">
           <h1 className="leaderboard-h1 ">
-            {t("event")}
-            <span> {t("leaderboard")}</span>
+            {t("event")} <span>{t("leaderboard")}</span>
           </h1>
           <LeaderBoard label chatBox defaultChatState={true} pageType="home" />
         </div>
       </div>
+
       <OurPodcast />
       <FlyzoneMemories />
     </div>

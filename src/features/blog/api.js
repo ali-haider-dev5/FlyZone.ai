@@ -32,11 +32,17 @@ export const blogApi = createApi({
       }),
     }),
     deleteBlog: builder.mutation({
-  query: (id) => ({
-    url: `/blog/delete-blog/${id}`,
-    method: "DELETE",
-  }),
-}),
+      query: (id) => ({
+        url: `/blog/delete-blog/${id}`,
+        method: "DELETE",
+      }),
+    }),
+     getAllRSS: builder.mutation({
+      query: (id) => ({
+        url: `/blog/get-rss-fields/true`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -45,5 +51,6 @@ export const {
   useGetBlogDetailsMutation,
   useAddBlogDetailsMutation,
   useEditBlogDetailsMutation,
-  useDeleteBlogMutation
+  useDeleteBlogMutation,
+  useGetAllRSSMutation,
 } = blogApi;

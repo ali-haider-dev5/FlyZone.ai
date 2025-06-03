@@ -41,7 +41,7 @@ export default function EventsModal({ event, onClose }) {
   const [eventdata, setEventData] = useState(null);
   const [getEvents] = useCreateTournamentCategoryForAdminMutation();
 
-  console.log("")
+  console.log("");
   const fetchEvents = async () => {
     try {
       const response = await getEvents(event.id);
@@ -73,7 +73,6 @@ export default function EventsModal({ event, onClose }) {
   }, [onClose]);
 
   if (!isModalVisible || !eventdata) return null;
-
   return (
     <Modal show={isModalVisible} centered size={modalSize}>
       <div ref={modalRef}>
@@ -87,7 +86,7 @@ export default function EventsModal({ event, onClose }) {
                   <img
                     src={event.imageURL}
                     alt={event.name}
-                    width={asset.width || "100%"} 
+                    width={asset.width || "100%"}
                   />
                 </div>
                 <p className="card-text">
@@ -96,9 +95,8 @@ export default function EventsModal({ event, onClose }) {
                 <div className="event-model-btn">
                   {event.slug !== "burunu-boma" && (
                     <a
-                      href={
-                        event.slug === "west-end-meatfish-mania"
-                          ? `/west-end-meat-fish/register/${event.id}`
+                      href={new Date() < new Date(event.endDate)
+                          ? `/register/${event.id}`
                           : "/register"
                       }
                       className={`${

@@ -1,24 +1,27 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-
+import { u } from "framer-motion/client";
+import { use } from "react";
 import { useAllBoatQuery } from "../../../features/charterYourBoat/api";
-
+import { InputWrapper } from "../../../pages/AdminPanel/Tournaments/AddEvent/style";
 import { useForm } from "react-hook-form";
+import ModalInformation from "./component/boatInformation";
 import { Stepper, Step } from "react-form-stepper";
 import { useSelector, useDispatch } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
+import ShipSelect from "../../../assets/images/ship-select.svg";
 import Line from "../../../assets/images/line.png";
 import "react-toastify/dist/ReactToastify.css";
 import PaymentForm from "../../../components/PaymentForm";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { setUser } from "../../../features/user/userSlice";
+import { selectUser } from "../../../features/user/userSlice";
+
 import {
   useUpdateRegisterUserMutation,
-  useMeatFishRegisterTournamentMutation,
 } from "../../../features/registerMeatFish/api";
-import { u } from "framer-motion/client";
-import { use } from "react";
+import { useGetAllAvailableBoatsMutation,useRegisterForTournamentMutation } from "../../../features/Registration/api.js";
 
 const stripePromise = loadStripe(
   "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
@@ -28,15 +31,72 @@ const stripePromise = loadStripe(
 // );
 
 const Registration = () => {
+  const { id: event_id } = useParams();
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
+  const [eventDetail, setEventDetail] = useState(null);
   const userInfo = useSelector((state) => state.user?.user);
-  console.log("User Info:", userInfo);
+  const [seeDetails, setSeeDetails] = useState(false);
+  const [boatList, setBoatList] = useState([]);
+  const [getData, setGetData] = useState(null);
+  const [selectedPreference, setSelectedPreference] = useState(null);
+  const [selectedCharterBoat, setSelectedCharterBoat] = useState(null);
+  const [getAllAvailableBoats] = useGetAllAvailableBoatsMutation();
+  const [boatId, setBoatId] = useState("");
+  const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+  const [formStep, setFormStep] = useState(() => {
+    const savedStep = localStorage.getItem("formStep");
+    return savedStep ? parseInt(savedStep, 10) : 0;
+  });
+  const [RegisterForTournament] = useRegisterForTournamentMutation();
+  const [registeredActivities, setRegisteredActivities] = useState({
+    heaviestFish: {
+      level_one_500_heaviesct_fish: false,
+      level_two_1000_heaviest_fish: false,
+      level_three_1500_heaviest_fish_winner_take_all: false,
+    },
+    heaviestStringer: {
+      level_one_500_heaviest_stringer: false,
+      level_two_1000_heaviest_stringer: false,
+      level_three_1000_heaviest_stringer_winner_take_all: false,
+    },
+    tunaDivision: {
+      level_one_500_heaviest_tuna: false,
+      level_two_1000_heaviest_tuna: false,
+      level_three_2500_heaviest_tuna_winner_take_all: false,
+      level_four_1000_heaviest_stringer_top_5: false,
+    },
+    meatFishDivision: {
+      level_one_500_heaviest_dolphin: false,
+      level_one_500_heaviest_wahoo: false,
+    },
+    bigFishDaily: {
+      level_one_500_heaviest_daily_fish: false,
+    },
+  });
+  const { user } = useSelector(selectUser);
+  useEffect(() => {
+    const getData = async () => {
+      if (!event_id) return;
+      try {
+        setLoading(true);
+        const response = await getAllAvailableBoats(event_id).unwrap();
+        setBoatList(response.boatAvailabilityRequest);
+      } catch (error) {
+        console.error("Error fetching boats:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    getData();
+  }, []);
   const {
     register,
     handleSubmit,
     formState: { errors },
-    watch, 
-    setValue, 
-    clearErrors, 
+    watch,
+    setValue,
+    clearErrors,
   } = useForm({
     defaultValues: {
       firstName: userInfo?.firstName || "",
@@ -53,12 +113,6 @@ const Registration = () => {
     },
   });
 
-  const [loading, setLoading] = useState(false);
-  const dispatch = useDispatch();
-  const [formStep, setFormStep] = useState(() => {
-    const savedStep = localStorage.getItem("formStep");
-    return savedStep ? parseInt(savedStep, 10) : 0;
-  });
   const {
     data: allBoatData,
     refetch: refetchAllBoats,
@@ -66,35 +120,10 @@ const Registration = () => {
     isError: isErrorBoats,
     error: errorBoats,
   } = useAllBoatQuery();
-  const { id:event_id } = useParams();
-  const steps = ["User Details", "Add Optional", "Add Payment"];
+
+  const steps = ["User Details", "Boot Details", "Add Payment"];
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-  const [MeatFishRegister] = useMeatFishRegisterTournamentMutation();
-  const [registeredActivities, setRegisteredActivities] = useState({
-    heaviestFish: {
-      level_one_500_heaviesct_fish: false,
-      level_two_1000_heaviest_fish: false,
-      level_three_1500_heaviest_fish_winner_take_all: false,
-    },
-    heaviestStringer: {
-      level_one_500_heaviest_stringer: false,
-      level_two_1000_heaviest_stringer: false, 
-      level_three_1000_heaviest_stringer_winner_take_all: false, 
-    },
-    tunaDivision: {
-      level_one_500_heaviest_tuna: false,
-      level_two_1000_heaviest_tuna: false,
-      level_three_2500_heaviest_tuna_winner_take_all: false,
-      level_four_1000_heaviest_stringer_top_5: false,
-    },
-    meatFishDivision: {
-      level_one_500_heaviest_dolphin: false,
-      level_one_500_heaviest_wahoo: false, 
-    },
-    bigFishDaily: {
-      level_one_500_heaviest_daily_fish: false,
-    },
-  });
+
 
   const ownBoatSelected = watch("ownBoat");
   const boatTypeSelected = watch("boatType");
@@ -117,7 +146,7 @@ const Registration = () => {
   const handleCheckboxChange = (category, key) => {
     setRegisteredActivities((prev) => ({
       ...prev,
-      [category]: {
+      [getAllAvailableBoats]: {
         ...prev[category],
         [key]: !prev[category][key],
       },
@@ -141,7 +170,6 @@ const Registration = () => {
     }
 
     setLoading(true);
-    console.log(userInfo?.id,"userInfo?.id")
     try {
       // const res={
       //   id:userInfo?.id,
@@ -152,10 +180,10 @@ const Registration = () => {
         userId: userInfo?.id,
         data: submissionData,
       });
-        if (res?.data?.data) {
-          localStorage.setItem("user", JSON.stringify(res.data.data));
-          dispatch(setUser(res.data.data));
-        }
+      if (res?.data?.data) {
+        localStorage.setItem("user", JSON.stringify(res.data.data));
+        dispatch(setUser(res.data.data));
+      }
       setFormStep((prevStep) => prevStep + 1);
     } catch (err) {
       console.error("Registration error:", err);
@@ -182,16 +210,16 @@ const Registration = () => {
     });
     return total;
   };
+
   const handleNextStep = async () => {
     const jsonData = {
       eventId: event_id,
-      registeredActivities: registeredActivities,
-      usesOwnBoat: watch("ownBoat"),
-      boatId: watch("boatType") || false,
+      usesOwnBoat: selectedPreference === "own",
+      boatId: selectedPreference === "charter" ? selectedCharterBoat : null,
     };
     setLoading(true);
     try {
-      const res = await MeatFishRegister(jsonData);
+      const res = await RegisterForTournament(jsonData);
       const total_amount = calculateTotalAmount(registeredActivities);
       if (res?.data) {
         localStorage.setItem("total_amount", total_amount.toString());
@@ -202,7 +230,6 @@ const Registration = () => {
         return newStep;
       });
     } catch (err) {
-      console.error("MeatFishRegister error:", err);
       toast.error(
         err?.data?.message ||
           "An error occurred while proceeding. Please try again."
@@ -211,6 +238,34 @@ const Registration = () => {
       setLoading(false);
     }
   };
+
+  const handlePreferenceChange = (preference) => {
+    setSelectedPreference(preference);
+    if (preference !== "charter") {
+      setSelectedCharterBoat(null);
+    }
+    if (preference === "own") {
+      console.log("User selected: Own Boat (OwnBoat: true)");
+    }
+  };
+
+  const handleSelectCharterBoat = (boatId) => {
+    setSelectedCharterBoat(boatId);
+  };
+  const handleBoat = () => {
+    if (
+      (selectedPreference === "own" && selectedCharterBoat !== null) ||
+      (selectedPreference === "charter" && !selectedCharterBoat) ||
+      selectedPreference === null
+    ) {
+      toast.error(
+        "Invalid selection: Select either 'Own Boat' or choose a charter boat."
+      );
+      return;
+    }
+    setFormStep((prevStep) => prevStep + 1);
+  };
+
   return (
     <div>
       <ToastContainer />
@@ -242,7 +297,7 @@ const Registration = () => {
                       className={`mt-4 fw-bold step-label ${
                         index === formStep
                           ? "active_step_label"
-                          : "complete_step_label" 
+                          : "complete_step_label"
                       }`}
                     >
                       {label}
@@ -434,68 +489,6 @@ const Registration = () => {
                       )}
                     </div>
                   </div>
-
-                  <p className="text-center mb-2 mt-2">
-                    Please Select The Boat Preference
-                  </p>
-                  <div className="col-md-6 col-sm-12 d-flex align-items-center">
-                    <div className="mb-3 form-check">
-                      <input
-                        type="checkbox"
-                        className="form-check-input"
-                        id="ownBoatCheckbox"
-                        {...register("ownBoat")}
-                      />
-                      <label
-                        className="form-check-label"
-                        htmlFor="ownBoatCheckbox"
-                      >
-                        {" "}
-                        Own Boat
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="col-md-6 col-sm-12">
-                    <div className="mb-3">
-                      <label className="form-label">
-                        Charter Boat Type (if not 'Own Boat')
-                      </label>
-                      <select
-                        className="form-select"
-                        {...register("boatType", {
-                          required: !ownBoatSelected
-                            ? "Please select a boat if not using your own"
-                            : false,
-                        })}
-                        disabled={ownBoatSelected || isLoadingBoats}
-                      >
-                        <option value="">Select a charter boat...</option>
-                        {isLoadingBoats && (
-                          <option value="" disabled>
-                            Loading boats...
-                          </option>
-                        )}
-                        {isErrorBoats && (
-                          <option value="" disabled>
-                            Error loading boats
-                          </option>
-                        )}
-                        {allBoatData?.listings?.map((boat) => (
-                          <option key={boat.id} value={boat.id}>
-                            {boat.boatName} — {boat.boatCategory}
-                          </option>
-                        ))}
-                      </select>
-
-                      {errors.boatType && (
-                        <span className="text-danger font-12">
-                          {errors.boatType.message}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
                   <div className="container">
                     <div className="get-service space-remove">
                       <button
@@ -511,6 +504,144 @@ const Registration = () => {
               </form>
             )}
             {formStep === 1 && (
+              <div className="boat-selector-container">
+                <div className="preference-box">
+                  <h2 className="preference-title">
+                    Please select the boat preferences
+                  </h2>
+
+                  <div className="preference-options">
+                    <div
+                      className={`preference-option  ${
+                        selectedPreference === "own" ? "selected-option" : ""
+                      }`}
+                      onClick={() => handlePreferenceChange("own")}
+                    >
+                      <div className="d-flex">
+                        <input
+                          type="radio"
+                          id="ownBoat"
+                          name="boatPreference"
+                          className="preference-radio"
+                          checked={selectedPreference === "own"}
+                          onChange={() => handlePreferenceChange("own")}
+                        />
+                        <label htmlFor="ownBoat" className="preference-label">
+                          I have my own Boat for a tournament
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Option 2: Charter Boat */}
+                    <div
+                      className={`preference-option ${
+                        selectedPreference === "charter"
+                          ? "selected-option"
+                          : ""
+                      }`}
+                      onClick={() => handlePreferenceChange("charter")}
+                    >
+                      <div className="d-flex">
+                        <input
+                          type="radio"
+                          id="charterBoat"
+                          name="boatPreference"
+                          className="preference-radio"
+                          checked={selectedPreference === "charter"}
+                          onChange={() => handlePreferenceChange("charter")}
+                        />
+                        <label
+                          htmlFor="charterBoat"
+                          className="preference-label"
+                        >
+                          I need to charter a Boat for a tournament
+                        </label>
+                      </div>
+                      {selectedPreference === "charter" && (
+                        <div className="charter-boats-box">
+                          <p className="charter-info-text">
+                            Here you can see the available boats to charter for
+                            a tournament
+                          </p>
+
+                          <div className="boat-grid">
+                            {boatList?.length > 0 ? (
+                              boatList.map((boat) => (
+                                <div
+                                  key={boat.boatId}
+                                  className={`boat-card ${
+                                    selectedCharterBoat === boat.boatId
+                                      ? "selected-card"
+                                      : ""
+                                  }`}
+                                  onClick={() =>
+                                    handleSelectCharterBoat(boat.boatId)
+                                  }
+                                >
+                                  <img
+                                    src={boat.images?.[0]}
+                                    alt={boat.name || "Boat Image"}
+                                    className="boat-image"
+                                  />
+                                  <div className="boat-details">
+                                    <h3 className="boat-name">
+                                      {boat.boatName}
+                                    </h3>
+                                    <p className="boat-price">${boat.price}</p>
+                                    <p className="boat-description">
+                                      {boat.comments}
+                                    </p>
+                                    <a
+                                      onClick={() => {
+                                        setBoatId(boat.boatId);
+                                        setSeeDetails(true);
+                                      }}
+                                      className="boat-see-more"
+                                    >
+                                      See Details
+                                    </a>
+                                  </div>
+                                </div>
+                              ))
+                            ) : (
+                              <div className="no-boats-message text-center w-100">
+                                <p>No boat available for this tournament.</p>
+                              </div>
+                            )}
+                          </div>
+
+                          {boatList?.length > 0 && seeDetails && (
+                            <ModalInformation
+                              show={seeDetails}
+                              handleClose={() => setSeeDetails(false)}
+                              eventDetail={boatList.find(
+                                (boat) => boat.boatId === boatId
+                              )}
+                            />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <div className="continue-button-container">
+                      <button
+                        className="continue-button"
+                        disabled={
+                          selectedPreference === "charter" &&
+                          !selectedCharterBoat
+                        }
+                        onClick={handleNextStep}
+                      >
+                        Continue
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Conditionally render the boat selection grid */}
+              </div>
+            )}
+
+            {/* {formStep === 2 && (
               <>
                 <div className="rules-s-container mb-4">
                   <div className="rules-s-container">
@@ -589,7 +720,6 @@ const Registration = () => {
                         </li>
                       </ul>
                     </div>
-                    {/* Heaviest Stringer Section */}
                     <div className="rule-description">
                       <p>
                         <strong>Heaviest Stringer</strong>
@@ -652,7 +782,6 @@ const Registration = () => {
                       </ul>
                     </div>
 
-                    {/* Tuna Division Section */}
                     <div className="rule-description">
                       <p>
                         <strong>Tuna Division</strong>
@@ -778,7 +907,6 @@ const Registration = () => {
                       </ul>
                     </div>
 
-                    {/* Big Fish Daily Section */}
                     <div className="rule-description">
                       <p>
                         <strong>Big Fish Daily</strong>
@@ -826,7 +954,7 @@ const Registration = () => {
                   </div>
                 </div>
               </>
-            )}
+            )} */}
             {formStep === 2 && (
               <div className="row">
                 <Elements stripe={stripePromise}>
