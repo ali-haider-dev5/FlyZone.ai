@@ -1121,10 +1121,6 @@ body {
 .form-container {
   padding: 1.5rem;
 
-  input {
-    background-color: #cce7f2;
-  }
-
   .text-check {
     height: 30vh;
   }
@@ -4019,3 +4015,267 @@ input:checked + .slider:before {
   box-shadow: none;
   outline: none;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* BoatPreferenceSelector.css */
+
+.boat-selector-container {
+  padding: 16px; /* p-8 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preference-box,
+.charter-boats-box {
+  border-radius: 8px;
+  width: 100%;
+}
+
+.charter-boats-box {
+       background-color: #fff;
+    padding: 16px;
+}
+
+.preference-title {
+  font-size: 18px; /* text-xl */
+  font-weight: 600; /* font-semibold */
+  color: #292929; /* text-gray-800 */
+  margin-bottom: 24px; /* mb-6 */
+}
+
+.preference-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* space-y-4 */
+}
+
+.preference-option {
+  display: flex;
+  align-items: center;
+  padding: 16px; /* p-4 */
+  border: 1px solid #e5e7eb; /* border-gray-200 */
+  border-radius: 8px; /* rounded-lg */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.preference-option:hover {
+  border-color: #d1d5db; /* hover:border-gray-300 */
+}
+
+.preference-radio {
+  height: 16px; /* h-4 */
+  width: 16px; /* w-4 */
+  color: #2563eb; /* text-blue-600 (approx) */
+  border-color: #d1d5db; /* border-gray-300 */
+  /* This often needs more specific styling for custom radio buttons */
+  /* For example, appearance: none; and then custom ::before or background */
+}
+
+.preference-radio:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #3b82f6; /* focus:ring-blue-500 */
+}
+
+.preference-label {
+  margin-left: 12px; 
+  font-size: 16px; 
+  font-weight: 500; 
+  color: #403E3E; 
+  cursor: pointer; 
+}
+
+.charter-info-text {
+  color: #4b5563; /* text-gray-600 */
+  margin-bottom: 24px; /* mb-6 */
+  font-size: 14px; /* text-sm */
+}
+
+.boat-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr)); /* grid-cols-1 */
+  gap: 24px; /* gap-6 */
+}
+
+@media (min-width: 768px) { /* md:breakpoint */
+  .boat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* md:grid-cols-2 */
+  }
+}
+
+@media (min-width: 1024px) { /* lg:breakpoint */
+  .boat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* lg:grid-cols-3 */
+  }
+}
+
+.boat-card {
+  border: 1px solid #e5e7eb; /* border-gray-200 */
+  border-radius: 8px; /* rounded-lg */
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* shadow-sm */
+  cursor: pointer;
+  transition: all 0.2s ease-in-out; /* transition-all duration-200 */
+}
+
+.boat-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* hover:shadow-md */
+}
+
+.boat-card.selected-card {
+  border: 2px solid #3b82f6; /* border-blue-500 ring-2 ring-blue-500 */
+  box-shadow: 0 0 0 2px #3b82f6; /* Equivalent to ring-2 */
+}
+
+
+.boat-image {
+  width: 100%;
+  height: 160px; /* h-40 */
+  object-fit: cover;
+}
+
+.boat-details {
+  padding: 16px; /* p-4 */
+}
+
+.boat-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #403E3E; 
+}
+
+.boat-price {
+  font-size: 18px; /* text-md */
+  color: #B0B0B0; /* text-gray-700 */
+  margin-top: 4px; /* mt-1 */
+  font-weight: 500; /* font-medium */
+}
+
+.boat-description {
+  font-size: 12px; /* text-sm */
+  color: #4b5563; /* text-gray-600 */
+  margin-top: 8px; /* mt-2 */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* line-clamp-3 equivalent */
+  text-overflow: ellipsis;
+}
+
+.boat-see-more {
+  color: #0584fa;
+  border:1px solid #0584fa;
+  border-radius: 50px;
+  padding: 4px 12px;
+  font-size: 14px; 
+  margin-top: 8px; 
+  display: inline-block;
+  text-decoration: none; 
+}
+
+.continue-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.continue-button {
+     padding: 12px 75px;
+  background-color: #2563eb;
+  color: #ffffff; 
+  font-weight: 600; 
+  border-radius: 6px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+  border: none;
+  cursor: pointer;
+      border-radius: 50px;
+  transition: background-color 0.2s ease-in-out; 
+}
+
+.continue-button:hover {
+  background-color: #1d4ed8;
+}
+
+.continue-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #60a5fa;
+}
+
+.preference-radio {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: 1px solid #d1d5db; /* border-gray-300 */
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  background-color: #ffffff;
+  position: relative;
+  top: 2px; /* Adjust vertical alignment if needed */
+  flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.preference-radio:checked {
+  background-color: #2563eb; /* bg-blue-600 */
+  border-color: #2563eb; /* border-blue-600 */
+}
+
+.preference-radio:checked::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+  .circle {
+    width: 6px;
+    height: 6px;
+    background-color: #04b0fe;
+    border-radius: 50%;
+  }
+  .board-bg-color{
+    background-color: #d3d3d338;
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }

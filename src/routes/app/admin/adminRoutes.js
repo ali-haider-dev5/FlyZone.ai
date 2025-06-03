@@ -64,8 +64,6 @@ const AdminRoutes = () => (
       path="/admin-dashboard/registration"
       element={<TournamentRegistration />}
     />
-
-
     <Route path="/admin-dashboard/leaderboard" element={<LeaderBoard />} />
     <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
     <Route path="/admin-dashboard/applicants" element={<Applicants />} />
