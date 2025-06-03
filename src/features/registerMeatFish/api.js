@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import {baseQuery} from '../../utils/common'
+import { baseQuery } from "../../utils/common";
 export const RegisterMeatFishApi = createApi({
   reducerPath: "TournamentData",
   baseQuery,
@@ -11,16 +11,16 @@ export const RegisterMeatFishApi = createApi({
         body: data,
       }),
     }),
- UpdateRegisterUser: builder.mutation({
-  query: ({ userId, data }) => {
-    console.log("Update payload:", { userId, data });
-    return {
-      url: `/user/update?userId=${userId}`,
-      method: "PUT",
-      body: data,
-    };
-  },
-}),
+    UpdateRegisterUser: builder.mutation({
+      query: ({ userId, data }) => {
+        console.log("Update payload:", { userId, data });
+        return {
+          url: `/user/update?userId=${userId}`,
+          method: "PUT",
+          body: data,
+        };
+      },
+    }),
 
     MeatFishRegisterTournament: builder.mutation({
       query: (data) => ({
@@ -47,5 +47,8 @@ export const RegisterMeatFishApi = createApi({
 
 export const {
   useMeatFishRegisterTournamentMutation,
-  useRegisterTournamentMutation,useUpdateRegisterUserMutation , useGetTournamentEventIdMutation,useGetPaymentHistoryMutation
+  useRegisterTournamentMutation,
+  useUpdateRegisterUserMutation,
+  useGetTournamentEventIdMutation,
+  useGetPaymentHistoryMutation,
 } = RegisterMeatFishApi;

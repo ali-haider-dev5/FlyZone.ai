@@ -16,12 +16,28 @@ export const RegistrationApi = createApi({
         method: "GET",
       }),
     }),
+      getAllAvailableBoats: builder.mutation({
+      query: (eventId) => ({
+        url: `available-boats/event/${eventId}`,
+        method: "GET",
+      }),
+    }),
+
+    // registerForTournament: builder.mutation({
+    //   query: (eventId) => ({
+    //     url: `/registration/burunu-buma`,
+    //     method: "POST",
+    //     body: { eventId },
+    //     headers: {
+    //       Authorization: `Bearer ${localStorage.getItem("authToken")}`, 
+    //     },
+    //   }),
 
     registerForTournament: builder.mutation({
-      query: (eventId) => ({
-        url: `/registration/burunu-buma`,
+      query: (data) => ({
+        url: `/general-registeration`,
         method: "POST",
-        body: { eventId },
+        body: data,
         headers: {
           Authorization: `Bearer ${localStorage.getItem("authToken")}`, 
         },
@@ -33,5 +49,6 @@ export const RegistrationApi = createApi({
 export const {
   useGetTournamentBySlugQuery,
   useRegisterForTournamentMutation,
-  useGetAllRegisterTournamentMutation
+  useGetAllRegisterTournamentMutation,
+  useGetAllAvailableBoatsMutation,
 } = RegistrationApi;

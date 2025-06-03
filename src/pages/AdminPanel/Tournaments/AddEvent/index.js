@@ -1,9 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import Select from "../../../../components/Select/index";
 import { useLocation, useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
 import { LuClock8 } from "react-icons/lu";
-import { useCreateTournamentEventForAdminMutation } from "../../../../features/tournaments/api";
+import {
+  useCreateTournamentEventForAdminMutation,
+  useGetAllScoreMutation,
+} from "../../../../features/tournaments/api";
 import { ToastContainer, toast } from "react-toastify";
 import { FiPlus } from "react-icons/fi";
 import Button from "../../../../components/Button/index";
@@ -174,13 +178,15 @@ const Index = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [createTournamentEvent] = useCreateTournamentEventForAdminMutation();
+  const [GetAllScore] = useGetAllScoreMutation();
+  const [allScore, setAllScore] = useState([]);
   const [scheduleCustomFields, setScheduleCustomFields] = useState([]);
   const [showFieldModal, setShowFieldModal] = useState(false);
   const [awardsCustomFields, setAwardsCustomFields] = useState([]);
   const [showAwardsModal, setShowAwardsModal] = useState(false);
   const [dinnerCustomFields, setDinnerCustomFields] = useState([]);
   const [rulesCustomFields, setRulesCustomFields] = useState([]);
-
+  const [selectedRule, setSelectedRule] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDinnerModal, setShowDinnerModal] = useState(false);
   const [showRulesModal, setShowRulesModal] = useState(false);
@@ -226,6 +232,19 @@ const Index = () => {
   });
   const pathSegments = location.pathname.split("/");
   const tournamentId = pathSegments[5];
+  useEffect(() => {
+    const fetchScores = async () => {
+      try {
+        const response = await GetAllScore();
+        setAllScore(response?.data?.scores);
+      } catch (error) {
+        console.error("Error fetching scores:", error);
+      }
+    };
+
+    fetchScores();
+  }, []);
+
   const validateDynamicFields = (formValues) => {
     const { name, description, startDate, endDate } = formValues;
 
@@ -285,6 +304,7 @@ const Index = () => {
         parentTournament: tournamentId,
         imageURL: eventLogo,
         tournamentImageURL: tournamentLogo,
+        scoringRule: selectedRule,
         eventDays: eventDays.map((day) => ({
           date: day.date,
           linesIn: day.linesIn,
@@ -510,6 +530,10 @@ const Index = () => {
     setShowCustomFieldModal(false);
     setActiveSectionId(null);
   };
+  const scoringData = allScore.map((score) => ({
+    label: score.ruleName,
+    value: score._id,
+  }));
   return (
     <AddEventWrapper>
       <ToastContainer />
@@ -729,6 +753,11 @@ const Index = () => {
                     handleScheduleChange("captainsMeetingTime", e.target.value),
                 }}
                 required={true}
+              />
+              <Select
+                label="Select Scoring Rule"
+                options={scoringData}
+                onChange={(option) => setSelectedRule(option.value)}
               />
 
               <DynamicFields

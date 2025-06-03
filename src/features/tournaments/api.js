@@ -126,6 +126,12 @@ export const TournamentApi = createApi({
         body: payload,
       }),
     }),
+    GetAllScore: builder.mutation({
+      query: () => ({
+        url: `/score/all`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -147,4 +153,5 @@ export const {
   useGetAllTournamentEventForAdminMutation,
   useGetTournamentEventByIdMutation,
   useUpdateTournamentEventByIdMutation,
+  useGetAllScoreMutation,
 } = TournamentApi;
