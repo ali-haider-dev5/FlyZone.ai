@@ -6,50 +6,52 @@ import { useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
 import { IoTrashOutline } from "react-icons/io5";
 import Button from "../../../components/Button";
-import TournamentsWrapper from "./style"; // Consider renaming this styled-component if it's generic
-
-const staticScoringData = [
-  {
-    id: "static-1",
-    name: "Overall Tournament Points",
-    description: "View and manage overall point standings for the main event.",
-  },
-  {
-    id: "static-2",
-    name: "Heaviest Fish Category",
-    description: "Scoring rules and entries for the heaviest fish caught.",
-  },
-  {
-    id: "static-3",
-    name: "Release Points (Marlin)",
-    description: "Points awarded for successfully releasing marlins.",
-  },
-  {
-    id: "static-4",
-    name: "Youth Angler Scores",
-    description: "Track scores specifically for the youth angler division.",
-  },
-];
+import TournamentsWrapper from "./style";
+import {
+  useGetAllScoringRulesQuery,
+  useDeleteScoringRuleMutation,
+} from "../../../features/scoreRule/api";
+import {Loader} from "../../../components/Loader";
 
 const ScoringPage = () => {
   const navigate = useNavigate();
   const [deleteItemId, setDeleteItemId] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const {
+    data,
+    isLoading: isFetching,
+    isError,
+  } = useGetAllScoringRulesQuery();
+  const [deleteScore, { isLoading: isDeleting }] = useDeleteScoringRuleMutation();
+
+  const scores = data?.scores || [];
 
   const handleDeleteConfirmation = async () => {
-    toast.info(`Delete action for ID: ${deleteItemId}. (Static data - no API call)`);
-    setShowDeleteModal(false);
+    try {
+      await deleteScore(deleteItemId).unwrap();
+      toast.success("Scoring rule deleted successfully!");
+    } catch (error) {
+      console.error("Failed to delete scoring rule:", error);
+      toast.error(
+        error?.data?.message ||
+          error?.message ||
+          "An error occurred while deleting the scoring rule."
+      );
+    } finally {
+      setShowDeleteModal(false);
+    }
   };
 
-  const ScoringCard = ({ name, description, id, imageURL }) => (
+  const ScoringCard = ({ id, ruleName, scoringType, fishRules }) => (
     <div className="col-lg-4 col-md-6 col-sm-12 mb-4">
-      <div className="tournament-box"> {/* Assuming .tournament-box styles are suitable */}
-        <h2>{name}</h2>
-        <p>{description}</p>
-        <div className="d-flex gap-3 mt-auto">
+      <div className="tournament-box d-flex flex-column h-100">
+        <h4>{ruleName}</h4>
+        <p className="text-muted">{scoringType}</p>
+
+        <div className="d-flex gap-3 mt-auto pt-2">
           <Button
             text="View Details"
-            // onClick={() => navigate(`/admin-dashboard/scoring/details/${id}`)}
+            onClick={() => navigate(`/admin-dashboard/scoring/details/${id}`)}
             className="btn-sm"
           />
           <div
@@ -61,7 +63,7 @@ const ScoringPage = () => {
             role="button"
             tabIndex={0}
             onKeyPress={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === "Enter" || e.key === " ") {
                 setShowDeleteModal(true);
                 setDeleteItemId(id);
               }
@@ -77,7 +79,7 @@ const ScoringPage = () => {
   return (
     <>
       <ToastContainer position="top-right" autoClose={3000} />
-      <TournamentsWrapper> {/* Consider renaming TournamentsWrapper if its styles are generic */}
+      <TournamentsWrapper>
         <div className="d-flex justify-content-between align-items-center mb-4">
           <span className="d-flex gap-2 align-items-center">
             <IoMdArrowBack
@@ -89,32 +91,34 @@ const ScoringPage = () => {
           </span>
           <Button
             startIcon={<FiPlus />}
-            onClick={() =>
-              navigate(
-                `/admin-dashboard/scoring/add-score` // Changed path to 'add-rule'
-              )
-            }
+            onClick={() => navigate(`/admin-dashboard/scoring/add-score`)}
             text="Add Scoring Rule"
+            disabled={isDeleting}
+            showLoader={isDeleting}
           />
         </div>
 
-        <div className="row">
-          {staticScoringData.length > 0 ? (
-            staticScoringData.map((item) => (
-              <ScoringCard
-                key={item.id}
-                id={item.id}
-                name={item.name}
-                description={item.description}
-                imageURL={item.imageURL}
-              />
-            ))
-          ) : (
-            <div className="col-12">
-              <p className="text-center">No scoring categories available.</p>
-            </div>
-          )}
-        </div>
+        {isFetching ? (
+          <Loader />
+        ) : (
+          <div className="row">
+            {scores.length > 0 ? (
+              scores.map((item) => (
+                <ScoringCard
+                  key={item._id}
+                  id={item._id}
+                  ruleName={item.ruleName}
+                  scoringType={item.scoringType}
+                  fishRules={item.fishRules}
+                />
+              ))
+            ) : (
+              <div className="col-12">
+                <p className="text-center">No scoring categories available.</p>
+              </div>
+            )}
+          </div>
+        )}
 
         {showDeleteModal && (
           <Modal
@@ -132,6 +136,8 @@ const ScoringPage = () => {
                 className="outlined btn-sm"
                 text="Yes, Delete"
                 onClick={handleDeleteConfirmation}
+                disabled={isDeleting}
+                showLoader={isDeleting}
               />
               <Button
                 text="Cancel"
