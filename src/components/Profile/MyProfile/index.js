@@ -3,7 +3,6 @@ import { useSelector, useDispatch } from "react-redux";
 import { MyProfileWrapper } from "./style";
 import { FaCamera } from "react-icons/fa";
 import Avatar from "react-avatar";
-import ProfileImage from "../../../assets/images/profile/profile.svg";
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 
 import {
@@ -199,7 +198,7 @@ function MyProfile() {
                   size="120"
                   className="profile-avatar"
                   name={`${userProfile?.firstName} ${userProfile?.lastName}`}
-                  src={userProfile?.imageUrl || ProfileImage}
+                  src={userProfile?.imageUrl}
                   round={true}
                 />
                 <input
