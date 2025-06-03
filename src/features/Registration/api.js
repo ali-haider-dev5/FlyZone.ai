@@ -1,5 +1,5 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { baseQuery } from "../../utils/common"; 
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "../../utils/common";
 export const RegistrationApi = createApi({
   reducerPath: "TournamentApi",
   baseQuery,
@@ -16,7 +16,7 @@ export const RegistrationApi = createApi({
         method: "GET",
       }),
     }),
-      getAllAvailableBoats: builder.mutation({
+    getAllAvailableBoats: builder.mutation({
       query: (eventId) => ({
         url: `available-boats/event/${eventId}`,
         method: "GET",
@@ -29,9 +29,15 @@ export const RegistrationApi = createApi({
     //     method: "POST",
     //     body: { eventId },
     //     headers: {
-    //       Authorization: `Bearer ${localStorage.getItem("authToken")}`, 
+    //       Authorization: `Bearer ${localStorage.getItem("authToken")}`,
     //     },
     //   }),
+    getAlldynamicRegisterTournament: builder.mutation({
+      query: (eventId) => ({
+        url: `get-registerations/${eventId}`,
+        method: "GET",
+      }),
+    }),
 
     registerForTournament: builder.mutation({
       query: (data) => ({
@@ -39,7 +45,7 @@ export const RegistrationApi = createApi({
         method: "POST",
         body: data,
         headers: {
-          Authorization: `Bearer ${localStorage.getItem("authToken")}`, 
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
         },
       }),
     }),
@@ -51,4 +57,5 @@ export const {
   useRegisterForTournamentMutation,
   useGetAllRegisterTournamentMutation,
   useGetAllAvailableBoatsMutation,
+  useGetAlldynamicRegisterTournamentMutation,
 } = RegistrationApi;

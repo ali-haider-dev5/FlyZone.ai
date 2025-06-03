@@ -57,6 +57,12 @@ const AddScoring = lazy(() =>
 const Scorings = lazy(() =>
   import("../../../pages/AdminPanel/Scoring/scoring.js")
 );
+const ViewScoring = lazy(() =>
+  import("../../../pages/AdminPanel/Scoring/ViewScoring/index.js")
+);
+const EditScoring = lazy(() =>
+  import("../../../pages/AdminPanel/Scoring/EditScoring/index.js")
+);
 const AdminRoutes = () => (
   <>
     {/* <Route path="/admin-dashboard/leaderboard" element={<AdminLeaderBoard />} /> */}
@@ -91,6 +97,10 @@ const AdminRoutes = () => (
   
     <Route path="/admin-dashboard/scoring" element={<Scorings />} />
     <Route path="/admin-dashboard/scoring/add-score" element={<AddScoring />} />
+    <Route path="/admin-dashboard/scoring/details/:id" element={<ViewScoring />} />
+    <Route path="/admin-dashboard/scoring/edit/:id" element={<EditScoring />} />
+
+
 
   </>
 );

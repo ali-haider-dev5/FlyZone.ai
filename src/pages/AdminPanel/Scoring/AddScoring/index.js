@@ -1,19 +1,25 @@
-import { useState, useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { useState, useMemo, useCallback } from "react";
+import { useForm, useFieldArray } from "react-hook-form"; // Import useFieldArray
 import { useLocation, useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
 import { ToastContainer, toast } from "react-toastify";
-import { FiPlus } from "react-icons/fi";
+import { FiPlus, FiTrash2 } from "react-icons/fi"; // Added FiTrash2 for remove button
 import Button from "../../../../components/Button/index";
-import { AddEventWrapper } from "../../Tournaments/AddEvent/style"; 
+import { AddEventWrapper } from "../../Tournaments/AddEvent/style";
 import { TeamDetailsTabsWrapper } from "../../../../components/Profile/MyTeam/TeamDetails/style";
-import { getValidationSchema } from '../../../../utils/validationSchema';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { getValidationSchema } from "../../../../utils/validationSchema";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { InputField } from "../../../../components/InputField";
+import { useCreateScoringRuleMutation } from "../../../../features/scoreRule/api";
 
 const CheckboxField = ({ label, extraProps, className = "" }) => (
   <div className={`form-check ${className}`}>
-    <input type="checkbox" className="form-check-input" {...extraProps} id={extraProps.name || label} />
+    <input
+      type="checkbox"
+      className="form-check-input"
+      {...extraProps}
+      id={extraProps.name || label}
+    />
     <label className="form-check-label" htmlFor={extraProps.name || label}>
       {label}
     </label>
@@ -24,103 +30,154 @@ const AddScoringRuleForm = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [scoringMode, setScoringMode] = useState("weight");
+  const [createScoreRule] = useCreateScoringRuleMutation();
+  const [scoringType, setScoringType] = useState("fish_measurement_based");
 
   const validationSchema = useMemo(() => {
-    return getValidationSchema('scoringRule', { scoringMode });
-  }, [scoringMode]);
+    // Pass scoringType to validation schema to get correct rules
+    return getValidationSchema("scoringRule", { scoringType });
+  }, [scoringType]);
 
   const {
     register,
     handleSubmit,
     reset,
     watch,
+    control,
     setValue,
-    formState: { errors }
+    formState: { errors },
   } = useForm({
     mode: "onChange",
     resolver: yupResolver(validationSchema),
     defaultValues: {
       ruleName: "",
-      fishName: "",
-      score: null,
-      useWeight: false,
-      minWeight: null,
-      maxWeight: null,
-      useLength: false,
-      minLength: null,
-      maxLength: null,
-      fishPoints: null,
+      fishRules: [
+        {
+          fishName: "",
+          useWeight: false,
+          minWeight: null,
+          maxWeight: null,
+          useLength: false,
+          minLength: null,
+          maxLength: null,
+          points: null,
+        },
+      ],
     },
   });
 
-  const pathSegments = location.pathname.split("/");
-  const parentId = pathSegments[pathSegments.length - 1]; 
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "fishRules",
+  });
 
-  const useWeightChecked = watch("useWeight");
-  const useLengthChecked = watch("useLength");
+  const pathSegments = location.pathname.split("/");
+  const parentId = pathSegments[pathSegments.length - 1];
 
   const onSubmit = async (data) => {
     setIsSubmitting(true);
-    let finalPayload = {
+console.log(scoringType , 'scoringType')
+    const finalPayload = {
       ruleName: data.ruleName,
-      scoringMode: scoringMode,
-      fishName: data.fishName,
+      scoringType:scoringType ,
+      fishRules: data.fishRules.map((rule) => {
+        const processedRule = {
+          fishName: rule.fishName,
+          points: rule.points,
+        };
+
+        if (scoringType === "fish_measurement_based") {
+          if (rule.useWeight) {
+            processedRule.weight = {
+              min: rule.minWeight,
+              max: rule.maxWeight,
+            };
+          }
+          if (rule.useLength) {
+            processedRule.length = {
+              min: rule.minLength,
+              max: rule.maxLength,
+            };
+          }
+        }
+        return processedRule;
+      }),
     };
-
-    if (scoringMode === "weight") {
-      finalPayload = {
-        ...finalPayload,
-        score: data.score,
-        useWeight: data.useWeight,
-        useLength: data.useLength,
-      };
-      if (data.useWeight) {
-        finalPayload.minWeight = data.minWeight;
-        finalPayload.maxWeight = data.maxWeight;
-      }
-      if (data.useLength) {
-        finalPayload.minLength = data.minLength;
-        finalPayload.maxLength = data.maxLength;
-      }
-    } else { // type
-      finalPayload.fishPoints = data.fishPoints;
-    }
-
-    console.log("Submitting Scoring Rule (Yup validated):", finalPayload);
-
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000)); 
-      toast.success("Scoring rule created successfully!");
-      reset();
-      setScoringMode("weight");
+      const response = await createScoreRule(finalPayload).unwrap();
+      if (response.success) {
+        toast.success("Scoring rule created successfully!");
+      }
+      reset({
+        ruleName: "",
+        fishRules: [
+          {
+            fishName: "",
+            useWeight: false,
+            minWeight: null,
+            maxWeight: null,
+            useLength: false,
+            minLength: null,
+            maxLength: null,
+            points: null,
+          },
+        ],
+      });
+      setScoringType("fish_measurement_based");
     } catch (error) {
-      toast.error(error?.data?.message || error?.message || "An error occurred while creating the scoring rule.");
+      toast.error(
+        error?.data?.message ||
+          error?.message ||
+          "An error occurred while creating the scoring rule."
+      );
       console.error("Scoring rule creation failed:", error);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleScoringModeChange = (mode) => {
-    const currentRuleName = watch("ruleName");
-    setScoringMode(mode);
-    reset({
-      ruleName: currentRuleName,
+  const handleScoringModeChange = useCallback(
+    (mode) => {
+      const currentRuleName = watch("ruleName");
+      const newScoringType =
+        mode === "weight" ? "fish_measurement_based" : "fish_type_or_tag_based";
+      setScoringType(newScoringType);
+      reset({
+        ruleName: currentRuleName,
+        fishRules: [
+          {
+            fishName: "",
+            points: null,
+            useWeight:
+              newScoringType === "fish_measurement_based" ? false : undefined,
+            minWeight: null,
+            maxWeight: null,
+            useLength:
+              newScoringType === "fish_measurement_based" ? false : undefined,
+            minLength: null,
+            maxLength: null,
+          },
+        ],
+      });
+    },
+    [watch, reset]
+  );
+
+  const handleAddFishRule = () => {
+    append({
       fishName: "",
-      score: null,
-      useWeight: mode === "weight" ? false : undefined,
+      useWeight: false,
       minWeight: null,
       maxWeight: null,
-      useLength: mode === "weight" ? false : undefined,
+      useLength: false,
       minLength: null,
       maxLength: null,
-      fishPoints: null,
+      points: null,
     });
   };
 
   return (
-    <AddEventWrapper> {/* Consider renaming this styled-component for better semantic meaning */}
+    <AddEventWrapper>
       <ToastContainer position="top-right" autoClose={3000} />
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="d-flex justify-content-between align-items-center mb-4">
@@ -149,10 +206,12 @@ const AddScoringRuleForm = () => {
             <li className="nav-item" style={{ flex: 1 }}>
               <button
                 type="button"
-                className={`nav-link w-100 ${scoringMode === "weight" ? "active" : ""}`}
-                onClick={() => handleScoringModeChange("weight")}
+                className={`nav-link w-100 ${
+                  scoringType === "fish_measurement_based" ? "active" : ""
+                }`}
+                onClick={() => handleScoringModeChange("weight")} // Still use "weight" for clarity in UI handler
                 role="tab"
-                aria-selected={scoringMode === "weight"}
+                aria-selected={scoringType === "fish_measurement_based"}
               >
                 Fish Measurement Based
               </button>
@@ -160,10 +219,12 @@ const AddScoringRuleForm = () => {
             <li className="nav-item" style={{ flex: 1 }}>
               <button
                 type="button"
-                className={`nav-link w-100 ${scoringMode === "type" ? "active" : ""}`}
-                onClick={() => handleScoringModeChange("type")}
+                className={`nav-link w-100 ${
+                  scoringType === "fish_type_or_tag_based" ? "active" : ""
+                }`}
+                onClick={() => handleScoringModeChange("type")} // Still use "type" for clarity in UI handler
                 role="tab"
-                aria-selected={scoringMode === "type"}
+                aria-selected={scoringType === "fish_type_or_tag_based"}
               >
                 Fish Type/Tag Based
               </button>
@@ -178,111 +239,167 @@ const AddScoringRuleForm = () => {
             placeholder="e.g., Marlin Weight Score, Specific Release Points"
             extraProps={register("ruleName")}
           />
-          {errors.ruleName && <p className="text-danger small mt-1">{errors.ruleName.message}</p>}
+          {errors.ruleName && (
+            <p className="text-danger small mt-1">{errors.ruleName.message}</p>
+          )}
         </div>
 
-        {scoringMode === "weight" && (
-          <div className="event-box mb-4">
-            <h5>Fish Measurement Scoring Details</h5>
-            <InputField
-              label="Name of the Fish"
-              placeholder="e.g., Marlin, Tuna"
-              extraProps={register("fishName")}
-              className="mb-3"
-            />
-            {errors.fishName && <p className="text-danger small mt-1">{errors.fishName.message}</p>}
+        {/* Dynamic Fish Rules Section */}
+        {fields.map((field, index) => {
+          // Watch values for each specific field in the array
+          const useWeightChecked = watch(`fishRules.${index}.useWeight`);
+          const useLengthChecked = watch(`fishRules.${index}.useLength`);
 
-            <div className="mb-3">
-              <label className="form-label d-block">Measurement Criteria:</label>
-              {/* Display root-level error for at-least-one-measurement if it exists */}
-              {errors[''] && errors[''].type === 'at-least-one-measurement' && (
-                 <p className="text-danger small mt-1">{errors[''].message}</p>
+          return (
+            <div
+              key={field.id}
+              className="event-box mb-4 p-4 border rounded-3 bg-light position-relative"
+            >
+              {fields.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => remove(index)}
+                  className="btn btn-danger btn-sm position-absolute top-0 end-0 m-2"
+                  title="Remove this rule"
+                >
+                  <FiTrash2 />
+                </button>
               )}
-              <CheckboxField
-                label="Use Weight"
-                extraProps={{ ...register("useWeight") }}
-                className="mb-2"
+              <h5>Fish Rule #{index + 1}</h5>
+              <InputField
+                label="Name of the Fish / Type or Tag"
+                placeholder="e.g., Largemouth Bass, Released Marlin"
+                extraProps={register(`fishRules.${index}.fishName`)} // Use index for array fields
+                className="mb-3"
               />
-              {useWeightChecked && (
-                <div className="ps-3 ms-1 border-start">
-                  <InputField
-                    label="Min Weight (lbs/kg)"
-                    type="number"
-                    placeholder="e.g., 10"
-                    extraProps={register("minWeight")}
-                    className="mt-2 mb-2"
-                  />
-                  {errors.minWeight && <p className="text-danger small mt-1">{errors.minWeight.message}</p>}
-                  <InputField
-                    label="Max Weight (lbs/kg)"
-                    type="number"
-                    placeholder="e.g., 100"
-                    extraProps={register("maxWeight")}
-                    className="mb-2"
-                  />
-                  {errors.maxWeight && <p className="text-danger small mt-1">{errors.maxWeight.message}</p>}
-                </div>
+              {errors.fishRules?.[index]?.fishName && (
+                <p className="text-danger small mt-1">
+                  {errors.fishRules[index].fishName.message}
+                </p>
+              )}
+
+              {scoringType === "fish_measurement_based" && (
+                <>
+                  <div className="mb-3">
+                    <label className="form-label d-block">
+                      Measurement Criteria:
+                    </label>
+                    {/* Display root-level error for at-least-one-measurement if it exists */}
+                    {errors.fishRules?.[index]?.[""] &&
+                      errors.fishRules[index][""].type ===
+                        "at-least-one-measurement" && (
+                        <p className="text-danger small mt-1">
+                          {errors.fishRules[index][""].message}
+                        </p>
+                      )}
+                    <CheckboxField
+                      label="Use Weight"
+                      extraProps={register(`fishRules.${index}.useWeight`)} // Use index for array fields
+                      className="mb-2"
+                    />
+                    {useWeightChecked && (
+                      <div className="ps-3 ms-1 border-start">
+                        <InputField
+                          label="Min Weight (lbs/kg)"
+                          type="number"
+                          placeholder="e.g., 10"
+                          extraProps={register(`fishRules.${index}.minWeight`, {
+                            valueAsNumber: true,
+                          })}
+                          className="mt-2 mb-2"
+                        />
+                        {errors.fishRules?.[index]?.minWeight && (
+                          <p className="text-danger small mt-1">
+                            {errors.fishRules[index].minWeight.message}
+                          </p>
+                        )}
+                        <InputField
+                          label="Max Weight (lbs/kg)"
+                          type="number"
+                          placeholder="e.g., 100"
+                          extraProps={register(`fishRules.${index}.maxWeight`, {
+                            valueAsNumber: true,
+                          })}
+                          className="mb-2"
+                        />
+                        {errors.fishRules?.[index]?.maxWeight && (
+                          <p className="text-danger small mt-1">
+                            {errors.fishRules[index].maxWeight.message}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mb-3">
+                    <CheckboxField
+                      label="Use Length"
+                      extraProps={register(`fishRules.${index}.useLength`)} // Use index for array fields
+                      className="mb-2"
+                    />
+                    {useLengthChecked && (
+                      <div className="ps-3 ms-1 border-start">
+                        <InputField
+                          label="Min Length (in/cm)"
+                          type="number"
+                          placeholder="e.g., 20"
+                          extraProps={register(`fishRules.${index}.minLength`, {
+                            valueAsNumber: true,
+                          })}
+                          className="mt-2 mb-2"
+                        />
+                        {errors.fishRules?.[index]?.minLength && (
+                          <p className="text-danger small mt-1">
+                            {errors.fishRules[index].minLength.message}
+                          </p>
+                        )}
+                        <InputField
+                          label="Max Length (in/cm)"
+                          type="number"
+                          placeholder="e.g., 50"
+                          extraProps={register(`fishRules.${index}.maxLength`, {
+                            valueAsNumber: true,
+                          })}
+                          className="mb-2"
+                        />
+                        {errors.fishRules?.[index]?.maxLength && (
+                          <p className="text-danger small mt-1">
+                            {errors.fishRules[index].maxLength.message}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+
+              <InputField
+                label="Points Awarded"
+                type="number"
+                placeholder="e.g., 50"
+                extraProps={register(`fishRules.${index}.points`, {
+                  valueAsNumber: true,
+                })}
+                className="mt-3"
+              />
+              {errors.fishRules?.[index]?.points && (
+                <p className="text-danger small mt-1">
+                  {errors.fishRules[index].points.message}
+                </p>
               )}
             </div>
+          );
+        })}
 
-            <div className="mb-3">
-              <CheckboxField
-                label="Use Length"
-                extraProps={{ ...register("useLength") }}
-                className="mb-2"
-              />
-              {useLengthChecked && (
-                <div className="ps-3 ms-1 border-start">
-                  <InputField
-                    label="Min Length (in/cm)"
-                    type="number"
-                    placeholder="e.g., 20"
-                    extraProps={register("minLength")}
-                    className="mt-2 mb-2"
-                  />
-                  {errors.minLength && <p className="text-danger small mt-1">{errors.minLength.message}</p>}
-                  <InputField
-                    label="Max Length (in/cm)"
-                    type="number"
-                    placeholder="e.g., 50"
-                    extraProps={register("maxLength")}
-                    className="mb-2"
-                  />
-                  {errors.maxLength && <p className="text-danger small mt-1">{errors.maxLength.message}</p>}
-                </div>
-              )}
-            </div>
-
-            <InputField
-              label="Score / Points Awarded"
-              type="number"
-              placeholder="e.g., 100"
-              extraProps={register("score")}
-              className="mt-3"
-            />
-            {errors.score && <p className="text-danger small mt-1">{errors.score.message}</p>}
-          </div>
-        )}
-
-        {scoringMode === "type" && (
-          <div className="event-box mb-4">
-            <h5>Fish Type / Tag Scoring Details</h5>
-            <InputField
-              label="Name/Type of Fish or Tag"
-              placeholder="e.g., Released Marlin, Tagged Bluefin"
-              extraProps={register("fishName")}
-              className="mb-3"
-            />
-            {errors.fishName && <p className="text-danger small mt-1">{errors.fishName.message}</p>}
-            <InputField
-              label="Fish Points"
-              type="number"
-              placeholder="e.g., 50"
-              extraProps={register("fishPoints")}
-            />
-            {errors.fishPoints && <p className="text-danger small mt-1">{errors.fishPoints.message}</p>}
-          </div>
-        )}
+        <div className="d-flex justify-content-end mb-4">
+          <Button
+            type="button"
+            startIcon={<FiPlus />}
+            text="Add Another Fish Rule"
+            onClick={handleAddFishRule}
+            variant="secondary"
+          />
+        </div>
       </form>
     </AddEventWrapper>
   );
