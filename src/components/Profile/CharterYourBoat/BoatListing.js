@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "./style";
 import { toast, ToastContainer } from "react-toastify";
 import { useSelector } from "react-redux";
@@ -9,7 +9,10 @@ import {
   useGetAllBoatMutation,
   useDeleteBoatMutation,
 } from "../../../features/charterYourBoat/api";
-import { useGetAvailabilityRequestByuserIdQuery } from "../../../features/AvailableRequest/api";
+import {
+  useGetAvailabilityRequestByuserIdMutation,
+  useDeleteAvailabilityRequestMutation,
+} from "../../../features/AvailableRequest/api";
 import { useGetAllTournamentEventForAdminMutation } from "../../../features/tournaments/api";
 import CaptainInformation from "./CaptainInformation";
 import { Loader } from "../../Loader";
@@ -29,14 +32,16 @@ function BoatListing({
     useState(null);
   const [detailsListType, setDetailsListType] = useState("new");
   const [getData, setGetData] = useState(null);
-  const { user } = useSelector(selectUser);
-  
+  const userStr = localStorage.getItem("user");
+  const user = userStr ? JSON.parse(userStr) : null;
+
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
   const [loading, setLoading] = useState(false);
   const [deleteBoat] = useDeleteBoatMutation();
   const [boatList, setBoatList] = useState([]);
   const [refetchTrigger, setRefetchTrigger] = useState(0);
 
+  // 1) Fetch tournament events once on mount
   useEffect(() => {
     const fetchEventData = async () => {
       try {
@@ -53,12 +58,21 @@ function BoatListing({
     fetchEventData();
   }, [user?.id, getTournamentEventAPI]);
 
+  // 2) useGetAllBoatMutation provides a function to fetch boats
   const [allBoatData] = useGetAllBoatMutation();
 
-  const { data: userAvailabilityData, isLoading: availabilityLoading } =
-    useGetAvailabilityRequestByuserIdQuery(user?.id, {
-      skip: !(type === "approved" && user?.id),
-    });
+  // 3) Correctly use the availability-by-user-id mutation as a trigger + result
+  const [
+    getAvailabilityByUserId,
+    { data: userAvailabilityData, isLoading: availabilityLoading },
+  ] = useGetAvailabilityRequestByuserIdMutation();
+
+  // 4) Trigger availability fetch when `type === "approved"` and user exists
+  useEffect(() => {
+    if (type === "approved" && user?.id) {
+      getAvailabilityByUserId(user.id);
+    }
+  }, [user?.id, type, getAvailabilityByUserId]);
 
   const handleSeeDetails = (item, listContextType) => {
     setSelectedBoatOrAvailability(item);
@@ -70,11 +84,12 @@ function BoatListing({
     setSelectedBoatOrAvailability(null);
   };
 
+  // 5) Fetch and filter boats whenever user, type, or refetchTrigger changes
   useEffect(() => {
     const getData = async () => {
       if (!user?.id) return;
       try {
-        setLoading(true); // start loading
+        setLoading(true);
         const response = await allBoatData(user.id).unwrap();
         const boats = response?.listings || [];
 
@@ -98,31 +113,33 @@ function BoatListing({
       } catch (error) {
         console.error("Error fetching boats:", error);
       } finally {
-        setLoading(false); // end loading
+        setLoading(false);
       }
     };
 
     getData();
-  }, [user?.id, type, refetchTrigger]);
+  }, [user?.id, type, refetchTrigger, allBoatData]);
 
+  // 6) Handle boat deletion
   const handleDelete = async (id) => {
     try {
       await deleteBoat(id).unwrap();
       toast.success("Boat Deleted Successfully!");
-      setRefetchTrigger((prev) => prev + 1); // 👈 Triggers re-fetch
+      setRefetchTrigger((prev) => prev + 1);
     } catch (err) {
       toast.error(err?.data?.message || "Failed to delete boat.");
     }
   };
   const isLoading = loading;
 
+  // 7) Determine when to show “no data” message
   const showNoDataMessage = () => {
     if (showCaptainInfo || showBoatForm) return false;
     if (
       isLoading ||
       (type === "approved" && availabilityLoading && !userAvailabilityData)
     ) {
-      return false; // Still loading initial data sets
+      return false;
     }
 
     if (type === "approved") {
@@ -153,11 +170,12 @@ function BoatListing({
             <div className="charter-your-boats-card d-flex flex-column justify-content-center pb-5">
               <div className="charter-your-boats-card-content">
                 <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
-                  <div
-                    className="charter-your-boat-img "
-                    // style={{ maxWidth: "200px", margin: "0 auto 20px auto" }}
-                  >
-                    <img src={MyTeamImage} alt="No boats" className="w-100" />
+                  <div className="charter-your-boat-img">
+                    <img
+                      src={MyTeamImage}
+                      alt="No boats"
+                      className="w-100"
+                    />
                   </div>
                   <div className="charter-your-boat-card-text">
                     You have no boats listed for this category.
@@ -165,7 +183,7 @@ function BoatListing({
                   <div className="see-boats mt-3">
                     <button
                       onClick={() => setShowBoatForm(true)}
-                      className="btn "
+                      className="btn"
                     >
                       Add Your Boat
                     </button>
@@ -185,30 +203,28 @@ function BoatListing({
             !showNoDataMessage() &&
             showCaptainInfo &&
             boatForCaptainInfo ? (
-            <>
-              <div className="px-3 py-2 mt-2">
-                <div
-                  onClick={handleBack}
-                  style={{
-                    cursor: "pointer",
-                    marginBottom: "1rem",
-                    display: "inline-flex",
-                    alignItems: "center",
-                  }}
-                >
-                  <IoMdArrowBack size={24} />{" "}
-                  <span style={{ marginLeft: "8px" }}>Back to list</span>
-                </div>
-                <CaptainInformation
-                  boat={boatForCaptainInfo}
-                  availabilityRequest={availabilityRequestForCaptainInfo}
-                  listType={detailsListType}
-                  handleBack={handleBack}
-                  isAdmin={false}
-                  refetchBoats={() => setRefetchTrigger((prev) => prev + 1)}
-                />
+            <div className="px-3 py-2 mt-2">
+              <div
+                onClick={handleBack}
+                style={{
+                  cursor: "pointer",
+                  marginBottom: "1rem",
+                  display: "inline-flex",
+                  alignItems: "center",
+                }}
+              >
+                <IoMdArrowBack size={24} />{" "}
+                <span style={{ marginLeft: "8px" }}>Back to list</span>
               </div>
-            </>
+              <CaptainInformation
+                boat={boatForCaptainInfo}
+                availabilityRequest={availabilityRequestForCaptainInfo}
+                listType={detailsListType}
+                handleBack={handleBack}
+                isAdmin={false}
+                refetchBoats={() => setRefetchTrigger((prev) => prev + 1)}
+              />
+            </div>
           ) : (
             !isLoading &&
             !showNoDataMessage() && (
@@ -219,9 +235,6 @@ function BoatListing({
                 checkType={type}
               />
             )
-            // (boatList || (type === "approved" && userAvailabilityData)) && (
-            //   <>{/* {boatFetching && type !== "approved" && <Loader />} */}</>
-            // )
           )}
         </AddEventWrapper>
       </div>

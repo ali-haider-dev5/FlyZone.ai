@@ -2,12 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { IoTrashOutline } from "react-icons/io5";
 import Modal from "../../../Modal";
 import Select from "../../../Select";
-import { useSelector } from "react-redux";
-import { selectUser } from "../../../../features/user/userSlice";
 import { toast, ToastContainer } from "react-toastify";
 import {
   useCreateAvailabilityRequestMutation,
-  useGetAvailabilityRequestByuserIdQuery,
+  useGetAvailabilityRequestByuserIdMutation,
   useDeleteAvailabilityRequestMutation,
 } from "../../../../features/AvailableRequest/api";
 import { useGetAllTournamentEventForAdminMutation } from "../../../../features/tournaments/api";
@@ -17,7 +15,8 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
   const [selectedBoatId, setSelectedBoatId] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [price, setPrice] = useState("");
-  const { user } = useSelector(selectUser);
+  const userStr = localStorage.getItem("user");
+  const user = userStr ? JSON.parse(userStr) : null;
   const [createRequestTrigger, { isLoading: isCreatingAvailability }] =
     useCreateAvailabilityRequestMutation();
   const [deleteAvailabilityRequestTrigger] =
@@ -25,18 +24,23 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
   const [getAllTournamentEvents, { data: eventData }] =
     useGetAllTournamentEventForAdminMutation();
 
-  const { data: availabileData, refetch: refetchAvailabilityData } =
-    useGetAvailabilityRequestByuserIdQuery(user?.id, { skip: !user?.id });
-
+const [
+  getAvailabilityByUserId,
+  { data: availabileData, isLoading: isLoadingAvailability }
+] = useGetAvailabilityRequestByuserIdMutation();
   const hasFetchedEvents = useRef(false);
 
-  useEffect(() => {
-    if (user?.id && !hasFetchedEvents.current) {
-      getAllTournamentEvents(user.id);
-      hasFetchedEvents.current = true;
-    }
-  }, [user?.id, getAllTournamentEvents]);
+useEffect(() => {
+  if (user?.id) {
+    getAvailabilityByUserId(user.id);
+  }
+}, [user?.id, getAvailabilityByUserId]);
 
+const refetchAvailabilityData = () => {
+  if (user?.id) {
+    getAvailabilityByUserId(user.id);
+  }
+};
   const userOptions =
     eventData?.tournaments?.map((event) => ({
       value: event.id,
@@ -221,15 +225,14 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
       </Modal>
 
       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
-        <h3>Free to occupy Boats</h3>
-
-        {checkType === "approved" && (!boats || boats.length === 0) && (
+        {checkType === "approved" && boats?.length === 0 && (
           <>
+            <h3>Free to occupy Boats</h3>
             <div className="charter-your-boat-container mb-2 text-center">
-              <div className="charter-your-boats-card d-flex flex-column justify-content-center ">
+              <div className="charter-your-boats-card d-flex flex-column justify-content-center">
                 <div className="charter-your-boats-card-content">
                   <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
-                    <div className="charter-your-boat-img "></div>
+                    <div className="charter-your-boat-img"></div>
                     <div className="charter-your-boat-card-text">
                       You have no boats listed for this category.
                     </div>
@@ -239,11 +242,13 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
             </div>
           </>
         )}
-        {boats && boats.length > 0 && (
+
+        {boats?.length > 0 && (
           <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
             {boats.map(renderBoatCard)}
           </div>
         )}
+
         {checkType === "approved" && (
           <>
             <h3>Available Request</h3>

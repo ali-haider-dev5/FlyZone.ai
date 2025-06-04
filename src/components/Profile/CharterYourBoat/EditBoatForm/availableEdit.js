@@ -46,7 +46,6 @@ function EditAvailableForm({ eventInfo, handleBack }) {
     },
   });
 
-  const watchedEventId = watch("eventId");
 
   useEffect(() => {
     if (eventInfo) {

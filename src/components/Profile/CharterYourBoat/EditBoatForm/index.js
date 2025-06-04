@@ -196,7 +196,8 @@ function EditBoatForm({ eventInfo, handleBack, listType }) {
                     <div className="col-md-6">
                       <InputField
                         label="Capacity"
-                        placeholder="8 Persons"
+                         type="number"
+                        placeholder="8"
                         extraProps={register("capacity")}
                       />
                     </div>
@@ -293,16 +294,6 @@ function EditBoatForm({ eventInfo, handleBack, listType }) {
                 </ScheduleSection>
               </div>
             </div>
-
-            {/*
-        <div className="row p-4 pt-0">
-          <div className="col-md-12">
-            <h5>Available For</h5>
-            // Ensure you have a Select component here if this section is needed.
-            // Example: <YourSelectComponent options={userOptions} value={selectedOption} onChange={setSelectedOption} />
-          </div>
-        </div>
-        */}
 
             <div className="row p-4 pt-0">
               <div className="col-md-12">

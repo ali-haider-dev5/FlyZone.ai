@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 import { ToastContainer, toast } from "react-toastify";
 import Modal from "../../../components/Modal";
@@ -8,44 +8,61 @@ import { IoTrashOutline } from "react-icons/io5";
 import Button from "../../../components/Button";
 import TournamentsWrapper from "./style";
 import {
-  useGetAllScoringRulesQuery,
+  useGetAllScoringRulesMutation,
   useDeleteScoringRuleMutation,
 } from "../../../features/scoreRule/api";
 import { Loader } from "../../../components/Loader";
 
 const ScoringPage = () => {
   const navigate = useNavigate();
+
   const [deleteItemId, setDeleteItemId] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const {
-    data,
-    isLoading: isFetching,
-    isError,
-    refetch,
-  } = useGetAllScoringRulesQuery();
+  const [scores, setScores] = useState([]);
+  const [isFetching, setIsFetching] = useState(false);
+
+  const [getScoringRules] = useGetAllScoringRulesMutation();
   const [deleteScore, { isLoading: isDeleting }] =
     useDeleteScoringRuleMutation();
 
-  const scores = data?.scores || [];
+  // Fetch scoring rules
+  const fetchScoringRules = async () => {
+    setIsFetching(true);
+    try {
+      const response = await getScoringRules().unwrap();
+
+      if (response.success === false && response.error?.code === 404) {
+        setScores([]);
+      } else {
+        setScores(response.scores || []);
+      }
+    } catch (error) {
+      console.error("Fetch error:", error);
+      setScores([]);
+    } finally {
+      setIsFetching(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchScoringRules();
+  }, []);
 
   const handleDeleteConfirmation = async () => {
     try {
       await deleteScore(deleteItemId).unwrap();
       toast.success("Scoring rule deleted successfully!");
-      await refetch();
+      fetchScoringRules();
     } catch (error) {
-      console.error("Failed to delete scoring rule:", error);
-      toast.error(
-        error?.data?.message ||
-          error?.message ||
-          "An error occurred while deleting the scoring rule."
-      );
+      console.log(error);
     } finally {
       setShowDeleteModal(false);
     }
   };
 
-  const ScoringCard = ({ id, ruleName, scoringType, fishRules }) => (
+  console.log(scores);
+
+  const ScoringCard = ({ id, ruleName, scoringType }) => (
     <div className="col-lg-4 col-md-6 col-sm-12 mb-4">
       <div className="tournament-box d-flex flex-column h-100">
         <h4>{ruleName}</h4>
@@ -105,14 +122,13 @@ const ScoringPage = () => {
           <Loader />
         ) : (
           <div className="row">
-            {scores.length > 0 ? (
-              scores.map((item) => (
+            {scores?.length > 0 ? (
+              scores?.map((item) => (
                 <ScoringCard
                   key={item._id}
                   id={item._id}
                   ruleName={item.ruleName}
                   scoringType={item.scoringType}
-                  fishRules={item.fishRules}
                 />
               ))
             ) : (
@@ -137,11 +153,12 @@ const ScoringPage = () => {
             <div className="d-flex justify-content-end gap-3 mt-4">
               <Button
                 className="outlined btn-sm"
-                text="Yes, Delete"
+                text={isDeleting ? "Deleting..." : "Yes, Delete"}
                 onClick={handleDeleteConfirmation}
                 disabled={isDeleting}
                 showLoader={isDeleting}
               />
+
               <Button
                 text="Cancel"
                 className="btn-sm"
