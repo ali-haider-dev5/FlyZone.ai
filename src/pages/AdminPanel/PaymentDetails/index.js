@@ -47,12 +47,13 @@ const PaymentDetails = () => {
                   <th>Event Fee</th>
                   <th>Total Amount</th>
                   <th>Payment Date</th>
+                  <th>Payment Status</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="7" className="text-center p-4">
+                    <td colSpan="8" className="text-center p-4">
                       <div
                         className="spinner-border text-primary"
                         role="status"
@@ -63,7 +64,7 @@ const PaymentDetails = () => {
                   </tr>
                 ) : paymentData.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="text-center p-4">
+                    <td colSpan="8" className="text-center p-4">
                       <strong>No Payment Data Found</strong>
                     </td>
                   </tr>
@@ -87,6 +88,20 @@ const PaymentDetails = () => {
                           minute: "2-digit",
                           hour12: true,
                         })}
+                      </td>
+                      <td
+                        style={{
+                          color:
+                            payment.status === "pending"
+                              ? "blue"
+                              : payment.status === "succeeded"
+                              ? "green"
+                              : payment.status === "failed"
+                              ? "red"
+                              : "black",
+                        }}
+                      >
+                        {payment.status}
                       </td>
                     </tr>
                   ))

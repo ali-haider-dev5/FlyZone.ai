@@ -6,12 +6,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import "../App.css";
 
-function PaymentForm({
-  boatId,
-  boatPrice,
-  eventPrice
-
-}) {
+function PaymentForm({ boatId, boatPrice, eventPrice }) {
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
@@ -22,7 +17,7 @@ function PaymentForm({
   const [selectedOption, setSelectedOption] = useState("");
 
   // Calculate subtotal and fees
-  const subTotal = boatPrice +  1500;
+  const subTotal = boatPrice + eventPrice;
   const convenience_fee = selectedOption === "cash" ? 0 : (4 / 100) * subTotal;
   const total = subTotal + convenience_fee;
 
@@ -63,7 +58,9 @@ function PaymentForm({
         return;
       }
 
-      const { error: stripeError, token } = await stripe.createToken(cardElement);
+      const { error: stripeError, token } = await stripe.createToken(
+        cardElement
+      );
       if (stripeError) {
         setError(stripeError.message);
         setLoading(false);
@@ -114,7 +111,7 @@ function PaymentForm({
               <form onSubmit={handleSubmit}>
                 <div className="mb-3 d-flex justify-content-between">
                   <label>Registration Fee</label>
-                  <span>$1500</span>
+                  <span>${eventPrice}</span>
                 </div>
                 <div className="mb-3 d-flex justify-content-between">
                   <label>Boat Price</label>
@@ -143,7 +140,9 @@ function PaymentForm({
                       type="radio"
                       checked={selectedOption === "cash"}
                       name="cash"
-                      onChange={(event) => setSelectedOption(event.target.value)}
+                      onChange={(event) =>
+                        setSelectedOption(event.target.value)
+                      }
                       value="cash"
                     />{" "}
                     Cash/Cheque
@@ -153,7 +152,9 @@ function PaymentForm({
                       type="radio"
                       checked={selectedOption === "card"}
                       value="card"
-                      onChange={(event) => setSelectedOption(event.target.value)}
+                      onChange={(event) =>
+                        setSelectedOption(event.target.value)
+                      }
                     />{" "}
                     Card Payment
                   </label>
@@ -188,7 +189,9 @@ function PaymentForm({
                   </div>
                 )}
                 {error && <div className="alert alert-danger">{error}</div>}
-                {success && <div className="alert alert-success">{success}</div>}
+                {success && (
+                  <div className="alert alert-success">{success}</div>
+                )}
                 <button
                   type="submit"
                   className="btn btn-primary w-100"
@@ -204,6 +207,5 @@ function PaymentForm({
     </div>
   );
 }
-  
 
 export default PaymentForm;

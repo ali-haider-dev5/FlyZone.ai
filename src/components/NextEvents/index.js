@@ -117,7 +117,7 @@ const NextEvents = () => {
   const today = new Date();
 
   const sortedEvents = [...eventData].sort(
-    (a, b) => new Date(a.startDate) - new Date(b.startDate)
+    (a, b) => new Date(a.endDate) - new Date(b.endDate)
   );
 
   const nextEventIndex = sortedEvents.findIndex(
@@ -127,7 +127,7 @@ const NextEvents = () => {
 
   const remainingEvents = sortedEvents
     .filter((_, i) => i !== nextEventIndex)
-    .sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
+    .sort((a, b) => new Date(b.endDate) - new Date(a.endDate));
 
   const renderEventCard = (event, index, variant = "sub") => (
     <EventCard

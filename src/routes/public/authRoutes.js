@@ -5,7 +5,10 @@ import { Route } from "react-router-dom";
 const RegisterRecord = lazy(() =>
   import("../../pages/TournamentRegistrationsRecords")
 );
-const RegisterForm = lazy(() => import("../../pages/RegisterForm"));
+// const RegisterForm = lazy(() => import("../../pages/RegisterForm"));
+const TournamentRegistration = lazy(() =>
+  import("../../pages/AdminPanel/dynamicRegistration/AllRegistration.js")
+);
 const Login = lazy(() => import("../../pages/auth/Login"));
 const SignUp = lazy(() => import("../../pages/auth/SignUp"));
 const VerifyOtp = lazy(() => import("../../pages/auth/VerifyOtp"));
@@ -13,7 +16,7 @@ const PublicProfile = lazy(() => import("../../pages/PublicProfile/index"));
 
 const AuthRoutes = () => (
   <>
-    <Route path="/registrations" element={<RegisterRecord />} />
+    <Route path="/registrations" element={<TournamentRegistration />} />
     {/* <Route path="/register" element={<RegisterForm />} /> */}
     <Route path="/login" element={<Login />} />
     <Route path="/signup" element={<SignUp />} />

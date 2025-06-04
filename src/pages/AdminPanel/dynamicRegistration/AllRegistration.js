@@ -1,19 +1,23 @@
 import { useState, useEffect } from "react";
-import {
-  useGetAllTournamentForAdminMutation,
-} from "../../../features/tournaments/api";
-
+import { useGetAllTournamentForAdminMutation } from "../../../features/tournaments/api";
+import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import Line from "../../../assets/images/line.png";
 import Select from "../../../components/Select";
 import "../../../assets/css/dashboard.css";
 import TableRegistration from "./tableRegistration";
 
 const TournamentRegistration = () => {
+  const location = useLocation();
+  const { t } = useTranslation();
   const [tournament, setTournament] = useState("");
   const [selectedTournamentId, setSelectedTournamentId] = useState(null);
-  const [selectedName, setSelectedName] = useState('');
+  const [selectedName, setSelectedName] = useState("");
 
   const [showTournament, setShowTournament] = useState([]);
   const [getTournamentAPI] = useGetAllTournamentForAdminMutation();
+
+  const isRegistrationRoute = location.pathname === "/registrations";
 
   const fetchTournaments = async () => {
     try {
@@ -24,8 +28,11 @@ const TournamentRegistration = () => {
           (t) => t.slug !== "west-end-meat"
         );
         if (filteredTournaments.length > 0) {
-          const firstTournament = filteredTournaments[filteredTournaments.length -1 ];
-          setTournament(firstTournament.name.toLowerCase().replace(/\s+/g, "_"));
+          const firstTournament =
+            filteredTournaments[filteredTournaments.length - 1];
+          setTournament(
+            firstTournament.name.toLowerCase().replace(/\s+/g, "_")
+          );
           setSelectedTournamentId(firstTournament.id);
           setSelectedName(firstTournament.slug);
         } else {
@@ -65,10 +72,21 @@ const TournamentRegistration = () => {
   };
 
   return (
-    <div>
-      <div className="header-row">
-        <h1>Registration</h1>
-      </div>
+    <div className={isRegistrationRoute ? " layout-space container-lg" : ""}>
+      {isRegistrationRoute ? (
+        <div className=" gallery-section">
+          <div className="fw-bold text-center">
+            <h1>{t("registeredTeams")}</h1>
+            <div className="d-flex justify-content-center">
+              <img className="img-line m-0" src={Line} alt="line" />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="header-row">
+          <h1>Registration</h1>
+        </div>
+      )}
       <div className="d-flex justify-content-end mt-4 mb-2">
         <Select
           options={options}
@@ -77,7 +95,10 @@ const TournamentRegistration = () => {
           value={options.find((option) => option.value === tournament)}
         />
       </div>
-      <TableRegistration tournamentId={selectedTournamentId} name={selectedName} />
+      <TableRegistration
+        tournamentId={selectedTournamentId}
+        name={selectedName}
+      />
     </div>
   );
 };

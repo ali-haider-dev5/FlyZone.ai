@@ -42,7 +42,6 @@ export default function Home() {
       try {
         const response = await getAllRSS().unwrap();
         setAllBlogRss(response.rssFields || []);
-        console.log("RSS Response:", response);
       } catch (error) {
         console.error("Error fetching RSS:", error);
       }
@@ -76,7 +75,7 @@ export default function Home() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <div className="main-hero-section layout-space ">
+      {/* <div className="main-hero-section layout-space ">
         <div className="container ">
           <div className="row">
             <div className="col-lg-6 col-md-12">
@@ -152,15 +151,15 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </div>
-      {/* <div className="main-hero-section layout-space">
+      </div> */}
+      <div className="main-hero-section layout-space">
         <div className="container-xxl d-flex flex-column flex-sm-row gap-2">
           {firstRss && (
             <HeroSection to={`/rss-blogs/${firstRss.id}`}>
               <img src={firstRss.imageUrl || BannerImg2} alt={firstRss.title} />
               <OverlayContent>
                 <h1>{firstRss.title}</h1>
-                <p dangerouslySetInnerHTML={{ __html: firstRss.description }} />
+                <p>{firstRss.summary}</p>
               </OverlayContent>
             </HeroSection>
           )}
@@ -174,13 +173,13 @@ export default function Home() {
                     alt={item.title}
                     className="banner-img "
                   />
-                  <p>{item.description}</p>
+                  <p>{item.title}</p>
                 </HeroCards>
               </HeroCardLink>
             ))}
           </HeroSub>
         </div>
-      </div> */}
+      </div>
 
       <div>
         <StayHookedOnNextEvents />
