@@ -1,9 +1,9 @@
 import { useState, useMemo, useCallback } from "react";
-import { useForm, useFieldArray } from "react-hook-form"; // Import useFieldArray
+import { useForm, useFieldArray } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
 import { ToastContainer, toast } from "react-toastify";
-import { FiPlus, FiTrash2 } from "react-icons/fi"; // Added FiTrash2 for remove button
+import { FiPlus, FiTrash2 } from "react-icons/fi";
 import Button from "../../../../components/Button/index";
 import { AddEventWrapper } from "../../Tournaments/AddEvent/style";
 import { TeamDetailsTabsWrapper } from "../../../../components/Profile/MyTeam/TeamDetails/style";
@@ -29,12 +29,13 @@ const CheckboxField = ({ label, extraProps, className = "" }) => (
 const AddScoringRuleForm = () => {
   const location = useLocation();
   const navigate = useNavigate();
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [createScoreRule] = useCreateScoringRuleMutation();
   const [scoringType, setScoringType] = useState("fish_measurement_based");
 
+  // Build a Yup schema that adjusts based on scoringType
   const validationSchema = useMemo(() => {
-    // Pass scoringType to validation schema to get correct rules
     return getValidationSchema("scoringRule", { scoringType });
   }, [scoringType]);
 
@@ -44,7 +45,6 @@ const AddScoringRuleForm = () => {
     reset,
     watch,
     control,
-    setValue,
     formState: { errors },
   } = useForm({
     mode: "onChange",
@@ -71,77 +71,15 @@ const AddScoringRuleForm = () => {
     name: "fishRules",
   });
 
-  const pathSegments = location.pathname.split("/");
-  const parentId = pathSegments[pathSegments.length - 1];
-
-  const onSubmit = async (data) => {
-    setIsSubmitting(true);
-console.log(scoringType , 'scoringType')
-    const finalPayload = {
-      ruleName: data.ruleName,
-      scoringType:scoringType ,
-      fishRules: data.fishRules.map((rule) => {
-        const processedRule = {
-          fishName: rule.fishName,
-          points: rule.points,
-        };
-
-        if (scoringType === "fish_measurement_based") {
-          if (rule.useWeight) {
-            processedRule.weight = {
-              min: rule.minWeight,
-              max: rule.maxWeight,
-            };
-          }
-          if (rule.useLength) {
-            processedRule.length = {
-              min: rule.minLength,
-              max: rule.maxLength,
-            };
-          }
-        }
-        return processedRule;
-      }),
-    };
-    try {
-      const response = await createScoreRule(finalPayload).unwrap();
-      if (response.success) {
-        toast.success("Scoring rule created successfully!");
-      }
-      reset({
-        ruleName: "",
-        fishRules: [
-          {
-            fishName: "",
-            useWeight: false,
-            minWeight: null,
-            maxWeight: null,
-            useLength: false,
-            minLength: null,
-            maxLength: null,
-            points: null,
-          },
-        ],
-      });
-      setScoringType("fish_measurement_based");
-    } catch (error) {
-      toast.error(
-        error?.data?.message ||
-          error?.message ||
-          "An error occurred while creating the scoring rule."
-      );
-      console.error("Scoring rule creation failed:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+  // Handler whenever you switch between “measurement” vs. “type/tag”
   const handleScoringModeChange = useCallback(
     (mode) => {
       const currentRuleName = watch("ruleName");
       const newScoringType =
         mode === "weight" ? "fish_measurement_based" : "fish_type_or_tag_based";
       setScoringType(newScoringType);
+
+      // Reset just the fishRules array, but keep current ruleName intact
       reset({
         ruleName: currentRuleName,
         fishRules: [
@@ -176,6 +114,60 @@ console.log(scoringType , 'scoringType')
     });
   };
 
+  const onSubmit = async (data) => {
+    setIsSubmitting(true);
+
+    // Build the payload exactly as the API expects
+    const finalPayload = {
+      ruleName: data.ruleName,
+      scoringType: scoringType,
+      fishRules: data.fishRules.map((rule) => {
+        const processedRule = {
+          fishName: rule.fishName,
+          points: rule.points,
+        };
+
+        if (scoringType === "fish_measurement_based") {
+          if (rule.useWeight) {
+            processedRule.weight = {
+              min: rule.minWeight,
+              max: rule.maxWeight,
+            };
+          }
+          if (rule.useLength) {
+            processedRule.length = {
+              min: rule.minLength,
+              max: rule.maxLength,
+            };
+          }
+        }
+        return processedRule;
+      }),
+    };
+
+    try {
+      const response = await createScoreRule(finalPayload).unwrap();
+
+      if (response.success) {
+        toast.success("Scoring rule created successfully!");
+        // Once it’s created, navigate back to the previous page
+        navigate(-1);
+      } else {
+        // If the API returns success: false
+        toast.error(response.message || "Failed to create scoring rule.");
+      }
+    } catch (error) {
+      toast.error(
+        error?.data?.message ||
+          error?.message ||
+          "An error occurred while creating the scoring rule."
+      );
+      console.error("Scoring rule creation failed:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <AddEventWrapper>
       <ToastContainer position="top-right" autoClose={3000} />
@@ -189,11 +181,11 @@ console.log(scoringType , 'scoringType')
             Add New Scoring Rule
           </h4>
           <Button
+            type="button"
             startIcon={<FiPlus />}
-            type="submit"
-            text="Create Rule"
+            text="Add Another Fish Rule"
+            onClick={handleAddFishRule}
             disabled={isSubmitting}
-            showLoader={isSubmitting}
           />
         </div>
 
@@ -209,7 +201,7 @@ console.log(scoringType , 'scoringType')
                 className={`nav-link w-100 ${
                   scoringType === "fish_measurement_based" ? "active" : ""
                 }`}
-                onClick={() => handleScoringModeChange("weight")} // Still use "weight" for clarity in UI handler
+                onClick={() => handleScoringModeChange("weight")}
                 role="tab"
                 aria-selected={scoringType === "fish_measurement_based"}
               >
@@ -222,7 +214,7 @@ console.log(scoringType , 'scoringType')
                 className={`nav-link w-100 ${
                   scoringType === "fish_type_or_tag_based" ? "active" : ""
                 }`}
-                onClick={() => handleScoringModeChange("type")} // Still use "type" for clarity in UI handler
+                onClick={() => handleScoringModeChange("type")}
                 role="tab"
                 aria-selected={scoringType === "fish_type_or_tag_based"}
               >
@@ -232,6 +224,7 @@ console.log(scoringType , 'scoringType')
           </ul>
         </TeamDetailsTabsWrapper>
 
+        {/* Rule Name */}
         <div className="event-box mb-4">
           <h5>Rule Details</h5>
           <InputField
@@ -240,13 +233,14 @@ console.log(scoringType , 'scoringType')
             extraProps={register("ruleName")}
           />
           {errors.ruleName && (
-            <p className="text-danger small mt-1">{errors.ruleName.message}</p>
+            <p className="text-danger small mt-1">
+              {errors.ruleName.message}
+            </p>
           )}
         </div>
 
-        {/* Dynamic Fish Rules Section */}
+        {/* Fish Rules Array */}
         {fields.map((field, index) => {
-          // Watch values for each specific field in the array
           const useWeightChecked = watch(`fishRules.${index}.useWeight`);
           const useLengthChecked = watch(`fishRules.${index}.useLength`);
 
@@ -266,10 +260,11 @@ console.log(scoringType , 'scoringType')
                 </button>
               )}
               <h5>Fish Rule #{index + 1}</h5>
+
               <InputField
                 label="Name of the Fish / Type or Tag"
                 placeholder="e.g., Largemouth Bass, Released Marlin"
-                extraProps={register(`fishRules.${index}.fishName`)} // Use index for array fields
+                extraProps={register(`fishRules.${index}.fishName`)}
                 className="mb-3"
               />
               {errors.fishRules?.[index]?.fishName && (
@@ -284,7 +279,6 @@ console.log(scoringType , 'scoringType')
                     <label className="form-label d-block">
                       Measurement Criteria:
                     </label>
-                    {/* Display root-level error for at-least-one-measurement if it exists */}
                     {errors.fishRules?.[index]?.[""] &&
                       errors.fishRules[index][""].type ===
                         "at-least-one-measurement" && (
@@ -294,18 +288,19 @@ console.log(scoringType , 'scoringType')
                       )}
                     <CheckboxField
                       label="Use Weight"
-                      extraProps={register(`fishRules.${index}.useWeight`)} // Use index for array fields
+                      extraProps={register(`fishRules.${index}.useWeight`)}
                       className="mb-2"
                     />
                     {useWeightChecked && (
                       <div className="ps-3 ms-1 border-start">
                         <InputField
-                          label="Min Weight (lbs/kg)"
+                          label="Min Weight"
                           type="number"
                           placeholder="e.g., 10"
-                          extraProps={register(`fishRules.${index}.minWeight`, {
-                            valueAsNumber: true,
-                          })}
+                          extraProps={register(
+                            `fishRules.${index}.minWeight`,
+                            { valueAsNumber: true }
+                          )}
                           className="mt-2 mb-2"
                         />
                         {errors.fishRules?.[index]?.minWeight && (
@@ -314,12 +309,13 @@ console.log(scoringType , 'scoringType')
                           </p>
                         )}
                         <InputField
-                          label="Max Weight (lbs/kg)"
+                          label="Max Weight"
                           type="number"
                           placeholder="e.g., 100"
-                          extraProps={register(`fishRules.${index}.maxWeight`, {
-                            valueAsNumber: true,
-                          })}
+                          extraProps={register(
+                            `fishRules.${index}.maxWeight`,
+                            { valueAsNumber: true }
+                          )}
                           className="mb-2"
                         />
                         {errors.fishRules?.[index]?.maxWeight && (
@@ -334,18 +330,19 @@ console.log(scoringType , 'scoringType')
                   <div className="mb-3">
                     <CheckboxField
                       label="Use Length"
-                      extraProps={register(`fishRules.${index}.useLength`)} // Use index for array fields
+                      extraProps={register(`fishRules.${index}.useLength`)}
                       className="mb-2"
                     />
                     {useLengthChecked && (
                       <div className="ps-3 ms-1 border-start">
                         <InputField
-                          label="Min Length (in/cm)"
+                          label="Min Length"
                           type="number"
                           placeholder="e.g., 20"
-                          extraProps={register(`fishRules.${index}.minLength`, {
-                            valueAsNumber: true,
-                          })}
+                          extraProps={register(
+                            `fishRules.${index}.minLength`,
+                            { valueAsNumber: true }
+                          )}
                           className="mt-2 mb-2"
                         />
                         {errors.fishRules?.[index]?.minLength && (
@@ -354,12 +351,13 @@ console.log(scoringType , 'scoringType')
                           </p>
                         )}
                         <InputField
-                          label="Max Length (in/cm)"
+                          label="Max Length"
                           type="number"
                           placeholder="e.g., 50"
-                          extraProps={register(`fishRules.${index}.maxLength`, {
-                            valueAsNumber: true,
-                          })}
+                          extraProps={register(
+                            `fishRules.${index}.maxLength`,
+                            { valueAsNumber: true }
+                          )}
                           className="mb-2"
                         />
                         {errors.fishRules?.[index]?.maxLength && (
@@ -391,13 +389,14 @@ console.log(scoringType , 'scoringType')
           );
         })}
 
+        {/* Submit Button */}
         <div className="d-flex justify-content-end mb-4">
           <Button
-            type="button"
             startIcon={<FiPlus />}
-            text="Add Another Fish Rule"
-            onClick={handleAddFishRule}
-            variant="secondary"
+            type="submit"
+            text={isSubmitting ? "Creating..." : "Create Rule"}
+            disabled={isSubmitting}
+            showLoader={isSubmitting}
           />
         </div>
       </form>

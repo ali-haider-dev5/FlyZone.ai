@@ -41,7 +41,10 @@ export const getValidationSchema = (formType, options = {}) => {
       return yup.object({
         boatName: yup.string().trim().required("Boat Name is required"),
         boatCategory: yup.string().trim().required("Boat Category is required"),
-        capacity: yup.string().trim().required("Capacity is required"),
+        capacity: yup
+          .number()
+          .typeError("Capacity must be a number")
+          .required("Capacity is required"),
         boatLength: yup
           .number()
           .typeError("Boat Length must be a number")

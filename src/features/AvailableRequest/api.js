@@ -47,14 +47,11 @@ export const availabilityRequestApi = createApi({
         { type: "AvailabilityRequest", id },
       ],
     }),
-    getAvailabilityRequestByuserId: builder.query({
+    getAvailabilityRequestByuserId: builder.mutation({
       query: (id) => ({
         url: `/boat-availability-request/user/${id}`,
         method: "GET",
       }),
-      providesTags: (result, error, id) => [
-        { type: "AvailabilityRequest", id },
-      ],
     }),
 
     getAvailabilityRequests: builder.query({
@@ -81,6 +78,6 @@ export const {
   useCreateAvailabilityRequestMutation,
   useDeleteAvailabilityRequestMutation,
   useGetAvailabilityRequestByIdQuery,
-  useGetAvailabilityRequestByuserIdQuery,
+  useGetAvailabilityRequestByuserIdMutation,
   useUpdateAvailabilityRequestMutation,
 } = availabilityRequestApi;

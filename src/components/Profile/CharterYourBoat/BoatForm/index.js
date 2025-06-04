@@ -7,7 +7,7 @@ import { IoMdArrowBack } from "react-icons/io";
 import { useCreateBoatMutation } from "../../../../features/charterYourBoat/api";
 import { useSelector, useDispatch } from "react-redux";
 import { selectUser } from "../../../../features/user/userSlice";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import { setCharterBoats } from "../../../../features/charterYourBoat/charterYourBoatSlice";
 import { getValidationSchema } from "../../../../utils/validationSchema";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -64,35 +64,31 @@ function BoatForm({ showBoatForm, refetchBoatList }) {
   };
 
   const onSubmit = async (data) => {
-    const eventIds = [];
-    if (formStep === TOTAL_STEPS - 1 && (!imageUrl || imageUrl.length === 0)) {
-      toast.error("Please upload at least one image.");
+    if (formStep < TOTAL_STEPS - 1) {
+      nextStep();
       return;
     }
 
-    if (formStep < TOTAL_STEPS - 1) {
-      nextStep();
-    } else {
-      try {
-        const payload = {
-          ...data,
-          images: imageUrl,
-          eventId: eventIds,
-          userId: user?.id,
-        };
+    if (!imageUrl?.length) {
+     toast.error("Please upload at least one image.");
+      return;
+    }
 
-        const response = await createBoat(payload);
-        const data1 = response?.data;
+    const payload = {
+      ...data,
+      images: imageUrl,
+      eventId: [],
+      userId: user?.id,
+    };
 
-        if (response) {
-          dispatch(setCharterBoats(data1?.boatListing));
-          toast.success("New Charter Boat Created");
-          refetchBoatList();
-          showBoatForm(false);
-        }
-      } catch (err) {
-        toast.error("Upload failed: " + err.message);
-      }
+    try {
+      const response = await createBoat(payload).unwrap(); // unwrap gives you direct result or throws
+      dispatch(setCharterBoats(response.boatListing));
+      await refetchBoatList(); // ensure fresh data is loaded
+      toast.success("New Charter Boat Created");
+      showBoatForm(false);
+    } catch (err) {
+      toast.error("Upload failed: " + err?.data?.message || err.message);
     }
   };
 
@@ -217,7 +213,8 @@ function BoatForm({ showBoatForm, refetchBoatList }) {
                   <div className="col-md-6">
                     <InputField
                       label="Capacity"
-                      placeholder="8 Persons"
+                      type="number"
+                      placeholder="8"
                       extraProps={register("capacity")}
                       error={errors.capacity?.message}
                     />
@@ -459,6 +456,7 @@ function BoatForm({ showBoatForm, refetchBoatList }) {
           )}
         </div>
       </form>
+      <ToastContainer/>
     </>
   );
 }
