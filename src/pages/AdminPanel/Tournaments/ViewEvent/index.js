@@ -229,6 +229,7 @@ const Index = () => {
 
           reset({
             name: t.name,
+            registerationFee: t.registerationFee,
             startDate: t.startDate.slice(0, 10),
             endDate: t.endDate.slice(0, 10),
             description: t.description,
@@ -338,6 +339,9 @@ const Index = () => {
     try {
       const payload = {
         ...(data.name && { name: data.name }),
+        ...(data.registerationFee && {
+          registerationFee: data.registerationFee,
+        }),
         ...(data.startDate && { startDate: data.startDate }),
         ...(data.endDate && { endDate: data.endDate }),
         ...(data.description && { description: data.description }),
@@ -590,6 +594,12 @@ const Index = () => {
                 label="Event Name"
                 placeholder="Write Event Name Here"
                 extraProps={register("name")}
+                disabled={isEditing}
+              />
+              <InputField
+                label="Registeration Fee"
+                placeholder="Write Registeration Fee Here"
+                extraProps={register("registerationFee")}
                 disabled={isEditing}
               />
 

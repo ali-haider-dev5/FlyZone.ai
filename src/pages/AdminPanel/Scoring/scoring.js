@@ -11,7 +11,7 @@ import {
   useGetAllScoringRulesQuery,
   useDeleteScoringRuleMutation,
 } from "../../../features/scoreRule/api";
-import {Loader} from "../../../components/Loader";
+import { Loader } from "../../../components/Loader";
 
 const ScoringPage = () => {
   const navigate = useNavigate();
@@ -21,8 +21,10 @@ const ScoringPage = () => {
     data,
     isLoading: isFetching,
     isError,
+    refetch,
   } = useGetAllScoringRulesQuery();
-  const [deleteScore, { isLoading: isDeleting }] = useDeleteScoringRuleMutation();
+  const [deleteScore, { isLoading: isDeleting }] =
+    useDeleteScoringRuleMutation();
 
   const scores = data?.scores || [];
 
@@ -30,6 +32,7 @@ const ScoringPage = () => {
     try {
       await deleteScore(deleteItemId).unwrap();
       toast.success("Scoring rule deleted successfully!");
+      await refetch();
     } catch (error) {
       console.error("Failed to delete scoring rule:", error);
       toast.error(

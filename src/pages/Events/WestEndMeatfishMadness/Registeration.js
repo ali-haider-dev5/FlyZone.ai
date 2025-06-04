@@ -137,7 +137,6 @@ const Registration = () => {
   };
 
   const handleNextStep = async () => {
-
     if (selectedPreference === "charter" && selectedCharterBoat) {
       const charteredBoat = boatList.find(
         (boat) => boat.boatId === selectedCharterBoat
@@ -162,7 +161,6 @@ const Registration = () => {
       } else if (res?.data) {
         setCurrentBoatPrice(res?.data?.boatPrice);
         setCurrentEventPrice(res?.data?.eventPrice);
-
 
         // Move to next step & save step in localStorage
         setFormStep((prevStep) => {

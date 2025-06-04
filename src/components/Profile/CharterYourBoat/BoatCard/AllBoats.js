@@ -194,6 +194,15 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="$500"
               />
+              {price && !isNaN(price) && parseFloat(price) > 0 && (
+                <div
+                  className="text-danger mt-3 "
+                  style={{ fontSize: "0.9rem" }}
+                >
+                  10% platform fee will be deducted. You will receive:{" "}
+                  <strong>${(parseFloat(price) * 0.9).toFixed(2)}</strong>
+                </div>
+              )}
             </div>
           </div>
           <div className="d-flex justify-content-center gap-3">

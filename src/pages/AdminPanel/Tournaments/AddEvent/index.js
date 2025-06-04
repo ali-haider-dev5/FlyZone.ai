@@ -246,9 +246,11 @@ const Index = () => {
   }, []);
 
   const validateDynamicFields = (formValues) => {
-    const { name, description, startDate, endDate } = formValues;
+    const { name, registerationFee, description, startDate, endDate } =
+      formValues;
 
     if (!name?.trim()) return toast.error("Event name is required.");
+    if (!registerationFee) return toast.error("Registeration Fee is required.");
     if (!startDate) return toast.error("Start date is required.");
     if (!endDate) return toast.error("End date is required.");
     if (new Date(endDate) < new Date(startDate))
@@ -298,6 +300,7 @@ const Index = () => {
     try {
       const finalPayload = {
         name: data.name,
+        registerationFee: data.registerationFee,
         description: data.description,
         startDate: data.startDate,
         endDate: data.endDate,
@@ -530,7 +533,7 @@ const Index = () => {
     setShowCustomFieldModal(false);
     setActiveSectionId(null);
   };
-  const scoringData = allScore.map((score) => ({
+  const scoringData = allScore?.map((score) => ({
     label: score.ruleName,
     value: score._id,
   }));
@@ -573,6 +576,12 @@ const Index = () => {
                 label="Event Name"
                 placeholder="Write Event Name Here"
                 extraProps={register("name")}
+                required={true}
+              />
+              <InputField
+                label="Event Fee (In USD)"
+                placeholder="Write Event Fee Here"
+                extraProps={register("registerationFee")}
                 required={true}
               />
 
@@ -849,7 +858,10 @@ const Index = () => {
             required={true}
           />
           <InputWrapper marginBottom="0">
-            <label>Description</label>
+            <div className="d-flex flex-row align-items-center gap-2">
+              <label>Description</label>
+              <div style={{ color: "red" }}>*</div>
+            </div>
             <CKEditor
               editor={ClassicEditor}
               data={dinner.description || ""}
@@ -973,7 +985,10 @@ const Index = () => {
           onRemove={handleRemoveRulesField}
         >
           <InputWrapper marginBottom="0">
-            <label>Description</label>
+            <div className="d-flex flex-row align-items-center gap-2">
+              <label>Description</label>
+              <div style={{ color: "red" }}>*</div>
+            </div>
             <CKEditor
               editor={ClassicEditor}
               data={rules.description || ""}
