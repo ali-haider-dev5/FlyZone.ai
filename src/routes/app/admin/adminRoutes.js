@@ -4,7 +4,7 @@ import { Route } from "react-router-dom";
 // Lazy load components for the admin section
 // const AdminLeaderBoard = lazy(() => import("../../../pages/AdminPanel"));
 const TournamentRegistration = lazy(() =>
-  import("../../../pages/AdminPanel/AllRegistration")
+  import("../../../pages/AdminPanel/dynamicRegistration/AllRegistration.js")
 );
 const ForumsUploads = lazy(() =>
   import("../../../pages/AdminPanel/ForumUploads")

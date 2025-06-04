@@ -1,75 +1,84 @@
 import React, { useState, useEffect } from "react";
 import Table from "../../../components/admin/table";
 import Button from "../../../components/Button";
-import DeleteModal from "./DeleteTeam";
-import AddModal from "./AddModel";
-import EditModal from "./EditModel";
-import { useGetAllRegisterTournamentMutation } from "../../../features/Registration/api";
+import DeleteModal from "../BurunuBoma/DeleteTeam";
+import AddModal from "../BurunuBoma/AddModel";
+import EditModal from "../BurunuBoma/EditModel";
+import {
+  useGetAllTournamentRegistrationMutation,
+} from "../../../features/tournaments/api";
 import { ToastContainer } from "react-toastify";
-import { BiSolidEdit } from "react-icons/bi";
-import { BiSolidTrash } from "react-icons/bi";
-import { BsClipboard2Plus } from "react-icons/bs";
+import { BiSolidEdit, BiSolidTrash } from "react-icons/bi";
+import { tournamentData } from '../../../utils/dummyData';
+import { BrunuBomaregisteredTeams } from "../../../utils/BrunuBomaDummyData";
 import "../../../assets/css/dashboard.css";
-import "react-toastify/dist/ReactToastify.css";
 
-const ChubCayRegistration = ({ tournament }) => {
+const TableRegistration = ({ tournamentId, name }) => {
   const [showModal, setShowModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedData, setSelectedData] = useState(null);
   const [deletingRecordId, setDeletingRecordId] = useState(null);
-  const [showRecords, setShowRecords] = useState([]);
   const [registeredTeam, setRegisteredTeam] = useState([]);
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
-  const [GetAllRegisterTournament, { isLoading: isFetching }] =
-    useGetAllRegisterTournamentMutation();
+  const [GetAllRegisterTournament, { isLoading: isFetching }] = useGetAllTournamentRegistrationMutation();
 
-  // Fetch tournament records
   const getTournamentRecord = async () => {
-    try {
-      const response = await GetAllRegisterTournament(tournament.id);
-      if (response?.data) {
-        setRegisteredTeam(response?.data.registeredTeams);
+    if (name === "wahoo") {
+      setRegisteredTeam(tournamentData[0].filter(t => t.tournament_category.includes("Wahoo")));
+    } else if (name === "chub-cay") {
+      setRegisteredTeam(tournamentData[0].filter(t => t.tournament_category.includes("Chub Cay")));
+    } else if (name === "west-end-meat") {
+      setRegisteredTeam(tournamentData[0].filter(t => t.tournament_category.includes("WestEndMeat")));
+    } else if (name === 'burunu-boma') {
+      setRegisteredTeam(BrunuBomaregisteredTeams);
+    } else if (tournamentId) {
+      try {
+        const response = await GetAllRegisterTournament(tournamentId);
+        if (response?.data) {
+          console.log(response?.data?.registrations);
+          setRegisteredTeam(response?.data.registrations);
+        }
+      } catch (err) {
+        console.log(err);
+        setRegisteredTeam([]);
       }
-    } catch (err) {
-      console.log(err);
+    } else {
+      setRegisteredTeam([]);
     }
   };
 
   useEffect(() => {
     getTournamentRecord();
-  }, []);
+  }, [tournamentId, name]);
 
-  // Open add modal
   const handleCreateRegister = () => {
     setShowModal(true);
   };
 
-  // Close add modal and refresh data
   const handleCloseModal = () => {
     setShowModal(false);
+    getTournamentRecord();
   };
 
-  // Open edit modal
   const handleEditClick = (record) => {
     setSelectedData(record);
     setShowEditModal(true);
   };
 
-  // Close edit modal and refresh data
   const handleCloseEditModal = () => {
     setShowEditModal(false);
+    getTournamentRecord();
   };
 
-  // Open delete confirmation modal
   const showDeleteModalHandler = (id) => {
     setDeletingRecordId(id);
     setShowConfirmDeleteModal(true);
   };
 
-  // Close delete modal and reset deletingRecordId
   const handleCloseDeleteModal = () => {
     setShowConfirmDeleteModal(false);
     setDeletingRecordId(null);
+    getTournamentRecord();
   };
 
   const columns = [
@@ -82,18 +91,19 @@ const ChubCayRegistration = ({ tournament }) => {
     "Members",
     "Actions",
   ];
+
   const renderRow = (record, index) => {
     console.log("Rendering record:", record);
 
     return (
       <tr key={index}>
         <th scope="row">{index + 1}</th>
-        <td>{record.team_name || "N/A"}</td>
-        <td>{record.captain.email || "N/A"}</td>
-        <td>{record.captain.firstName || "N/A"}</td>
-        <td>{record.boat_name || "N/A"}</td>
+        <td>{record.team_name || record?.user?.firstName  || "N/A"}</td>
+        <td>{record.captain?.email ||  record?.user?.email || "N/A"}</td>
+        <td>{record.captain?.firstName || record?.user?.firstName  || "N/A"}</td>
+        <td>{record.boat_name || record?.boat?.name || "N/A" }</td>
         <td>{record.angler_name || "N/A"}</td>
-        <td>{record.teamMembers.length || "N/A"}</td>
+        <td>{record.teamMembers?.length || "N/A"}</td>
         <td className="image-pointer">
           <div className="d-flex gap-2 disabled-svg">
             <BiSolidEdit
@@ -114,7 +124,6 @@ const ChubCayRegistration = ({ tournament }) => {
     <>
       <ToastContainer />
       <div className="d-flex justify-content-end">
-        {/* <Button startIcon={<BsClipboard2Plus />} text="Add Tournament" className="d-flex gap-2 align-items-center" onClick={handleCreateRegister} /> */}
       </div>
 
       <div className="mt-4">
@@ -129,21 +138,27 @@ const ChubCayRegistration = ({ tournament }) => {
         show={showModal}
         onClose={handleCloseModal}
         refreshData={getTournamentRecord}
+        tournamentId={tournamentId}
+        tournamentName={name}
       />
       <EditModal
         show={showEditModal}
         onClose={handleCloseEditModal}
         data={selectedData}
         refreshData={getTournamentRecord}
+        tournamentId={tournamentId}
+        tournamentName={name}
       />
       <DeleteModal
         show={showConfirmDeleteModal}
         onClose={handleCloseDeleteModal}
         data={deletingRecordId}
         refreshData={getTournamentRecord}
+        tournamentId={tournamentId}
+        tournamentName={name}
       />
     </>
   );
 };
 
-export default ChubCayRegistration;
+export default TableRegistration;

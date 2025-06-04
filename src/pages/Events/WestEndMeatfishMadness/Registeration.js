@@ -1,43 +1,34 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { u } from "framer-motion/client";
-import { use } from "react";
-import { useAllBoatQuery } from "../../../features/charterYourBoat/api";
-import { InputWrapper } from "../../../pages/AdminPanel/Tournaments/AddEvent/style";
 import { useForm } from "react-hook-form";
 import ModalInformation from "./component/boatInformation";
-import { Stepper, Step } from "react-form-stepper";
+import { Stepper } from "react-form-stepper";
 import { useSelector, useDispatch } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
-import ShipSelect from "../../../assets/images/ship-select.svg";
 import Line from "../../../assets/images/line.png";
-import "react-toastify/dist/ReactToastify.css";
 import PaymentForm from "../../../components/PaymentForm";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { setUser } from "../../../features/user/userSlice";
-import { selectUser } from "../../../features/user/userSlice";
 
+import { useUpdateRegisterUserMutation } from "../../../features/registerMeatFish/api";
 import {
-  useUpdateRegisterUserMutation,
-} from "../../../features/registerMeatFish/api";
-import { useGetAllAvailableBoatsMutation,useRegisterForTournamentMutation } from "../../../features/Registration/api.js";
+  useGetAllAvailableBoatsMutation,
+  useRegisterForTournamentMutation,
+} from "../../../features/Registration/api.js";
 
-const stripePromise = loadStripe(
-  "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
-);
 // const stripePromise = loadStripe(
-//   "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
+//   "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
 // );
+const stripePromise = loadStripe(
+  "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
+);
 
 const Registration = () => {
   const { id: event_id } = useParams();
-  const [refetchTrigger, setRefetchTrigger] = useState(0);
-  const [eventDetail, setEventDetail] = useState(null);
   const userInfo = useSelector((state) => state.user?.user);
   const [seeDetails, setSeeDetails] = useState(false);
   const [boatList, setBoatList] = useState([]);
-  const [getData, setGetData] = useState(null);
   const [selectedPreference, setSelectedPreference] = useState(null);
   const [selectedCharterBoat, setSelectedCharterBoat] = useState(null);
   const [getAllAvailableBoats] = useGetAllAvailableBoatsMutation();
@@ -49,32 +40,9 @@ const Registration = () => {
     return savedStep ? parseInt(savedStep, 10) : 0;
   });
   const [RegisterForTournament] = useRegisterForTournamentMutation();
-  const [registeredActivities, setRegisteredActivities] = useState({
-    heaviestFish: {
-      level_one_500_heaviesct_fish: false,
-      level_two_1000_heaviest_fish: false,
-      level_three_1500_heaviest_fish_winner_take_all: false,
-    },
-    heaviestStringer: {
-      level_one_500_heaviest_stringer: false,
-      level_two_1000_heaviest_stringer: false,
-      level_three_1000_heaviest_stringer_winner_take_all: false,
-    },
-    tunaDivision: {
-      level_one_500_heaviest_tuna: false,
-      level_two_1000_heaviest_tuna: false,
-      level_three_2500_heaviest_tuna_winner_take_all: false,
-      level_four_1000_heaviest_stringer_top_5: false,
-    },
-    meatFishDivision: {
-      level_one_500_heaviest_dolphin: false,
-      level_one_500_heaviest_wahoo: false,
-    },
-    bigFishDaily: {
-      level_one_500_heaviest_daily_fish: false,
-    },
-  });
-  const { user } = useSelector(selectUser);
+  const [currentBoatPrice, setCurrentBoatPrice] = useState(0);
+  const [currentEventPrice, setCurrentEventPrice] = useState(0);
+
   useEffect(() => {
     const getData = async () => {
       if (!event_id) return;
@@ -112,18 +80,8 @@ const Registration = () => {
       boatType: "",
     },
   });
-
-  const {
-    data: allBoatData,
-    refetch: refetchAllBoats,
-    isLoading: isLoadingBoats,
-    isError: isErrorBoats,
-    error: errorBoats,
-  } = useAllBoatQuery();
-
   const steps = ["User Details", "Boot Details", "Add Payment"];
   const [UpdateRegisterUser] = useUpdateRegisterUserMutation();
-
 
   const ownBoatSelected = watch("ownBoat");
   const boatTypeSelected = watch("boatType");
@@ -143,39 +101,21 @@ const Registration = () => {
     }
   }, [boatTypeSelected, ownBoatSelected, setValue]);
 
-  const handleCheckboxChange = (category, key) => {
-    setRegisteredActivities((prev) => ({
-      ...prev,
-      [getAllAvailableBoats]: {
-        ...prev[category],
-        [key]: !prev[category][key],
-      },
-    }));
-  };
-
   useEffect(() => {
     localStorage.setItem("formStep", formStep);
   }, [formStep]);
 
   const onSubmit = async (data) => {
-    console.log("Form Data:", data);
     if (!data) {
       toast.error("Form submission failed. Required data is missing.");
       return;
     }
-
     const submissionData = { ...data };
     if (data.ownBoat) {
       submissionData.boatType = null;
     }
-
     setLoading(true);
     try {
-      // const res={
-      //   id:userInfo?.id,
-      //       body: submissionData,
-      // }
-      // console.log("Submission Data:", res);
       const res = await UpdateRegisterUser({
         userId: userInfo?.id,
         data: submissionData,
@@ -196,42 +136,47 @@ const Registration = () => {
     }
   };
 
-  const calculateTotalAmount = (activities) => {
-    let total = 1500;
-    Object.values(activities).forEach((category) => {
-      Object.entries(category).forEach(([key, value]) => {
-        if (value) {
-          const match = key.match(/(\d+)/);
-          if (match) {
-            total += parseInt(match[0], 10);
-          }
-        }
-      });
-    });
-    return total;
-  };
-
   const handleNextStep = async () => {
+
+    if (selectedPreference === "charter" && selectedCharterBoat) {
+      const charteredBoat = boatList.find(
+        (boat) => boat.boatId === selectedCharterBoat
+      );
+    }
+
     const jsonData = {
       eventId: event_id,
       usesOwnBoat: selectedPreference === "own",
       boatId: selectedPreference === "charter" ? selectedCharterBoat : null,
     };
+
     setLoading(true);
+
     try {
       const res = await RegisterForTournament(jsonData);
-      const total_amount = calculateTotalAmount(registeredActivities);
-      if (res?.data) {
-        localStorage.setItem("total_amount", total_amount.toString());
+
+      // Log error message if present, else log success message or nothing
+      if (res?.error?.data?.message) {
+        console.error("Error:", res.error.data.message);
+        toast.error(res.error.data.message);
+      } else if (res?.data) {
+        setCurrentBoatPrice(res?.data?.boatPrice);
+        setCurrentEventPrice(res?.data?.eventPrice);
+
+
+        // Move to next step & save step in localStorage
+        setFormStep((prevStep) => {
+          const newStep = prevStep + 1;
+          localStorage.setItem("formStep", newStep.toString());
+          return newStep;
+        });
+      } else {
+        toast.error("Unexpected response from server.");
       }
-      setFormStep((prevStep) => {
-        const newStep = prevStep + 1;
-        localStorage.setItem("formStep", newStep.toString());
-        return newStep;
-      });
     } catch (err) {
+      console.error("Request failed:", err);
       toast.error(
-        err?.data?.message ||
+        err?.response?.data?.message || // Check error message from axios response
           "An error occurred while proceeding. Please try again."
       );
     } finally {
@@ -251,19 +196,6 @@ const Registration = () => {
 
   const handleSelectCharterBoat = (boatId) => {
     setSelectedCharterBoat(boatId);
-  };
-  const handleBoat = () => {
-    if (
-      (selectedPreference === "own" && selectedCharterBoat !== null) ||
-      (selectedPreference === "charter" && !selectedCharterBoat) ||
-      selectedPreference === null
-    ) {
-      toast.error(
-        "Invalid selection: Select either 'Own Boat' or choose a charter boat."
-      );
-      return;
-    }
-    setFormStep((prevStep) => prevStep + 1);
   };
 
   return (
@@ -512,7 +444,7 @@ const Registration = () => {
 
                   <div className="preference-options">
                     <div
-                      className={`preference-option  ${
+                      className={`preference-option  ${
                         selectedPreference === "own" ? "selected-option" : ""
                       }`}
                       onClick={() => handlePreferenceChange("own")}
@@ -636,329 +568,16 @@ const Registration = () => {
                     </div>
                   </div>
                 </div>
-
-                {/* Conditionally render the boat selection grid */}
               </div>
             )}
-
-            {/* {formStep === 2 && (
-              <>
-                <div className="rules-s-container mb-4">
-                  <div className="rules-s-container">
-                    <div className="rule-description">
-                      <p>
-                        <strong>Tournament Entry</strong>
-                      </p>
-                      <ul className="list-none">
-                        <li>
-                          <label className="mb-2 d-block">
-                            <input type="checkbox" checked readOnly disabled />
-                            Tournament registration Fee: <b>$1500</b> (Base
-                            Entry)
-                          </label>
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="rule-description">
-                      <p>
-                        <strong>Heaviest Fish</strong>
-                      </p>
-                      <ul>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.heaviestFish
-                                  .level_one_500_heaviesct_fish
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "heaviestFish",
-                                  "level_one_500_heaviesct_fish"
-                                )
-                              }
-                            />
-                            $500 - Level 1 - Heaviest Fish (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.heaviestFish
-                                  .level_two_1000_heaviest_fish
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "heaviestFish",
-                                  "level_two_1000_heaviest_fish"
-                                )
-                              }
-                            />
-                            $1000 - Level 2 - Heaviest Fish (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.heaviestFish
-                                  .level_three_1500_heaviest_fish_winner_take_all
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "heaviestFish",
-                                  "level_three_1500_heaviest_fish_winner_take_all"
-                                )
-                              }
-                            />
-                            $1500 - Level 3 - Heaviest Fish Winner Take All
-                          </label>
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="rule-description">
-                      <p>
-                        <strong>Heaviest Stringer</strong>
-                      </p>
-                      <ul>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.heaviestStringer
-                                  .level_one_500_heaviest_stringer
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "heaviestStringer",
-                                  "level_one_500_heaviest_stringer"
-                                )
-                              }
-                            />
-                            $500 - Level 1 - Heaviest Stringer (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.heaviestStringer
-                                  .level_two_1000_heaviest_stringer
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "heaviestStringer",
-                                  "level_two_1000_heaviest_stringer"
-                                )
-                              }
-                            />
-                            $1000 - Level 2 - Heaviest Stringer (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.heaviestStringer
-                                  .level_three_1000_heaviest_stringer_winner_take_all
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "heaviestStringer",
-                                  "level_three_1000_heaviest_stringer_winner_take_all"
-                                )
-                              }
-                            />
-                            $1000 - Level 3 - Heaviest Stringer Winner Take All
-                          </label>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="rule-description">
-                      <p>
-                        <strong>Tuna Division</strong>
-                      </p>
-                      <ul>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.tunaDivision
-                                  .level_one_500_heaviest_tuna
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "tunaDivision",
-                                  "level_one_500_heaviest_tuna"
-                                )
-                              }
-                            />
-                            $500 - Level 1 - Heaviest Tuna (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.tunaDivision
-                                  .level_two_1000_heaviest_tuna
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "tunaDivision",
-                                  "level_two_1000_heaviest_tuna"
-                                )
-                              }
-                            />
-                            $1000 - Level 2 - Heaviest Tuna (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.tunaDivision
-                                  .level_three_2500_heaviest_tuna_winner_take_all
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "tunaDivision",
-                                  "level_three_2500_heaviest_tuna_winner_take_all"
-                                )
-                              }
-                            />
-                            $2500 - Level 3 - Heaviest Tuna Winner Take All
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.tunaDivision
-                                  .level_four_1000_heaviest_stringer_top_5
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "tunaDivision",
-                                  "level_four_1000_heaviest_stringer_top_5"
-                                )
-                              }
-                            />
-                            $1000 - Level 4 - Heaviest Stringer - Select Up to 5
-                            Qualifying Tuna (65/25/10 Split)
-                          </label>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="rule-description">
-                      <p>
-                        <strong>Meatfish Division</strong>
-                      </p>
-                      <ul>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.meatFishDivision
-                                  .level_one_500_heaviest_dolphin
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "meatFishDivision",
-                                  "level_one_500_heaviest_dolphin"
-                                )
-                              }
-                            />
-                            $500 - Level 1 - Heaviest Dolphin (65/25/10 Split)
-                          </label>
-                        </li>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.meatFishDivision
-                                  .level_one_500_heaviest_wahoo
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "meatFishDivision",
-                                  "level_one_500_heaviest_wahoo"
-                                )
-                              }
-                            />
-                            $500 - Level 1 - Heaviest Wahoo (65/25/10 Split)
-                          </label>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="rule-description">
-                      <p>
-                        <strong>Big Fish Daily</strong>
-                      </p>
-                      <ul>
-                        <li>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={
-                                registeredActivities.bigFishDaily
-                                  .level_one_500_heaviest_daily_fish
-                              }
-                              onChange={() =>
-                                handleCheckboxChange(
-                                  "bigFishDaily",
-                                  "level_one_500_heaviest_daily_fish"
-                                )
-                              }
-                            />
-                            $500 - Level 1 - Heaviest Daily Fish Weighed Each
-                            Day (Winner Each Day)
-                          </label>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <div className="container">
-                  <div className="get-service space-remove">
-                    <button
-                      className="service-btn"
-                      onClick={() => setFormStep((prevStep) => prevStep - 1)}
-                      disabled={loading}
-                    >
-                      Back
-                    </button>
-                    <button
-                      className="service-btn"
-                      onClick={handleNextStep}
-                      disabled={loading}
-                    >
-                      {loading ? "Processing..." : "Next"}
-                    </button>
-                  </div>
-                </div>
-              </>
-            )} */}
             {formStep === 2 && (
               <div className="row">
                 <Elements stripe={stripePromise}>
-                  <PaymentForm />
+                  <PaymentForm
+                    boatPrice={currentBoatPrice}
+                    eventPrice={currentEventPrice}
+                    boatId={selectedCharterBoat}
+                  />
                 </Elements>
                 <div className="get-service d-flex space-remove mt-4">
                   <button

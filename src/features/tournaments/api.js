@@ -132,6 +132,13 @@ export const TournamentApi = createApi({
         method: "GET",
       }),
     }),
+
+    GetAllTournamentRegistration: builder.mutation({
+      query: (id) => ({
+        url: `/get-registerations-by-tournamentId/${id}`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -154,4 +161,5 @@ export const {
   useGetTournamentEventByIdMutation,
   useUpdateTournamentEventByIdMutation,
   useGetAllScoreMutation,
+  useGetAllTournamentRegistrationMutation
 } = TournamentApi;

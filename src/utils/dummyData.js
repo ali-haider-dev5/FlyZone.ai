@@ -4942,9 +4942,6 @@ export const tournamentData = [
 ];
 
 
-
-
-
 export const burunuBomaDetails = {
   species: [
     {
