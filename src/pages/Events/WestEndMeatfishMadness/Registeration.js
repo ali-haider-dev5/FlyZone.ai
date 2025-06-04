@@ -18,10 +18,10 @@ import {
 } from "../../../features/Registration/api.js";
 
 // const stripePromise = loadStripe(
-//   "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
+//   "pk_test_51QUrEfBZAGDpCST54w64nCWNe1mLcRN89XQw86WxDSIEXRfOVz1jfIVM5bklMLyMmuaUhcRcO21Vb08g6OcMeJBt00jGMnTbms"
 // );
 const stripePromise = loadStripe(
-  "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"
+  "pk_live_51QUApaLX0WQuQ4Sa64hLBwBGpGHLYu0LLdzkFs6K8aZYdnkyiNv6LCIFIjjfnauzIBqctAZKqCCyh7wjHG75QJcX00IWLxFAjH"
 );
 
 const Registration = () => {
@@ -42,6 +42,7 @@ const Registration = () => {
   const [RegisterForTournament] = useRegisterForTournamentMutation();
   const [currentBoatPrice, setCurrentBoatPrice] = useState(0);
   const [currentEventPrice, setCurrentEventPrice] = useState(0);
+  const [registerationId, setRegisterationId] = useState("");
 
   useEffect(() => {
     const getData = async () => {
@@ -161,6 +162,7 @@ const Registration = () => {
       } else if (res?.data) {
         setCurrentBoatPrice(res?.data?.boatPrice);
         setCurrentEventPrice(res?.data?.eventPrice);
+        setRegisterationId(res?.data?.data?._id);
 
         // Move to next step & save step in localStorage
         setFormStep((prevStep) => {
@@ -575,6 +577,7 @@ const Registration = () => {
                     boatPrice={currentBoatPrice}
                     eventPrice={currentEventPrice}
                     boatId={selectedCharterBoat}
+                    registrationId={registerationId}
                   />
                 </Elements>
                 <div className="get-service d-flex space-remove mt-4">

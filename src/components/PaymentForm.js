@@ -6,7 +6,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import "../App.css";
 
-function PaymentForm({ boatId, boatPrice, eventPrice }) {
+function PaymentForm({ boatId, boatPrice, eventPrice, registrationId }) {
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
@@ -48,6 +48,8 @@ function PaymentForm({ boatId, boatPrice, eventPrice }) {
       boatId: boatId,
       boatFee: boatPrice,
       eventFee: eventPrice,
+      registrationId: registrationId,
+      onCashPayment: selectedOption === "cash",
     };
 
     if (selectedOption === "card") {

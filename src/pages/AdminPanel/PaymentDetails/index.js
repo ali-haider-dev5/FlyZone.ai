@@ -76,7 +76,7 @@ const PaymentDetails = () => {
                         payment.userId?.lastName || ""
                       }`}</td>
                       <td>{payment.eventId?.name || "N/A"}</td>
-                      <td>${payment.boatFee}</td>
+                      <td>${payment.boatFee || 0}</td>
                       <td>${payment.eventFee || payment.amount}</td>
                       <td>${payment.totalAmount || payment.amount}</td>
                       <td>
