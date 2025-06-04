@@ -28,24 +28,28 @@ const [
   getAvailabilityByUserId,
   { data: availabileData, isLoading: isLoadingAvailability }
 ] = useGetAvailabilityRequestByuserIdMutation();
+
   const hasFetchedEvents = useRef(false);
 
-useEffect(() => {
-  if (user?.id) {
-    getAvailabilityByUserId(user.id);
-  }
-}, [user?.id, getAvailabilityByUserId]);
+  useEffect(() => {
+    if (user?.id && !hasFetchedEvents.current) {
+      getAllTournamentEvents(user.id);
+      hasFetchedEvents.current = true;
+    }
+  }, [user?.id, getAllTournamentEvents]);
+
+  const userOptions =
+    eventData?.tournaments?.map((event) => ({
+      value: event.id,
+      label: event.name,
+    })) || [];
 
 const refetchAvailabilityData = () => {
   if (user?.id) {
     getAvailabilityByUserId(user.id);
   }
 };
-  const userOptions =
-    eventData?.tournaments?.map((event) => ({
-      value: event.id,
-      label: event.name,
-    })) || [];
+
 
   const handleOpenModal = (boatId) => {
     setSelectedBoatId(boatId);
