@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaInfoCircle } from "react-icons/fa";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
@@ -6,18 +6,23 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import "../App.css";
 
-function PaymentForm() {
+function PaymentForm({
+  boatId,
+  boatPrice,
+  eventPrice
+
+}) {
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
-  const { event_id } = useParams();
-  const [amount, setAmount] = useState(1500);
+  const { id } = useParams();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(null);
   const [error, setError] = useState(null);
   const [selectedOption, setSelectedOption] = useState("");
-  const storedTotalAmount = parseInt(localStorage.getItem("total_amount")) || 0;
-  const subTotal = amount + storedTotalAmount;
+
+  // Calculate subtotal and fees
+  const subTotal = boatPrice +  1500;
   const convenience_fee = selectedOption === "cash" ? 0 : (4 / 100) * subTotal;
   const total = subTotal + convenience_fee;
 
@@ -26,6 +31,7 @@ function PaymentForm() {
     setLoading(true);
     setError(null);
     const authToken = localStorage.getItem("authToken");
+
     if (!authToken) {
       toast.error("Authentication token is missing.", { autoClose: 3000 });
       setLoading(false);
@@ -43,7 +49,10 @@ function PaymentForm() {
       payment_method: selectedOption,
       token: null,
       currency: "USD",
-      eventId: event_id,
+      eventId: id,
+      boatId: boatId,
+      boatFee: boatPrice,
+      eventFee: eventPrice,
     };
 
     if (selectedOption === "card") {
@@ -54,9 +63,7 @@ function PaymentForm() {
         return;
       }
 
-      const { error: stripeError, token } = await stripe.createToken(
-        cardElement
-      );
+      const { error: stripeError, token } = await stripe.createToken(cardElement);
       if (stripeError) {
         setError(stripeError.message);
         setLoading(false);
@@ -74,7 +81,7 @@ function PaymentForm() {
 
     try {
       const response = await axios.post(
-        `${process.env.REACT_APP_DEV_URL}/registration/payment/west-and-meat-fish`,
+        `${process.env.REACT_APP_DEV_URL}/payment`,
         formData,
         {
           headers: {
@@ -87,11 +94,11 @@ function PaymentForm() {
       if (response?.data?.success) {
         toast.success(response?.data?.message, { autoClose: 3000 });
         localStorage.removeItem("formStep");
-        localStorage.removeItem("total_amount");
         setTimeout(() => navigate("/"), 2000);
       }
     } catch (err) {
       console.error("API Error:", err);
+      toast.error("Payment failed. Please try again.", { autoClose: 3000 });
     } finally {
       setLoading(false);
     }
@@ -107,11 +114,11 @@ function PaymentForm() {
               <form onSubmit={handleSubmit}>
                 <div className="mb-3 d-flex justify-content-between">
                   <label>Registration Fee</label>
-                  <span>${amount}</span>
+                  <span>$1500</span>
                 </div>
                 <div className="mb-3 d-flex justify-content-between">
-                  <label>Optional</label>
-                  <span>${storedTotalAmount}</span>
+                  <label>Boat Price</label>
+                  <span>${boatPrice}</span>
                 </div>
                 <div className="mb-3 d-flex justify-content-between add-border">
                   <label>SubTotal</label>
@@ -136,9 +143,7 @@ function PaymentForm() {
                       type="radio"
                       checked={selectedOption === "cash"}
                       name="cash"
-                      onChange={(event) =>
-                        setSelectedOption(event.target.value)
-                      }
+                      onChange={(event) => setSelectedOption(event.target.value)}
                       value="cash"
                     />{" "}
                     Cash/Cheque
@@ -148,9 +153,7 @@ function PaymentForm() {
                       type="radio"
                       checked={selectedOption === "card"}
                       value="card"
-                      onChange={(event) =>
-                        setSelectedOption(event.target.value)
-                      }
+                      onChange={(event) => setSelectedOption(event.target.value)}
                     />{" "}
                     Card Payment
                   </label>
@@ -185,9 +188,7 @@ function PaymentForm() {
                   </div>
                 )}
                 {error && <div className="alert alert-danger">{error}</div>}
-                {success && (
-                  <div className="alert alert-success">{success}</div>
-                )}
+                {success && <div className="alert alert-success">{success}</div>}
                 <button
                   type="submit"
                   className="btn btn-primary w-100"
@@ -203,5 +204,6 @@ function PaymentForm() {
     </div>
   );
 }
+  
 
 export default PaymentForm;

@@ -15,72 +15,65 @@ const LeaderBoard = () => {
 
   const [selectedOption, setSelectedOption] = useState(null);
   const [optionsData, setOptionsData] = useState([]);
-
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
   const [getAllRegisterTournament] =
     useGetAlldynamicRegisterTournamentMutation();
-
   const navigate = useNavigate();
   const blockedSlugs = [
     "blue-marlin-cove-championship",
     "blue-marlin-cove-wahoo-open",
     "west-end-meatfish-mania",
   ];
-
   const optionsDataEvents = optionsData.map((x) => ({
     value: x.slug,
     label: x.name,
     id: x.id,
   }));
 
-  const fetchTournamentsEvents = async () => {
-    try {
-      const response = await getTournamentEventAPI();
+const fetchTournamentsEvents = async () => {
+  try {
+    const response = await getTournamentEventAPI();
+    if (response?.data?.tournaments) {
+      const now = new Date();
 
-      if (response?.data?.tournaments) {
-        const blockedSlugs = [
-          "blue-marlin-cove-championship",
-          "blue-marlin-cove-wahoo-open",
-          "west-end-meatfish-mania",
-        ];
+      // Filter out blocked slugs (but keep both old and upcoming events)
+      const filteredEvents = response.data.tournaments.filter(
+        (event) => !blockedSlugs.includes(event.slug)
+      );
 
-        const filteredEvents = response.data.tournaments.filter(
-          (event) => !blockedSlugs.includes(event.slug)
-        );
+      // Sort all by endDate (soonest first)
+      const sortedEvents = [...filteredEvents].sort(
+        (a, b) => new Date(a.endDate) - new Date(b.endDate)
+      );
 
-        setOptionsData(filteredEvents);
+      setOptionsData(sortedEvents);
 
-        if (filteredEvents.length > 0) {
-          const sortedByLatest = [...filteredEvents].sort(
-            (a, b) => new Date(b.startDate) - new Date(a.startDate)
-          );
+      // Find the first upcoming event (endDate in the future)
+      const upcomingEvent = sortedEvents.find(
+        (event) => new Date(event.endDate) >= now
+      );
 
-          const latestEvent = sortedByLatest[0];
-
-          if (latestEvent) {
-            const defaultOption = {
-              label: latestEvent.name,
-              value: latestEvent.slug,
-              id: latestEvent.id,
-            };
-
-            setSelectedOption(defaultOption);
-            await getTournamentRecord(defaultOption);
-          }
-        }
+      if (upcomingEvent) {
+        const defaultOption = {
+          label: upcomingEvent.name,
+          value: upcomingEvent.slug,
+          id: upcomingEvent.id,
+        };
+        setSelectedOption(defaultOption);
+        await getTournamentRecord(defaultOption);
       }
-    } catch (err) {
-      console.error("Error fetching tournaments:", err);
     }
-  };
+  } catch (err) {
+    console.error("Error fetching tournaments:", err);
+  }
+};
+
 
   const getTournamentRecord = async (selected) => {
     if (!selected) return;
-
     setLoading(true);
     try {
       const { label, id } = selected;
-
       if (
         [
           "Chub Cay Classic 2025",
@@ -94,18 +87,15 @@ const LeaderBoard = () => {
         setRegisteredTeam(filteredData);
         return;
       }
-
       if (label === "Burunu Boma") {
         setRegisteredTeam(BrunuBomaregisteredTeams);
         return;
       }
-
       if (id) {
         const response = await getAllRegisterTournament(id).unwrap();
         setRegisteredTeam(response?.registrations || []);
         return;
       }
-
       setRegisteredTeam([]);
     } catch (err) {
       console.error("Error fetching records:", err);
@@ -133,7 +123,6 @@ const LeaderBoard = () => {
             <h1>Leaderboard</h1>
           </div>
         </div>
-
         <div className="content-section">
           <div className="d-flex justify-content-end filter-row w-100 gap-1">
             <Select
@@ -143,7 +132,6 @@ const LeaderBoard = () => {
               placeholder="Select Tournament"
             />
           </div>
-
           <div className="leader_board_table_container">
             <table className="table">
               <thead>
@@ -204,7 +192,6 @@ const LeaderBoard = () => {
                                 "N/A"}
                             </td>
                           )}
-
                           <td>
                             {record?.captain_name ||
                               record?.userId?.firstName ||

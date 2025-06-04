@@ -1,4 +1,4 @@
-export const     BrunuBomaregisteredTeams = [
+export const BrunuBomaregisteredTeams = [
     {
         "captain": {
             "id": "6808e6a4990bda7b9b60e788",
