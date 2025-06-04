@@ -135,7 +135,7 @@ const NextEvents = () => {
       event={event}
       backgroundImage={nextEventImages[index % nextEventImages.length]}
       onLearnMore={() => navigate(`/tournaments/${event.slug}`)}
-      onRegister={() => navigate(`/${event.slug}/register/${event.id}`)}
+      onRegister={() => navigate(`/register/${event.id}`)}
       variant={variant}
     />
   );

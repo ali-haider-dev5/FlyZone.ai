@@ -188,7 +188,7 @@ const Index = () => {
     } else {
       try {
         const payload = {
-          title: newForumType,
+          title: newItem,
           forumType: selectedForumTypes.value,
         };
         const response = await CreateCategory(payload).unwrap();
