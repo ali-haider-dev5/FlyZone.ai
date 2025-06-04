@@ -221,9 +221,10 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
       </Modal>
 
       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
-        {checkType === "approved" && (
+        <h3>Free to occupy Boats</h3>
+
+        {checkType === "approved" && (!boats || boats.length === 0) && (
           <>
-            <h3>Free to occupy Boats</h3>
             <div className="charter-your-boat-container mb-2 text-center">
               <div className="charter-your-boats-card d-flex flex-column justify-content-center ">
                 <div className="charter-your-boats-card-content">

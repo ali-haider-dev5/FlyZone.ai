@@ -30,6 +30,7 @@ function BoatListing({
   const [detailsListType, setDetailsListType] = useState("new");
   const [getData, setGetData] = useState(null);
   const { user } = useSelector(selectUser);
+  
   const [getTournamentEventAPI] = useGetAllTournamentEventForAdminMutation();
   const [loading, setLoading] = useState(false);
   const [deleteBoat] = useDeleteBoatMutation();
