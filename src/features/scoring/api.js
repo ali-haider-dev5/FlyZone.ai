@@ -11,14 +11,19 @@ export const scoringApi = createApi({
         method: "GET",
       }),
     }),
+    getAllDayScorings: builder.mutation({
+      query: ({ eventId }) => ({
+        url: `/score/get-event-day-scores/${eventId}`,
+        method: "GET",
+      }),
+    }),
 
-   getScoringById: builder.mutation({
-  query: ({ captainId, eventId }) => ({
-    url: `/score/get-event-scores/${captainId}/${eventId}`,
-    method: "GET",
-  }),
-}),
-
+    getScoringById: builder.mutation({
+      query: ({ captainId, eventId }) => ({
+        url: `/score/get-event-scores/${captainId}/${eventId}`,
+        method: "GET",
+      }),
+    }),
 
     createScoring: builder.mutation({
       query: (newData) => ({
@@ -37,7 +42,7 @@ export const scoringApi = createApi({
     }),
 
     deleteScoring: builder.mutation({
-      query: (id , scoreId) => ({
+      query: (id, scoreId) => ({
         url: `/score/remove-event-score/${id}/${scoreId}`,
         method: "DELETE",
       }),
@@ -47,6 +52,7 @@ export const scoringApi = createApi({
 
 export const {
   useGetAllScoringsMutation,
+  useGetAllDayScoringsMutation,
   useGetScoringByIdMutation,
   useCreateScoringMutation,
   useUpdateScoringMutation,

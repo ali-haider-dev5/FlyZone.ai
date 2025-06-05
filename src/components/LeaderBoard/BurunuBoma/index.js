@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import LeaderboardTable from "../LeaderBoardTable";
 import { useTranslation } from "react-i18next";
+
 const BurunuBoma = ({ event, pageType = "full" }) => {
-  const {t} =useTranslation();
+  const { t } = useTranslation();
   const [tournamentData, setTournamentData] = useState({
     day_1: [],
     day_2: [],
@@ -45,7 +46,6 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
           ) {
             cap.latestCatchUpTime = catchTime.toISOString();
           }
-
           if (item.isApproved) {
             if (item.day === 1) {
               day1.push({ ...item, captain: evt.captain });
@@ -183,7 +183,7 @@ const BurunuBoma = ({ event, pageType = "full" }) => {
           onClick={() => setShowAll((prev) => !prev)}
           className="btn btn-outline-primary learn-more-btnn mt-3"
         >
-          {showAll ? t('showLess') : t('loadMore')}
+          {showAll ? t("showLess") : t("loadMore")}
         </button>
       </div>
     </>

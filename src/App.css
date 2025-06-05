@@ -359,6 +359,7 @@ body {
   background-color: #000000;
   color: #ffffff;
   font-size: 12px;
+
 }
 
 .footer .footer-row {
@@ -2357,6 +2358,7 @@ body {
 
 .table-body {
   position: relative;
+  min-height: 43vh;
 }
 
 .leader-board-section .table th {

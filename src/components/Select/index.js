@@ -8,12 +8,7 @@ const StyledSelect = styled(Select)`
     min-height: 42px !important;
     font-size: 14px;
     border-radius: 6px;
-    ${(props) =>
-      props.$disableWidth
-        ? ""
-        : `
-      min-width: 100px;
-    `}
+    min-width: 140px;
   }
 
   .react-select__menu {

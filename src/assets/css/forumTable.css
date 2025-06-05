@@ -1,9 +1,8 @@
 .forum-container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
- /* height: calc(100vh - 271px);
- overflow: auto; */
+ /* height: calc(100vh - 271px);  */
+ gap: 8px;
  min-height: 1000px;
 }
 

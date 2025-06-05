@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { IoMdArrowBack } from "react-icons/io";
+import Select from "../../../../components/Select/index";
+
 import { LuClock8 } from "react-icons/lu";
 import {
   useGetTournamentEventByIdMutation,
   useUpdateTournamentEventByIdMutation,
+  useGetAllScoreMutation,
 } from "../../../../features/tournaments/api";
 import { ToastContainer, toast } from "react-toastify";
 import { FiPlus } from "react-icons/fi";
@@ -172,6 +175,8 @@ const Index = () => {
   const [showAwardsModal, setShowAwardsModal] = useState(false);
   const [dinnerCustomFields, setDinnerCustomFields] = useState([]);
   const [rulesCustomFields, setRulesCustomFields] = useState([]);
+  const [selectedRule, setSelectedRule] = useState(null);
+  const [fetchedRule, setFetchedRule] = useState(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDinnerModal, setShowDinnerModal] = useState(false);
@@ -190,6 +195,8 @@ const Index = () => {
   const [showDinner, setShowDinner] = useState(true);
   const [showRules, setShowRules] = useState(true);
   const [updateEvent] = useUpdateTournamentEventByIdMutation();
+  const [GetAllScore] = useGetAllScoreMutation();
+  const [allScore, setAllScore] = useState([]);
 
   const [eventDays, setEventDays] = useState([
     {
@@ -235,6 +242,7 @@ const Index = () => {
             description: t.description,
           });
 
+          setFetchedRule(t?.scoringRule);
           setTournamentLogo(t.tournamentImageURL);
           setEventLogo(t.imageURL);
           const raw = t.scheduleOfEvents.find((e) => e.label === "Date")?.value;
@@ -333,6 +341,19 @@ const Index = () => {
     load();
   }, [id]);
 
+  useEffect(() => {
+    const fetchScores = async () => {
+      try {
+        const response = await GetAllScore();
+        setAllScore(response?.data?.scores);
+      } catch (error) {
+        console.error("Error fetching scores:", error);
+      }
+    };
+
+    fetchScores();
+  }, []);
+
   const onSubmit = async (data) => {
     if (!isEditing) return;
     setIsSubmitting(true);
@@ -342,6 +363,7 @@ const Index = () => {
         ...(data.registerationFee && {
           registerationFee: data.registerationFee,
         }),
+        ...(selectedRule && { scoringRule: selectedRule }),
         ...(data.startDate && { startDate: data.startDate }),
         ...(data.endDate && { endDate: data.endDate }),
         ...(data.description && { description: data.description }),
@@ -555,6 +577,14 @@ const Index = () => {
     setShowCustomFieldModal(false);
     setActiveSectionId(null);
   };
+
+  const scoringData = allScore?.map((score) => ({
+    label: score.ruleName,
+    value: score._id,
+  }));
+
+  console.log("scoring data", scoringData);
+  console.log("selected Rule", selectedRule);
   return (
     <AddEventWrapper>
       <ToastContainer />
@@ -807,6 +837,28 @@ const Index = () => {
                 }}
                 disabled={!isEditing}
               />
+              {!isEditing ? (
+                <InputField label="Scoring Rule">
+                  <input
+                    type="text"
+                    value={
+                      scoringData.find(
+                        (rule) => rule.value === fetchedRule?._id
+                      )?.label || ""
+                    }
+                    disabled
+                  />
+                </InputField>
+              ) : (
+                <Select
+                  label="Select Scoring Rule"
+                  options={scoringData}
+                  value={scoringData.find(
+                    (rule) => rule.value === selectedRule
+                  )}
+                  onChange={(option) => setSelectedRule(option.value)}
+                />
+              )}
 
               <DynamicFields
                 fields={scheduleCustomFields}
