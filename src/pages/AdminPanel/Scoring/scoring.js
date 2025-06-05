@@ -60,7 +60,6 @@ const ScoringPage = () => {
     }
   };
 
-  console.log(scores);
 
   const ScoringCard = ({ id, ruleName, scoringType }) => (
     <div className="col-lg-4 col-md-6 col-sm-12 mb-4">

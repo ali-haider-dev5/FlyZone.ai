@@ -30,44 +30,40 @@ const LeaderBoard = () => {
     id: x.id,
   }));
 
-const fetchTournamentsEvents = async () => {
-  try {
-    const response = await getTournamentEventAPI();
-    if (response?.data?.tournaments) {
-      const now = new Date();
+  const fetchTournamentsEvents = async () => {
+    try {
+      const response = await getTournamentEventAPI();
+      if (response?.data?.tournaments) {
+        const now = new Date();
 
-      // Filter out blocked slugs (but keep both old and upcoming events)
-      const filteredEvents = response.data.tournaments.filter(
-        (event) => !blockedSlugs.includes(event.slug)
-      );
+        const filteredEvents = response.data.tournaments.filter(
+          (event) => !blockedSlugs.includes(event.slug)
+        );
 
-      // Sort all by endDate (soonest first)
-      const sortedEvents = [...filteredEvents].sort(
-        (a, b) => new Date(a.endDate) - new Date(b.endDate)
-      );
+        const sortedEvents = [...filteredEvents].sort(
+          (a, b) => new Date(a.endDate) - new Date(b.endDate)
+        );
 
-      setOptionsData(sortedEvents);
+        setOptionsData(sortedEvents);
 
-      // Find the first upcoming event (endDate in the future)
-      const upcomingEvent = sortedEvents.find(
-        (event) => new Date(event.endDate) >= now
-      );
+        const upcomingEvent = sortedEvents.find(
+          (event) => new Date(event.endDate) >= now
+        );
 
-      if (upcomingEvent) {
-        const defaultOption = {
-          label: upcomingEvent.name,
-          value: upcomingEvent.slug,
-          id: upcomingEvent.id,
-        };
-        setSelectedOption(defaultOption);
-        await getTournamentRecord(defaultOption);
+        if (upcomingEvent) {
+          const defaultOption = {
+            label: upcomingEvent.name,
+            value: upcomingEvent.slug,
+            id: upcomingEvent.id,
+          };
+          setSelectedOption(defaultOption);
+          await getTournamentRecord(defaultOption);
+        }
       }
+    } catch (err) {
+      console.error("Error fetching tournaments:", err);
     }
-  } catch (err) {
-    console.error("Error fetching tournaments:", err);
-  }
-};
-
+  };
 
   const getTournamentRecord = async (selected) => {
     if (!selected) return;
@@ -209,11 +205,12 @@ const fetchTournamentsEvents = async () => {
                               if (
                                 !blockedSlugs.includes(selectedOption?.value)
                               ) {
-                                navigate("/admin-dashboard/detail", {
-                                  state: {
-                                    eventId: record?.eventId?._id,
-                                  },
-                                });
+                                navigate(
+                                  `/admin-dashboard/all/socre/detail`,
+                                  {
+                                    state: { record },
+                                  }
+                                );
                               }
                             }}
                           >

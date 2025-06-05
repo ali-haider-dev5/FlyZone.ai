@@ -144,7 +144,6 @@ const AddChubCayRecordModal = ({
           }, 1000);
         }
       }
-      // setFormData({ fish_type: "", catch_up_time: "" });
     } catch (err) {
       console.log(err);
     } finally {
@@ -216,7 +215,7 @@ const AddChubCayRecordModal = ({
 
 
           <button type="submit" className="submit-btn" disabled={loading}>
-            {loading ? <div className="loader"></div> : "Submit"}
+            {loading ? <div className="spinner-border spinner-border-sm text-primary"></div> : "Submit"}
           </button>
         </form>
       </div>

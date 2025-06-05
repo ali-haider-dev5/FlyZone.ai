@@ -15,6 +15,8 @@ import charterBoatReducer from "../features/charterYourBoat/charterYourBoatSlice
 import blogReducer from '../features/blog/blogPostSlice'
 import availableReducer from "../features/AvailableRequest/availableRequestSlice";
 import scoreReducer from "../features/scoreRule/scoreRule";
+import scoringReducer from "../features/scoring/scoring";
+
 
 // APIs
 import { userApi } from "../features/user/api";
@@ -30,6 +32,7 @@ import { charterBoatApi } from "../features/charterYourBoat/api";
 import { blogApi } from "../features/blog/api";
 import { availabilityRequestApi } from "../features/AvailableRequest/api";
 import { scoringRuleApi } from "../features/scoreRule/api";
+import {scoringApi} from "../features/scoring/api";
 
 // Combine all reducers
 const rootReducer = combineReducers({
@@ -45,6 +48,7 @@ const rootReducer = combineReducers({
   blog: blogReducer,
   available: availableReducer,
   score : scoreReducer,
+  scoring : scoringReducer,
 
   [userApi.reducerPath]: userApi.reducer,
   [TournamentApi.reducerPath]: TournamentApi.reducer,
@@ -59,6 +63,8 @@ const rootReducer = combineReducers({
   [blogApi.reducerPath]: blogApi.reducer,
   [availabilityRequestApi.reducerPath]: availabilityRequestApi.reducer,
   [scoringRuleApi.reducerPath]: scoringRuleApi.reducer,
+  [scoringApi.reducerPath]: scoringApi.reducer,
+
 
 
 });
@@ -86,7 +92,9 @@ const store = configureStore({
       .concat(charterBoatApi.middleware)
       .concat(blogApi.middleware)
       .concat(availabilityRequestApi.middleware)
-      .concat(scoringRuleApi.middleware),
+      .concat(scoringRuleApi.middleware)
+      .concat(scoringApi.middleware),
+
 
   devTools: true,
 });
