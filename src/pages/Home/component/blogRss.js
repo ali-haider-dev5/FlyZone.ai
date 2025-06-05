@@ -34,26 +34,26 @@ const LatestNewsAndBlogs = ({ rssList }) => {
         <div className="row">
           {/* Left Section: Blog List */}
           <div className="col-lg-6 col-md-6">
-            {rssList.map((blog) => (
+            {rssList?.map((blog) => (
               <div key={blog.id} className="blog-item">
                 <div className="d-flex gap-2 align-items-center mb-2">
                   <span className="dotted" />
                   <span className="blog-category">
-                    {blog.category || "Category Here"}
+                    {blog?.category || "Category Here"}
                   </span>
                 </div>
                 <div className="blog-title-arrow">
-                  <h3 className="blog-title">{blog.description}</h3>
+                  <h3 className="blog-title">{blog?.description}</h3>
                   <span>
                     <HeroCardLink target="_blank" to={`/rss-blogs/${blog.id}`}>
                       <GoArrowUpRight />
                     </HeroCardLink>
                   </span>
                 </div>
-                {blog.author && <p className="blog-author">{blog.author}</p>}
+                {blog.author && <p className="blog-author">{blog?.author}</p>}
                 <span className="blog-date">
                   Dated:{" "}
-                  {new Date(blog.updatedAt).toLocaleDateString("en-US", {
+                  {new Date(blog?.updatedAt).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
@@ -69,14 +69,14 @@ const LatestNewsAndBlogs = ({ rssList }) => {
                 <div className="featured-card" onClick={() => navigate(`/blogs/${firstPost.id}`)}>
                   <img
                     src={
-                      firstPost.titlePhotoUrl ||
+                      firstPost?.titlePhotoUrl ||
                       "https://placehold.co/600x400/CCCCCC/FFFFFF?text=Placeholder"
                     }
                     alt="Featured"
                     className="featured-image"
                   />
                   <div className="featured-overlay">
-                    <h1>{firstPost.heading}</h1>
+                    <h1>{firstPost?.heading}</h1>
                   </div>
                 </div>
               </div>
@@ -85,7 +85,7 @@ const LatestNewsAndBlogs = ({ rssList }) => {
                   <div className="featured-card">
                     <img
                       src={
-                        blog.titlePhotoUrl ||
+                        blog?.titlePhotoUrl ||
                         "https://placehold.co/600x400/CCCCCC/FFFFFF?text=Placeholder"
                       }
                       alt="Featured"
@@ -94,7 +94,7 @@ const LatestNewsAndBlogs = ({ rssList }) => {
                     
                   </div>
                     <p className="blog-description">
-                        {blog.heading}
+                        {blog?.heading}
                       </p>
                 </div>
               ))}

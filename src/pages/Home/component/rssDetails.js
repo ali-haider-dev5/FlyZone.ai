@@ -54,10 +54,10 @@ const BlogDetailPage = () => {
             {(showAll ? blogs : blogs.slice(0, 3))?.map((blog, index) => (
               <BlogPostSideCardWrapper key={blog.id || index}  onClick={() => navigate(`/blogs/${blog.id}`)}>
                 <SideImageWrapper>
-                  <img src={blog.titlePhotoUrl || BlogImg} alt="Blog Post" />
+                  <img src={blog?.titlePhotoUrl || BlogImg} alt="Blog Post" />
                 </SideImageWrapper>
                 <div>
-                  <SideHeadlineWrapper>{blog.heading}</SideHeadlineWrapper>
+                  <SideHeadlineWrapper>{blog?.heading}</SideHeadlineWrapper>
                 </div>
               </BlogPostSideCardWrapper>
             ))}
