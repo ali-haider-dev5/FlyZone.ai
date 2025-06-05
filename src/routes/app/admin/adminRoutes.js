@@ -15,8 +15,8 @@ const Applicants = lazy(() =>
 const EventsUpload = lazy(() =>
   import("../../../pages/AdminPanel/EventUploads")
 );
-const ChubCayDatails = lazy(() =>
-  import("../../../pages/AdminPanel/ChubCayLeaderBoard/ChubCayDetails")
+const AllFishScoreDetails = lazy(() =>
+  import("../../../pages/AdminPanel/dynamicLeaderboard/AllFishScore.js")
 );
 const LeaderBoard = lazy(() =>
   import("../../../pages/AdminPanel/LeaderBoard.js")
@@ -83,7 +83,7 @@ const AdminRoutes = () => (
     <Route path="/admin-dashboard/forum-uploads" element={<ForumsUploads />} />
     <Route path="/admin-dashboard/applicants" element={<Applicants />} />
     <Route path="/admin-dashboard/events" element={<EventsUpload />} />
-    <Route path="/admin-dashboard/detail" element={<ChubCayDatails />} />
+    <Route path="/admin-dashboard/all/socre/detail" element={<AllFishScoreDetails />} />
     <Route path="/admin-dashboard/tournaments" element={<Tournaments />} />
     <Route
       path="/admin-dashboard/tournaments/tournaments-details/:id"
