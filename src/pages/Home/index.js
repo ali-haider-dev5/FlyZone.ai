@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BlogRss from "./component/blogRss";
 import { Typewriter } from "../../utils/motion";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
@@ -53,8 +54,10 @@ export default function Home() {
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   );
 
-  const firstRss = sortedRss.length > 0 ? sortedRss[0] : null;
-  const remainingRss = sortedRss.length > 1 ? sortedRss.slice(1) : [];
+  const latestRssPosts = sortedRss.slice(0, 4); // Get top 4
+
+  const firstRss = latestRssPosts[0] || null;
+  const remainingRss = latestRssPosts.slice(1);
 
   return (
     <div>
@@ -152,39 +155,10 @@ export default function Home() {
           </div>
         </div>
       </div> */}
-      <div className="main-hero-section layout-space">
-        <div className="container-xxl d-flex flex-column flex-sm-row gap-2">
-          {firstRss && (
-            <HeroSection to={`/rss-blogs/${firstRss.id}`}>
-              <img src={firstRss.imageUrl || BannerImg2} alt={firstRss.title} />
-              <OverlayContent>
-                <h1>{firstRss.title}</h1>
-                <p>{firstRss.summary}</p>
-              </OverlayContent>
-            </HeroSection>
-          )}
-
-          <HeroSub>
-            {remainingRss.map((item, index) => (
-              <HeroCardLink to={`/rss-blogs/${item.id}`} key={index}>
-                <HeroCards>
-                  <img
-                    src={item.imageUrl || BannerImg2}
-                    alt={item.title}
-                    className="banner-img "
-                  />
-                  <p>{item.title}</p>
-                </HeroCards>
-              </HeroCardLink>
-            ))}
-          </HeroSub>
-        </div>
+      <div className="layout-space">
+        <BlogRss rssList={sortedRss} />
       </div>
-
-      <div>
         <StayHookedOnNextEvents />
-      </div>
-
       <div className="container bg-overlay">
         <div className="container text-center pt-5">
           <h1 className="leaderboard-h1 ">
