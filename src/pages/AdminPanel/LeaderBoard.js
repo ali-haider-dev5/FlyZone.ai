@@ -23,6 +23,15 @@ const LeaderBoard = () => {
     "blue-marlin-cove-championship",
     "blue-marlin-cove-wahoo-open",
     "west-end-meatfish-mania",
+    
+  ];
+    const ActiveBlock = [
+    "blue-marlin-cove-championship",
+    "blue-marlin-cove-wahoo-open",
+    "west-end-meatfish-mania",
+    "Chub Cay Classic 2025",
+    "Chub Cay Open 2025",
+    "Chub Cay Invitational 2025",
   ];
   const optionsDataEvents = optionsData.map((x) => ({
     value: x.slug,
@@ -163,63 +172,75 @@ const LeaderBoard = () => {
                     </td>
                   </tr>
                 ) : (
-                  registeredTeam?.map((record, index) => (
-                    <tr key={index}>
-                      <td>{index + 1}</td>
-                      {selectedOption?.label === "Burunu Boma" ? (
-                        <>
-                          <td>{record?.captain?.boatName || "N/A"}</td>
-                          <td>{record?.captain?.firstName || "N/A"}</td>
-                          <td>{record?.approvedCount || 0}</td>
-                          <td>{record?.disapprovedCount || 0}</td>
-                          <td>
-                            <BiDetail className="fs-3 text-muted" />
-                          </td>
-                        </>
-                      ) : (
-                        <>
-                          {(record?.boatId && (
-                            <td>{record?.boatId?.boatName || "N/A"}</td>
-                          )) || (
-                            <td>
-                              {" "}
-                              {record?.boat_name ||
-                                record?.userId?.boatName ||
-                                "N/A"}
-                            </td>
-                          )}
-                          <td>
-                            {record?.captain_name ||
-                              record?.userId?.firstName ||
-                              "N/A"}
-                          </td>
-                          <td
-                            style={{
-                              cursor: !blockedSlugs.includes(
-                                selectedOption?.value
-                              )
-                                ? "pointer"
-                                : "not-allowed",
-                            }}
-                            onClick={() => {
-                              if (
-                                !blockedSlugs.includes(selectedOption?.value)
-                              ) {
-                                navigate(
-                                  `/admin-dashboard/all/socre/detail`,
-                                  {
-                                    state: { record },
-                                  }
-                                );
-                              }
-                            }}
-                          >
-                            <BiDetail className="fs-3" />
-                          </td>
-                        </>
-                      )}
-                    </tr>
-                  ))
+            registeredTeam?.map((record, index) => {
+  const disabledTournaments = [
+    "Burunu Boma",
+    "Chub Cay Classic 2025",
+    "Chub Cay Open 2025",
+    "Chub Cay Invitational 2025",
+  ];
+  const isDisabled = disabledTournaments.includes(selectedOption?.label);
+
+  return (
+    <tr key={index}>
+      <td>{index + 1}</td>
+
+      {selectedOption?.label === "Burunu Boma" ? (
+        <>
+          <td>{record?.captain?.boatName || "N/A"}</td>
+          <td>{record?.captain?.firstName || "N/A"}</td>
+          <td>{record?.approvedCount || 0}</td>
+          <td>{record?.disapprovedCount || 0}</td>
+          <td>
+            <BiDetail className="fs-3 text-muted" />
+          </td>
+        </>
+      ) : disabledTournaments.includes(selectedOption?.label) ? (
+        <>
+          <td>{record?.captain?.boatName || "N/A"}</td>
+          <td>{record?.captain?.firstName || "N/A"}</td>
+          <td>
+            <BiDetail className="fs-3 text-muted" />
+          </td>
+        </>
+      ) : (
+        <>
+          {(record?.boatId && (
+            <td>{record?.boatId?.boatName || "N/A"}</td>
+          )) || (
+            <td>
+              {record?.boat_name ||
+                record?.userId?.boatName ||
+                "N/A"}
+            </td>
+          )}
+          <td>
+            {record?.captain_name ||
+              record?.userId?.firstName ||
+              "N/A"}
+          </td>
+          <td
+            style={{
+              cursor: isDisabled ? "not-allowed" : "pointer",
+            }}
+            onClick={() => {
+              if (!isDisabled) {
+                navigate(`/admin-dashboard/all/socre/detail`, {
+                  state: { record },
+                });
+              }
+            }}
+          >
+            <BiDetail
+              className={`fs-3 ${isDisabled ? "text-muted" : ""}`}
+            />
+          </td>
+        </>
+      )}
+    </tr>
+  );
+})
+
                 )}
               </tbody>
             </table>

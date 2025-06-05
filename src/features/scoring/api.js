@@ -42,7 +42,7 @@ export const scoringApi = createApi({
     }),
 
     deleteScoring: builder.mutation({
-      query: (id, scoreId) => ({
+      query: ({id, scoreId}) => ({
         url: `/score/remove-event-score/${id}/${scoreId}`,
         method: "DELETE",
       }),
