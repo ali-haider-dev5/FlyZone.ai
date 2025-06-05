@@ -14,12 +14,17 @@ const AllFishScoreDetails = () => {
   const [getScoringById] = useGetScoringByIdMutation();
   const [scoringData, setScoringData] = useState([]);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [scoreRuleData, setScoreRuleData] = useState([]);
   const location = useLocation();
   const { record } = location.state || {};
+
   const getScoringRecord = async (userId, eventId) => {
     try {
       const response = await getScoringById({ captainId: userId, eventId });
-      console.log(response?.data?.eventScore)
+      setScoreRuleData(response?.data?.eventScore);
       if (response?.data?.eventScore) {
         setScoringData(response.data.eventScore.score);
       } else {
@@ -36,11 +41,21 @@ const AllFishScoreDetails = () => {
     }
   }, [record]);
 
+  const handleEditClick = (record) => {
+    setSelectedRecord(record);
+    setIsEditModalOpen(true);
+  };
+
+  const handleDeleteClick = (record) => {
+    setSelectedRecord(record);
+    setIsDeleteModalOpen(true);
+  };
+
   const columns = [
     "No",
-    "Day Number",
     "Boat Name",
     "Captain Name",
+    "Day Number",
     "Fish Type",
     "Point",
     "Action",
@@ -49,19 +64,19 @@ const AllFishScoreDetails = () => {
   const renderRow = (record, index) => (
     <tr key={index}>
       <th scope="row">{index + 1}</th>
-      <td>{record?.Day || "N/A"}</td>
       <td>{record?.boatName || "N/A"}</td>
       <td>{record?.captainName || "N/A"}</td>
+      <td>{record?.Day || "N/A"}</td>
       <td>{record?.fishType || "N/A"}</td>
       <td>{record?.point || "N/A"}</td>
       <td className="image-pointer">
         <div className="d-flex gap-2">
           <FaRegEdit
-            // onClick={() => handleEditClick(record)}
+            onClick={() => handleEditClick(record)}
             className="fs-3 text-success"
           />
           <RiDeleteBin6Line
-            // onClick={() => showDeleteModalHandler(record.id)}
+            onClick={() => handleDeleteClick(record)}
             className="fs-3 text-danger"
           />
         </div>
@@ -83,23 +98,39 @@ const AllFishScoreDetails = () => {
       </div>
       <div className="mt-4">
         <Table columns={columns} data={scoringData} renderRow={renderRow} />
+
+        {/* Add Modal */}
         <AddFishScoringModal
           show={isAddModalOpen}
           onClose={() => setIsAddModalOpen(false)}
-          onSave={() => getScoringRecord(record?._id)}
+          onSave={() =>
+            getScoringRecord(record?.userId?._id, record?.eventId?._id)
+          }
           record={record}
         />
+
+        {/* Edit Modal */}
         <EditFishScoringModal
-          // show={isAddModalOpen}
-          onClose={() => setIsAddModalOpen(false)}
-          // onSave={() => getScoringRecord(record?._id)}
-          record={record}
+          show={isEditModalOpen}
+          onClose={() => setIsEditModalOpen(false)}
+          onSave={() =>
+            getScoringRecord(record?.userId?._id, record?.eventId?._id)
+          }
+          fishDetail={selectedRecord}
+          record = {record}
+            id={scoreRuleData?.id}
+
         />
+
+        {/* Delete Modal */}
         <DeleteFishScore
-          // show={isAddModalOpen}
-          onClose={() => setIsAddModalOpen(false)}
-          // onSave={() => getScoringRecord(record?._id)}
-          record={record}
+          show={isDeleteModalOpen}
+          onClose={() => setIsDeleteModalOpen(false)}
+          scoreId={selectedRecord?.scoreId}
+          id={scoreRuleData?.id}
+          refreshData={() =>
+            getScoringRecord(record?.userId?._id, record?.eventId?._id)
+          }
         />
       </div>
     </div>

@@ -4,42 +4,35 @@ import Modal from "../../../components/Modal";
 import Select from "../../../components/Select";
 import { useUpdateScoringMutation } from "../../../features/scoring/api";
 
-const EditFishScoringModal = ({ show, record, onClose, onSave }) => {
+const EditFishScoringModal = ({ show, fishDetail, record, onClose, id, onSave }) => {
+  const [formData, setFormData] = useState({ fish_type: "", day_number: "" });
   const [loading, setLoading] = useState(false);
   const [updateScore] = useUpdateScoringMutation();
-  const [formData, setFormData] = useState({
-    fish_type: "",
-    day_number: "",
-  });
 
-  // Fish and Day dropdown options
-  const fishOptions =
-    record?.eventId?.scoringRule?.fishRules?.map((fish) => ({
-      label: fish.fishName,
-      value: fish.fishName,
-    })) || [];
+  const scoreRule = record?.eventId?.scoringRule;
+  const fishRules = scoreRule?.fishRules || [];
 
-  const dayOptions =
-    record?.eventId?.eventDays?.map((day, index) => ({
-      label: `Day ${index + 1}`,
-      value: index + 1,
-    })) || [];
+  const fishOptions = fishRules.map(({ fishName }) => ({
+    label: fishName,
+    value: fishName,
+  }));
 
-  // Pre-fill form when modal opens
+  const dayOptions = record?.eventId?.eventDays?.map((_, index) => ({
+    label: `Day ${index + 1}`,
+    value: index + 1,
+  })) || [];
+
   useEffect(() => {
-    if (record) {
+    if (fishDetail) {
       setFormData({
-        fish_type: record?.fishType || "",
-        day_number: record?.Day || "",
+        fish_type: fishDetail?.fishType || "",
+        day_number: fishDetail?.Day || "",
       });
     }
-  }, [record]);
+  }, [fishDetail]);
 
-  const handleSelectChange = (selected, name) => {
-    setFormData((prev) => ({
-      ...prev,
-      [name]: selected.value,
-    }));
+  const handleSelectChange = (selected, field) => {
+    setFormData((prev) => ({ ...prev, [field]: selected.value }));
   };
 
   const handleSubmit = async (e) => {
@@ -47,16 +40,14 @@ const EditFishScoringModal = ({ show, record, onClose, onSave }) => {
     setLoading(true);
 
     try {
-      const selectedFishRule = record?.eventId?.scoringRule?.fishRules?.find(
-        (rule) => rule.fishName === formData.fish_type
-      );
-      const points = selectedFishRule?.points || 0;
+      const selectedFish = fishRules.find(f => f.fishName === formData.fish_type);
+      const points = selectedFish?.points || 0;
 
       const payload = {
         eventId: record?.eventId?._id,
         captainId: record?.userId?._id,
         score: {
-          scoreId: record?.scoreId, // Use existing score ID
+          scoreId: fishDetail?.scoreId,
           fishType: formData.fish_type,
           Day: formData.day_number,
           point: points,
@@ -66,7 +57,8 @@ const EditFishScoringModal = ({ show, record, onClose, onSave }) => {
         },
       };
 
-      const response = await updateScore(payload);
+      const response = await updateScore({ id, payload });
+
       if (response?.data?.success) {
         toast.success("Score updated successfully");
         onSave();
@@ -86,47 +78,19 @@ const EditFishScoringModal = ({ show, record, onClose, onSave }) => {
   return (
     <Modal centered show>
       <div className="py-5">
-        <button className="modal-close" onClick={onClose}>
-          &times;
-        </button>
+        <button className="modal-close" onClick={onClose}>&times;</button>
         <h4 className="textHeading">Edit Fish Score</h4>
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group mb-4">
-            <label>Rule Name</label>
-            <input
-              type="text"
-              value={record?.eventId?.scoringRule?.ruleName || ""}
-              className="w-full p-2 border border-gray-300 rounded-lg bg-gray-100"
-              disabled
-            />
-          </div>
-
-          <div className="form-group mb-4">
-            <label>Scoring Type</label>
-            <input
-              type="text"
-              value={record?.eventId?.scoringRule?.scoringType || ""}
-              className="w-full p-2 border border-gray-300 rounded-lg bg-gray-100"
-              disabled
-            />
-          </div>
-
-          <div className="form-group mb-4">
-            <label>Captain Name</label>
-            <input
-              type="text"
-              value={record?.userId?.firstName || ""}
-              className="w-full p-2 border border-gray-300 rounded-lg bg-gray-100"
-              disabled
-            />
-          </div>
+          <InputField label="Rule Name" value={scoreRule?.ruleName} />
+          <InputField label="Scoring Type" value={scoreRule?.scoringType} />
+          <InputField label="Captain Name" value={record?.userId?.firstName} />
 
           <div className="form-group mb-4">
             <label>Day</label>
             <Select
               options={dayOptions}
-              value={dayOptions.find((opt) => opt.value === formData.day_number)}
+              value={dayOptions.find((d) => d.value === Number(formData.day_number))}
               onChange={(selected) => handleSelectChange(selected, "day_number")}
               placeholder="Select Day"
             />
@@ -136,18 +100,13 @@ const EditFishScoringModal = ({ show, record, onClose, onSave }) => {
             <label>Fish Type</label>
             <Select
               options={fishOptions}
-              value={fishOptions.find((opt) => opt.value === formData.fish_type)}
+              value={fishOptions.find((f) => f.value === formData.fish_type)}
               onChange={(selected) => handleSelectChange(selected, "fish_type")}
               placeholder="Select Fish Type"
             />
             {formData.fish_type && (
               <p className="text-sm text-gray-600 mt-2">
-                {
-                  record?.eventId?.scoringRule?.fishRules?.find(
-                    (rule) => rule.fishName === formData.fish_type
-                  )?.points
-                }{" "}
-                points for selected fish
+                {fishRules.find(f => f.fishName === formData.fish_type)?.points || 0} points for selected fish
               </p>
             )}
           </div>
@@ -163,5 +122,17 @@ const EditFishScoringModal = ({ show, record, onClose, onSave }) => {
     </Modal>
   );
 };
+
+const InputField = ({ label, value }) => (
+  <div className="form-group mb-4">
+    <label>{label}</label>
+    <input
+      type="text"
+      value={value || ""}
+      className="w-full p-2 border border-gray-300 rounded-lg bg-gray-100"
+      disabled
+    />
+  </div>
+);
 
 export default EditFishScoringModal;
