@@ -33,6 +33,9 @@ const LeaderboardTable = ({
                 ? "leader-board-dates "
                 : "leader-board-dates-full"
             }`}
+            style={{
+              width: `${100 / tabs.length}%`,
+            }}
             onClick={() => setActiveTab(tab.key)}
           >
             {tab.label}

@@ -11,6 +11,9 @@ import { TournamentProvider } from "../../components/TourementContext/tourmentCo
 import BurunuBoma from "../../components/LeaderBoard/BurunuBoma";
 import WestEndMeatfishMania from "../../components/LeaderBoard/WestEndMeatfishMania";
 import { Helmet } from "react-helmet";
+import { BrunuBomaregisteredTeams } from "../../utils/BrunuBomaDummyData";
+import DynamicLeaderboard from "../../components/LeaderBoard/DynamicLeaderBoard";
+
 const LeaderBoard = ({
   show,
   label,
@@ -25,33 +28,17 @@ const LeaderBoard = ({
   const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
   const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
     useState([]);
-  const [Burunu, setBurunu] = useState([]);
-  const [WestEndMeat, setWestEndMeat] = useState([]);
   const [loading, setLoading] = useState(false);
   const [chatSection, setChatSection] = useState(defaultChatState);
+  const [tournamentId, setTournamentId] = useState(defaultChatState);
+
   const [optionsData, setOptionsData] = useState([]);
+
   const optionsDataEvents = optionsData.map((x) => ({
     value: x.slug,
     label: x.name,
     id: x.id,
   }));
-  const getTournamentRecord = async (id) => {
-    setLoading(true);
-    try {
-      const response = await EventId(id);
-      const captains = response?.data?.registeredTeams;
-      if (response?.data?.eventSlug === "burunu-boma") {
-        setBurunu(captains);
-      }
-      if (response?.data?.eventSlug === "west-end-meatfish-mania") {
-        setWestEndMeat(captains);
-      }
-    } catch (err) {
-      console.log("Error : ", err);
-    }
-
-    setLoading(false);
-  };
 
   const AllTournamentEventsRecord = async () => {
     setLoading(true);
@@ -68,7 +55,6 @@ const LeaderBoard = ({
           (event) => !blockedSlugs.includes(event.slug)
         );
 
-        // Sort by date descending (latest first)
         const sortedEvents = filteredEvents.sort(
           (a, b) => new Date(b.startDate) - new Date(a.startDate)
         );
@@ -83,7 +69,7 @@ const LeaderBoard = ({
             id: latestEvent.id,
           });
           setTournament(latestEvent.slug);
-          getTournamentRecord(latestEvent.id);
+          setTournamentId(latestEvent.id);
         }
       }
     } catch (err) {
@@ -96,7 +82,7 @@ const LeaderBoard = ({
   const handleDropdownChange = (selected) => {
     setSelectedOption(selected);
     setTournament(selected.value);
-    getTournamentRecord(selected?.id);
+    setTournamentId(selected.id);
   };
 
   useEffect(() => {
@@ -161,57 +147,68 @@ const LeaderBoard = ({
                   </div>
                 </div>
               ) : (
-                <>
-                  {tournament === "blue-marlin-cove-wahoo-open" && (
-                    <WahooOpenLeaderBoard
-                      blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
-                    />
-                  )}
-                  {tournament === "blue-marlin-cove-championship" && (
-                    <ChampionshipLeaderBoard
-                      blueMarlineChampionSip={blueMarlineCoveChampionship}
-                    />
-                  )}
-                  {tournament === "chub-cay-classic-2025" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <ChubClayClassicLeaderBoard pageType={pageType} />
-                      </div>
-                    </div>
-                  )}
-                  {tournament === "chub-cay-open-2025" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <ChubClayOpen pageType={pageType} />
-                      </div>
-                    </div>
-                  )}
-                  {tournament === "chub-cay-invitational-2025" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <ChubClayInvitational pageType={pageType} />
-                      </div>
-                    </div>
-                  )}
-                  {tournament === "burunu-boma" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <BurunuBoma event={Burunu} pageType={pageType} />
-                      </div>
-                    </div>
-                  )}
-
-                  {tournament === "west-end-meatfish-mania" && (
-                    <div className="d-flex flex-column flex-lg-row gap-4">
-                      <div className="left-leadberboard">
-                        <WestEndMeatfishMania
-                          event={WestEndMeat}
-                          pageType={pageType}
+                (() => {
+                  switch (tournament) {
+                    case "blue-marlin-cove-wahoo-open":
+                      return (
+                        <WahooOpenLeaderBoard
+                          blueMarlineCovewahooOpen={blueMarlineCoveWahooOpen}
                         />
-                      </div>
-                    </div>
-                  )}
-                </>
+                      );
+                    case "blue-marlin-cove-championship":
+                      return (
+                        <ChampionshipLeaderBoard
+                          blueMarlineChampionSip={blueMarlineCoveChampionship}
+                        />
+                      );
+                    case "chub-cay-classic-2025":
+                      return (
+                        <div className="d-flex flex-column flex-lg-row gap-4">
+                          <div className="left-leadberboard">
+                            <ChubClayClassicLeaderBoard pageType={pageType} />
+                          </div>
+                        </div>
+                      );
+                    case "chub-cay-open-2025":
+                      return (
+                        <div className="d-flex flex-column flex-lg-row gap-4">
+                          <div className="left-leadberboard">
+                            <ChubClayOpen pageType={pageType} />
+                          </div>
+                        </div>
+                      );
+                    case "chub-cay-invitational-2025":
+                      return (
+                        <div className="d-flex flex-column flex-lg-row gap-4">
+                          <div className="left-leadberboard">
+                            <ChubClayInvitational pageType={pageType} />
+                          </div>
+                        </div>
+                      );
+                    case "burunu-boma":
+                      return (
+                        <div className="d-flex flex-column flex-lg-row gap-4">
+                          <div className="left-leadberboard">
+                            <BurunuBoma
+                              event={BrunuBomaregisteredTeams}
+                              pageType={pageType}
+                            />
+                          </div>
+                        </div>
+                      );
+                    default:
+                      return (
+                        <div className="d-flex flex-column flex-lg-row gap-4">
+                          <div className="left-leadberboard">
+                            <DynamicLeaderboard
+                              tournamentId={tournamentId}
+                              pageType={pageType}
+                            />
+                          </div>
+                        </div>
+                      );
+                  }
+                })()
               )}
             </div>
           </section>
