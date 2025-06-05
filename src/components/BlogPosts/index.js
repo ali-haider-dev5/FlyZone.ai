@@ -102,18 +102,18 @@ function BlogPosts() {
       <div className="d-flex flex-column flex-md-row justify-content-between align-content-center gap-2">
         {firstPost && (
           <BlogMainPostsWrapper
-            onClick={() => navigate(`/blogs/${firstPost.id}`)}
+            onClick={() => navigate(`/blogs/${firstPost?.id}`)}
           >
-            <CategoryWrapper>{firstPost.category}</CategoryWrapper>
+            <CategoryWrapper>{firstPost?.category}</CategoryWrapper>
             <MainImageWrapper>
-              <img src={firstPost.titlePhotoUrl} alt="Blog Post" />
+              <img src={firstPost?.titlePhotoUrl} alt="Blog Post" />
             </MainImageWrapper>
             <div>
-              <HeadlineWrapper>{firstPost.heading}</HeadlineWrapper>
+              <HeadlineWrapper>{firstPost?.heading}</HeadlineWrapper>
               <ParagraphWrapper
                 lineClamp={3}
                 dangerouslySetInnerHTML={{
-                  __html: firstPost.descriptionHtml,
+                  __html: firstPost?.descriptionHtml,
                 }}
               />
             </div>
@@ -143,7 +143,7 @@ function BlogPosts() {
             <BlogSideCard
               key={post.id || index}
               category={post.category}
-              image={post.titlePhotoUrl}
+              image={post?.titlePhotoUrl}
               headline={post.heading}
               descriptionHtml={post.descriptionHtml}
               profileImg={post.user.imageUrl}

@@ -75,7 +75,7 @@ const handleConfirmDelete = async () => {
               <BlogCards
                 key={blog.id || index}
                 category={blog.category || "Uncategorized"}
-                image={blog.titlePhotoUrl || BlogPostImg}
+                image={blog?.titlePhotoUrl || BlogPostImg}
                 headline={blog.heading || "Untitled"}
                 // descriptionHtml={blog.descriptionHtml}
                 paragraph={blog.shortDescription || ""}
