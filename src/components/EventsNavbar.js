@@ -20,7 +20,7 @@ const EventsNavbar = () => {
       return `/west-end-meat-fish/register/${event.id}`;
     }
 
-    return `/register`;
+    return `/register/${event.id}`;
   })();
 
   const tabs = [
@@ -54,7 +54,10 @@ const EventsNavbar = () => {
     .filter((key) => !standardFields.has(key))
     .map((key) => ({
       path: `${base}/${key.toLowerCase()}`,
-      label: t(key),
+         label: t(key
+      .replace(/([a-z])([A-Z])/g, '$1 $2') // Adds space between camel case
+      .replace(/^./, (char) => char.toUpperCase()) // Capitalizes the first letter
+    ),
     }));
 
   if (event?.optionalFields?.length > 0) {

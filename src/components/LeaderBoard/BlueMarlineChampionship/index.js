@@ -73,7 +73,6 @@ const ChampionshipLeaderBoard = ({ blueMarlineChampionSip }) => {
 
       const sortedWahooOpen = dataSortingAndCalculatiing(wahooOpen);
       setWahooOpenData(sortedWahooOpen);
-      console.log(wahooOpen);
     }
 
     setTotalCalcutta({

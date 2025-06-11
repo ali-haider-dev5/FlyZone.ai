@@ -1,6 +1,5 @@
 import Avatar from "react-avatar";
 export default function ForumDetail({ comments, user }) {
-  console.log(comments,"comments")
   return (
     <>
       <div className="container layout-space">

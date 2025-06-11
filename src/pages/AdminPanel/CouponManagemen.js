@@ -105,7 +105,6 @@ const InvoiceManagement = () => {
       }
       setIsLoading(null);
     } catch (err) {
-      console.log("Error updating invoice:", err);
       toast.error("Failed to update invoice.");
     }
     setClickCouponButton(false)

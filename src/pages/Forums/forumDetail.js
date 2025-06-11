@@ -771,11 +771,6 @@ export default function ForumDetail() {
                                                   replyId
                                                 ) => {
                                                   if (liked) {
-                                                    console.log(
-                                                      commentId,
-                                                      replyId,
-                                                      "commentId, replyId"
-                                                    );
                                                     likeComment(
                                                       commentId,
                                                       replyId

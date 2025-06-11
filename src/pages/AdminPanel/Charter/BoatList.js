@@ -24,7 +24,6 @@ const BoatList = ({ boats, onSeeDetails, listType }) => {
       </div>
     );
   }
-
   return (
     <div className="d-flex flex-column">
       <div className="charter-your-boat-card d-flex flex-column justify-content-center">
@@ -36,13 +35,12 @@ const BoatList = ({ boats, onSeeDetails, listType }) => {
             if (listType === "tournament") {
               boatDetails = entry.boat;
               boatDisplayName = boatDetails?.boat;
-              boatDisplayImages = boatDetails?.images;
+              boatDisplayImages = boatDetails?.images[0];
             } else {
               boatDetails = entry;
               boatDisplayName = boatDetails?.boatName || "N/A";
               boatDisplayImages = boatDetails?.images[0] || [];
             }
-
             const statusValue = entry.status;
             const mainImage = boatDisplayImages;
 
@@ -51,7 +49,7 @@ const BoatList = ({ boats, onSeeDetails, listType }) => {
                 <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-4">
                   <div className="charter-your-boat-img-card">
                     {mainImage ? (
-                      <img src={mainImage} alt={boatDisplayName} />
+                      <img src={mainImage} />
                     ) : (
                       <div className="no-image-placeholder">No Image</div>
                     )}

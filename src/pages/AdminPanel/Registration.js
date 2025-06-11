@@ -18,7 +18,6 @@ const Registration = () => {
   const handleModel = (row) => {
     setShowModal(true);
     setSelectedRow(row);
-    console.log(row);
   };
 
   useEffect(() => {
@@ -58,7 +57,6 @@ const Registration = () => {
       }
       setIsLoading(false);
     } catch (err) {
-      console.log(err);
       setIsLoading(false);
     }
   };

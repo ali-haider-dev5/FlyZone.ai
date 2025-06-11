@@ -71,7 +71,6 @@ export default function TeamMembers() {
     try {
       const response = await addMember({ data: payload, token });
       if (response?.data?.success) {
-        console.log(response.data);
         toast.success(response.data.message);
         addMembersToTeam(response.data.teamMembers);
         setSelectedOptions([]);

@@ -47,7 +47,6 @@ const Information = () => {
 
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Failed to load tournament info.</div>;
-  console.log("Fetched tournament data:", tournamentData);
   return (
     <div>
       <Helmet>

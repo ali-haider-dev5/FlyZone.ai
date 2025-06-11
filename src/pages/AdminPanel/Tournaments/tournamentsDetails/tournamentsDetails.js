@@ -29,9 +29,7 @@ const TournamentsDetails = () => {
   const getTournamentCategoryRecord = async () => {
     try {
       const response = await GetTournamentCategory(tournamentId);
-      console.log("tournament category", response);
       if (response) {
-        console.log(response, "response");
         setShowTournamentCategory(response.data);
       } else {
         toast.error("Failed to fetch tournaments.");

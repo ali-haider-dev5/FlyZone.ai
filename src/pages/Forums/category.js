@@ -19,7 +19,6 @@ export default function Category() {
     setLoading(true);
     try {
       const response = await GetCategoryById(id);
-      console.log(response,"response")
       const categoryData = response?.data || {};
       setCategories(categoryData);
       if (categoryData?.sub_categories?.length > 0) {
@@ -38,7 +37,6 @@ export default function Category() {
         const response = await GetThreadById(subCategory.id);
         threadData[subCategory.id] = response?.data?.data?.threads?.length || 0;
       } catch (error) {
-        console.log(`Error fetching threads for ${subCategory.id}:`, error);
         threadData[subCategory.id] = 0;
       }
     }

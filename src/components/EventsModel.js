@@ -41,11 +41,9 @@ export default function EventsModal({ event, onClose }) {
   const [eventdata, setEventData] = useState(null);
   const [getEvents] = useCreateTournamentCategoryForAdminMutation();
 
-  console.log("");
   const fetchEvents = async () => {
     try {
       const response = await getEvents(event.id);
-      console.log("events", response);
       if (response?.data?.events) {
         setEventData(response.data.events);
       }
