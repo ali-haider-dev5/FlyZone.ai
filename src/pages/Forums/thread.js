@@ -71,7 +71,6 @@ const Thread = ({ threadId = "6812a671777e8aa1b9d339bc" }) => {
       setNewComment("");
     }
   };
-  console.log(comments,"comments")
   return (
     <div className="thread-container">
       <h2>Thread: {threadId}</h2>

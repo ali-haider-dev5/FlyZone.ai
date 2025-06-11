@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { FaThumbsUp, FaRegThumbsUp } from "react-icons/fa"; // Thumbs icons
 const LikedButton = ({ commentId, replyId, isLiked, initialCount, onLikeToggle }) => {
-  console.log(initialCount,"initialCount")
   const [liked, setLiked] = useState(isLiked);
   const [likeCount, setLikeCount] = useState(initialCount);
 

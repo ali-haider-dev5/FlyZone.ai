@@ -26,7 +26,6 @@ const DailyAggregate = ({ day_1_data, day_2_data, totalAmount }) => {
 
       if (day_2_data.length > 0) {
         const getRecord = recordFinalizing(day_2_data, 2, secondPrize);
-        console.log("getRecord - 2: ", getRecord);
         heavistEachDayRecord[2] = getRecord[0];
         heavistEachDayRecord[3] = getRecord[1];
       }

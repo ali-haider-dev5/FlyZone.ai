@@ -108,7 +108,6 @@ export default function SubCategoryTable() {
         mediaUrl: uploadImageUrl,
         mediaType: "image",
       };
-      console.log(payload, "payload");
       // const formData = convertToFormData(payload);
       const response = await createThread(payload).unwrap();
 
@@ -163,7 +162,6 @@ export default function SubCategoryTable() {
     };
     checkLoginStatus();
   }, []); 
-  console.log(categories,"categories")
 
   return (
     <>

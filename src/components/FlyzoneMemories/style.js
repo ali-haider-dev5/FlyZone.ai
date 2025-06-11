@@ -1,5 +1,5 @@
 import Styled, { styled } from "styled-components";
-export const FlyzoneMemoriesWrpper = Styled.div`
+export const FlyZoneMemoriesWrapper = Styled.div`
  .flyzone-memories{
   padding: 40px;
  }

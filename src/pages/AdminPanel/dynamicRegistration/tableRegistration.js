@@ -24,7 +24,6 @@ const TableRegistration = ({ tournamentId, name }) => {
     useGetAllTournamentRegistrationMutation();
 
   const isRegistrationsRoute = location.pathname === "/registrations";
-
   const getTournamentRecord = async () => {
     if (name === "wahoo") {
       setRegisteredTeam(
@@ -48,7 +47,6 @@ const TableRegistration = ({ tournamentId, name }) => {
       try {
         const response = await GetAllRegisterTournament(tournamentId);
         if (response?.data) {
-          console.log(response?.data?.registrations);
           setRegisteredTeam(response?.data.registrations);
         }
       } catch (err) {
@@ -133,7 +131,6 @@ const TableRegistration = ({ tournamentId, name }) => {
       </tr>
     );
   };
-
   return (
     <>
       <ToastContainer />

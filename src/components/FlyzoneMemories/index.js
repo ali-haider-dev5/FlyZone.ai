@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FlyzoneMemoriesWrpper, CommentWrpper } from "./style";
+import { FlyZoneMemoriesWrapper, CommentWrpper } from "./style";
 import Select from "../../components/Select";
 import {
   useGetSocialEventsMutation,
@@ -117,7 +117,6 @@ export default function FlyzoneMemories() {
         data: { userId, comment: newComment.trim() },
       });
       const { data } = response;
-      console.log(data);
       if (data.success) {
         const updatedComments = data?.socialEvent?.comments;
         setMemories((ms) =>
@@ -148,7 +147,7 @@ export default function FlyzoneMemories() {
   };
 
   return (
-    <FlyzoneMemoriesWrpper>
+    <FlyZoneMemoriesWrapper>
       <div className="flyzone-memories">
         <div className="container-xxl d-flex flex-column justify-content-center align-items-center">
           <div className="d-flex flex-column flex-lg-row w-100 justify-content-between  ">
@@ -316,6 +315,6 @@ export default function FlyzoneMemories() {
           )}
         </Modal.Body>
       </Modal>
-    </FlyzoneMemoriesWrpper>
+    </FlyZoneMemoriesWrapper>
   );
 }

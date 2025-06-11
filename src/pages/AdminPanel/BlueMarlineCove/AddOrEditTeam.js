@@ -216,7 +216,6 @@ const AddOrEditTeamModal = ({ show, onClose, onSave, record }) => {
         }
       }
     } catch (error) {
-      console.log(error);
       toast.error("Something went wrong.");
     }
     setLoading(false);

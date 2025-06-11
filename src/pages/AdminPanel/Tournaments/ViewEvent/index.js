@@ -582,9 +582,6 @@ const Index = () => {
     label: score.ruleName,
     value: score._id,
   }));
-
-  console.log("scoring data", scoringData);
-  console.log("selected Rule", selectedRule);
   return (
     <AddEventWrapper>
       <ToastContainer />

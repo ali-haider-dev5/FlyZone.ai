@@ -194,10 +194,6 @@ const ChubClayClassicLeaderBoard = ({ pageType = "full" }) => {
     { Header: "Total score", accessor: "total_score" },
   ];
 
-  useEffect(() => {
-    console.log("pageType in chub cay classic is:", pageType);
-  }, []);
-
   return (
     <LeaderboardTable
       tabs={[

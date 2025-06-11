@@ -100,8 +100,7 @@ const SocketProvider = ({ children }) => {
       deleteComment: (commentId, replyId = null) => {
         socket?.emit("DELETE_COMMENT", { commentId, replyId });
       },
-        likeComment: (commentId, replyId = null) => {
-          console.log(commentId, replyId,"commentId, replyId")
+      likeComment: (commentId, replyId = null) => {
         socket?.emit("ADD_COMMENT_LIKE", { commentId, replyId });
       },
       onThreadComments: (callback) => {

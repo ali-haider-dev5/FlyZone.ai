@@ -70,7 +70,6 @@ export const MemoryCard = ({
 
     const encodedUrl = encodeURIComponent(image);
 
-    console.log(encodedUrl);
     let shareUrl = "";
 
     switch (platform) {

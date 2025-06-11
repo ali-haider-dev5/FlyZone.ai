@@ -12,7 +12,6 @@ import "react-toastify/dist/ReactToastify.css";
 import "../../../assets/css/login.css";
 
 const EditModal = ({ show, onClose, data, refreshData }) => {
-  console.log(data,"data in edit modal")
     const dispatch = useDispatch();
     const schema = getValidationSchema("tournamentEdit");
     const { register, handleSubmit, setValue, reset, formState: { errors } } = useForm({
@@ -69,7 +68,6 @@ const EditModal = ({ show, onClose, data, refreshData }) => {
     };
 
     const onError = (formErrors) => {
-        console.log("Validation Errors:", formErrors);
         toast.error("Please fix form validation errors.");
     };
 

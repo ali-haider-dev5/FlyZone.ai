@@ -40,15 +40,6 @@ const Tournaments = () => {
   const TournamentCard = ({ image, name, description, navigateTo, id }) => (
     <div className="col-lg-4 col-md-6 d-flex">
       <span className="position-relative tournament-box">
-        <div
-          className="delete-icon position-absolute"
-          onClick={() => {
-            setDeleteTournament(true);
-            setDeleteTournamentId(id);
-          }}
-        >
-          <IoTrashOutline />
-        </div>
         <div>
           <img src={image} alt="tournament" />
           <h2>{name}</h2>
@@ -65,7 +56,6 @@ const Tournaments = () => {
 
   const onSubmit = async (data) => {
     try {
-      console.log(uploadedImageUrl);
       const updatedData = {
         ...data,
         imageURL: imageUrl,

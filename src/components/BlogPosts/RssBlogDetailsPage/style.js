@@ -3,13 +3,13 @@ import Styled from "styled-components";
 export const BlogDetailMainPostsWrapper = Styled.div`
 width:100%;
 margin: 8px 0px;
-
+text-align:center;
  
-img{
+/* img{
 width: 100%;
 height: 100%;
 object-fit: contain;
-}
+} */
 
 `;
 
@@ -60,7 +60,6 @@ export const HeadlineWrapper = Styled.div`
 font-size: 24px;
 font-weight: 600;
 color: #101010;
-padding: 10px;
 
 `;
 
@@ -78,7 +77,6 @@ color: #383838;
 `;
 
 export const ParagraphWrapper = Styled.div`
-width: 70%;
 font-size: 17px;
 font-weight: 400;
 color: #6E6E6E;

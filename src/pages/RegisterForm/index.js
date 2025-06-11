@@ -20,9 +20,6 @@ const Register = () => {
   const eventFromState = location.state?.event;
 
   const event = useEvent()?.event || eventFromState;
-
-  console.log("event", event);
-
   const isRegistrationClosed =
     event?.endDate && new Date(event.endDate) < new Date();
 

@@ -13,7 +13,6 @@ export const RegisterMeatFishApi = createApi({
     }),
     UpdateRegisterUser: builder.mutation({
       query: ({ userId, data }) => {
-        console.log("Update payload:", { userId, data });
         return {
           url: `/user/update?userId=${userId}`,
           method: "PUT",

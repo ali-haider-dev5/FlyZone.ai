@@ -117,14 +117,6 @@ const refetchAvailabilityData = () => {
   const renderBoatCard = (boatObject, idx) => (
     <div key={boatObject.id || idx}>
       <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-2">
-        {checkType === "pending" && (
-          <div
-            className="delete-icon position-absolute cursor-pointer"
-            onClick={() => handleDelete(boatObject.id)}
-          >
-            <IoTrashOutline />
-          </div>
-        )}
         <div className="charter-your-boat-img-card">
           <img src={boatObject.images[0]} alt="Boat" />
         </div>

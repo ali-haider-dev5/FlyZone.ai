@@ -56,8 +56,6 @@ const CreateBlogPage = () => {
           ? relativeUrl
           : `${baseUrl}${relativeUrl}`;
 
-        console.log("✅ Uploaded image URL:", fullUrl);
-
         return {
           default: fullUrl,
         };

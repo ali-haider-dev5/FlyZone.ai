@@ -2,7 +2,6 @@ import React from "react";
 import { InputWrapper } from "../../../../pages/AdminPanel/Tournaments/AddEvent/style";
 import ModalInformation from "../../../../components/Modal";
 const BoatInformation = ({ show, eventDetail,handleClose }) => {
-  console.log(eventDetail,"eventDetail")
   const InputField = ({
     label,
     type = "text",
