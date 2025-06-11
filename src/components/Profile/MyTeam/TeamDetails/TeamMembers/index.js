@@ -6,7 +6,6 @@ import Modal from "../../../../../components/Modal";
 import { useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
 import {
-  useAddMemeberMutation,
   useGetAllUserMutation,
   useDeleteMemeberMutation,
 } from "../../../../../features/user/api";
@@ -14,6 +13,10 @@ import Select from "../../../../../components/Select";
 import Button from "../../../../../components/Button";
 import Avatar from "react-avatar";
 import { IoTrashOutline } from "react-icons/io5";
+import {
+  useAddTeamMemebersForTournamentMutation,
+  useRemoveTeamMemebersForTournamentMutation,
+} from "../../../../../features/Registration/api";
 
 export default function TeamMembers() {
   const userId = useSelector((state) => state?.user?.user?.id);
@@ -22,7 +25,8 @@ export default function TeamMembers() {
   const [copied, setCopied] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [users, setUsers] = useState([]);
-  const [addMember] = useAddMemeberMutation();
+  const [addTeamMembers] = useAddTeamMemebersForTournamentMutation();
+  const [removeTeamMembers] = useRemoveTeamMemebersForTournamentMutation();
   const [getAllUsers] = useGetAllUserMutation();
   const [deleteMember] = useDeleteMemeberMutation();
   const openModal = () => setIsModalVisible(true);
@@ -62,17 +66,15 @@ export default function TeamMembers() {
       return;
     }
 
-    const payload = {
-      eventId: selectedTeamData.eventId,
-      captainId: selectedTeamData?.scoringDetails?.userId,
-      teamMemberIds: memberIds,
-    };
-
     try {
-      const response = await addMember({ data: payload, token });
-      if (response?.data?.success) {
-        toast.success(response.data.message);
-        addMembersToTeam(response.data.teamMembers);
+      const response = await addTeamMembers({
+        eventId: selectedTeamData.id,
+        memberIds: memberIds,
+      }).unwrap();
+
+      if (response?.success) {
+        toast.success(response.message);
+        addMembersToTeam(response.registration.teamMembers);
         setSelectedOptions([]);
         closeModal();
       } else {
@@ -80,9 +82,9 @@ export default function TeamMembers() {
       }
     } catch (error) {
       console.error("Add member error:", error);
+      toast.error("Something went wrong while adding members.");
     }
   };
-
   const handleCopy = () => {
     navigator.clipboard.writeText(inviteLink);
     setCopied(true);
@@ -92,21 +94,20 @@ export default function TeamMembers() {
 
   const handleDelete = async (id) => {
     try {
-      const data = {
-        eventId: selectedTeamData.eventId,
-        captainId: selectedTeamData?.scoringDetails?.userId,
+      const response = await removeTeamMembers({
+        eventId: selectedTeamData.id,
         teamMemberId: id,
-      };
-      const response = await deleteMember({ data, token });
-      if (response?.data?.success) {
-        toast.success(response.data.message);
+      }).unwrap();
+
+      if (response?.success) {
+        toast.success(response.message);
         removeMemberFromTeam(id);
       } else {
-        toast.error("Failed to Delete members.");
+        toast.error("Failed to delete member.");
       }
     } catch (err) {
       console.error(err);
-      toast.error("Error deleting members!");
+      toast.error("Error deleting member!");
     }
   };
   useEffect(() => {
@@ -177,7 +178,7 @@ export default function TeamMembers() {
                   {selectedTeamData?.role === "captain" && (
                     <div
                       className="delete-icon position-absolute cursor-pointer"
-                      onClick={() => handleDelete(member.id)}
+                      onClick={() => handleDelete(member._id)}
                     >
                       <IoTrashOutline />
                     </div>

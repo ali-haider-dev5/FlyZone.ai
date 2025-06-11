@@ -12,12 +12,13 @@ const DynamicLeaderboard = ({ tournamentId, pageType = "full" }) => {
   const [days, setDays] = useState([]);
   const [showAll, setShowAll] = useState(false);
 
-
   useEffect(() => {
     const getScores = async () => {
       try {
         if (tournamentId) {
           const res = await fetchScores({ eventId: tournamentId });
+
+          // console.log("response for scores", res);
 
           const scores = res?.data?.eventScores || [];
 
