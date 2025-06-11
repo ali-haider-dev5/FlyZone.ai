@@ -19,13 +19,14 @@ const LeaderBoard = () => {
   const [getAllRegisterTournament] =
     useGetAlldynamicRegisterTournamentMutation();
   const navigate = useNavigate();
+
   const blockedSlugs = [
     "blue-marlin-cove-championship",
     "blue-marlin-cove-wahoo-open",
     "west-end-meatfish-mania",
-    
   ];
-    const ActiveBlock = [
+
+  const ActiveBlock = [
     "blue-marlin-cove-championship",
     "blue-marlin-cove-wahoo-open",
     "west-end-meatfish-mania",
@@ -33,6 +34,7 @@ const LeaderBoard = () => {
     "Chub Cay Open 2025",
     "Chub Cay Invitational 2025",
   ];
+
   const optionsDataEvents = optionsData.map((x) => ({
     value: x.slug,
     label: x.name,
@@ -51,7 +53,7 @@ const LeaderBoard = () => {
 
         const sortedEvents = [...filteredEvents].sort(
           (a, b) => new Date(a.endDate) - new Date(b.endDate)
-        );
+        ); 
 
         setOptionsData(sortedEvents);
 
@@ -77,6 +79,7 @@ const LeaderBoard = () => {
   const getTournamentRecord = async (selected) => {
     if (!selected) return;
     setLoading(true);
+
     try {
       const { label, id } = selected;
       if (
@@ -89,6 +92,7 @@ const LeaderBoard = () => {
         const filteredData = registerDummyData.filter(
           (item) => item.tournament_category === label
         );
+
         setRegisteredTeam(filteredData);
         return;
       }
@@ -173,12 +177,14 @@ const LeaderBoard = () => {
                   </tr>
                 ) : (
             registeredTeam?.map((record, index) => {
+
   const disabledTournaments = [
     "Burunu Boma",
     "Chub Cay Classic 2025",
     "Chub Cay Open 2025",
     "Chub Cay Invitational 2025",
   ];
+
   const isDisabled = disabledTournaments.includes(selectedOption?.label);
 
   return (
@@ -187,7 +193,7 @@ const LeaderBoard = () => {
 
       {selectedOption?.label === "Burunu Boma" ? (
         <>
-          <td>{record?.captain?.boatName || "N/A"}</td>
+          <td>{record?.captain?.boatName  || "N/A"}</td>
           <td>{record?.captain?.firstName || "N/A"}</td>
           <td>{record?.approvedCount || 0}</td>
           <td>{record?.disapprovedCount || 0}</td>
@@ -197,8 +203,8 @@ const LeaderBoard = () => {
         </>
       ) : disabledTournaments.includes(selectedOption?.label) ? (
         <>
-          <td>{record?.captain?.boatName || "N/A"}</td>
-          <td>{record?.captain?.firstName || "N/A"}</td>
+          <td>{record?.captain?.boatName || record?.boat_name || "N/A"}</td>
+          <td>{record?.captain?.firstName || record?.captain_name || "N/A"}</td>
           <td>
             <BiDetail className="fs-3 text-muted" />
           </td>

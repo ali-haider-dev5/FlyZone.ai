@@ -22,6 +22,7 @@ const LatestNewsAndBlogs = ({ rssList }) => {
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   );
 
+
   const firstPost = blogPosts[0];
   const sidePosts = blogPosts.slice(1, 3);
   return (
@@ -36,16 +37,16 @@ const LatestNewsAndBlogs = ({ rssList }) => {
           <div className="col-lg-6 col-md-6">
             {rssList?.map((blog) => (
               <div key={blog.id} className="blog-item">
-                <div className="d-flex gap-2 align-items-center mb-2">
+                {/* <div className="d-flex gap-2 align-items-center mb-2">
                   <span className="dotted" />
                   <span className="blog-category">
                     {blog?.category || "Category Here"}
                   </span>
-                </div>
+                </div> */}
                 <div className="blog-title-arrow">
                   <h3 className="blog-title">{blog?.description}</h3>
                   <span>
-                    <HeroCardLink target="_blank" to={`/rss-blogs/${blog.id}`}>
+                    <HeroCardLink target="_blank" to={`/rss-blogs/${blog.slug}`}>
                       <GoArrowUpRight />
                     </HeroCardLink>
                   </span>

@@ -17,6 +17,7 @@ import { BlogPostSideCardWrapper, SideImageWrapper } from "../style";
 import {
   useGetAllRSSMutation,
   useGetRSSByIdMutation,
+  useGetRssBlogBySlugMutation
 } from "../../../features/blog/api";
 
 const Loader = () => (
@@ -34,7 +35,7 @@ const RssBlogDetailPage = () => {
   const [rssBlogDetail, setRssBlogDetail] = useState(null);
 
   const [getAllRSS, { isLoading: isAllRssLoading }] = useGetAllRSSMutation();
-  const [getRSSById, { isLoading: isDetailLoading }] = useGetRSSByIdMutation();
+  const [getRssBlogBySlug, { isLoading: isSlugLoading }] = useGetRssBlogBySlugMutation();
 
   useEffect(() => {
     const fetchAllRss = async () => {
@@ -52,7 +53,7 @@ const RssBlogDetailPage = () => {
   useEffect(() => {
     const fetchBlogDetail = async () => {
       try {
-        const response = await getRSSById(id).unwrap();
+        const response = await getRssBlogBySlug(id).unwrap();
         setRssBlogDetail(response?.rssField || null);
       } catch (error) {
         console.error("Error fetching blog detail:", error);
@@ -60,12 +61,12 @@ const RssBlogDetailPage = () => {
     };
 
     if (id) fetchBlogDetail();
-  }, [id, getRSSById]);
+  }, [id, getRssBlogBySlug]);
 
   const filteredBlogs = allRssBlogs.filter(
     (blog) => String(blog.id) !== String(id)
   );
-  if (isAllRssLoading || isDetailLoading || !rssBlogDetail) return <Loader />;
+  if (isAllRssLoading || isSlugLoading || !rssBlogDetail) return <Loader />;
 
   return (
     <div className="service-page py-5">

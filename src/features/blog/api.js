@@ -49,6 +49,12 @@ export const blogApi = createApi({
         method: "GET",
       }),
     }),
+    getRssBlogBySlug: builder.mutation({
+      query: (slug) => ({
+        url: `/blog/get-rss-field/slug/${slug}`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -60,4 +66,5 @@ export const {
   useDeleteBlogMutation,
   useGetAllRSSMutation,
   useGetRSSByIdMutation,
+  useGetRssBlogBySlugMutation,
 } = blogApi;
