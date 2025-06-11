@@ -1,4 +1,3 @@
-import React from "react";
 import {
   TeamDetailsWrapper,
   Banner,
@@ -10,15 +9,15 @@ import { FaArrowLeftLong } from "react-icons/fa6";
 import TeamDetailsTabs from "./TeamDetailsTabs";
 import { useTeam } from "../TeamContext";
 function TeamDetails({ onBack }) {
-const { selectedTeamData } = useTeam();
+  const { selectedTeamData } = useTeam();
 
   return (
     <TeamDetailsWrapper>
       <div className="team-details-main">
-        <Banner src={selectedTeamData?.imageUrl} />
+        <Banner src={selectedTeamData?.tournamentImageURL} />
         <div className="d-flex flex-row position-relative">
           <LogoWrapper>
-            <img src={selectedTeamData?.imageUrl} alt="Team logo" />
+            <img src={selectedTeamData?.imageURL} alt="Team logo" />
           </LogoWrapper>
           <Content>
             <h1>{selectedTeamData?.team}</h1>

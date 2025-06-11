@@ -55,6 +55,47 @@ export const RegistrationApi = createApi({
         },
       }),
     }),
+    getRegisterationsForTournament: builder.mutation({
+      query: (userId) => ({
+        url: `/get-registerations-by-userId/${userId}`,
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+        },
+      }),
+    }),
+    getRegisterationsByTeamMembersForTournament: builder.mutation({
+      query: (userId) => ({
+        url: `/get-registerations-by-teamMemberId/${userId}`,
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+        },
+      }),
+    }),
+
+    addTeamMemebersForTournament: builder.mutation({
+      query: ({ eventId, memberIds }) => ({
+        url: `/add-team-members`,
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          "Content-Type": "application/json",
+        },
+        body: { eventId, memberIds },
+      }),
+    }),
+    removeTeamMemebersForTournament: builder.mutation({
+      query: ({ eventId, teamMemberId }) => ({
+        url: `/remove-team-members`,
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+          "Content-Type": "application/json",
+        },
+        body: { eventId, teamMemberId },
+      }),
+    }),
   }),
 });
 
@@ -65,4 +106,8 @@ export const {
   useGetAllAvailableBoatsMutation,
   useGetAlldynamicRegisterTournamentMutation,
   useGetAllPaymentDetailsMutation,
+  useGetRegisterationsForTournamentMutation,
+  useGetRegisterationsByTeamMembersForTournamentMutation,
+  useAddTeamMemebersForTournamentMutation,
+  useRemoveTeamMemebersForTournamentMutation,
 } = RegistrationApi;

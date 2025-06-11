@@ -3,6 +3,10 @@ import Table from "../../Table";
 import { MyTeamWrapper } from "./style";
 import Select from "../../../components/Select";
 import { useGetOneUserMutation } from "../../../features/user/api";
+import {
+  useGetRegisterationsForTournamentMutation,
+  useGetRegisterationsByTeamMembersForTournamentMutation,
+} from "../../../features/Registration/api";
 import MyTeamImage from "../../../assets/images/MyTeamBg.png";
 
 import { useSelector } from "react-redux";
@@ -18,12 +22,18 @@ function TeamList({ onSelectTeam }) {
   const token = useSelector((state) => state?.user?.token);
   const { selectTeam } = useTeam();
 
+  const [GetRegistrations] = useGetRegisterationsForTournamentMutation();
+  const [GetTeamMemberRegistrations] =
+    useGetRegisterationsByTeamMembersForTournamentMutation();
+  const [registrations, setRegistrations] = useState([]);
+
   const [selectedOption, setSelectedOption] = useState({
     value: "captain",
     label: "Captain",
   });
   const [userProfile, setUserProfile] = useState(null);
   const [GetUserProfile] = useGetOneUserMutation();
+  const [isLoading, setIsLoading] = useState(false);
 
   const columns = useMemo(
     () => [
@@ -42,7 +52,13 @@ function TeamList({ onSelectTeam }) {
             }}
             onClick={() => {
               onSelectTeam(row.original);
-              selectTeam({ ...row.original, role: selectedOption.value });
+              selectTeam({
+                ...row.original,
+                role: selectedOption.value,
+                imageURL: row.original.imageURL,
+                tournamentImageURL: row.original.tournamentImageURL,
+                teamMembersList: row.original.teamMembers,
+              });
             }}
           >
             {row.original.team}
@@ -55,23 +71,19 @@ function TeamList({ onSelectTeam }) {
   );
 
   const availableTeams = useMemo(() => {
-    if (!userProfile) return [];
-    const selectedEvents =
-      selectedOption.value === "captain"
-        ? userProfile.registeredEventsAsCaptain
-        : userProfile.registeredEventsAsTeamMember;
+    if (!registrations || registrations.length === 0) return [];
 
-    if (!selectedEvents || selectedEvents.length === 0) return [];
-
-    return selectedEvents.map((event, index) => ({
-      ...event,
-      id: event.eventId,
+    return registrations.map((item, index) => ({
       sr: index + 1,
-      team: userProfile.boatName,
-      tournament: event.eventName,
-      image: event.imageUrl,
+      id: item.eventId?._id || item.eventId,
+      team: item.userId?.boatName || userProfile?.boatName,
+      tournament: item.eventId?.name || item.eventName,
+      image: item.userId?.imageUrl || item.imageUrl,
+      imageURL: item.eventId?.imageURL,
+      tournamentImageURL: item.eventId?.tournamentImageURL,
+      teamMembers: item.teamMembers,
     }));
-  }, [userProfile, selectedOption]);
+  }, [registrations, userProfile]);
 
   const teamsToShow = availableTeams;
   const optionsDataEvents = OPTIONS.map((x) => ({
@@ -79,23 +91,42 @@ function TeamList({ onSelectTeam }) {
     label: x.label,
     id: x.id,
   }));
+
   const handleDropdownChange = (selected) => {
     setSelectedOption(selected);
+    setRegistrations([]);
   };
 
   const fetchData = async () => {
+    setIsLoading(true);
     try {
       const profileRes = await GetUserProfile({ token, id: userId });
       if (profileRes?.data?.user) {
         setUserProfile(profileRes.data.user);
       }
+
+      if (selectedOption.value === "captain") {
+        const regRes = await GetRegistrations(userId);
+        if (regRes?.data?.registrations) {
+          setRegistrations(regRes.data.registrations);
+        }
+      } else if (selectedOption.value === "member") {
+        const teamRegRes = await GetTeamMemberRegistrations(userId);
+        if (teamRegRes?.data?.registrations) {
+          setRegistrations(teamRegRes.data.registrations);
+        }
+      }
     } catch (error) {
-      console.error(error);
+      console.error("Error fetching data:", error);
+    } finally {
+      setIsLoading(false);
     }
   };
   useEffect(() => {
-    fetchData();
-  }, [userId]);
+    if (userId) {
+      fetchData();
+    }
+  }, [userId, selectedOption]);
 
   return (
     <MyTeamWrapper>
@@ -117,7 +148,13 @@ function TeamList({ onSelectTeam }) {
 
       <div className="teams-card d-flex flex-column justify-content-center">
         <div className="teams-card-content">
-          {teamsToShow.length > 0 ? (
+          {isLoading ? (
+            <div className="d-flex justify-content-center align-items-center py-5">
+              <div className="spinner-border text-primary" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+            </div>
+          ) : teamsToShow.length > 0 ? (
             <Table
               columns={columns}
               data={teamsToShow}
@@ -137,7 +174,6 @@ function TeamList({ onSelectTeam }) {
               <div className="see-tournaments">
                 <button>See Tournaments</button>
               </div>
-              
             </div>
           )}
         </div>
