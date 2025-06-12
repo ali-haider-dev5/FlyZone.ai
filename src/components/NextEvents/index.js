@@ -10,6 +10,8 @@ import NextEventImg3 from "../../assets/images/next-event-3.svg";
 import NextEventsWrapper from "./style";
 import { formatDateRange } from "../../utils/helpers";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
+import { useGetRegisterationsForTournamentMutation } from "../../features/Registration/api";
+import { useSelector } from "react-redux";
 
 const Loader = () => (
   <div className="loader-container">
@@ -92,19 +94,62 @@ export const EventCard = ({
   );
 };
 
-const NextEvents = () => {
+const NextEvents = ({ type = "homepage" }) => {
   const [getEvents, { isLoading }] = useGetAllTournamentEventMutation();
+  const [getRegisteredEvents, { isLoading: isRegisteredLoading }] =
+    useGetRegisterationsForTournamentMutation();
+
   const [eventData, setEventData] = useState([]);
   const navigate = useNavigate();
   const [visibleCount, setVisibleCount] = useState(4);
   const [expanded, setExpanded] = useState(false);
+  const userData = useSelector((state) => state.user?.user);
   const { t } = useTranslation();
+  // useEffect(() => {
+  //   const fetchTournaments = async () => {
+  //     try {
+  //       const response = await getEvents();
+  //       if (response?.data?.tournaments) {
+  //         setEventData(response.data.tournaments);
+  //       }
+  //     } catch (err) {
+  //       console.error("Error fetching tournaments:", err);
+  //     }
+  //   };
+
+  //   fetchTournaments();
+  // }, [getEvents]);
   useEffect(() => {
     const fetchTournaments = async () => {
       try {
-        const response = await getEvents();
-        if (response?.data?.tournaments) {
-          setEventData(response.data.tournaments);
+        let response;
+
+        if (type === "available") {
+          response = await getEvents();
+          if (response?.data?.tournaments) {
+            const futureEvents = response.data.tournaments.filter(
+              (event) => new Date(event.endDate) > new Date()
+            );
+            setEventData(futureEvents);
+          }
+        } else if (type === "registered") {
+          response = await getRegisteredEvents(userData?.id);
+          if (response?.data?.registrations) {
+            const normalized = response.data.registrations.map((reg) => ({
+              ...reg.eventId,
+              id: reg.eventId._id,
+              slug: reg.eventId.slug || reg.eventId._id,
+              registrationId: reg._id,
+              teamMembers: reg.teamMembers,
+              captain: reg.userId,
+            }));
+            setEventData(normalized);
+          }
+        } else if (type === "homepage") {
+          response = await getEvents();
+          if (response?.data?.tournaments) {
+            setEventData(response.data.tournaments);
+          }
         }
       } catch (err) {
         console.error("Error fetching tournaments:", err);
@@ -112,7 +157,7 @@ const NextEvents = () => {
     };
 
     fetchTournaments();
-  }, [getEvents]);
+  }, [getEvents, getRegisteredEvents, type, userData?.id]);
 
   const today = new Date();
 
@@ -150,7 +195,7 @@ const NextEvents = () => {
 
   return (
     <NextEventsWrapper>
-      {isLoading ? (
+      {(type === "registered" ? isRegisteredLoading : isLoading) ? (
         <Loader />
       ) : (
         <>

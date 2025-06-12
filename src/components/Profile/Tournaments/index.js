@@ -18,14 +18,14 @@ function Tournaments({ profileType }) {
               Registered Tournaments
             </div>
             <div className="tournaments-card-content">
-              <NextEvents />
+              <NextEvents type="registered" />
             </div>
           </div>
         )}
         <div className="tournaments-card d-flex flex-column justify-content-center ">
           <div className="tournament-card-heading">Available Tournaments</div>
           <div className="tournaments-card-content">
-            <NextEvents />
+            <NextEvents type="available" />
           </div>
         </div>
       </div>
