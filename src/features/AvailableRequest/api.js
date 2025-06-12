@@ -54,27 +54,17 @@ export const availabilityRequestApi = createApi({
       }),
     }),
 
-    getAvailabilityRequests: builder.query({
+    getAvailabilityRequests: builder.mutation({
       query: () => ({
         url: `/all-boats-availability-request`,
         method: "GET",
       }),
-      providesTags: (result, error, arg) =>
-        result?.boatAvailabilityRequest
-          ? [
-              { type: "AvailabilityRequest", id: "LIST" },
-              ...result.boatAvailabilityRequest.map(({ id }) => ({
-                type: "AvailabilityRequest",
-                id,
-              })),
-            ]
-          : [{ type: "AvailabilityRequest", id: "LIST" }],
     }),
   }),
 });
 
 export const {
-  useGetAvailabilityRequestsQuery,
+  useGetAvailabilityRequestsMutation,
   useCreateAvailabilityRequestMutation,
   useDeleteAvailabilityRequestMutation,
   useGetAvailabilityRequestByIdQuery,

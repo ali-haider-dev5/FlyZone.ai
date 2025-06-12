@@ -29,15 +29,6 @@ export const RegistrationApi = createApi({
       }),
     }),
 
-    // registerForTournament: builder.mutation({
-    //   query: (eventId) => ({
-    //     url: `/registration/burunu-buma`,
-    //     method: "POST",
-    //     body: { eventId },
-    //     headers: {
-    //       Authorization: `Bearer ${localStorage.getItem("authToken")}`,
-    //     },
-    //   }),
     getAlldynamicRegisterTournament: builder.mutation({
       query: (eventId) => ({
         url: `get-registerations/${eventId}`,

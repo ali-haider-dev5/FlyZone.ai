@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { CharterYourBoatWrapper } from "../../../components/Profile/CharterYourBoat/style";
 import { AddEventWrapper } from "../Tournaments/AddEvent/style";
 import { useAllBoatQuery } from "../../../features/charterYourBoat/api";
-import { useGetAvailabilityRequestsQuery } from "../../../features/AvailableRequest/api";
+import { useGetAvailabilityRequestsMutation } from "../../../features/AvailableRequest/api";
 import { IoMdArrowBack } from "react-icons/io";
 import { ToastContainer } from "react-toastify";
 import Select from "../../../components/Select";
@@ -17,10 +17,10 @@ function CharterYourBoat() {
   const [selectedStatus, setSelectedStatus] = useState(null);
   const [listType, setListType] = useState("new");
   const { data: allBoatData, refetch: refetchAllBoats } = useAllBoatQuery();
-  const { data: tournamentBoatData, refetch: refetchTournamentBoats } =
-    useGetAvailabilityRequestsQuery(undefined, {
-      skip: listType !== "tournament",
-    });
+  const [
+    getAvailabilityRequests,
+    { data: tournamentBoatData, isLoading: isTournamentLoading },
+  ] = useGetAvailabilityRequestsMutation();
 
   const rawListings =
     listType === "tournament"
@@ -28,12 +28,20 @@ function CharterYourBoat() {
       : allBoatData?.listings;
 
   useEffect(() => {
-    if (listType === "tournament") {
-      refetchTournamentBoats();
-    } else {
-      refetchAllBoats();
-    }
-  }, [listType, refetchTournamentBoats, refetchAllBoats]);
+    const fetchData = async () => {
+      try {
+        if (listType === "tournament") {
+          await getAvailabilityRequests().unwrap();
+        } else {
+          refetchAllBoats();
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchData();
+  }, [listType, getAvailabilityRequests, refetchAllBoats]);
 
   const statusOptions = [
     { id: 0, name: "All" },
@@ -152,7 +160,7 @@ function CharterYourBoat() {
                   handleBack={handleBack}
                   refetchBoats={
                     listType === "tournament"
-                      ? refetchTournamentBoats
+                      ? () => getAvailabilityRequests().unwrap()
                       : refetchAllBoats
                   }
                   listType={listType}

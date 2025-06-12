@@ -54,10 +54,11 @@ const EventsNavbar = () => {
     .filter((key) => !standardFields.has(key))
     .map((key) => ({
       path: `${base}/${key.toLowerCase()}`,
-         label: t(key
-      .replace(/([a-z])([A-Z])/g, '$1 $2') // Adds space between camel case
-      .replace(/^./, (char) => char.toUpperCase()) // Capitalizes the first letter
-    ),
+      label: t(
+        key
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/^./, (char) => char.toUpperCase())
+      ),
     }));
 
   if (event?.optionalFields?.length > 0) {
@@ -95,18 +96,6 @@ const EventsNavbar = () => {
                   </Link>
                 );
               })}
-              {/* {registerLink && (
-                <a
-                  className={`nav-btn  ? "disabled-button" : ""
-                `}
-                  href={registerLink}
-                  // onClick={(e) => {
-                  //   if (isRegistrationClosed) e.preventDefault();
-                  // }}
-                >
-                  {t("register")}
-                </a>
-              )} */}
               {registerLink && (
                 <Link to={registerLink} state={{ event }} className="nav-btn">
                   {t("register")}

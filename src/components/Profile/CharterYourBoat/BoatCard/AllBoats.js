@@ -24,10 +24,12 @@ const AllBoats = ({ boats, handleDelete, handleSeeDetails, checkType }) => {
   const [getAllTournamentEvents, { data: eventData }] =
     useGetAllTournamentEventForAdminMutation();
 
-const [
-  getAvailabilityByUserId,
-  { data: availabileData, isLoading: isLoadingAvailability }
-] = useGetAvailabilityRequestByuserIdMutation();
+  const [
+    getAvailabilityByUserId,
+    { data: availabileData, isLoading: isLoadingAvailability },
+  ] = useGetAvailabilityRequestByuserIdMutation();
+
+  console.log(availabileData);
 
   const hasFetchedEvents = useRef(false);
 
@@ -38,18 +40,21 @@ const [
     }
   }, [user?.id, getAllTournamentEvents]);
 
+  useEffect(() => {
+    getAvailabilityByUserId(user.id);
+  }, [user?.id]);
+
   const userOptions =
     eventData?.tournaments?.map((event) => ({
       value: event.id,
       label: event.name,
     })) || [];
 
-const refetchAvailabilityData = () => {
-  if (user?.id) {
-    getAvailabilityByUserId(user.id);
-  }
-};
-
+  const refetchAvailabilityData = () => {
+    if (user?.id) {
+      getAvailabilityByUserId(user.id);
+    }
+  };
 
   const handleOpenModal = (boatId) => {
     setSelectedBoatId(boatId);
@@ -240,7 +245,7 @@ const refetchAvailabilityData = () => {
         )}
 
         {boats?.length > 0 && (
-          <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
+          <div className=" charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
             {boats.map(renderBoatCard)}
           </div>
         )}
@@ -248,8 +253,9 @@ const refetchAvailabilityData = () => {
         {checkType === "approved" && (
           <>
             <h3>Available Request</h3>
-            {availabileData?.boatAvailabilityRequest &&
-            availabileData.boatAvailabilityRequest.length > 0 ? (
+            {/* {availabileData?.boatAvailabilityRequest?.filter(
+              (req) => req.status === "pending"
+            ).length > 0 ? (
               <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
                 {availabileData.boatAvailabilityRequest.map(
                   (availabilityItem, idx) => (
@@ -301,6 +307,61 @@ const refetchAvailabilityData = () => {
               checkType === "approved" && (
                 <p>No availability requests found for this category.</p>
               )
+            )} */}
+            {availabileData?.boatAvailabilityRequest?.some(
+              (req) => req.status === "pending"
+            ) ? (
+              <div className="charter-your-boat-container mb-2 d-flex flex-column flex-lg-row gap-2 align-content-center flex-nowrap flex-lg-wrap flex-md-wrap text-center">
+                {availabileData.boatAvailabilityRequest
+                  .filter(
+                    (availabilityItem) => availabilityItem.status === "pending"
+                  )
+                  .map((availabilityItem, idx) => (
+                    <div key={availabilityItem.id || idx}>
+                      <div className="charter-your-boat-sub-card d-flex flex-column align-items-center position-relative mb-2">
+                        <div
+                          className="delete-icon position-absolute cursor-pointer"
+                          onClick={() =>
+                            handleDeleteAvailable(availabilityItem.id)
+                          }
+                        >
+                          <IoTrashOutline />
+                        </div>
+                        <div className="charter-your-boat-img-card">
+                          <img
+                            src={availabilityItem.boat.images[0]}
+                            alt="Boat"
+                          />
+                        </div>
+                        <div className="charter-your-boat-name d-flex flex-column w-100">
+                          <div className="charter-your-boat-row d-flex justify-content-between">
+                            <div className="charter-your-boat-date">
+                              {availabilityItem.boat.boat}
+                            </div>
+                            <div
+                              className={`charter-your-boat-status status-${availabilityItem?.status}`}
+                            >
+                              {availabilityItem?.status
+                                ?.charAt(0)
+                                .toUpperCase() +
+                                availabilityItem?.status?.slice(1)}
+                            </div>
+                          </div>
+                          <div
+                            className="mt-2 charter-your-boat-details"
+                            onClick={() =>
+                              handleSeeDetails(availabilityItem, "tournament")
+                            }
+                          >
+                            See Details Here
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <p>No availability requests found for this category.</p>
             )}
           </>
         )}
