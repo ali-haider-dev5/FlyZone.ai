@@ -9,10 +9,7 @@ import {
   useGetAllBoatMutation,
   useDeleteBoatMutation,
 } from "../../../features/charterYourBoat/api";
-import {
-  useGetAvailabilityRequestByuserIdMutation,
-  useDeleteAvailabilityRequestMutation,
-} from "../../../features/AvailableRequest/api";
+import { useGetAvailabilityRequestByuserIdMutation } from "../../../features/AvailableRequest/api";
 import { useGetAllTournamentEventForAdminMutation } from "../../../features/tournaments/api";
 import CaptainInformation from "./CaptainInformation";
 import { Loader } from "../../Loader";
@@ -171,11 +168,7 @@ function BoatListing({
               <div className="charter-your-boats-card-content">
                 <div className="charter-your-boat-empty m-auto d-flex flex-column align-items-center">
                   <div className="charter-your-boat-img">
-                    <img
-                      src={MyTeamImage}
-                      alt="No boats"
-                      className="w-100"
-                    />
+                    <img src={MyTeamImage} alt="No boats" className="w-100" />
                   </div>
                   <div className="charter-your-boat-card-text">
                     You have no boats listed for this category.

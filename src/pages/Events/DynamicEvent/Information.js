@@ -13,6 +13,8 @@ import AwardLine from "../../../assets/images/award-dinner.svg";
 const EventInformation = () => {
   const { t } = useTranslation();
   const location = useLocation();
+
+  const paymentStatus = location.state?.paymentStatus || "";
   const parts = location.pathname.split("/");
   const slug = parts[2];
   const [fetchBySlug] = useGetEventBySlugMutation();
@@ -56,7 +58,7 @@ const EventInformation = () => {
     <div className="">
       <section className="whoo-open-hero-section">
         <img className="wahoo-bg" src={EventInformationBg} alt="background" />
-        <EventsNavbar />
+        <EventsNavbar paymentStatus={paymentStatus} />
         <TournamentInfo
           title={event.name}
           imgSrc={event.imageURL}
@@ -175,4 +177,3 @@ const EventInformation = () => {
 };
 
 export default EventInformation;
-

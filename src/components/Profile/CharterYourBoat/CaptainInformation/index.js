@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { CaptainInformationWrapper } from "./style";
-import { InputWrapper } from "../../../../pages/AdminPanel/Tournaments/AddEvent/style";
+import InputField from "../../../UI/InputField";
 import {
   useGetOneBoatQuery,
   useStatusBoatMutation,
@@ -14,32 +14,6 @@ import Modal from "../../../../components/Modal";
 import { toast } from "react-toastify";
 import { Loader } from "../../../Loader";
 import { setCharterBoats } from "../../../../features/charterYourBoat/charterYourBoatSlice";
-
-const InputField = ({
-  label,
-  type = "text",
-  placeholder,
-  value,
-  children,
-  className = "",
-  extraProps = {},
-}) => (
-  <InputWrapper className={className}>
-    <label>{label}</label>
-    {children ? (
-      <span className="d-flex gap-3 align-items-center">{children}</span>
-    ) : (
-      <input
-        type={type}
-        placeholder={placeholder}
-        value={value || ""}
-        readOnly
-        className={className}
-        {...extraProps}
-      />
-    )}
-  </InputWrapper>
-);
 
 const CaptainInformation = ({
   boat,
