@@ -64,6 +64,15 @@ export const RegistrationApi = createApi({
         },
       }),
     }),
+    getMyRegisterationsForTournament: builder.mutation({
+      query: (eventId) => ({
+        url: `/get-my-registerations/${eventId}`,
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("authToken")}`,
+        },
+      }),
+    }),
 
     addTeamMemebersForTournament: builder.mutation({
       query: ({ eventId, memberIds }) => ({
@@ -99,6 +108,7 @@ export const {
   useGetAllPaymentDetailsMutation,
   useGetRegisterationsForTournamentMutation,
   useGetRegisterationsByTeamMembersForTournamentMutation,
+  useGetMyRegisterationsForTournamentMutation,
   useAddTeamMemebersForTournamentMutation,
   useRemoveTeamMemebersForTournamentMutation,
 } = RegistrationApi;

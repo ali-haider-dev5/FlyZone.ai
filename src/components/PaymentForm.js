@@ -1,18 +1,23 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { FaInfoCircle } from "react-icons/fa";
 import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import axios from "axios";
 import { toast } from "react-toastify";
 import "../App.css";
 
-function PaymentForm({ boatId, boatPrice, eventPrice, registrationId }) {
+function PaymentForm({
+  boatId,
+  boatPrice,
+  eventPrice,
+  registrationId,
+  eventId,
+}) {
   const stripe = useStripe();
   const elements = useElements();
-  const navigate = useNavigate();
   const { id } = useParams();
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(null);
+  const [success] = useState(null);
   const [error, setError] = useState(null);
   const [selectedOption, setSelectedOption] = useState("");
 
@@ -39,12 +44,11 @@ function PaymentForm({ boatId, boatPrice, eventPrice, registrationId }) {
     }
 
     let formData = {
-      amount: total,
       purpose: "Subscription Payment",
       payment_method: selectedOption,
       token: null,
       currency: "USD",
-      eventId: id,
+      eventId: id || eventId,
       boatId: boatId,
       boatFee: boatPrice,
       eventFee: eventPrice,
@@ -93,7 +97,6 @@ function PaymentForm({ boatId, boatPrice, eventPrice, registrationId }) {
       if (response?.data?.success) {
         toast.success(response?.data?.message, { autoClose: 3000 });
         localStorage.removeItem("formStep");
-        setTimeout(() => navigate("/"), 2000);
       }
     } catch (err) {
       console.error("API Error:", err);
