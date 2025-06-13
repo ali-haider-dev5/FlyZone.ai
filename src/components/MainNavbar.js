@@ -94,7 +94,6 @@ const MainNavbar = () => {
             </div>
           </button>
 
-          {/* Navbar links, aligned to the right */}
           <div className="collapse navbar-collapse" id="navbarScroll">
             <div className="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
               <div className="nav-links">
@@ -107,112 +106,32 @@ const MainNavbar = () => {
                   {home}
                 </Link>
 
-                {/* <li className="dropdown nav-anchor text-decoration-none position-relative">
-  <span
-    className={`nav-anchor dropdown-toggle ${location.pathname === "/our-solutions" ? "active-link" : ""}`}
-    role="button"
-    onClick={() => navigate("/our-solutions")}
-    onMouseEnter={(e) => {
-      const dropdown = e.currentTarget.nextElementSibling;
-      if (dropdown) dropdown.classList.add("show");
-    }}
-    onMouseLeave={(e) => {
-      const dropdown = e.currentTarget.nextElementSibling;
-      if (dropdown) dropdown.classList.remove("show");
-    }}
-  >
-    {solution}
-  </span>
-
-  <ul
-    className="dropdown-menu"
-    onMouseEnter={(e) => e.currentTarget.classList.add("show")}
-    onMouseLeave={(e) => e.currentTarget.classList.remove("show")}
-  >
-    <li>
-      <Link className="dropdown-item nav-anchor" to="/marketing">
-        Marketing
-      </Link>
-    </li>
-    <li>
-      <Link className="dropdown-item nav-anchor" to="/managed-it">
-        Managed IT
-      </Link>
-    </li>
-    <li>
-      <Link className="dropdown-item nav-anchor" to="/automation">
-        Automation
-      </Link>
-    </li>
-    <li>
-      <Link className="dropdown-item nav-anchor" to="/virtual-assistant">
-        Virtual Assistance
-      </Link>
-    </li>
-  </ul>
-</li> */}
-
-                {/* Dropdown */}
                 <ul className="header-ul">
-                <li className="dropdown nav-anchor">
-                  <span
-                    className="nav-anchor dropdown-toggle"
-                    id="navbarDropdown"
-                    data-bs-toggle="dropdown"
-                  >
-                    {tournament}
-                  </span>
-                  {/* <ul className="dropdown-menu " aria-labelledby="navbarDropdown">
-                    <li>
-                      <span
-                        className="nav-anchor dropdown-item"
-                        onClick={() => handleOpenModal("Wahoo")}
-                      >
-                        Wahoo
-                      </span>
-                    </li>
-                    <li>
-                      <span
-                        className="nav-anchor dropdown-item"
-                        onClick={() => handleOpenModal("Chub")}
-                      >
-                        Chub Cay
-                      </span>
-                    </li>
-                    <li>
-                      <span
-                        className="nav-anchor dropdown-item"
-                        onClick={() => handleOpenModal("West")}
-                      >
-                        West End Meat
-                      </span>
-                    </li>
-                    <li>
-                      <span
-                        className="nav-anchor dropdown-item"
-                        onClick={() => handleOpenModal("Burunu")}
-                      >
-                        Burunu Boma
-                      </span>
-                    </li>
-                  </ul> */}
+                  <li className="dropdown nav-anchor">
+                    <span
+                      className="nav-anchor dropdown-toggle"
+                      id="navbarDropdown"
+                      data-bs-toggle="dropdown"
+                    >
+                      {tournament}
+                    </span>
 
-                  <ul
-                    className="dropdown-menu"
-                    aria-labelledby="navbarDropdown"
-                  >
-                    {showTournament.map((tournament, index) => (
-                      <li key={index}>
-                        <span
-                          className="nav-anchor dropdown-item"
-                          onClick={() => handleOpenModal(tournament)}
-                        >
-                          {tournament.name}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
+                    <ul
+                      className="dropdown-menu"
+                      aria-labelledby="navbarDropdown"
+                    >
+                      {showTournament.map((tournament, index) => (
+                        <li key={index}>
+                          <span
+                            className="nav-anchor dropdown-item"
+                            onClick={() => handleOpenModal(tournament)}
+                          >
+                            {tournament.name}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
                 </ul>
 
                 <Link
@@ -240,7 +159,7 @@ const MainNavbar = () => {
                 >
                   {registrations}
                 </Link>
-                 <Link
+                <Link
                   className={`nav-anchor ${
                     location.pathname === "/blogs" && "active-link"
                   }`}
@@ -276,166 +195,60 @@ const MainNavbar = () => {
 
                 {token?.isValid === true ? (
                   <>
-                    {/* <button className="nav-btn">
-                      <Link
-                        className={`nav-anchor  text-white ${location.pathname === "/logout" && "active-link"
-                          }`}
-                        to="/"
-                        onClick={logoutHandler}
-                      >
-                        Logout
-                      </Link>
-                    </button> */}
                     <div className="d-flex gap-2 flex-column flex-lg-row ">
-                      {/* <li class="dropdown align-self-center">
-                        <a
-                          class="nav-anchor "
-                          href="#"
-                          id="navbarDropdown"
-                          data-bs-toggle="dropdown"
-                        >
-                          <img src={NotifyImg} alt="profile" width={40} />
-                        </a>
-                        <ul
-                          class="dropdown-menu dropdown-menu-end"
-                          aria-labelledby="navbarDropdown"
-                        >
-                          <li>
-                            <a className="nav-anchor dropdown-item" href="#">
-                              <div className="d-flex align-items-center justify-content-between gap-4">
-                                <div className="d-flex align-items-center justify-content-between gap-2">
-                                  <img
-                                    src={ProfileImg}
-                                    alt="profile"
-                                    width={40}
-                                  />
-                                  <div className="mt-3">
-                                    <p className="mb-0 navbar-para">
-                                      7 Things to Do be
-                                    </p>
-                                    <p style={{ fontWeight: "lighter" }}>
-                                      Lorem Ipsum is siimply dummy
-                                    </p>
-                                  </div>
-                                </div>
-                                <p
-                                  className="mb-0 "
-                                  style={{ fontWeight: "lighter" }}
-                                >
-                                  45 min Ago
-                                </p>
-                              </div>
-                            </a>
-                          </li>
-                          <li>
-                            <a className="nav-anchor dropdown-item" href="#">
-                              <div className="d-flex align-items-center justify-content-between gap-4">
-                                <div className="d-flex align-items-center justify-content-between gap-2">
-                                  <img
-                                    src={ProfileImg}
-                                    alt="profile"
-                                    width={40}
-                                  />
-                                  <div className="mt-3">
-                                    <p className="mb-0 navbar-para">
-                                      7 Things to Do be
-                                    </p>
-                                    <p style={{ fontWeight: "lighter" }}>
-                                      Lorem Ipsum is siimply dummy
-                                    </p>
-                                  </div>
-                                </div>
-                                <p
-                                  className="mb-0 "
-                                  style={{ fontWeight: "lighter" }}
-                                >
-                                  45 min Ago
-                                </p>
-                              </div>
-                            </a>
-                          </li>
-                          <li>
-                            <a className="nav-anchor dropdown-item" href="#">
-                              <div className="d-flex align-items-center justify-content-between gap-4">
-                                <div className="d-flex align-items-center justify-content-between gap-2">
-                                  <UserAvatar name={user?.name} size={50} />
-                                  <div className="mt-3">
-                                    <p className="mb-0 navbar-para">
-                                      7 Things to Do be
-                                    </p>
-                                    <p style={{ fontWeight: "lighter" }}>
-                                      Lorem Ipsum is siimply dummy
-                                    </p>
-                                  </div>
-                                </div>
-                                <p
-                                  className="mb-0 "
-                                  style={{ fontWeight: "lighter" }}
-                                >
-                                  45 min Ago
-                                </p>
-                              </div>
-                            </a>
-                          </li>
-                        </ul>
-                      </li> */}
                       <ul className="header-ul">
-                      <li className="dropdown">
-                        <a
-                          className="nav-anchor "
-                          href="#"
-                          id="navbarDropdown"
-                          data-bs-toggle="dropdown"
-                        >
-                          {/* <UserAvatar name={user?.name} size={42} /> */}
-                          <Avatar
-                            src={user?.imageUrl}
-                            size="30"
-                            name={user?.firstName}
-                            round={true}
-                          />
-                        </a>
-                        <ul
-                          className="dropdown-menu dropdown-menu-end"
-                          aria-labelledby="navbarDropdown"
-                        >
-                          <li>
-                            <a
-                              className="nav-anchor dropdown-item"
-                              href="/profile/detail"
-                            >
-                              <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
-                                <p className="mb-0">
-                                  {t("my")} {t("profile")}{" "}
-                                </p>
-                                <Avatar
-                                  src={user?.imageUrl}
-                                  size="20"
-                                  name={user?.firstName}
-                                  round={true}
-                                />
-                              </div>
-                            </a>
-                          </li>
-                          {/* <li>
-                            <a
-                              className="nav-anchor dropdown-item pt-2"
-                              href="/profile/update"
-                            >
-                              {t("edit")} {t("profile")}
-                            </a>
-                          </li> */}
-                          <li>
-                            <a
-                              className="nav-anchor dropdown-item pt-2"
-                              href="/"
-                              onClick={logoutHandler}
-                            >
-                              {t("logout")}
-                            </a>
-                          </li>
-                        </ul>
-                      </li>
+                        <li className="dropdown">
+                          <a
+                            className="nav-anchor "
+                            href="#"
+                            id="navbarDropdown"
+                            data-bs-toggle="dropdown"
+                          >
+                            <Avatar
+                              src={user?.imageUrl}
+                              size="30"
+                              name={user?.firstName}
+                              round={true}
+                            />
+                          </a>
+                          <ul
+                            className="dropdown-menu dropdown-menu-end"
+                            aria-labelledby="navbarDropdown"
+                          >
+                            <li>
+                              <a
+                                className="nav-anchor dropdown-item"
+                                href="/profile/detail"
+                              >
+                                <div className="d-flex align-items-center justify-content-between p-0 m-0 ">
+                                  <p className="mb-0">
+                                    {t("my")} {t("profile")}{" "}
+                                  </p>
+                                </div>
+                              </a>
+                            </li>
+
+                            {user?.role === "admin" && (
+                              <li>
+                                <a
+                                  className="nav-anchor dropdown-item pt-2"
+                                  href="/admin-dashboard/registration"
+                                >
+                                  Admin Dashboard
+                                </a>
+                              </li>
+                            )}
+                            <li>
+                              <a
+                                className="nav-anchor dropdown-item pt-2"
+                                href="/"
+                                onClick={logoutHandler}
+                              >
+                                {t("logout")}
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
                       </ul>
                     </div>
                   </>

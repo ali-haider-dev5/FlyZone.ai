@@ -12,7 +12,7 @@ function Example({
   centered,
   size,
   headerTitle,
-  saveText
+  saveText,
 }) {
   return (
     <>
@@ -31,8 +31,8 @@ function Example({
         <Modal.Body>{children}</Modal.Body>
         {footer && (
           <Modal.Footer>
-            <Button  text="Close" className="outlined" onClick={handleClose} />
-            <Button text={saveText}  onClick={handleSave} />
+            <Button text="Close" className="outlined" onClick={handleClose} />
+            <Button text={saveText} onClick={handleSave} />
           </Modal.Footer>
         )}
       </Modal>

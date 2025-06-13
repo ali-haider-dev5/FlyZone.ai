@@ -46,6 +46,7 @@ const PaymentDetails = () => {
                   <th>Boat Fee</th>
                   <th>Event Fee</th>
                   <th>Total Amount</th>
+                  <th>Payment Method</th>
                   <th>Payment Date</th>
                   <th>Payment Status</th>
                 </tr>
@@ -53,7 +54,7 @@ const PaymentDetails = () => {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="8" className="text-center p-4">
+                    <td colSpan="9" className="text-center p-4">
                       <div
                         className="spinner-border text-primary"
                         role="status"
@@ -64,7 +65,7 @@ const PaymentDetails = () => {
                   </tr>
                 ) : paymentData.length === 0 ? (
                   <tr>
-                    <td colSpan="8" className="text-center p-4">
+                    <td colSpan="9" className="text-center p-4">
                       <strong>No Payment Data Found</strong>
                     </td>
                   </tr>
@@ -78,30 +79,40 @@ const PaymentDetails = () => {
                       <td>{payment.eventId?.name || "N/A"}</td>
                       <td>${payment.boatFee || 0}</td>
                       <td>${payment.eventFee || payment.amount}</td>
-                      <td>${payment.totalAmount || payment.amount}</td>
                       <td>
-                        {new Date(payment.createdAt).toLocaleString("en-US", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                          hour: "numeric",
-                          minute: "2-digit",
-                          hour12: true,
-                        })}
+                        $
+                        {payment.paymentId?.totalAmount ??
+                          (payment.eventFee || 0) + (payment.boatFee || 0)}
+                      </td>
+                      <td>{payment.paymentStatus || "Not Paid"}</td>
+                      <td>
+                        {payment.paymentStatus === "paid" &&
+                        payment.paymentId?.createdAt
+                          ? new Date(
+                              payment.paymentId.createdAt
+                            ).toLocaleString("en-US", {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                              hour: "numeric",
+                              minute: "2-digit",
+                              hour12: true,
+                            })
+                          : "-"}
                       </td>
                       <td
                         style={{
                           color:
-                            payment.status === "pending"
+                            payment.paymentId?.status === "pending"
                               ? "blue"
-                              : payment.status === "succeeded"
+                              : payment.paymentId?.status === "succeeded"
                               ? "green"
-                              : payment.status === "failed"
+                              : payment.paymentId?.status === "failed"
                               ? "red"
                               : "black",
                         }}
                       >
-                        {payment.status}
+                        {payment.paymentId?.status || "-"}
                       </td>
                     </tr>
                   ))
