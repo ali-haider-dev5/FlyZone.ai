@@ -2,4 +2,4 @@
 User-agent: *
 Disallow:
 
-https://flyzone.ai/sitemap.txt
+https://flyzone.ai/sitemap.xml
