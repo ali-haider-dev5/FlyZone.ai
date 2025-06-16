@@ -117,9 +117,8 @@ const AllFishScoreDetails = () => {
             getScoringRecord(record?.userId?._id, record?.eventId?._id)
           }
           fishDetail={selectedRecord}
-          record = {record}
-            id={scoreRuleData?.id}
-
+          record={record}
+          id={scoreRuleData?.id}
         />
 
         {/* Delete Modal */}
