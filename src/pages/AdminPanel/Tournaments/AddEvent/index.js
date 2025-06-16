@@ -1318,7 +1318,7 @@ const Index = () => {
               aria-hidden="true"
             ></span>
           ) : (
-            <span>Add Data</span>
+            <span>Add Event</span>
           )}
         </button>
       </div>
