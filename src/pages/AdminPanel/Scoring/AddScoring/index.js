@@ -12,12 +12,18 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { InputField } from "../../../../components/InputField";
 import { useCreateScoringRuleMutation } from "../../../../features/scoreRule/api";
 
-const CheckboxField = ({ label, extraProps, className = "" }) => (
+export const CheckboxField = ({
+  label,
+  extraProps,
+  className = "",
+  onChange,
+}) => (
   <div className={`form-check ${className}`}>
     <input
       type="checkbox"
       className="form-check-input"
       {...extraProps}
+      onChange={onChange}
       id={extraProps.name || label}
     />
     <label className="form-check-label" htmlFor={extraProps.name || label}>
@@ -45,6 +51,7 @@ const AddScoringRuleForm = () => {
     reset,
     watch,
     control,
+    setValue,
     formState: { errors },
   } = useForm({
     mode: "onChange",
@@ -233,9 +240,7 @@ const AddScoringRuleForm = () => {
             extraProps={register("ruleName")}
           />
           {errors.ruleName && (
-            <p className="text-danger small mt-1">
-              {errors.ruleName.message}
-            </p>
+            <p className="text-danger small mt-1">{errors.ruleName.message}</p>
           )}
         </div>
 
@@ -286,10 +291,25 @@ const AddScoringRuleForm = () => {
                           {errors.fishRules[index][""].message}
                         </p>
                       )}
+                    {/* <CheckboxField
+                      label="Use Weight"
+                      extraProps={register(`fishRules.${index}.useWeight`)}
+                      classNam
+                      e="mb-2"
+                    /> */}
                     <CheckboxField
                       label="Use Weight"
                       extraProps={register(`fishRules.${index}.useWeight`)}
                       className="mb-2"
+                      onChange={(e) => {
+                        setValue(
+                          `fishRules.${index}.useWeight`,
+                          e.target.checked
+                        );
+                        if (e.target.checked) {
+                          setValue(`fishRules.${index}.useLength`, false);
+                        }
+                      }}
                     />
                     {useWeightChecked && (
                       <div className="ps-3 ms-1 border-start">
@@ -297,10 +317,9 @@ const AddScoringRuleForm = () => {
                           label="Min Weight"
                           type="number"
                           placeholder="e.g., 10"
-                          extraProps={register(
-                            `fishRules.${index}.minWeight`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.minWeight`, {
+                            valueAsNumber: true,
+                          })}
                           className="mt-2 mb-2"
                         />
                         {errors.fishRules?.[index]?.minWeight && (
@@ -312,10 +331,9 @@ const AddScoringRuleForm = () => {
                           label="Max Weight"
                           type="number"
                           placeholder="e.g., 100"
-                          extraProps={register(
-                            `fishRules.${index}.maxWeight`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.maxWeight`, {
+                            valueAsNumber: true,
+                          })}
                           className="mb-2"
                         />
                         {errors.fishRules?.[index]?.maxWeight && (
@@ -328,10 +346,24 @@ const AddScoringRuleForm = () => {
                   </div>
 
                   <div className="mb-3">
+                    {/* <CheckboxField
+                      label="Use Length"
+                      extraProps={register(`fishRules.${index}.useLength`)}
+                      className="mb-2"
+                    /> */}
                     <CheckboxField
                       label="Use Length"
                       extraProps={register(`fishRules.${index}.useLength`)}
                       className="mb-2"
+                      onChange={(e) => {
+                        setValue(
+                          `fishRules.${index}.useLength`,
+                          e.target.checked
+                        );
+                        if (e.target.checked) {
+                          setValue(`fishRules.${index}.useWeight`, false);
+                        }
+                      }}
                     />
                     {useLengthChecked && (
                       <div className="ps-3 ms-1 border-start">
@@ -339,10 +371,9 @@ const AddScoringRuleForm = () => {
                           label="Min Length"
                           type="number"
                           placeholder="e.g., 20"
-                          extraProps={register(
-                            `fishRules.${index}.minLength`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.minLength`, {
+                            valueAsNumber: true,
+                          })}
                           className="mt-2 mb-2"
                         />
                         {errors.fishRules?.[index]?.minLength && (
@@ -354,10 +385,9 @@ const AddScoringRuleForm = () => {
                           label="Max Length"
                           type="number"
                           placeholder="e.g., 50"
-                          extraProps={register(
-                            `fishRules.${index}.maxLength`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.maxLength`, {
+                            valueAsNumber: true,
+                          })}
                           className="mb-2"
                         />
                         {errors.fishRules?.[index]?.maxLength && (
