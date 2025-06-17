@@ -255,6 +255,17 @@ const CaptainInformation = ({
                     value={eventDetail?.comments || eventDetail?.boat?.comments}
                   />
                 </div>
+
+                {eventDetail?.rejectionComment?.trim() && (
+                  <div className="col-md-12">
+                    <InputField
+                      label={
+                        <span className="text-danger">Rejection Reason</span>
+                      }
+                      value={eventDetail.rejectionComment}
+                    />
+                  </div>
+                )}
               </div>
 
               {[

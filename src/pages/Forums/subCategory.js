@@ -1,20 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { ToastContainer, toast } from "react-toastify";
 import { BiPlus } from "react-icons/bi";
 import {
-  useGetByIdTypesMutation,
   useCreateThreadMutation,
   useGetOneThreadCommentsMutation,
   useGetForumsTypesMutation,
 } from "../../features/forum/api";
-import {
-  convertToFormData,
-  getTokenFromLocalStorage,
-} from "../../utils/helpers";
+import { getTokenFromLocalStorage } from "../../utils/helpers";
 import Button from "../../components/Button";
 import Modal from "../../components/Modal";
 import axios from "axios";
@@ -35,15 +31,11 @@ export default function SubCategoryTable() {
   const [CommentsCounts, setCommentsCounts] = useState({});
   const [uploadImageUrl, setUploadImageUrl] = useState("");
   const [loading, setLoading] = useState(true);
-  const [GetFormsTypesId, { isLoading }] = useGetForumsTypesMutation();
+  const [GetFormsTypesId] = useGetForumsTypesMutation();
   const [imagePreview, setImagePreview] = useState(null);
-  const [videoPreview, setVideoPreview] = useState(null);
-  const [videoType, setVideoType] = useState(null);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
-  const [image, setImage] = useState(null);
-  const [video, setVideo] = useState(null);
+  const [setImage] = useState(null);
   const [loadingImageFile, setLoadingImageFile] = useState(false);
-  const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
   const handleImageChange = async (event) => {
     const file = event.target.files[0];
@@ -58,13 +50,13 @@ export default function SubCategoryTable() {
       try {
         const uploadRes = await axios.post(
           `${process.env.REACT_APP_DEV_URL}/upload/image`,
-           imageFormData,
-               {
-          headers: {
-            "Content-Type": "multipart/form-data",
-            Authorization: `Bearer ${token}`,
-          },
-        }
+          imageFormData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+              Authorization: `Bearer ${token}`,
+            },
+          }
         );
 
         if (uploadRes) {
@@ -81,15 +73,15 @@ export default function SubCategoryTable() {
     }
   };
 
-  const handleVideoChange = (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      const fileURL = URL.createObjectURL(file);
-      setVideo(file);
-      setVideoPreview(fileURL);
-      setVideoType(file.type);
-    }
-  };
+  // const handleVideoChange = (event) => {
+  //   const file = event.target.files[0];
+  //   if (file) {
+  //     const fileURL = URL.createObjectURL(file);
+  //     setVideo(file);
+  //     setVideoPreview(fileURL);
+  //     setVideoType(file.type);
+  //   }
+  // };
   const {
     register,
     handleSubmit,
@@ -161,7 +153,7 @@ export default function SubCategoryTable() {
       setIsUserLoggedIn(!!tokenValidation.token);
     };
     checkLoginStatus();
-  }, []); 
+  }, []);
 
   return (
     <>
@@ -324,7 +316,7 @@ export default function SubCategoryTable() {
                     <div className="mt-3 text-center">
                       <img
                         src={imagePreview}
-                        alt="Image Preview"
+                        alt=" Preview"
                         className="img-fluid"
                         width={100}
                       />

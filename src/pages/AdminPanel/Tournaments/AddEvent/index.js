@@ -21,7 +21,7 @@ import AddCustomSectionModal from "../../../../components/Tournament/CustomSecti
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import { EditorWrapper } from "./style";
-// Input Field
+
 export const InputField = ({
   label,
   type = "text",
@@ -44,28 +44,47 @@ export const InputField = ({
   </InputWrapper>
 );
 
-// Time Input
-const TimeInput = ({
-  label,
-  placeholder,
-  required = false,
-  extraProps = {},
-}) => (
-  <InputWrapper>
-    <div className="d-flex flex-row align-items-center gap-2">
-      <label>{label}</label>
-      {required && <div style={{ color: "red" }}>*</div>}
-    </div>
-    <span className="d-flex gap-3 align-items-center">
-      <input placeholder={placeholder} {...extraProps} />
-      <span className="clock-icon">
-        <LuClock8 />
-      </span>
-    </span>
-  </InputWrapper>
-);
+export const TimeInput = ({ label, required = false, extraProps = {} }) => {
+  const { value, onChange } = extraProps || {};
+  const [localValue, setLocalValue] = useState("");
 
-// Schedule Wrapper
+  useEffect(() => {
+    if (!value) return setLocalValue("");
+    const dt = new Date(value);
+    const hh = String(dt.getHours()).padStart(2, "0");
+    const mm = String(dt.getMinutes()).padStart(2, "0");
+    setLocalValue(`${hh}:${mm}`);
+  }, [value]);
+
+  const handleChange = (e) => {
+    const [hh, mm] = e.target.value.split(":");
+    const dt = new Date();
+    dt.setHours(+hh, +mm, 0, 0);
+    const iso = dt.toISOString();
+    if (typeof onChange === "function") {
+      onChange({ target: { value: iso } });
+    }
+    setLocalValue(e.target.value);
+  };
+
+  return (
+    <InputWrapper>
+      <div className="d-flex flex-row align-items-center gap-2">
+        <label>{label}</label>
+        {required && <div style={{ color: "red" }}>*</div>}
+      </div>
+      <span className="d-flex gap-3 align-items-center">
+        <input
+          type="time"
+          value={localValue}
+          onChange={handleChange}
+          required={required}
+        />
+      </span>
+    </InputWrapper>
+  );
+};
+
 const ScheduleSection = ({
   title,
   children,
@@ -96,7 +115,6 @@ const ScheduleSection = ({
   </div>
 );
 
-// Day Fishing Block
 const DayFishingSection = ({
   id,
   index,
@@ -293,6 +311,8 @@ const Index = () => {
 
     return true;
   };
+
+  console.log("Selected Registered Time", schedule.registrationTime);
 
   const onSubmit = async (data) => {
     if (!validateDynamicFields(data)) return;

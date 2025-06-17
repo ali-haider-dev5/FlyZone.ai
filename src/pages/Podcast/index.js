@@ -1,11 +1,8 @@
 import OurPodcastPageWrpper from "./style";
-import { useTranslation } from "react-i18next";
 import OurPodcast from "../../components/OurPodcast/index";
 import { Helmet } from "react-helmet";
 
 function PodcastPage() {
-  const { t } = useTranslation();
-
   return (
     <>
       <Helmet>

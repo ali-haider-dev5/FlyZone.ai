@@ -2,9 +2,7 @@ import React, { lazy } from "react";
 import { Route } from "react-router-dom";
 
 // Lazy load components
-const RegisterRecord = lazy(() =>
-  import("../../pages/TournamentRegistrationsRecords")
-);
+
 // const RegisterForm = lazy(() => import("../../pages/RegisterForm"));
 const TournamentRegistration = lazy(() =>
   import("../../pages/AdminPanel/dynamicRegistration/AllRegistration.js")

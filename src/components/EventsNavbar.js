@@ -48,6 +48,8 @@ const EventsNavbar = () => {
     "scheduleOfEvents",
     "rules",
     "optionalFields",
+    "scoringRule",
+    "registerationFee",
   ]);
 
   const customTabs = Object.keys(event || {})

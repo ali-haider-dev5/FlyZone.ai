@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import BlogRss from "./component/blogRss";
-import { Typewriter } from "../../utils/motion";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
 
 import LeaderBoard from "../LeaderBoard/index";
 import StayHookedOnNextEvents from "../../components/NextEvents/StayHookedOnNextEvents";
@@ -13,30 +9,12 @@ import OurPodcast from "../../components/OurPodcast";
 import FlyzoneMemories from "../../components/FlyzoneMemories";
 import { useGetAllRSSMutation } from "../../features/blog/api";
 
-import {
-  HeroSection,
-  HeroSub,
-  HeroCards,
-  OverlayContent,
-  HeroCardLink,
-} from "./style";
-
 import "../../assets/css/LeaderBoard.css";
-import BackgroundImg from "../../assets/images/background-banner.jpg";
-import BannerImg2 from "../../assets/images/banner-background.svg";
-import HomeMain from "../../assets/images/HomeMain.png";
-import GetStartedButtonArrowImage from "../../assets/images/get-started-btn-arrow.png";
-import Start1 from "../../assets/images/start-heo-img-1.png";
-import Start2 from "../../assets/images/start-heo-img-2.png";
 
 export default function Home() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const [allBlogRss, setAllBlogRss] = useState([]);
   const [getAllRSS] = useGetAllRSSMutation();
-
-  const line1 = t("detail.line1");
-  const line2 = t("detail.line2");
 
   useEffect(() => {
     const allRss = async () => {
@@ -54,10 +32,10 @@ export default function Home() {
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   );
 
-  const latestRssPosts = sortedRss.slice(0, 4); // Get top 4
+  // const latestRssPosts = sortedRss.slice(0, 4);
 
-  const firstRss = latestRssPosts[0] || null;
-  const remainingRss = latestRssPosts.slice(1);
+  // const firstRss = latestRssPosts[0] || null;
+  // const remainingRss = latestRssPosts.slice(1);
 
   return (
     <div>
@@ -158,7 +136,7 @@ export default function Home() {
       <div className="layout-space">
         <BlogRss rssList={sortedRss} />
       </div>
-        <StayHookedOnNextEvents />
+      <StayHookedOnNextEvents />
       <div className="container bg-overlay">
         <div className="container text-center pt-5">
           <h1 className="leaderboard-h1 ">

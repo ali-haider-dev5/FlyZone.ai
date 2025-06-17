@@ -104,3 +104,13 @@ export const formatFullDate = (isoDateStr) => {
   const dayWithSuffix = getOrdinalSuffix(Number(parts.day));
   return `${parts.weekday}, ${parts.month} ${dayWithSuffix} ${parts.year}`;
 };
+
+export function formatLocalTime(isoString) {
+  if (!isoString) return "";
+  const date = new Date(isoString);
+  return date.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+}

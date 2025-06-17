@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
-import { useGetAllRegisterTournamentMutation } from "../../features/Registration/api";
 import WahooOpenLeaderBoard from "../../components/LeaderBoard/BlueMarlineCoveWahooOpen";
 import ChampionshipLeaderBoard from "../../components/LeaderBoard/BlueMarlineChampionship";
 import ChubClayClassicLeaderBoard from "../../components/LeaderBoard/ChubClayClassic";
@@ -9,7 +8,6 @@ import ChubClayInvitational from "../../components/LeaderBoard/ChubClayInvitatio
 import Select from "../../components/Select";
 import { TournamentProvider } from "../../components/TourementContext/tourmentContext";
 import BurunuBoma from "../../components/LeaderBoard/BurunuBoma";
-import WestEndMeatfishMania from "../../components/LeaderBoard/WestEndMeatfishMania";
 import { Helmet } from "react-helmet";
 import { BrunuBomaregisteredTeams } from "../../utils/BrunuBomaDummyData";
 import DynamicLeaderboard from "../../components/LeaderBoard/DynamicLeaderBoard";
@@ -17,19 +15,16 @@ import DynamicLeaderboard from "../../components/LeaderBoard/DynamicLeaderBoard"
 const LeaderBoard = ({
   show,
   label,
-  chatBox,
   defaultChatState = false,
   pageType = "full",
 }) => {
   const [AllTournamentEvents] = useGetAllTournamentEventMutation();
-  const [EventId] = useGetAllRegisterTournamentMutation();
   const [tournament, setTournament] = useState("burunu-boma");
   const [selectedOption, setSelectedOption] = useState(null);
-  const [blueMarlineCoveWahooOpen, setBlueMarlineCoveWahooOpen] = useState([]);
-  const [blueMarlineCoveChampionship, setBlueMarlineCoveChampionship] =
-    useState([]);
+  const [blueMarlineCoveWahooOpen] = useState([]);
+  const [blueMarlineCoveChampionship] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [chatSection, setChatSection] = useState(defaultChatState);
+  const [chatSection] = useState(defaultChatState);
   const [tournamentId, setTournamentId] = useState(defaultChatState);
 
   const [optionsData, setOptionsData] = useState([]);
