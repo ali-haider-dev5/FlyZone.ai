@@ -3,7 +3,7 @@ export default function ForumDetail({ comments, user }) {
   return (
     <>
       <div className="container layout-space">
-        <div >
+        <div>
           <div className="main-forum-detail1">
             <div className="forum-detail-head d-flex flex-column flex-lg-row justify-content-between">
               <div className="detail-head d-flex align-items-center">
@@ -23,17 +23,17 @@ export default function ForumDetail({ comments, user }) {
                   <div className="d-flex justify-content-between align-items-center w-100">
                     <h6 className="mb-0">{comments?.title}</h6>
                   </div>
-                    <p className="mb-0">
-                      {comments?.createdDate
-                        ? new Date(comments.createdDate).toLocaleString([], {
-                            year: "numeric",
-                            month: "2-digit",
-                            day: "2-digit",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
-                        : "Loading..."}
-                    </p>
+                  <p className="mb-0">
+                    {comments?.createdDate
+                      ? new Date(comments.createdDate).toLocaleString([], {
+                          year: "numeric",
+                          month: "2-digit",
+                          day: "2-digit",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      : "Loading..."}
+                  </p>
                 </div>
               </div>
               <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
@@ -41,7 +41,7 @@ export default function ForumDetail({ comments, user }) {
                   <div className="d-flex gap-2">
                     {user?.profile_image ? (
                       <>
-                        <img src={user?.profile_image} />
+                        <img src={user?.profile_image} alt="profile" />
                         <h3>{comments?.user?.firstName}</h3>
                       </>
                     ) : (
@@ -54,11 +54,11 @@ export default function ForumDetail({ comments, user }) {
                   </div>
                 </div>
               </div>
-                  <div className="">
+              <div className="">
                 <img
                   src={comments?.mediaUrl}
                   height="400"
-                  alt="thread image"
+                  alt="thread"
                   className="object-fit-contain w-100 "
                 />
               </div>

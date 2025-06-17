@@ -24,6 +24,7 @@ import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import { EditorWrapper } from "./style";
 import { useParams } from "react-router-dom";
+import { formatLocalTime } from "../../../../utils/helpers";
 
 export const InputField = ({
   label,
@@ -48,22 +49,70 @@ export const InputField = ({
   </InputWrapper>
 );
 
-const TimeInput = ({
+// const TimeInput = ({
+//   label,
+//   placeholder,
+//   extraProps = {},
+//   disabled = false,
+// }) =>
+//   (
+//   <InputWrapper>
+//     <label>{label}</label>
+//     <span className="d-flex gap-3 align-items-center">
+//       <input placeholder={placeholder} disabled={disabled} value={formatLocalTime(value)} {...extraProps} />
+//       <span className="clock-icon">
+//         <LuClock8 />
+//       </span>
+//     </span>
+//   </InputWrapper>
+// );
+
+export const TimeInput = ({
   label,
-  placeholder,
+  required = false,
   extraProps = {},
   disabled = false,
-}) => (
-  <InputWrapper>
-    <label>{label}</label>
-    <span className="d-flex gap-3 align-items-center">
-      <input placeholder={placeholder} disabled={disabled} {...extraProps} />
-      <span className="clock-icon">
-        <LuClock8 />
+}) => {
+  const { value, onChange } = extraProps || {};
+  const [localValue, setLocalValue] = useState("");
+
+  useEffect(() => {
+    if (!value) return setLocalValue("");
+    const dt = new Date(value);
+    const hh = String(dt.getHours()).padStart(2, "0");
+    const mm = String(dt.getMinutes()).padStart(2, "0");
+    setLocalValue(`${hh}:${mm}`);
+  }, [value]);
+
+  const handleChange = (e) => {
+    const [hh, mm] = e.target.value.split(":");
+    const dt = new Date();
+    dt.setHours(+hh, +mm, 0, 0);
+    const iso = dt.toISOString();
+    if (typeof onChange === "function") {
+      onChange({ target: { value: iso } });
+    }
+    setLocalValue(e.target.value);
+  };
+
+  return (
+    <InputWrapper>
+      <div className="d-flex flex-row align-items-center gap-2">
+        <label>{label}</label>
+        {required && <div style={{ color: "red" }}>*</div>}
+      </div>
+      <span className="d-flex gap-3 align-items-center">
+        <input
+          type="time"
+          value={localValue}
+          onChange={handleChange}
+          required={required}
+          disabled={disabled}
+        />
       </span>
-    </span>
-  </InputWrapper>
-);
+    </InputWrapper>
+  );
+};
 
 const ScheduleSection = ({
   title,

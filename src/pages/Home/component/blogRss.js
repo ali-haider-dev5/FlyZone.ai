@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import {useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { BlogWrapper, HeroCardLink } from "../style";
 import { GoArrowUpRight } from "react-icons/go";
@@ -8,7 +8,7 @@ import { setBlogs, selectBlogs } from "../../../features/blog/blogPostSlice";
 const LatestNewsAndBlogs = ({ rssList }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [getAllBlog, { data, isLoading, isError }] = useGetAllBlogMutation();
+  const [getAllBlog, { data }] = useGetAllBlogMutation();
   useEffect(() => {
     getAllBlog();
   }, [getAllBlog]);
@@ -21,7 +21,6 @@ const LatestNewsAndBlogs = ({ rssList }) => {
   const blogPosts = [...blogs].sort(
     (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
   );
-
 
   const firstPost = blogPosts[0];
   const sidePosts = blogPosts.slice(1, 3);
@@ -46,7 +45,10 @@ const LatestNewsAndBlogs = ({ rssList }) => {
                 <div className="blog-title-arrow">
                   <h3 className="blog-title">{blog?.description}</h3>
                   <span>
-                    <HeroCardLink target="_blank" to={`/rss-blogs/${blog.slug}`}>
+                    <HeroCardLink
+                      target="_blank"
+                      to={`/rss-blogs/${blog.slug}`}
+                    >
                       <GoArrowUpRight />
                     </HeroCardLink>
                   </span>
@@ -67,7 +69,10 @@ const LatestNewsAndBlogs = ({ rssList }) => {
           <div className="col-md-6">
             <div className="row">
               <div className="col-md-12">
-                <div className="featured-card" onClick={() => navigate(`/blogs/${firstPost.id}`)}>
+                <div
+                  className="featured-card"
+                  onClick={() => navigate(`/blogs/${firstPost.id}`)}
+                >
                   <img
                     src={
                       firstPost?.titlePhotoUrl ||
@@ -81,8 +86,12 @@ const LatestNewsAndBlogs = ({ rssList }) => {
                   </div>
                 </div>
               </div>
-              {sidePosts.map((blog,index) => (
-                <div className="col-md-6" key={index} onClick={() => navigate(`/blogs/${blog.id}`)}>
+              {sidePosts.map((blog, index) => (
+                <div
+                  className="col-md-6"
+                  key={index}
+                  onClick={() => navigate(`/blogs/${blog.id}`)}
+                >
                   <div className="featured-card">
                     <img
                       src={
@@ -92,11 +101,8 @@ const LatestNewsAndBlogs = ({ rssList }) => {
                       alt="Featured"
                       className="featured-small-image"
                     />
-                    
                   </div>
-                    <p className="blog-description">
-                        {blog?.heading}
-                      </p>
+                  <p className="blog-description">{blog?.heading}</p>
                 </div>
               ))}
             </div>

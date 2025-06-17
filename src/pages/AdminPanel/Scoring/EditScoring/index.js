@@ -16,7 +16,6 @@ import {
 } from "../../../../features/scoreRule/api";
 import { Loader } from "../../../../components/Loader";
 
-
 const CheckboxField = ({ label, extraProps, className = "" }) => (
   <div className={`form-check ${className}`}>
     <input
@@ -41,8 +40,10 @@ const EditScoringRuleForm = () => {
 
   // 1) Setup the mutation hook to fetch by ID:
   //    useGetScoringRuleByIdMutation returns [triggerFn, resultObj]
-  const [getScoringRuleById, { data: fetchedData, isLoading: isFetching, error: fetchError }] =
-    useGetScoringRuleByIdMutation();
+  const [
+    getScoringRuleById,
+    { data: fetchedData, isLoading: isFetching, error: fetchError },
+  ] = useGetScoringRuleByIdMutation();
 
   // 2) Setup the update-scoring-rule mutation:
   const [updateScoreRule, { isLoading: isUpdating }] =
@@ -108,7 +109,9 @@ const EditScoringRuleForm = () => {
         // Expect response shape: { success: true, scores: { … } }
         if (response.success && response.scores) {
           setScoringRule(response.scores);
-          setScoringType(response.scores.scoringType || "fish_measurement_based");
+          setScoringType(
+            response.scores.scoringType || "fish_measurement_based"
+          );
 
           // Populate the form via reset(...)
           reset({
@@ -157,7 +160,9 @@ const EditScoringRuleForm = () => {
         const processedRule = {
           fishName: rule.fishName,
           points:
-            rule.points === null || rule.points === "" ? null : Number(rule.points),
+            rule.points === null || rule.points === ""
+              ? null
+              : Number(rule.points),
         };
         if (scoringType === "fish_measurement_based") {
           if (rule.useWeight) {
@@ -190,7 +195,10 @@ const EditScoringRuleForm = () => {
     };
 
     try {
-      const response = await updateScoreRule({ id, payload: finalPayload }).unwrap();
+      const response = await updateScoreRule({
+        id,
+        payload: finalPayload,
+      }).unwrap();
       if (response.success) {
         toast.success(response.message || "Scoring rule updated successfully!");
         navigate(-1); // Go back once update is done
@@ -224,7 +232,6 @@ const EditScoringRuleForm = () => {
   };
   return (
     <AddEventWrapper>
-    
       <ToastContainer position="top-right" autoClose={3000} />
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="d-flex justify-content-between align-items-center mb-4">
@@ -235,13 +242,6 @@ const EditScoringRuleForm = () => {
             />
             Edit Scoring Rule
           </h4>
-          <Button
-            type="button"
-            startIcon={<FiPlus />}
-            text="Add Another Fish Rule"
-            onClick={handleAddFishRule}
-            disabled={isSubmitting || isUpdating}
-          />
         </div>
 
         <TeamDetailsTabsWrapper>
@@ -288,9 +288,7 @@ const EditScoringRuleForm = () => {
             extraProps={register("ruleName")}
           />
           {errors.ruleName && (
-            <p className="text-danger small mt-1">
-              {errors.ruleName.message}
-            </p>
+            <p className="text-danger small mt-1">{errors.ruleName.message}</p>
           )}
         </div>
 
@@ -352,10 +350,9 @@ const EditScoringRuleForm = () => {
                           label="Min Weight"
                           type="number"
                           placeholder="e.g., 10"
-                          extraProps={register(
-                            `fishRules.${index}.minWeight`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.minWeight`, {
+                            valueAsNumber: true,
+                          })}
                           className="mt-2 mb-2"
                         />
                         {errors.fishRules?.[index]?.minWeight && (
@@ -367,10 +364,9 @@ const EditScoringRuleForm = () => {
                           label="Max Weight"
                           type="number"
                           placeholder="e.g., 100"
-                          extraProps={register(
-                            `fishRules.${index}.maxWeight`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.maxWeight`, {
+                            valueAsNumber: true,
+                          })}
                           className="mb-2"
                         />
                         {errors.fishRules?.[index]?.maxWeight && (
@@ -394,10 +390,9 @@ const EditScoringRuleForm = () => {
                           label="Min Length"
                           type="number"
                           placeholder="e.g., 20"
-                          extraProps={register(
-                            `fishRules.${index}.minLength`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.minLength`, {
+                            valueAsNumber: true,
+                          })}
                           className="mt-2 mb-2"
                         />
                         {errors.fishRules?.[index]?.minLength && (
@@ -409,10 +404,9 @@ const EditScoringRuleForm = () => {
                           label="Max Length"
                           type="number"
                           placeholder="e.g., 50"
-                          extraProps={register(
-                            `fishRules.${index}.maxLength`,
-                            { valueAsNumber: true }
-                          )}
+                          extraProps={register(`fishRules.${index}.maxLength`, {
+                            valueAsNumber: true,
+                          })}
                           className="mb-2"
                         />
                         {errors.fishRules?.[index]?.maxLength && (
@@ -444,7 +438,14 @@ const EditScoringRuleForm = () => {
           );
         })}
 
-        <div className="d-flex justify-content-end mb-4">
+        <div className="d-flex justify-content-between mb-4">
+          <Button
+            type="button"
+            startIcon={<FiPlus />}
+            text="Add Another Fish Rule"
+            onClick={handleAddFishRule}
+            disabled={isSubmitting || isUpdating}
+          />
           <Button
             startIcon={<FiPlus />}
             type="submit"

@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 import { useEvent } from "./EventContext";
 import AwardLine from "../../../assets/images/award-dinner.svg";
+import { formatLocalTime } from "../../../utils/helpers";
 
 const EventInformation = () => {
   const { t } = useTranslation();
@@ -91,11 +92,7 @@ const EventInformation = () => {
                   events={validScheduleItems
                     .filter((item) => item.label !== "Date")
                     .map((item) => ({
-                      time: (
-                        <span
-                          dangerouslySetInnerHTML={{ __html: item.value }}
-                        />
-                      ),
+                      time: formatLocalTime(item.value),
                       text: item.label,
                     }))}
                 />
@@ -107,16 +104,19 @@ const EventInformation = () => {
                 event.eventDays.map((day, idx) => {
                   const validEvents = [
                     day.linesIn && {
-                      time: day.linesIn,
+                      time: formatLocalTime(day.linesIn),
                       text: "Call for 'Lines In'",
                     },
-                    day.linesOut && { time: day.linesOut, text: "Lines OUT" },
+                    day.linesOut && {
+                      time: formatLocalTime(day.linesOut),
+                      text: "Lines OUT",
+                    },
                     day.boatsBack && {
-                      time: day.boatsBack,
+                      time: formatLocalTime(day.boatsBack),
                       text: "All boats must be back in channel marker lines",
                     },
                     day.scaleOpen && {
-                      time: day.scaleOpen,
+                      time: formatLocalTime(day.scaleOpen),
                       text: "Scale closes",
                     },
                   ].filter(Boolean);
@@ -143,11 +143,15 @@ const EventInformation = () => {
                   {event.awardsCeremony
                     .filter((item) => item?.value?.trim())
                     .map((item, index) => (
-                      <div
-                        key={index}
-                        className="text-black"
-                        dangerouslySetInnerHTML={{ __html: item.value }}
-                      />
+                      <div key={index} className="text-black">
+                        {item.label === "Time" ? (
+                          `${item.label}: ${formatLocalTime(item.value)}`
+                        ) : (
+                          <span
+                            dangerouslySetInnerHTML={{ __html: item.value }}
+                          />
+                        )}
+                      </div>
                     ))}
                 </p>
               </div>
@@ -164,10 +168,13 @@ const EventInformation = () => {
               {event.dinnerCeremony
                 .filter((item) => item?.value?.trim())
                 .map((item, index) => (
-                  <div
-                    key={index}
-                    dangerouslySetInnerHTML={{ __html: item.value }}
-                  />
+                  <div key={index}>
+                    {item.label === "Time" ? (
+                      `${item.label}: ${formatLocalTime(item.value)}`
+                    ) : (
+                      <span dangerouslySetInnerHTML={{ __html: item.value }} />
+                    )}
+                  </div>
                 ))}
             </div>
           </div>

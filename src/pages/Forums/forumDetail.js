@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import { ToastContainer, toast } from "react-toastify";
 import { uploadImageToServer } from "../../utils/common";
 import axios from "axios";
@@ -8,16 +7,10 @@ import { useSelector } from "react-redux";
 import Avatar from "react-avatar";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { useSocket } from "./socket";
-import {
-  useGetOneThreadCommentsMutation,
-} from "../../features/forum/api";
-import {
-  getTokenFromLocalStorage,
-  convertToFormData,
-} from "../../utils/helpers";
+import { useGetOneThreadCommentsMutation } from "../../features/forum/api";
+import { getTokenFromLocalStorage } from "../../utils/helpers";
 import "../../assets/css/forumDetails.css";
 import "../../assets/css/forumTable.css";
-import LikeIcon from "../../assets/icons/like-icon.svg";
 import commentIcon from "../../assets/icons/comment-icon.svg";
 import CommentSection from "./commentSection";
 import CommentInput from "./component/commonInput";
@@ -46,11 +39,11 @@ export default function ForumDetail() {
   const [editedReplyImage, setEditedReplyImage] = useState(null);
   const [editedReplyImagePreview, setEditedReplyImagePreview] = useState(null);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
-  const [showReplyInput, setShowReplyInput] = useState(false);
+  const [setShowReplyInput] = useState(false);
   const [uploadImageUrl, setUploadImageUrl] = useState("");
   const [newComment, setNewComment] = useState("");
-  const [imagePreview, setImagePreview] = useState(null);
-  const [image, setImage] = useState(null);
+  const [setImagePreview] = useState(null);
+  const [setImage] = useState(null);
   const [loadingImageFile, setLoadingImageFile] = useState(false);
   const [comments, setComments] = useState([]);
   const [newComments, setNewComments] = useState([]);
@@ -58,7 +51,7 @@ export default function ForumDetail() {
   const [GetComments] = useGetOneThreadCommentsMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
   const [threadIds, setThreadIds] = useState(null);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [currentPage] = useState(0);
   const [editingReplyId, setEditingReplyId] = useState(null);
   const [isOpenId, setIsOpenId] = useState(false);
   const [isOpenReplyId, setIsOpenReplyId] = useState(false);
@@ -66,33 +59,33 @@ export default function ForumDetail() {
   const [editedCommentContent, setEditedCommentContent] = useState("");
   const [refreshTrigger, setRefreshTrigger] = useState(false);
   const [editedCommentImage, setEditedCommentImage] = useState(null);
-  const [replyImage, setReplyImage] = useState(null);
-  const [replyImagePreview, setReplyImagePreview] = useState(null);
+  const [setReplyImage] = useState(null);
+  const [setReplyImagePreview] = useState(null);
   const [replyImageUrl, setReplyImageUrl] = useState("");
   const [loadingReplyImage, setLoadingReplyImage] = useState(false);
-  const [isUpdatingComment, setIsUpdatingComment] = useState(false);
-  const [editedCommentImagePreview, setEditedCommentImagePreview] = useState(null);
+  const [setIsUpdatingComment] = useState(false);
+  const [editedCommentImagePreview, setEditedCommentImagePreview] =
+    useState(null);
   const menuRef = useRef();
   const menuRefReply = useRef();
   const [editedReplyContent, setEditedReplyContent] = useState("");
-  const [activeUsers, setActiveUsers] = useState(new Set());
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
-  const [activeMenuId, setActiveMenuId] = useState(null);
+  // const [setActiveMenuId] = useState(null);
 
-  const toggleMenu = (id) => {
-    setActiveMenuId((prev) => (prev === id ? null : id));
-  };
+  // const toggleMenu = (id) => {
+  //   setActiveMenuId((prev) => (prev === id ? null : id));
+  // };
   const [user, setUser] = useState(userData);
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
     setUser(storedUser);
   }, [userData]);
 
-  const handlePageClick = ({ selected }) => {
-    setCurrentPage(selected);
-  };
+  // const handlePageClick = ({ selected }) => {
+  //   setCurrentPage(selected);
+  // };
 
   const startIndex = currentPage * commentsPerPage;
   const paginatedComments = newComments
@@ -375,7 +368,10 @@ export default function ForumDetail() {
                         <div className="d-flex gap-2 align-items-start mt-4 flex-column">
                           {cmt?.user?.profile_image ? (
                             <>
-                              <img src={cmt?.user?.profile_image} />
+                              <img
+                                src={cmt?.user?.profile_image}
+                                alt="profile"
+                              />
                               <h3>{cmt?.user?.firstName}</h3>
                               <p className="white-space">
                                 {cmt?.createdAt
@@ -410,7 +406,11 @@ export default function ForumDetail() {
                                       user.role === "admin") && (
                                       <div
                                         className="delete-comment"
-                                        onClick={() => setIsOpenId((prev) => (prev === cmt.id ? null : cmt.id)) }
+                                        onClick={() =>
+                                          setIsOpenId((prev) =>
+                                            prev === cmt.id ? null : cmt.id
+                                          )
+                                        }
                                       >
                                         <BsThreeDotsVertical />
                                       </div>
@@ -482,6 +482,7 @@ export default function ForumDetail() {
                                         width="100%"
                                         height="400px"
                                         className="uploads-image"
+                                        alt="cmt"
                                       />
                                     </div>
                                   )}
@@ -616,6 +617,7 @@ export default function ForumDetail() {
                                         <>
                                           <img
                                             src={reply?.user?.profile_image}
+                                            alt="profile"
                                           />
                                           <h3>{reply?.user?.firstName}</h3>
                                           <p className="white-space">
@@ -654,7 +656,11 @@ export default function ForumDetail() {
                                                 >
                                                   <BsThreeDotsVertical
                                                     onClick={() =>
-                                                      setIsOpenReplyId((prev) => (prev === reply.replyId ? null : reply.replyId))
+                                                      setIsOpenReplyId((prev) =>
+                                                        prev === reply.replyId
+                                                          ? null
+                                                          : reply.replyId
+                                                      )
                                                     }
                                                   />
                                                   <CommentActionMenu

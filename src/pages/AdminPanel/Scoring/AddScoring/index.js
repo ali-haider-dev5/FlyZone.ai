@@ -187,13 +187,6 @@ const AddScoringRuleForm = () => {
             />
             Add New Scoring Rule
           </h4>
-          <Button
-            type="button"
-            startIcon={<FiPlus />}
-            text="Add Another Fish Rule"
-            onClick={handleAddFishRule}
-            disabled={isSubmitting}
-          />
         </div>
 
         <TeamDetailsTabsWrapper>
@@ -420,7 +413,14 @@ const AddScoringRuleForm = () => {
         })}
 
         {/* Submit Button */}
-        <div className="d-flex justify-content-end mb-4">
+        <div className="d-flex justify-content-between mb-4">
+          <Button
+            type="button"
+            startIcon={<FiPlus />}
+            text="Add Another Fish Rule"
+            onClick={handleAddFishRule}
+            disabled={isSubmitting}
+          />
           <Button
             startIcon={<FiPlus />}
             type="submit"

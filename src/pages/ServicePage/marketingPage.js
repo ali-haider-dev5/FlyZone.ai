@@ -1,6 +1,5 @@
 import ServiceCard from "../../components/service/servicesCards";
 import { useTranslation } from "react-i18next";
-import Calendar from "../../assets/icons/calendar.svg";
 import Support from "../../assets/icons/social-media-icon.svg";
 import Team from "../../assets/icons/compaign-coordination.svg";
 import Lead from "../../assets/icons/performance-marketing.svg";

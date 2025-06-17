@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { useGetAllTournamentEventMutation } from "../../features/tournaments/api";
 import { useGetAllRegisterTournamentMutation } from "../../features/Registration/api";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import ReactPaginate from "react-paginate";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import Line from "../../assets/images/line.png";
@@ -230,7 +229,7 @@ const TournamentRegistrationsRecords = () => {
               <>
                 <div className="table-row my-2">
                   <Table
-                   tableType ={"ToggleRemove"}
+                    tableType={"ToggleRemove"}
                     columns={RegisterTableHeader}
                     data={currentItems}
                     isEditable={false}
