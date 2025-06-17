@@ -125,7 +125,7 @@ function CharterYourBoat() {
                     role="tab"
                     aria-selected={listType === "tournament"}
                   >
-                    Availability Boat Requests
+                    Confrim Availability Boat Requests
                   </button>
                 </li>
               </ul>
