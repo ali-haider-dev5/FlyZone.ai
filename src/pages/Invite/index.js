@@ -2,33 +2,41 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
-import {
-  useGetOneUserMutation,
-  useAddMemeberMutation,
-  useGetEventBySlugMutation,
-} from "../../features/user/api";
+import { useGetOneUserMutation } from "../../features/user/api";
 import { formatDateRange } from "../../utils/helpers";
 import Line from "../../assets/images/line.png";
 import Avatar from "react-avatar";
 import Modal from "../../components/Modal";
 import "../../assets/css/profile.css";
 import { Helmet } from "react-helmet";
+import { useGetTournamentEventByIdMutation } from "../../features/tournaments/api";
+import { useAddTeamMemebersForTournamentMutation } from "../../features/Registration/api";
+
 export default function Invite() {
   const memberProfile = useSelector((state) => state?.user?.user?.id);
   const location = useLocation();
   const navigate = useNavigate();
   const [event, setEvent] = useState(null);
-  const [setUserProfile] = useState(null);
+  const [userProfile, setUserProfile] = useState(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const token = localStorage.getItem("authToken");
   const searchParams = new URLSearchParams(location.search);
-  const slug = searchParams.get("event");
+  const id = searchParams.get("event");
   const captainId = searchParams.get("captainId");
   const [getUserProfile] = useGetOneUserMutation();
-  const [addMember] = useAddMemeberMutation();
-  const [getEventDetail] = useGetEventBySlugMutation();
+  const [addTeamMembers] = useAddTeamMemebersForTournamentMutation();
+  const [getEventDetail] = useGetTournamentEventByIdMutation();
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (memberProfile) {
+      setSelectedOptions([{ label: "You", value: memberProfile }]);
+    }
+  }, [memberProfile]);
+
+  useEffect(() => {
+    if (!id || !captainId || !token) return;
     const fetchData = async () => {
       try {
         const profileRes = await getUserProfile({ token, id: captainId });
@@ -36,12 +44,15 @@ export default function Invite() {
           setUserProfile(profileRes.data.user);
         }
 
-        const eventRes = await getEventDetail(slug);
+        const eventRes = await getEventDetail(id);
+
         if (eventRes?.data?.success) {
           setEvent(eventRes.data.tournament);
         }
       } catch (error) {
         console.error("Error fetching data:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -49,33 +60,47 @@ export default function Invite() {
   }, []);
 
   const handleAddMembers = async () => {
+    const memberIds = selectedOptions.map((opt) => opt.value);
+
+    if (memberIds.length === 0) {
+      toast.warn("Please select at least one team member before adding!");
+      return;
+    }
+
     try {
-      if (!event || !memberProfile) {
-        toast.warning("Missing required information.");
-        return;
-      }
+      const response = await addTeamMembers({
+        eventId: event?.id,
+        memberIds,
+      }).unwrap();
 
-      const data = {
-        eventId: event.id,
-        captainId,
-        teamMemberIds: [memberProfile],
-      };
-
-      const response = await addMember({ data, token });
-      if (response?.data?.success) {
-        toast.success(response.data.message);
+      if (response?.success) {
+        toast.success(response.message);
+        setSelectedOptions([]);
         setShowConfirmation(false);
         setTimeout(() => {
           navigate("/profile/detail");
         }, 1000);
       } else {
-        toast.error("Failed to join the team.");
+        toast.error("Failed to add members.");
       }
-    } catch (err) {
-      console.error("Error adding member:", err);
+    } catch (error) {
+      console.error("Add member error:", error);
+      toast.error("Something went wrong while adding members.");
     }
   };
 
+  if (loading || !event || !userProfile) {
+    return (
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "50vh" }}
+      >
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
   return (
     <>
       <Helmet>

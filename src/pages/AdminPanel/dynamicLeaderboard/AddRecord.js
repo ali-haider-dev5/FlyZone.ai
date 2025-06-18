@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import Modal from "../../../components/Modal";
 import Select from "../../../components/Select";
 import { useCreateScoringMutation } from "../../../features/scoring/api";
 import { v4 as uuidv4 } from "uuid";
-import { InputField } from "../../../components/InputField";
 
 const AddFishScoringModal = ({ show, record, onClose, onSave }) => {
   const [loading, setLoading] = useState(false);
@@ -17,35 +16,35 @@ const AddFishScoringModal = ({ show, record, onClose, onSave }) => {
     })) || [];
   const defaultFishType = fishOptions[0]?.value || "N/A";
 
-  const [fishType, setFishType] = useState(defaultFishType);
-  const selectedFishRule =
-    record?.eventId?.scoringRule?.fishRules?.find(
-      (r) => r.fishName === fishType
-    ) || {};
-  const hasWeight = Boolean(selectedFishRule.weight);
-  const hasLength = Boolean(selectedFishRule.length);
+  // const hasWeight = Boolean(selectedFishRule.weight);
+  // const hasLength = Boolean(selectedFishRule.length);
 
   const [formData, setFormData] = useState({
     fish_type: defaultFishType,
     day_number: "",
-    useWeight: hasWeight,
-    useLength: hasLength,
-    minWeight: null,
-    maxWeight: null,
-    minLength: null,
-    maxLength: null,
+    // useWeight: hasWeight,
+    // useLength: hasLength,
+    // minWeight: null,
+    // maxWeight: null,
+    // minLength: null,
+    // maxLength: null,
   });
 
-  useEffect(() => {
-    setFormData((f) => ({
-      ...f,
-      useWeight: hasWeight,
-      useLength: hasLength,
-      ...(hasWeight
-        ? { minLength: null, maxLength: null }
-        : { minWeight: null, maxWeight: null }),
-    }));
-  }, [hasWeight, hasLength]);
+  const selectedFishRule =
+    record?.eventId?.scoringRule?.fishRules?.find(
+      (r) => r.fishName === formData.fish_type
+    ) || {};
+
+  // useEffect(() => {
+  //   setFormData((f) => ({
+  //     ...f,
+  //     useWeight: hasWeight,
+  //     useLength: hasLength,
+  //     ...(hasWeight
+  //       ? { minLength: null, maxLength: null }
+  //       : { minWeight: null, maxWeight: null }),
+  //   }));
+  // }, [hasWeight, hasLength]);
 
   const dayOptions =
     record?.eventId?.eventDays?.map((day, index) => ({
@@ -54,11 +53,7 @@ const AddFishScoringModal = ({ show, record, onClose, onSave }) => {
     })) || [];
 
   const handleSelectChange = (selected, name) => {
-    if (name === "fish_type") {
-      setFishType(selected.value);
-    } else {
-      setFormData((f) => ({ ...f, [name]: selected.value }));
-    }
+    setFormData((f) => ({ ...f, [name]: selected.value }));
   };
 
   const handleSubmit = async (e) => {
@@ -81,26 +76,26 @@ const AddFishScoringModal = ({ show, record, onClose, onSave }) => {
         },
       };
 
-      if (
-        record?.eventId?.scoringRule?.scoringType === "fish_measurement_based"
-      ) {
-        payload.score.useWeight = formData.useWeight;
-        payload.score.useLength = formData.useLength;
+      // if (
+      //   record?.eventId?.scoringRule?.scoringType === "fish_measurement_based"
+      // ) {
+      //   payload.score.useWeight = formData.useWeight;
+      //   payload.score.useLength = formData.useLength;
 
-        if (formData.useWeight) {
-          payload.score.weight = {
-            min: formData.minWeight || null,
-            max: formData.maxWeight || null,
-          };
-        }
+      //   if (formData.useWeight) {
+      //     payload.score.weight = {
+      //       min: formData.minWeight || null,
+      //       max: formData.maxWeight || null,
+      //     };
+      //   }
 
-        if (formData.useLength) {
-          payload.score.length = {
-            min: formData.minLength || null,
-            max: formData.maxLength || null,
-          };
-        }
-      }
+      //   if (formData.useLength) {
+      //     payload.score.length = {
+      //       min: formData.minLength || null,
+      //       max: formData.maxLength || null,
+      //     };
+      //   }
+      // }
 
       const response = await createScore(payload);
       if (response?.data?.success) {
@@ -180,7 +175,7 @@ const AddFishScoringModal = ({ show, record, onClose, onSave }) => {
               placeholder="Select Fish Type"
             />
 
-            {record?.eventId?.scoringRule?.scoringType ===
+            {/* {record?.eventId?.scoringRule?.scoringType ===
               "fish_measurement_based" && (
               <>
                 {hasWeight && (
@@ -247,7 +242,7 @@ const AddFishScoringModal = ({ show, record, onClose, onSave }) => {
                   </div>
                 )}
               </>
-            )}
+            )} */}
 
             {formData.fish_type !== "N/A" && (
               <p className="text-sm text-gray-600 mt-2">

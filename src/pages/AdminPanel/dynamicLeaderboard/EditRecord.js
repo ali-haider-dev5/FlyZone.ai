@@ -3,6 +3,7 @@ import { ToastContainer, toast } from "react-toastify";
 import Modal from "../../../components/Modal";
 import Select from "../../../components/Select";
 import { useUpdateScoringMutation } from "../../../features/scoring/api";
+import { InputField } from "../../../components/InputField";
 
 const EditFishScoringModal = ({
   show,
@@ -31,12 +32,12 @@ const EditFishScoringModal = ({
   const [formData, setFormData] = useState({
     fish_type: defaultFishType,
     day_number: "",
-    useWeight: false,
-    useLength: false,
-    minWeight: null,
-    maxWeight: null,
-    minLength: null,
-    maxLength: null,
+    // useWeight: false,
+    // useLength: false,
+    // minWeight: null,
+    // maxWeight: null,
+    // minLength: null,
+    // maxLength: null,
   });
 
   const selectedFishRule =
@@ -47,12 +48,12 @@ const EditFishScoringModal = ({
       setFormData({
         fish_type: fishDetail.fishType || defaultFishType,
         day_number: fishDetail.Day ?? "",
-        useWeight: Boolean(fishDetail.useWeight),
-        useLength: Boolean(fishDetail.useLength),
-        minWeight: fishDetail.weight?.min ?? null,
-        maxWeight: fishDetail.weight?.max ?? null,
-        minLength: fishDetail.length?.min ?? null,
-        maxLength: fishDetail.length?.max ?? null,
+        // useWeight: Boolean(fishDetail.useWeight),
+        // useLength: Boolean(fishDetail.useLength),
+        // minWeight: fishDetail.weight?.min ?? null,
+        // maxWeight: fishDetail.weight?.max ?? null,
+        // minLength: fishDetail.length?.min ?? null,
+        // maxLength: fishDetail.length?.max ?? null,
       });
     }
   }, [show, fishDetail, defaultFishType]);
@@ -82,16 +83,16 @@ const EditFishScoringModal = ({
         },
       };
 
-      if (formData.useWeight)
-        payload.score.weight = {
-          min: formData.minWeight,
-          max: formData.maxWeight,
-        };
-      if (formData.useLength)
-        payload.score.length = {
-          min: formData.minLength,
-          max: formData.maxLength,
-        };
+      // if (formData.useWeight)
+      //   payload.score.weight = {
+      //     min: formData.minWeight,
+      //     max: formData.maxWeight,
+      //   };
+      // if (formData.useLength)
+      //   payload.score.length = {
+      //     min: formData.minLength,
+      //     max: formData.maxLength,
+      //   };
 
       const response = await updateScore({ id, payload });
       if (response?.data?.success) {
@@ -142,7 +143,7 @@ const EditFishScoringModal = ({
             />
           </div>
 
-          {scoreRule?.scoringType === "fish_measurement_based" && (
+          {/* {scoreRule?.scoringType === "fish_measurement_based" && (
             <>
               {formData.useWeight && (
                 <div className="my-4">
@@ -208,7 +209,7 @@ const EditFishScoringModal = ({
                 </div>
               )}
             </>
-          )}
+          )} */}
 
           {formData.fish_type && (
             <p className="text-sm text-gray-600 mt-2">
@@ -228,17 +229,17 @@ const EditFishScoringModal = ({
   );
 };
 
-const InputField = ({ label, value, type = "text", extraProps = {} }) => (
-  <div className="form-group mb-4">
-    <label>{label}</label>
-    <input
-      type={type}
-      value={value || ""}
-      className="w-full p-2 border border-gray-300 rounded-lg bg-gray-100"
-      disabled={type === "text"}
-      {...extraProps}
-    />
-  </div>
-);
+// const InputField = ({ label, value, type = "text", extraProps = {} }) => (
+//   <div className="form-group mb-4">
+//     <label>{label}</label>
+//     <input
+//       type={type}
+//       value={value || ""}
+//       className="w-full p-2 border border-gray-300 rounded-lg bg-gray-100"
+//       disabled={type === "text"}
+//       {...extraProps}
+//     />
+//   </div>
+// );
 
 export default EditFishScoringModal;
