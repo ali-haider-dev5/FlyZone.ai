@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import {baseQuery} from '../../utils/common';
+import { baseQuery } from "../../utils/common";
 
 export const ForumApi = createApi({
   reducerPath: "Forum",
@@ -11,15 +11,39 @@ export const ForumApi = createApi({
         method: "GET",
       }),
     }),
+    GetCategoryGroup: builder.mutation({
+      query: () => ({
+        url: `/forum/category-group/all`,
+        method: "GET",
+      }),
+    }),
     GetTypes: builder.mutation({
       query: () => ({
-        url: `/forum/category/all`,
+        url: `/forum/categorys/all`,
+        method: "GET",
+      }),
+    }),
+    GetTopics: builder.mutation({
+      query: () => ({
+        url: `/forum/topic/all`,
+        method: "GET",
+      }),
+    }),
+    GetTopicsById: builder.mutation({
+      query: (id) => ({
+        url: `/forum/topic/${id}`,
         method: "GET",
       }),
     }),
     GetByIdCategory: builder.mutation({
       query: (id) => ({
         url: `/forum/category/${id}`,
+        method: "GET",
+      }),
+    }),
+    GetTopicByCategoryId: builder.mutation({
+      query: (id) => ({
+        url: `/forum/topic-by-category/${id}`,
         method: "GET",
       }),
     }),
@@ -55,8 +79,8 @@ export const ForumApi = createApi({
           },
         };
       },
-    }),    
-    
+    }),
+
     GetSubCategory: builder.mutation({
       query: (value) => ({
         url: `/forum-subcategories?name=${value}`,
@@ -105,7 +129,7 @@ export const ForumApi = createApi({
       }),
     }),
     CreateComment: builder.mutation({
-      query: ({id,data}) => ({
+      query: ({ id, data }) => ({
         url: `/thread/comment/create/${id}`,
         method: "POST",
         body: data,
@@ -147,8 +171,12 @@ export const ForumApi = createApi({
 
 export const {
   useGetCategoryMutation,
+  useGetCategoryGroupMutation,
   useGetTypesMutation,
+  useGetTopicsMutation,
+  useGetTopicsByIdMutation,
   useGetByIdThreadsMutation,
+  useGetTopicByCategoryIdMutation,
   useCreateTopicMutation,
   useCreateTypesMutation,
   useCreateSubCategoryMutation,
