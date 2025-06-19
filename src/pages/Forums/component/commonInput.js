@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Avatar from "react-avatar";
-import EmojiPicker from 'emoji-picker-react';
+import EmojiPicker from "emoji-picker-react";
 import { BsEmojiWink } from "react-icons/bs";
 import { IoIosAttach } from "react-icons/io";
 
@@ -52,7 +52,7 @@ export default function CommentInput({
   }, []);
 
   return (
-    <div className="mt-lg-0 mt-2 py-3" data-label="Quote">
+    <div className="mt-lg-0 mt-2 py-3 px-3 " data-label="Quote">
       <div className="d-flex align-items-start gap-3">
         <Avatar
           src={user?.imageUrl}

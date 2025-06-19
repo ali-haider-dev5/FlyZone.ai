@@ -1,20 +1,28 @@
 import React, { useState } from "react";
 import { FaThumbsUp, FaRegThumbsUp } from "react-icons/fa"; // Thumbs icons
-const LikedButton = ({ commentId, replyId, isLiked, initialCount, onLikeToggle }) => {
+const LikedButton = ({
+  commentId,
+  replyId,
+  isLiked,
+  initialCount,
+  onLikeToggle,
+}) => {
   const [liked, setLiked] = useState(isLiked);
   const [likeCount, setLikeCount] = useState(initialCount);
 
   const handleClick = () => {
     if (!liked) {
       setLiked(true);
-      setLikeCount(prev => prev + 1);
+      setLikeCount((prev) => prev + 1);
       onLikeToggle(commentId, true, replyId);
     }
   };
 
   return (
     <div
-      className={`like-button d-flex align-items-center border rounded-pill px-3 py-1 gap-2 ${liked ? "liked" : "not-liked"}`}
+      className={` like-button d-flex align-items-center  px-3 py-1 gap-2 ${
+        liked ? "liked" : "not-liked"
+      }`}
       onClick={handleClick}
       style={{
         cursor: liked ? "not-allowed" : "pointer",
@@ -27,6 +35,5 @@ const LikedButton = ({ commentId, replyId, isLiked, initialCount, onLikeToggle }
     </div>
   );
 };
-
 
 export default LikedButton;
