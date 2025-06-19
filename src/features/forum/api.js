@@ -19,7 +19,7 @@ export const ForumApi = createApi({
     }),
     GetTypes: builder.mutation({
       query: () => ({
-        url: `/forum/categorys/all`,
+        url: `/forum/category/all`,
         method: "GET",
       }),
     }),
@@ -60,7 +60,7 @@ export const ForumApi = createApi({
       }),
     }),
     EditFormCategory: builder.mutation({
-      query: ({ id, title }) => {    
+      query: ({ id, title }) => {
         return {
           url: `/forum/update-category/${id}`,
           method: "PUT",
