@@ -1,11 +1,13 @@
 import Thread from "./forumDetail";
 import { SocketProvider } from "./socket";
+import ForumTable from "../../components/ForumTable";
+import Forum from "../../pages/Forums";
 
 function App() {
   return (
     <>
       <SocketProvider>
-        <Thread />
+        <Forum />
       </SocketProvider>
     </>
   );

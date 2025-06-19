@@ -3805,7 +3805,6 @@ input:checked + .slider:before {
 }
 .like-button {
   background-color: transparent;
-  border-radius: 8px;
   padding: 8px 16px;
   color: #fff;
   display: flex;
@@ -3868,7 +3867,6 @@ input:checked + .slider:before {
 }
 .reply-comment {
   border-radius: 8px;
-  margin-left: 26px;
 }
 /* .divider-here{
   border-bottom: 1px solid #D7D7D7;
@@ -3981,7 +3979,6 @@ input:checked + .slider:before {
   object-fit: contain;
 }
 .like-button {
-  border: 1px solid #007bff;
   color: #007bff;
   transition: all 0.2s ease-in-out;
 }

@@ -22,6 +22,36 @@ const schema = yup.object().shape({
   description: yup.string().required("Description is required"),
 });
 
+const dummyCategoryData = {
+  title: "Community Tech Forum",
+  threads: [
+    {
+      id: "thread1",
+      title: "Best Fishing GPS Devices",
+      description: "Let's discuss the top GPS setups for ocean fishing.",
+      createdDate: "2025-12-01T12:00:00Z",
+    },
+    {
+      id: "thread2",
+      title: "Simrad vs. Lowrance Debate",
+      description: "Which one do you prefer and why? Share your insights.",
+      createdDate: "2025-12-02T08:30:00Z",
+    },
+    {
+      id: "thread3",
+      title: "Solar Power for Boats",
+      description: "Share your solar panel setups and power management tips.",
+      createdDate: "2025-12-03T10:15:00Z",
+    },
+    {
+      id: "thread4",
+      title: "Underwater Drones for Fishing",
+      description: "Explore how tech is changing how we locate fish.",
+      createdDate: "2025-12-04T14:45:00Z",
+    },
+  ],
+};
+
 export default function SubCategoryTable() {
   const { id } = useParams();
   const [addThread, setAddThread] = useState(false);
@@ -153,6 +183,12 @@ export default function SubCategoryTable() {
       setIsUserLoggedIn(!!tokenValidation.token);
     };
     checkLoginStatus();
+  }, []);
+
+  useEffect(() => {
+    // Replace API call temporarily with dummy data for UI preview
+    setCategories(dummyCategoryData);
+    setLoading(false);
   }, []);
 
   return (

@@ -1,5 +1,5 @@
 .main-forum-detail1 {
-  padding: 1rem;
+  padding: 10px 10px 20px 10px;
   border-radius: 10px;
 }
 
@@ -47,7 +47,9 @@
   border-radius: 6px;
 }
 .forum-post {
-  padding: 1rem;
+  padding-block: 5px;
+  padding-inline: 20px;
+
   border-radius: 8px;
   margin-bottom: 16px;
 }
@@ -81,8 +83,6 @@
   margin-bottom: 10px;
 }
 .box-shadow-added1 {
-  border-radius: 12px;
-  padding: 12px;
   position: relative;
 }
 .comment-content p {

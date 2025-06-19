@@ -18,8 +18,12 @@ import EditableCommentBox from "./component/editableCommentBox";
 import useForumSocketEvents from "./hooks/useForumSocketEvents";
 import CommentActionMenu from "./component/commentActionMenu";
 import LikedButton from "./component/likePost";
+import { Description, StatsRow } from "./ThreadDetail/style";
+import { AiOutlineLike } from "react-icons/ai";
+import { FaRegCommentDots } from "react-icons/fa6";
+import { UserInfo, UserInfoTime } from "./ThreadDetail/style.js";
 
-export default function ForumDetail() {
+export default function ForumDetail({ id }) {
   const {
     joinThread,
     leaveThread,
@@ -33,13 +37,11 @@ export default function ForumDetail() {
     deleteComment,
     likeComment,
   } = useSocket();
-  const { id } = useParams();
   const navigate = useNavigate();
   const token = localStorage.getItem("authToken");
   const [editedReplyImage, setEditedReplyImage] = useState(null);
   const [editedReplyImagePreview, setEditedReplyImagePreview] = useState(null);
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
-  const [setShowReplyInput] = useState(false);
   const [uploadImageUrl, setUploadImageUrl] = useState("");
   const [newComment, setNewComment] = useState("");
   const [setImagePreview] = useState(null);
@@ -59,8 +61,8 @@ export default function ForumDetail() {
   const [editedCommentContent, setEditedCommentContent] = useState("");
   const [refreshTrigger, setRefreshTrigger] = useState(false);
   const [editedCommentImage, setEditedCommentImage] = useState(null);
-  const [setReplyImage] = useState(null);
-  const [setReplyImagePreview] = useState(null);
+  const [replyImage, setReplyImage] = useState(null);
+  const [replyImagePreview, setReplyImagePreview] = useState(null);
   const [replyImageUrl, setReplyImageUrl] = useState("");
   const [loadingReplyImage, setLoadingReplyImage] = useState(false);
   const [setIsUpdatingComment] = useState(false);
@@ -72,6 +74,7 @@ export default function ForumDetail() {
   const commentsPerPage = 5;
   const [showInput, setShowInput] = useState(false);
   const userData = useSelector((state) => state.user?.user);
+  const [showReplyInput, setShowReplyInput] = useState(false);
   // const [setActiveMenuId] = useState(null);
 
   // const toggleMenu = (id) => {
@@ -305,67 +308,64 @@ export default function ForumDetail() {
   return (
     <>
       <ToastContainer />
-      <div className="container layout-space add-some-height">
+      <div>
         <div className="page-details">
           <CommentSection comments={comments} user={user} />
-          <div className="main-forum-detail1 ">
-            <div>
-              <div className="d-flex align-items-center gap-3">
-                <div className="d-flex align-items-center gap-2">
-                  <LikedButton
-                    commentId={comments.id}
-                    isLiked={comments.likes}
-                    initialCount={comments.likes?.length || 0}
-                    onLikeToggle={(id, liked) => {
-                      if (liked) {
-                        likeComment(id, null);
-                      }
-                      setRefreshTrigger((prev) => !prev);
-                    }}
-                  />
-                </div>
-                <div className="divider" />
-                <div
-                  className="d-flex align-items-center gap-2 cursor-pointer"
-                  onClick={() => {
-                    if (!isUserLoggedIn) {
-                      toast.warning("You need to log in to comment.");
-                      navigate("/login");
-                    } else {
-                      setShowInput((prev) => !prev);
+
+          <div>
+            <StatsRow>
+              <span>
+                <LikedButton
+                  commentId={comments?.id}
+                  isLiked={comments?.likes}
+                  initialCount={comments?.likes?.length || 0}
+                  onLikeToggle={(id, liked) => {
+                    if (liked) {
+                      likeComment(id, null);
                     }
+                    setRefreshTrigger((prev) => !prev);
                   }}
-                >
-                  <span className="d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer">
-                    <img src={commentIcon} alt="no-icon" />
-                    Comment
-                    <span className="fw-semibold text-primary">
-                      {paginatedComments.length}
-                    </span>
-                  </span>
-                </div>
-              </div>
-              {showInput && isUserLoggedIn && (
-                <CommentInput
-                  user={user}
-                  value={newComment}
-                  onChange={(e) => setNewComment(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  onSubmit={handleSubmit}
-                  isLoading={loadingImageFile}
-                  imageHandler={handleImageChange}
                 />
-              )}
-            </div>
+              </span>
+
+              <span
+                className=" d-flex align-items-center gap-2 cursor-pointer"
+                onClick={() => {
+                  if (!isUserLoggedIn) {
+                    toast.warning("You need to log in to comment.");
+                    navigate("/login");
+                  } else {
+                    setShowInput((prev) => !prev);
+                  }
+                }}
+              >
+                <FaRegCommentDots size={22} color="#0771EF" />
+                <span className="fw-semibold text-primary">
+                  {paginatedComments.length}
+                </span>
+              </span>
+            </StatsRow>
+            {showInput && isUserLoggedIn && (
+              <CommentInput
+                user={user}
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                onKeyDown={handleKeyDown}
+                onSubmit={handleSubmit}
+                isLoading={loadingImageFile}
+                imageHandler={handleImageChange}
+              />
+            )}
           </div>
+
           <div className="post-section-0">
             <div>
               {paginatedComments.length > 0 &&
                 paginatedComments.map((cmt, index) => (
                   <div key={index}>
-                    <div className="forum-post d-flex gap-2 flex-column">
-                      <div className="post-sub-section-0 box-shadow-added1 d-flex flex-column  w-100">
-                        <div className="d-flex gap-2 align-items-start mt-4 flex-column">
+                    <div className=" forum-post d-flex gap-2 flex-column">
+                      <div className=" post-sub-section-0 box-shadow-added1 d-flex flex-column  w-100">
+                        <div className=" d-flex flex-column  gap-2 align-items-start mt-4 ">
                           {cmt?.user?.profile_image ? (
                             <>
                               <img
@@ -386,22 +386,22 @@ export default function ForumDetail() {
                               </p>
                             </>
                           ) : (
-                            <div className="d-flex flex-column w-100">
-                              <div className="d-flex gap-2 justify-content-center align-items-center mb-3">
-                                <Avatar
-                                  src={cmt?.user?.profile_image}
-                                  size="40"
-                                  name={user?.firstName}
-                                  round={true}
-                                />
+                            <div className=" d-flex flex-row w-100 gap-2">
+                              <Avatar
+                                src={cmt?.user?.profile_image}
+                                size="40"
+                                name={user?.firstName}
+                                round={true}
+                              />
+                              <div className=" d-flex gap-2 justify-content-center align-items-center w-100">
                                 <div className="d-flex flex-column date-sec">
                                   <div
                                     className="position-relative"
                                     ref={menuRef}
                                   >
-                                    <h6 className="mb-0">
+                                    <UserInfo className="mb-0">
                                       {cmt?.user?.firstName}
-                                    </h6>
+                                    </UserInfo>
                                     {(cmt.user.id === user.id ||
                                       user.role === "admin") && (
                                       <div
@@ -436,7 +436,7 @@ export default function ForumDetail() {
                                       }}
                                     />
                                   </div>
-                                  <p>
+                                  <UserInfoTime>
                                     {comments?.createdDate
                                       ? new Date(
                                           comments.createdDate
@@ -448,355 +448,422 @@ export default function ForumDetail() {
                                           minute: "2-digit",
                                         })
                                       : "Loading..."}
-                                  </p>
-                                </div>
-                              </div>
-                              {editingCommentId === cmt.id ? (
-                                <EditableCommentBox
-                                  value={editedCommentContent}
-                                  onChange={setEditedCommentContent}
-                                  imagePreview={editedCommentImagePreview}
-                                  onImageChange={(e) => {
-                                    const file = e.target.files[0];
-                                    if (file) {
-                                      const url = URL.createObjectURL(file);
-                                      setEditedCommentImage(file);
-                                      setEditedCommentImagePreview(url);
-                                    }
-                                  }}
-                                  onUpdate={() => handleUpdateComment(cmt.id)}
-                                  onCancel={() => {
-                                    setEditingCommentId(null);
-                                    setEditedCommentContent("");
-                                    setEditedCommentImage(null);
-                                    setEditedCommentImagePreview(null);
-                                  }}
-                                />
-                              ) : (
-                                <div className="d-flex flex-column gap-2 comment-content">
-                                  <p className="m-0">{cmt?.content}</p>
-                                  {cmt?.imageUrl && (
-                                    <div>
-                                      <img
-                                        src={cmt?.imageUrl}
-                                        width="100%"
-                                        height="400px"
-                                        className="uploads-image"
-                                        alt="cmt"
-                                      />
+                                  </UserInfoTime>
+
+                                  {editingCommentId === cmt.id ? (
+                                    <EditableCommentBox
+                                      value={editedCommentContent}
+                                      onChange={setEditedCommentContent}
+                                      imagePreview={editedCommentImagePreview}
+                                      onImageChange={(e) => {
+                                        const file = e.target.files[0];
+                                        if (file) {
+                                          const url = URL.createObjectURL(file);
+                                          setEditedCommentImage(file);
+                                          setEditedCommentImagePreview(url);
+                                        }
+                                      }}
+                                      onUpdate={() =>
+                                        handleUpdateComment(cmt.id)
+                                      }
+                                      onCancel={() => {
+                                        setEditingCommentId(null);
+                                        setEditedCommentContent("");
+                                        setEditedCommentImage(null);
+                                        setEditedCommentImagePreview(null);
+                                      }}
+                                    />
+                                  ) : (
+                                    <Description className="d-flex flex-column gap-2 comment-content">
+                                      <p className="m-0">{cmt?.content}</p>
+                                      {cmt?.imageUrl && (
+                                        <div>
+                                          <img
+                                            src={cmt?.imageUrl}
+                                            width="100%"
+                                            height="400px"
+                                            className="uploads-image"
+                                            alt="cmt"
+                                          />
+                                        </div>
+                                      )}
+                                    </Description>
+                                  )}
+                                  <div className="w-100">
+                                    <div className=" d-flex justify-content-start gap-2 mt-2">
+                                      {cmt.user.id === user.id &&
+                                        !cmt.isLikedByCurrentUser && (
+                                          <LikedButton
+                                            commentId={cmt.id}
+                                            isLiked={false}
+                                            initialCount={cmt.likes.length}
+                                            onLikeToggle={(id, liked) => {
+                                              if (liked) {
+                                                likeComment(id, null);
+                                                setRefreshTrigger(
+                                                  (prev) => !prev
+                                                );
+                                              }
+                                            }}
+                                          />
+                                        )}
+
+                                      <div
+                                        className={`d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer ${
+                                          activeReplyIndex === cmt?.id
+                                            ? "bg-light"
+                                            : ""
+                                        }`}
+                                        onClick={() =>
+                                          handleReplyClick(cmt?.id, cmt.thread)
+                                        }
+                                      >
+                                        <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          width="15"
+                                          height="15"
+                                          viewBox="0 0 15 15"
+                                          fill="none"
+                                        >
+                                          <path
+                                            fill-rule="evenodd"
+                                            clip-rule="evenodd"
+                                            d="M7.49991 0.936979C3.63386 0.936979 0.500001 4.07084 0.500001 7.93689C0.499408 8.96824 0.726724 9.98698 1.16569 10.9203L0.514701 14.0961C0.491524 14.2095 0.496825 14.3269 0.53013 14.4377C0.563435 14.5486 0.623705 14.6494 0.705544 14.7313C0.787384 14.8131 0.888239 14.8734 0.999082 14.9067C1.10992 14.94 1.2273 14.9453 1.34069 14.9221L4.51655 14.2711C5.42234 14.6981 6.43453 14.9361 7.49991 14.9361C11.366 14.9361 14.4998 11.8029 14.4998 7.93619C14.4998 4.07084 11.366 0.936279 7.49991 0.936279"
+                                            fill="url(#paint0_linear_3990_2409)"
+                                          />
+                                          <defs>
+                                            <linearGradient
+                                              id="paint0_linear_3990_2409"
+                                              x1="7.49991"
+                                              y1="0.936279"
+                                              x2="7.49991"
+                                              y2="14.9363"
+                                              gradientUnits="userSpaceOnUse"
+                                            >
+                                              <stop stop-color="#0771EF" />
+                                              <stop
+                                                offset="1"
+                                                stop-color="#15AAFC"
+                                              />
+                                            </linearGradient>
+                                          </defs>
+                                        </svg>
+                                        {cmt.replies.length > 0 ? (
+                                          <span className="fw-medium cont">
+                                            {cmt.replies.length} replies
+                                          </span>
+                                        ) : (
+                                          <span className="fw-medium cont">
+                                            Add reply
+                                          </span>
+                                        )}
+                                      </div>
+                                    </div>
+                                    {activeReplyIndex === cmt?.id && (
+                                      <div>
+                                        {isUserLoggedIn ? (
+                                          <div
+                                            className="mt-lg-0 mt-2 py-3"
+                                            data-label="Quote"
+                                          >
+                                            <CommentInput
+                                              user={user}
+                                              value={reply}
+                                              onChange={(e) =>
+                                                setReply(e.target.value)
+                                              }
+                                              onKeyDown={(e) => {
+                                                if (
+                                                  e.key === "Enter" &&
+                                                  !e.shiftKey &&
+                                                  reply.trim()
+                                                ) {
+                                                  handleReplySubmit();
+                                                }
+                                              }}
+                                              onSubmit={handleReplySubmit}
+                                              isLoading={loadingReplyImage}
+                                              imageHandler={
+                                                handleReplyImageUpload
+                                              }
+                                              placeholder="Add reply here"
+                                            />
+                                          </div>
+                                        ) : (
+                                          <div className="text-center w-100 p-2 bg-light text-danger">
+                                            <p>You need to log in to reply.</p>
+                                            <button
+                                              className="btn btn-primary w-100"
+                                              onClick={() => navigate("/login")}
+                                            >
+                                              Login Now
+                                            </button>
+                                          </div>
+                                        )}
+                                      </div>
+                                    )}
+                                  </div>
+                                  {cmt?.replies && cmt.replies.length > 0 && (
+                                    <div className=" mt-3 reply-comment">
+                                      {[...cmt.replies]
+                                        .reverse()
+                                        .map((reply, replyIndex) => {
+                                          const isNotLast =
+                                            replyIndex < cmt.replies.length - 1;
+                                          return (
+                                            <div
+                                              key={replyIndex}
+                                              className={`d-flex gap-2   flex-column ${
+                                                isNotLast ? "divider-here" : ""
+                                              }  pt-0 pb-0 mb-2`}
+                                            >
+                                              <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
+                                                <div className="d-flex gap-2 flex-column">
+                                                  {reply?.user
+                                                    ?.profile_image ? (
+                                                    <>
+                                                      <img
+                                                        src={
+                                                          reply?.user
+                                                            ?.profile_image
+                                                        }
+                                                        alt="profile"
+                                                      />
+                                                      <h3>
+                                                        {reply?.user?.firstName}
+                                                      </h3>
+                                                      <p className="white-space">
+                                                        {reply?.createdAt
+                                                          ? new Date(
+                                                              cmt.createdAt
+                                                            ).toLocaleString(
+                                                              [],
+                                                              {
+                                                                year: "numeric",
+                                                                month:
+                                                                  "2-digit",
+                                                                day: "2-digit",
+                                                                hour: "2-digit",
+                                                                minute:
+                                                                  "2-digit",
+                                                              }
+                                                            )
+                                                          : "Loading..."}
+                                                      </p>
+                                                    </>
+                                                  ) : (
+                                                    <div className="d-flex flex-row  justify-content-center align-items-center gap-2">
+                                                      <Avatar
+                                                        src={
+                                                          reply.user?.imageUrl
+                                                        }
+                                                        size="40"
+                                                        name={user?.firstName}
+                                                        round={true}
+                                                      />
+
+                                                      <div className="d-flex flex-column date-sec">
+                                                        <div className="d-flex justify-content-between">
+                                                          <h6 className="mb-0">
+                                                            {
+                                                              reply?.user
+                                                                ?.firstName
+                                                            }
+                                                          </h6>
+
+                                                          {
+                                                            <div
+                                                              className="position-relative"
+                                                              ref={menuRefReply}
+                                                            >
+                                                              <BsThreeDotsVertical
+                                                                onClick={() =>
+                                                                  setIsOpenReplyId(
+                                                                    (prev) =>
+                                                                      prev ===
+                                                                      reply.replyId
+                                                                        ? null
+                                                                        : reply.replyId
+                                                                  )
+                                                                }
+                                                              />
+                                                              <CommentActionMenu
+                                                                isOpen={
+                                                                  isOpenReplyId ===
+                                                                  reply.replyId
+                                                                }
+                                                                menuRef={
+                                                                  menuRefReply
+                                                                }
+                                                                onEdit={() => {
+                                                                  setEditingReplyId(
+                                                                    reply.replyId
+                                                                  );
+                                                                  setEditedReplyContent(
+                                                                    reply.content
+                                                                  );
+                                                                  setIsOpenReplyId(
+                                                                    false
+                                                                  );
+                                                                }}
+                                                                onDelete={() => {
+                                                                  deleteComment(
+                                                                    cmt.id,
+                                                                    reply.replyId
+                                                                  );
+                                                                  setRefreshTrigger(
+                                                                    (prev) =>
+                                                                      !prev
+                                                                  );
+                                                                  setIsOpenReplyId(
+                                                                    false
+                                                                  );
+                                                                }}
+                                                                onReport={() => {
+                                                                  setIsOpenReplyId(
+                                                                    false
+                                                                  );
+                                                                }}
+                                                              />
+                                                            </div>
+                                                          }
+                                                        </div>
+                                                        <p className="white-space">
+                                                          {reply?.createdAt
+                                                            ? new Date(
+                                                                reply.createdAt
+                                                              ).toLocaleString(
+                                                                [],
+                                                                {
+                                                                  year: "numeric",
+                                                                  month:
+                                                                    "2-digit",
+                                                                  day: "2-digit",
+                                                                  hour: "2-digit",
+                                                                  minute:
+                                                                    "2-digit",
+                                                                }
+                                                              )
+                                                            : "Loading..."}
+                                                        </p>
+                                                      </div>
+                                                    </div>
+                                                  )}
+                                                  <div>
+                                                    <div className="w-100  mt-2">
+                                                      {editingReplyId ===
+                                                      reply.replyId ? (
+                                                        <EditableCommentBox
+                                                          value={
+                                                            editedReplyContent
+                                                          }
+                                                          onChange={
+                                                            setEditedReplyContent
+                                                          }
+                                                          imagePreview={
+                                                            editedReplyImagePreview ||
+                                                            reply.imageUrl
+                                                          }
+                                                          onImageChange={(
+                                                            e
+                                                          ) => {
+                                                            const file =
+                                                              e.target.files[0];
+                                                            if (file) {
+                                                              const url =
+                                                                URL.createObjectURL(
+                                                                  file
+                                                                );
+                                                              setEditedReplyImage(
+                                                                file
+                                                              );
+                                                              setEditedReplyImagePreview(
+                                                                url
+                                                              );
+                                                            }
+                                                          }}
+                                                          onUpdate={() =>
+                                                            handleUpdateReply(
+                                                              reply.replyId,
+                                                              cmt.id
+                                                            )
+                                                          }
+                                                          onCancel={() => {
+                                                            setEditingReplyId(
+                                                              null
+                                                            );
+                                                            setEditedReplyContent(
+                                                              ""
+                                                            );
+                                                            setEditedReplyImage(
+                                                              null
+                                                            );
+                                                            setEditedReplyImagePreview(
+                                                              null
+                                                            );
+                                                          }}
+                                                        />
+                                                      ) : (
+                                                        <p>{reply.content}</p>
+                                                      )}
+                                                    </div>
+                                                    <div className="mt-3">
+                                                      {" "}
+                                                      {reply.imageUrl && (
+                                                        <img
+                                                          className="reply-image"
+                                                          src={reply.imageUrl}
+                                                          alt="no-image"
+                                                        />
+                                                      )}
+                                                    </div>
+                                                    <div className="d-flex">
+                                                      {cmt.user.id ===
+                                                        user.id &&
+                                                        !reply?.isLikedByCurrentUser && (
+                                                          <LikedButton
+                                                            commentId={cmt.id}
+                                                            replyId={
+                                                              reply.replyId
+                                                            }
+                                                            isLiked={false}
+                                                            initialCount={
+                                                              reply.likes
+                                                                ?.length
+                                                            }
+                                                            onLikeToggle={(
+                                                              commentId,
+                                                              liked,
+                                                              replyId
+                                                            ) => {
+                                                              if (liked) {
+                                                                likeComment(
+                                                                  commentId,
+                                                                  replyId
+                                                                );
+                                                                setRefreshTrigger(
+                                                                  (prev) =>
+                                                                    !prev
+                                                                );
+                                                              }
+                                                            }}
+                                                          />
+                                                        )}
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          );
+                                        })}
                                     </div>
                                   )}
                                 </div>
-                              )}
+                              </div>
                             </div>
                           )}
-
-                          <div className="w-100">
-                            <div className="d-flex justify-content-start gap-2 mt-2">
-                              {cmt.user.id === user.id &&
-                                !cmt.isLikedByCurrentUser && (
-                                  <LikedButton
-                                    commentId={cmt.id}
-                                    isLiked={false}
-                                    initialCount={cmt.likes.length}
-                                    onLikeToggle={(id, liked) => {
-                                      if (liked) {
-                                        likeComment(id, null);
-                                        setRefreshTrigger((prev) => !prev);
-                                      }
-                                    }}
-                                  />
-                                )}
-
-                              <div
-                                className={`d-flex align-items-center border border-primary rounded-pill px-3 py-1 text-primary gap-2 cursor-pointer ${
-                                  activeReplyIndex === cmt?.id ? "bg-light" : ""
-                                }`}
-                                onClick={() =>
-                                  handleReplyClick(cmt?.id, cmt.thread)
-                                }
-                              >
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="15"
-                                  height="15"
-                                  viewBox="0 0 15 15"
-                                  fill="none"
-                                >
-                                  <path
-                                    fill-rule="evenodd"
-                                    clip-rule="evenodd"
-                                    d="M7.49991 0.936979C3.63386 0.936979 0.500001 4.07084 0.500001 7.93689C0.499408 8.96824 0.726724 9.98698 1.16569 10.9203L0.514701 14.0961C0.491524 14.2095 0.496825 14.3269 0.53013 14.4377C0.563435 14.5486 0.623705 14.6494 0.705544 14.7313C0.787384 14.8131 0.888239 14.8734 0.999082 14.9067C1.10992 14.94 1.2273 14.9453 1.34069 14.9221L4.51655 14.2711C5.42234 14.6981 6.43453 14.9361 7.49991 14.9361C11.366 14.9361 14.4998 11.8029 14.4998 7.93619C14.4998 4.07084 11.366 0.936279 7.49991 0.936279"
-                                    fill="url(#paint0_linear_3990_2409)"
-                                  />
-                                  <defs>
-                                    <linearGradient
-                                      id="paint0_linear_3990_2409"
-                                      x1="7.49991"
-                                      y1="0.936279"
-                                      x2="7.49991"
-                                      y2="14.9363"
-                                      gradientUnits="userSpaceOnUse"
-                                    >
-                                      <stop stop-color="#0771EF" />
-                                      <stop offset="1" stop-color="#15AAFC" />
-                                    </linearGradient>
-                                  </defs>
-                                </svg>
-                                {cmt.replies.length > 0 ? (
-                                  <span className="fw-medium cont">
-                                    {cmt.replies.length} replies
-                                  </span>
-                                ) : (
-                                  <span className="fw-medium cont">
-                                    Add reply
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            {activeReplyIndex === cmt?.id && (
-                              <div>
-                                {isUserLoggedIn ? (
-                                  <div
-                                    className="mt-lg-0 mt-2 py-3"
-                                    data-label="Quote"
-                                  >
-                                    <CommentInput
-                                      user={user}
-                                      value={reply}
-                                      onChange={(e) => setReply(e.target.value)}
-                                      onKeyDown={(e) => {
-                                        if (
-                                          e.key === "Enter" &&
-                                          !e.shiftKey &&
-                                          reply.trim()
-                                        ) {
-                                          handleReplySubmit();
-                                        }
-                                      }}
-                                      onSubmit={handleReplySubmit}
-                                      isLoading={loadingReplyImage}
-                                      imageHandler={handleReplyImageUpload}
-                                      placeholder="Add reply here"
-                                    />
-                                  </div>
-                                ) : (
-                                  <div className="text-center w-100 p-2 bg-light text-danger">
-                                    <p>You need to log in to reply.</p>
-                                    <button
-                                      className="btn btn-primary w-100"
-                                      onClick={() => navigate("/login")}
-                                    >
-                                      Login Now
-                                    </button>
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                          </div>
                         </div>
                       </div>
-
-                      {cmt?.replies && cmt.replies.length > 0 && (
-                        <div className="mt-3 reply-comment">
-                          {[...cmt.replies]
-                            .reverse()
-                            .map((reply, replyIndex) => {
-                              const isNotLast =
-                                replyIndex < cmt.replies.length - 1;
-                              return (
-                                <div
-                                  key={replyIndex}
-                                  className={`d-flex gap-2 mt-4 flex-column padding-left ${
-                                    isNotLast ? "divider-here" : ""
-                                  }  pt-0 pb-0 mb-2`}
-                                >
-                                  <div className="post-sub-section-0 d-flex flex-column align-self-center w-100">
-                                    <div className="d-flex gap-2 flex-column">
-                                      {reply?.user?.profile_image ? (
-                                        <>
-                                          <img
-                                            src={reply?.user?.profile_image}
-                                            alt="profile"
-                                          />
-                                          <h3>{reply?.user?.firstName}</h3>
-                                          <p className="white-space">
-                                            {reply?.createdAt
-                                              ? new Date(
-                                                  cmt.createdAt
-                                                ).toLocaleString([], {
-                                                  year: "numeric",
-                                                  month: "2-digit",
-                                                  day: "2-digit",
-                                                  hour: "2-digit",
-                                                  minute: "2-digit",
-                                                })
-                                              : "Loading..."}
-                                          </p>
-                                        </>
-                                      ) : (
-                                        <div className="d-flex flex-row  justify-content-center align-items-center gap-2">
-                                          <Avatar
-                                            src={reply.user?.imageUrl}
-                                            size="40"
-                                            name={user?.firstName}
-                                            round={true}
-                                          />
-
-                                          <div className="d-flex flex-column date-sec">
-                                            <div className="d-flex justify-content-between">
-                                              <h6 className="mb-0">
-                                                {reply?.user?.firstName}
-                                              </h6>
-
-                                              {
-                                                <div
-                                                  className="position-relative"
-                                                  ref={menuRefReply}
-                                                >
-                                                  <BsThreeDotsVertical
-                                                    onClick={() =>
-                                                      setIsOpenReplyId((prev) =>
-                                                        prev === reply.replyId
-                                                          ? null
-                                                          : reply.replyId
-                                                      )
-                                                    }
-                                                  />
-                                                  <CommentActionMenu
-                                                    isOpen={
-                                                      isOpenReplyId ===
-                                                      reply.replyId
-                                                    }
-                                                    menuRef={menuRefReply}
-                                                    onEdit={() => {
-                                                      setEditingReplyId(
-                                                        reply.replyId
-                                                      );
-                                                      setEditedReplyContent(
-                                                        reply.content
-                                                      );
-                                                      setIsOpenReplyId(false);
-                                                    }}
-                                                    onDelete={() => {
-                                                      deleteComment(
-                                                        cmt.id,
-                                                        reply.replyId
-                                                      );
-                                                      setRefreshTrigger(
-                                                        (prev) => !prev
-                                                      );
-                                                      setIsOpenReplyId(false);
-                                                    }}
-                                                    onReport={() => {
-                                                      setIsOpenReplyId(false);
-                                                    }}
-                                                  />
-                                                </div>
-                                              }
-                                            </div>
-                                            <p className="white-space">
-                                              {reply?.createdAt
-                                                ? new Date(
-                                                    reply.createdAt
-                                                  ).toLocaleString([], {
-                                                    year: "numeric",
-                                                    month: "2-digit",
-                                                    day: "2-digit",
-                                                    hour: "2-digit",
-                                                    minute: "2-digit",
-                                                  })
-                                                : "Loading..."}
-                                            </p>
-                                          </div>
-                                        </div>
-                                      )}
-                                      <div>
-                                        <div className="w-100  mt-2">
-                                          {editingReplyId === reply.replyId ? (
-                                            <EditableCommentBox
-                                              value={editedReplyContent}
-                                              onChange={setEditedReplyContent}
-                                              imagePreview={
-                                                editedReplyImagePreview ||
-                                                reply.imageUrl
-                                              }
-                                              onImageChange={(e) => {
-                                                const file = e.target.files[0];
-                                                if (file) {
-                                                  const url =
-                                                    URL.createObjectURL(file);
-                                                  setEditedReplyImage(file);
-                                                  setEditedReplyImagePreview(
-                                                    url
-                                                  );
-                                                }
-                                              }}
-                                              onUpdate={() =>
-                                                handleUpdateReply(
-                                                  reply.replyId,
-                                                  cmt.id
-                                                )
-                                              }
-                                              onCancel={() => {
-                                                setEditingReplyId(null);
-                                                setEditedReplyContent("");
-                                                setEditedReplyImage(null);
-                                                setEditedReplyImagePreview(
-                                                  null
-                                                );
-                                              }}
-                                            />
-                                          ) : (
-                                            <p>{reply.content}</p>
-                                          )}
-                                        </div>
-                                        <div className="mt-3">
-                                          {" "}
-                                          {reply.imageUrl && (
-                                            <img
-                                              className="reply-image"
-                                              src={reply.imageUrl}
-                                              alt="no-image"
-                                            />
-                                          )}
-                                        </div>
-                                        <div className="d-flex">
-                                          {cmt.user.id === user.id &&
-                                            !reply?.isLikedByCurrentUser && (
-                                              <LikedButton
-                                                commentId={cmt.id}
-                                                replyId={reply.replyId}
-                                                isLiked={false}
-                                                initialCount={
-                                                  reply.likes?.length
-                                                }
-                                                onLikeToggle={(
-                                                  commentId,
-                                                  liked,
-                                                  replyId
-                                                ) => {
-                                                  if (liked) {
-                                                    likeComment(
-                                                      commentId,
-                                                      replyId
-                                                    );
-                                                    setRefreshTrigger(
-                                                      (prev) => !prev
-                                                    );
-                                                  }
-                                                }}
-                                              />
-                                            )}
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                        </div>
-                      )}
                     </div>
                   </div>
                 ))}

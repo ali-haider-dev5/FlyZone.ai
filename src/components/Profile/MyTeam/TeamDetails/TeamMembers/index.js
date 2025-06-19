@@ -33,8 +33,10 @@ export default function TeamMembers() {
   const closeModal = () => setIsModalVisible(false);
   const { selectedTeamData, removeMemberFromTeam, addMembersToTeam } =
     useTeam();
-  const inviteLink = selectedTeamData?.eventId
-    ? `${window.location.origin}/join-team?event=${selectedTeamData.eventSlug}&captainId=${userId}`
+
+  console.log("selected team data", selectedTeamData);
+  const inviteLink = selectedTeamData?.id
+    ? `${window.location.origin}/join-team?event=${selectedTeamData.id}&captainId=${userId}`
     : "";
   const userOptions = users.map((user) => ({
     value: user.id,
@@ -85,8 +87,10 @@ export default function TeamMembers() {
       toast.error("Something went wrong while adding members.");
     }
   };
+
   const handleCopy = () => {
     navigator.clipboard.writeText(inviteLink);
+
     setCopied(true);
     toast.success("Invite link copied!");
     setTimeout(() => setCopied(false), 2000);
