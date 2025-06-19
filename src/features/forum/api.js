@@ -7,13 +7,13 @@ export const ForumApi = createApi({
   endpoints: (builder) => ({
     GetCategory: builder.mutation({
       query: () => ({
-        url: `/forum/category/all`,
+        url: `/forum/topic/all`,
         method: "GET",
       }),
     }),
     GetTypes: builder.mutation({
       query: () => ({
-        url: `/forum/type/all`,
+        url: `/forum/category/all`,
         method: "GET",
       }),
     }),
@@ -35,23 +35,23 @@ export const ForumApi = createApi({
         method: "GET",
       }),
     }),
-    EditForumsTypes: builder.mutation({
+    EditFormCategory: builder.mutation({
       query: ({ id, title }) => {    
         return {
-          url: `forum/type/update/${id}`,
+          url: `/forum/update-category/${id}`,
           method: "PUT",
           body: { title },
         };
       },
     }),
     EditCategoryTypes: builder.mutation({
-      query: ({ id, title, forumType }) => {
+      query: ({ id, title, category }) => {
         return {
-          url: `/forum/category/update/${id}`,
+          url: `forum/update-topic/${id}`,
           method: "PUT",
           body: {
             title,
-            forumType,
+            category,
           },
         };
       },
@@ -65,14 +65,14 @@ export const ForumApi = createApi({
     }),
     CreateTypes: builder.mutation({
       query: (data) => ({
-        url: `/forum/type/create`,
+        url: `/forum/category/create`,
         method: "POST",
         body: data,
       }),
     }),
-    CreateCategory: builder.mutation({
+    CreateTopic: builder.mutation({
       query: (data) => ({
-        url: `/forum/category/create`,
+        url: `/forum/topic/create`,
         method: "POST",
         body: data,
       }),
@@ -126,7 +126,7 @@ export const ForumApi = createApi({
     }),
     DeleteTypes: builder.mutation({
       query: (id) => ({
-        url: `/forum/type/delete/${id}`,
+        url: `/forum/delete-category/${id}`,
         method: "DELETE",
       }),
     }),
@@ -149,7 +149,7 @@ export const {
   useGetCategoryMutation,
   useGetTypesMutation,
   useGetByIdThreadsMutation,
-  useCreateCategoryMutation,
+  useCreateTopicMutation,
   useCreateTypesMutation,
   useCreateSubCategoryMutation,
   useCreateThreadMutation,
@@ -163,7 +163,7 @@ export const {
   useGetSubCategoryMutation,
   useGetForumsTypesMutation,
   useGetThreadRepliesCommentsMutation,
-  useEditForumsTypesMutation,
+  useEditFormCategoryMutation,
   useEditCategoryTypesMutation,
   useCommentDeleteMutation,
 } = ForumApi;

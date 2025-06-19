@@ -3,14 +3,14 @@ import { useForm, Controller } from "react-hook-form";
 import { BiPlus, BiListPlus } from "react-icons/bi";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
-  useCreateCategoryMutation,
+  useCreateTopicMutation,
   useDeleteCategoryMutation,
   useDeleteTypesMutation,
   useGetCategoryMutation,
   useCreateSubCategoryMutation,
   useCreateTypesMutation,
   useGetTypesMutation,
-  useEditForumsTypesMutation,
+  useEditFormCategoryMutation,
   useEditCategoryTypesMutation,
 } from "../../../features/forum/api";
 import {
@@ -37,15 +37,14 @@ const Index = () => {
   const [editId, setEditId] = useState(null);
   const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState("");
-  const [EditForumsType] = useEditForumsTypesMutation();
+  const [EditFormCategory] = useEditFormCategoryMutation();
   const [EditCategoryType] = useEditCategoryTypesMutation();
   const [forumType, setForumType] = useState([]);
   const [selectedForumTypes, setSelectedForumTypes] = useState("");
   const [newForumType, setNewForumType] = useState("");
   const [CreateTypes, { isLoading: isTypesCreating }] =
     useCreateTypesMutation();
-  const [CreateCategory, { isLoading: isCreating }] =
-    useCreateCategoryMutation();
+  const [CreateTopic, { isLoading: isCreating }] = useCreateTopicMutation();
   const [CreateSubCategory, { isLoading: isSubCreating }] =
     useCreateSubCategoryMutation();
   const [DeleteCategory] = useDeleteCategoryMutation();
@@ -65,7 +64,7 @@ const Index = () => {
   const GetCategoryData = async () => {
     try {
       const response = await GetCategory();
-      setItems(response?.data?.forumCategories || []);
+      setItems(response?.data?.topics || []);
     } catch (error) {
       console.log(error);
     }
@@ -74,7 +73,8 @@ const Index = () => {
   const GetTypeData = async () => {
     try {
       const response = await GetTypes();
-      setForumType(response?.data?.forumTypes || []);
+      console.log(response, "response");
+      setForumType(response?.data?.forumCategories || []);
     } catch (error) {
       console.log(error);
     }
@@ -133,7 +133,7 @@ const Index = () => {
   //         forumType: selectedForumTypes.value,
   //       };
 
-  //       const response = await CreateCategory(payload).unwrap();
+  //       const response = await CreateTopic(payload).unwrap();
 
   //       if (response?.success) {
   //         toast.success(response?.message);
@@ -168,7 +168,7 @@ const Index = () => {
         const payload = {
           id: editId,
           title: newItem,
-          forumType: selectedForumTypes.value,
+          category: selectedForumTypes.value,
         };
         const response = await EditCategoryType(payload).unwrap();
 
@@ -189,9 +189,10 @@ const Index = () => {
       try {
         const payload = {
           title: newItem,
-          forumType: selectedForumTypes.value,
+          description: "test description 2",
+          category: selectedForumTypes.value,
         };
-        const response = await CreateCategory(payload).unwrap();
+        const response = await CreateTopic(payload).unwrap();
 
         if (response?.success) {
           toast.success(response.message);
@@ -226,7 +227,7 @@ const Index = () => {
 
     if (isEditing) {
       try {
-        const response = await EditForumsType({
+        const response = await EditFormCategory({
           id: editId,
           title: newForumType,
         }).unwrap();
@@ -289,115 +290,61 @@ const Index = () => {
         <Button
           startIcon={<BiPlus />}
           onClick={() => setAddTopic(true)}
-          text="Add Forum Type"
+          text="Add Forum Category"
         />
         <Button
           startIcon={<BiPlus />}
           onClick={() => setAddCategory(true)}
-          text="Add Category"
+          text="Add Topic"
         />
       </div>
-      <FormWrapper>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div className="row">
-            {/* Title Field */}
-            <div className="col-lg-8">
-              <Controller
-                name="title"
-                control={control}
-                render={({ field }) => (
-                  <>
-                    <Input
-                      {...field}
-                      label="Title"
-                      placeholder="Add Title here"
-                    />
-                    {errors.title && (
-                      <span className="text-danger">
-                        {errors.title.message}
-                      </span>
-                    )}
-                  </>
-                )}
-              />
-            </div>
-
-            {/* Event Select Field */}
-            <div className="col-lg-4">
-              <label className="mb-2">Select Event</label>
-              <Controller
-                name="event"
-                control={control}
-                render={({ field }) => (
-                  <>
-                    <Select
-                      {...field}
-                      options={items.map((item) => ({
-                        value: item.id,
-                        label: item.title,
-                      }))}
-                      isSearchable
-                      placeholder="Select category..."
-                      onChange={(selectedOption) => {
-                        field.onChange(selectedOption);
-                      }}
-                    />
-                    {errors.event && (
-                      <span className="text-danger">
-                        {errors.event.message}
-                      </span>
-                    )}
-                  </>
-                )}
-              />
-            </div>
-
-            {/* Description Field */}
-            <div className="col-lg-12 mt-lg-0 mt-4">
-              <Controller
-                name="description"
-                control={control}
-                render={({ field }) => (
-                  <>
-                    <Input
-                      {...field}
-                      label="Description"
-                      as="textarea"
-                      className="textarea-height"
-                      placeholder="Add Description here"
-                    />
-                    {errors.description && (
-                      <span className="text-danger">
-                        {errors.description.message}
-                      </span>
-                    )}
-                  </>
-                )}
-              />
-            </div>
-
-            {/* Submit Button */}
-            <div className="col-lg-12">
-              <div className="my-4 d-flex justify-content-end">
-                <Button
-                  width="200px"
-                  type="submit"
-                  text={isSubCreating ? "Submitting..." : "Submit"}
-                />
-              </div>
-            </div>
+     {/* <FormWrapper> */}
+  <div className="container py-4">
+    <div className="row">
+      {/* Forum Categories */}
+      <div className="col-md-6 mb-4">
+        <div className="card shadow-sm border-0">
+          <div className="card-header bg-primary text-white">
+            <h5 className="mb-0">Forum Categories</h5>
           </div>
-        </form>
-      </FormWrapper>
+          <ul className="list-group list-group-flush">
+            {forumType.map((category, index) => (
+              <li key={index} className="list-group-item">
+                {category.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Topics */}
+      <div className="col-md-6 mb-4">
+        <div className="card shadow-sm border-0">
+          <div className="card-header bg-primary text-white">
+            <h5 className="mb-0">Topics</h5>
+          </div>
+          <ul className="list-group list-group-flush">
+            {items.map((topic, index) => (
+              <li key={index} className="list-group-item">
+                {topic.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{/* </FormWrapper> */}
+
       <Modal show={addCategory} handleClose={() => setAddCategory(false)}>
         <div className="text-center">
-          <h1>Add Category</h1>
+          <h1>Add Topic</h1>
           <img src={Line} alt="no-icon" />
         </div>
         <div className="modal-inner-content">
           <div className="d-flex gap-2 align-items-center">
             <Input
-              label="Category Name"
+              label="Topic Name"
               type="text"
               value={newItem}
               onChange={(e) => setNewItem(e.target.value)}
@@ -406,7 +353,7 @@ const Index = () => {
               className="w-100"
             />
             <div className="col-lg-5">
-              <label className="mb-2">Select Forum Types</label>
+              <label className="mb-2">Select Forum Category</label>
               <Controller
                 name="eventForum"
                 control={control}
@@ -459,7 +406,7 @@ const Index = () => {
             </div>
           ) : items.length > 0 ? (
             <div className="mt-4">
-              <span className="font-bold">Categories</span>
+              <span className="font-bold">Topics</span>
               <ul className="add-list">
                 {items.map((item, index) => (
                   <li
@@ -516,13 +463,13 @@ const Index = () => {
       </Modal>
       <Modal show={addTopic} handleClose={() => setAddTopic(false)}>
         <div className="text-center">
-          <h1>Add Forum Type</h1>
+          <h1>Add Forum Category</h1>
           <img src={Line} alt="no-icon" />
         </div>
         <div className="modal-inner-content">
           <div className="d-flex gap-2 align-items-center">
             <Input
-              label="Forum Type Name"
+              label="Add Forum Category"
               type="text"
               value={newForumType}
               onChange={(e) => setNewForumType(e.target.value)}
