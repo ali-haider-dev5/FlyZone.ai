@@ -31,7 +31,7 @@ const AddChubCayRecordModal = ({
       hour12: false,
     }).format(now);
 
-    const [month, day, year, hour, minute] = estTime.match(/\d+/g);
+    const [month, day, year, hour, minute] = estTime?.match(/\d+/g);
 
     return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}T${hour.padStart(2, "0")}:${minute.padStart(2, "0")}`;
   };
