@@ -50,7 +50,8 @@ export default function ForumDetail({ id }) {
   const [comments, setComments] = useState([]);
   const [newComments, setNewComments] = useState([]);
   const [reply, setReply] = useState("");
-  const [GetComments] = useGetOneThreadCommentsMutation();
+  const [GetComments, { isLoading: isCommentsLoading }] =
+    useGetOneThreadCommentsMutation();
   const [activeReplyIndex, setActiveReplyIndex] = useState(null);
   const [threadIds, setThreadIds] = useState(null);
   const [currentPage] = useState(0);
@@ -305,6 +306,16 @@ export default function ForumDetail({ id }) {
     }
   };
 
+  if (!id || isCommentsLoading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center p-5">
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden"></span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <ToastContainer />
@@ -387,12 +398,14 @@ export default function ForumDetail({ id }) {
                             </>
                           ) : (
                             <div className=" d-flex flex-row w-100 gap-2">
-                              <Avatar
-                                src={cmt?.user?.profile_image}
-                                size="40"
-                                name={user?.firstName}
-                                round={true}
-                              />
+                              <div className="avatar-wrapper">
+                                <Avatar
+                                  src={cmt?.user?.profile_image}
+                                  size="40"
+                                  name={user?.firstName}
+                                  round={true}
+                                />
+                              </div>
                               <div className=" d-flex gap-2 justify-content-center align-items-center w-100">
                                 <div className="d-flex flex-column date-sec">
                                   <div
@@ -653,14 +666,16 @@ export default function ForumDetail({ id }) {
                                                     </>
                                                   ) : (
                                                     <div className="d-flex flex-row  justify-content-center align-items-center gap-2">
-                                                      <Avatar
-                                                        src={
-                                                          reply.user?.imageUrl
-                                                        }
-                                                        size="40"
-                                                        name={user?.firstName}
-                                                        round={true}
-                                                      />
+                                                      <div className="avatar-wrapper">
+                                                        <Avatar
+                                                          src={
+                                                            reply.user?.imageUrl
+                                                          }
+                                                          size="40"
+                                                          name={user?.firstName}
+                                                          round={true}
+                                                        />
+                                                      </div>
 
                                                       <div className="d-flex flex-column date-sec">
                                                         <div className="d-flex justify-content-between">

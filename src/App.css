@@ -3868,6 +3868,13 @@ input:checked + .slider:before {
 .reply-comment {
   border-radius: 8px;
 }
+
+.avatar-wrapper span {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: unset !important;
+  color: inherit !important;
+}
 /* .divider-here{
   border-bottom: 1px solid #D7D7D7;
   margin-top: 8px;
