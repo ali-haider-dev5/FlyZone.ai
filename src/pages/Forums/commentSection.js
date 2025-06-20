@@ -20,14 +20,15 @@ export default function ForumDetail({ comments, user }) {
               </div>
             </div>
 
-            {/* <div className="forum-post d-flex flex-column mb-0"> */}
             <UserRow>
-              <Avatar
-                src={comments.user?.imageUrl}
-                size="40"
-                name={user?.firstName}
-                round={true}
-              />
+              <div className="avatar-wrapper">
+                <Avatar
+                  src={comments.user?.imageUrl}
+                  size="40"
+                  name={user?.firstName}
+                  round={true}
+                />
+              </div>
               <div>
                 <UserInfo>{comments?.title}</UserInfo>
                 <UserInfoTime className="mb-0">
@@ -43,29 +44,15 @@ export default function ForumDetail({ comments, user }) {
                 </UserInfoTime>
               </div>
             </UserRow>
-            {/* <div className="post-section-0  d-flex flex-column flex-lg-row gap-2 mt-2">
-                <div className="post-sub-section-0 d-flex flex-column align-self-start">
-                  <div className="d-flex gap-2">
-                    {user?.profile_image ? (
-                      <>
-                        <img src={user?.profile_image} alt="profile" />
-                        <h3>{comments?.user?.firstName}</h3>
-                      </>
-                    ) : (
-                      <div className="d-flex flex-column justify-content-center align-items-center"></div>
-                    )} */}
 
             <Description>{comments?.description}</Description>
-            {/* </div>
-                </div>
-              </div> */}
+
             <PostImage
               src={comments?.mediaUrl}
               height="400"
               alt="thread"
               className="object-fit-contain w-100 "
             />
-            {/* </div> */}
           </div>
         </div>
       </div>
