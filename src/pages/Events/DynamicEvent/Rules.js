@@ -49,26 +49,27 @@ const Rules = () => {
               ))}
           </div>
         </div>
+        {calcuttaList.length > 0 && (
+          <div className="container mt-5 ">
+            <div className="rules-s-container">
+              <h4>{event?.name}</h4>
+              <h4>Calcutta</h4>
 
-        <div className="container mt-5 ">
-          <div className="rules-s-container">
-            <h4>{event?.name}</h4>
-            <h4>Calcutta</h4>
-
-            <div className="  row">
-              {calcuttaList.map((prize, idx) => (
-                <div key={idx} className="col-md-6 mb-2">
-                  <div className="d-flex align-items-center gap-2">
-                    <div className="checkmark-circle mt-2">
-                      <img src={Correct} alt="" width={24} />
+              <div className="  row">
+                {calcuttaList.map((prize, idx) => (
+                  <div key={idx} className="col-md-6 mb-2">
+                    <div className="d-flex align-items-center gap-2">
+                      <div className="checkmark-circle mt-2">
+                        <img src={Correct} alt="" width={24} />
+                      </div>
+                      <span className="">{prize}</span>
                     </div>
-                    <span className="">{prize}</span>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </section>
     </div>
   );
