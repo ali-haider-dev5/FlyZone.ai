@@ -1224,6 +1224,29 @@ const Index = () => {
               }
             />
           </InputWrapper>
+          <Button
+            variant="outline"
+            size="sm"
+            className="my-2"
+            onClick={() => {
+              const exists = rulesCustomFields.some(
+                (field) => field.label === "Add Calcutta"
+              );
+              if (!exists) {
+                setRulesCustomFields((prev) => [
+                  ...prev,
+                  {
+                    label: "Calcutta",
+                    value: "",
+                    type: "editor",
+                  },
+                ]);
+              }
+            }}
+          >
+            <FiPlus className="me-1" />
+            Add Calcutta
+          </Button>
 
           <DynamicFields
             fields={rulesCustomFields}

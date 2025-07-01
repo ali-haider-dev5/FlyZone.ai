@@ -215,6 +215,23 @@ const Index = () => {
   const [activeSectionId, setActiveSectionId] = useState(null);
   const [showCustomFieldModal, setShowCustomFieldModal] = useState(false);
 
+  useEffect(() => {
+    setRulesCustomFields((prev) => {
+      const exists = prev.some((field) => field.label === "Add Calcutta");
+      if (!exists) {
+        return [
+          ...prev,
+          {
+            label: "Add Calcutta",
+            value: "",
+            type: "editor",
+          },
+        ];
+      }
+      return prev;
+    });
+  }, []);
+
   const [eventDays, setEventDays] = useState([
     {
       id: 1,
@@ -269,6 +286,9 @@ const Index = () => {
 
     if (!name?.trim()) return toast.error("Event name is required.");
     if (!registerationFee) return toast.error("Registeration Fee is required.");
+    if (isNaN(registerationFee) || Number(registerationFee) <= 0) {
+      return toast.error("Registration Fee must be a valid positive number.");
+    }
     if (!startDate) return toast.error("Start date is required.");
     if (!endDate) return toast.error("End date is required.");
     if (new Date(endDate) < new Date(startDate))
@@ -999,6 +1019,154 @@ const Index = () => {
         </ScheduleSection>
       )}
       {showRules && (
+        // <ScheduleSection
+        //   title="Rules"
+        //   onAdd={() => setShowRulesModal(true)}
+        //   onRemove={handleRemoveRulesField}
+        // >
+        //   <InputWrapper marginBottom="0">
+        //     <div className="d-flex flex-row align-items-center gap-2">
+        //       <label>Description</label>
+        //       <div style={{ color: "red" }}>*</div>
+        //     </div>
+        //     <CKEditor
+        //       editor={ClassicEditor}
+        //       data={rules.description || ""}
+        //       config={{
+        //         placeholder: "Write Rules Here",
+        //         heading: {
+        //           options: [
+        //             {
+        //               model: "paragraph",
+        //               title: "Paragraph",
+        //               class: "ck-heading_paragraph",
+        //             },
+        //             {
+        //               model: "heading1",
+        //               view: "h1",
+        //               title: "Heading 1",
+        //               class: "ck-heading_heading1",
+        //             },
+        //             {
+        //               model: "heading2",
+        //               view: "h2",
+        //               title: "Heading 2",
+        //               class: "ck-heading_heading2",
+        //             },
+        //             {
+        //               model: "heading3",
+        //               view: "h3",
+        //               title: "Heading 3",
+        //               class: "ck-heading_heading3",
+        //             },
+        //             {
+        //               model: "heading4",
+        //               view: "h4",
+        //               title: "Heading 4",
+        //               class: "ck-heading_heading4",
+        //             },
+        //             {
+        //               model: "heading5",
+        //               view: "h5",
+        //               title: "Heading 5",
+        //               class: "ck-heading_heading5",
+        //             },
+        //             {
+        //               model: "heading6",
+        //               view: "h6",
+        //               title: "Heading 6",
+        //               class: "ck-heading_heading6",
+        //             },
+        //           ],
+        //         },
+        //         toolbar: [
+        //           "undo",
+        //           "redo",
+        //           "|",
+        //           "heading",
+        //           "|",
+        //           "bold",
+        //           "italic",
+        //           "|",
+        //           "link",
+        //           "|",
+        //           "bulletedList",
+        //           "numberedList",
+        //           "|",
+        //           "blockQuote",
+        //           "|",
+        //           "insertTable",
+        //           "|",
+        //           "outdent",
+        //           "indent",
+        //           "|",
+        //           "alignment",
+        //           "|",
+        //           "formatPainter",
+        //           "|",
+        //           "mediaEmbed",
+        //         ],
+        //         removePlugins: [
+        //           "Image",
+        //           "ImageCaption",
+        //           "ImageStyle",
+        //           "ImageToolbar",
+        //           "ImageUpload",
+        //           "ImageInsert",
+        //           "Base64UploadAdapter",
+        //           "CKFinderUploadAdapter",
+        //           "EasyImage",
+        //           "CKBox",
+        //           "CKFinder",
+        //         ],
+        //       }}
+        //       onReady={(editor) => {
+        //         editor.ui.view.editable.element.style.minHeight = "125px";
+        //       }}
+        //       onChange={(_, editor) =>
+        //         handleRulesChange("description", editor.getData())
+        //       }
+        //     />
+        //   </InputWrapper>
+        //   <Button
+        //     variant="outline"
+        //     size="sm"
+        //     className="my-2"
+        //     onClick={() => {
+        //       const exists = rulesCustomFields.some(
+        //         (field) => field.label === "Add Calcutta"
+        //       );
+        //       if (!exists) {
+        //         setRulesCustomFields((prev) => [
+        //           ...prev,
+        //           {
+        //             label: "Add Calcutta",
+        //             value: "",
+        //             type: "editor",
+        //           },
+        //         ]);
+        //       }
+        //     }}
+        //   >
+        //     <FiPlus className="me-1" />
+        //     Add Calcutta
+        //   </Button>
+
+        //   <DynamicFields
+        //     fields={rulesCustomFields}
+        //     onChange={setRulesCustomFields}
+        //   />
+        //   <Modal
+        //     show={showRulesModal}
+        //     handleClose={() => setShowRulesModal(false)}
+        //     handleSave={() => {}}
+        //     header
+        //     footer={false}
+        //     headerTitle="Add Rules Field"
+        //   >
+        //     <AddFieldModalContent onSave={handleAddRulesField} />
+        //   </Modal>
+        // </ScheduleSection>
         <ScheduleSection
           title="Rules"
           onAdd={() => setShowRulesModal(true)}
@@ -1012,94 +1180,11 @@ const Index = () => {
             <CKEditor
               editor={ClassicEditor}
               data={rules.description || ""}
-              config={{
-                placeholder: "Write Rules Here",
-                heading: {
-                  options: [
-                    {
-                      model: "paragraph",
-                      title: "Paragraph",
-                      class: "ck-heading_paragraph",
-                    },
-                    {
-                      model: "heading1",
-                      view: "h1",
-                      title: "Heading 1",
-                      class: "ck-heading_heading1",
-                    },
-                    {
-                      model: "heading2",
-                      view: "h2",
-                      title: "Heading 2",
-                      class: "ck-heading_heading2",
-                    },
-                    {
-                      model: "heading3",
-                      view: "h3",
-                      title: "Heading 3",
-                      class: "ck-heading_heading3",
-                    },
-                    {
-                      model: "heading4",
-                      view: "h4",
-                      title: "Heading 4",
-                      class: "ck-heading_heading4",
-                    },
-                    {
-                      model: "heading5",
-                      view: "h5",
-                      title: "Heading 5",
-                      class: "ck-heading_heading5",
-                    },
-                    {
-                      model: "heading6",
-                      view: "h6",
-                      title: "Heading 6",
-                      class: "ck-heading_heading6",
-                    },
-                  ],
-                },
-                toolbar: [
-                  "undo",
-                  "redo",
-                  "|",
-                  "heading",
-                  "|",
-                  "bold",
-                  "italic",
-                  "|",
-                  "link",
-                  "|",
-                  "bulletedList",
-                  "numberedList",
-                  "|",
-                  "blockQuote",
-                  "|",
-                  "insertTable",
-                  "|",
-                  "outdent",
-                  "indent",
-                  "|",
-                  "alignment",
-                  "|",
-                  "formatPainter",
-                  "|",
-                  "mediaEmbed",
-                ],
-                removePlugins: [
-                  "Image",
-                  "ImageCaption",
-                  "ImageStyle",
-                  "ImageToolbar",
-                  "ImageUpload",
-                  "ImageInsert",
-                  "Base64UploadAdapter",
-                  "CKFinderUploadAdapter",
-                  "EasyImage",
-                  "CKBox",
-                  "CKFinder",
-                ],
-              }}
+              config={
+                {
+                  /* CKEditor config */
+                }
+              }
               onReady={(editor) => {
                 editor.ui.view.editable.element.style.minHeight = "125px";
               }}
@@ -1109,10 +1194,35 @@ const Index = () => {
             />
           </InputWrapper>
 
+          <Button
+            variant="outline"
+            size="sm"
+            className="my-2"
+            onClick={() => {
+              const exists = rulesCustomFields.some(
+                (field) => field.label === "Add Calcutta"
+              );
+              if (!exists) {
+                setRulesCustomFields((prev) => [
+                  ...prev,
+                  {
+                    label: "Calcutta",
+                    value: "",
+                    type: "editor",
+                  },
+                ]);
+              }
+            }}
+          >
+            <FiPlus className="me-1" />
+            Add Calcutta
+          </Button>
+
           <DynamicFields
             fields={rulesCustomFields}
             onChange={setRulesCustomFields}
           />
+
           <Modal
             show={showRulesModal}
             handleClose={() => setShowRulesModal(false)}
