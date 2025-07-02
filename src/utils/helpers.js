@@ -104,13 +104,30 @@ export const formatFullDate = (isoDateStr) => {
   const dayWithSuffix = getOrdinalSuffix(Number(parts.day));
   return `${parts.weekday}, ${parts.month} ${dayWithSuffix} ${parts.year}`;
 };
+export const formatLocalTime = (time, timeZone) => {
+  const date = new Date(time);
 
-export function formatLocalTime(isoString) {
-  if (!isoString) return "";
-  const date = new Date(isoString);
-  return date.toLocaleTimeString([], {
+  const options = {
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hour12: true,
+    timeZone: timeZone,
+    timeZoneName: "short", // This will give the short time zone abbreviation
+  };
+
+  const formattedTime = new Intl.DateTimeFormat("en-US", options).format(date);
+
+  return formattedTime; // Includes the time zone short form
+};
+
+export function getShortTimeZone(timeZone) {
+  const date = new Date();
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: timeZone,
+    timeZoneName: "short",
   });
+  const parts = formatter.formatToParts(date);
+  const timeZonePart = parts.find((part) => part.type === "timeZoneName");
+  return timeZonePart ? timeZonePart.value : "";
 }

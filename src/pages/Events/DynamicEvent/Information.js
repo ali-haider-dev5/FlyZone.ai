@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useGetEventBySlugMutation } from "../../../features/user/api";
 import { useEvent } from "./EventContext";
 import AwardLine from "../../../assets/images/award-dinner.svg";
-import { formatLocalTime } from "../../../utils/helpers";
+import { formatLocalTime, getShortTimeZone } from "../../../utils/helpers";
 
 const EventInformation = () => {
   const { t } = useTranslation();
@@ -92,7 +92,7 @@ const EventInformation = () => {
                   events={validScheduleItems
                     .filter((item) => item.label !== "Date")
                     .map((item) => ({
-                      time: formatLocalTime(item.value),
+                      time: formatLocalTime(item.value, event.timeZone),
                       text: item.label,
                     }))}
                 />
@@ -104,19 +104,19 @@ const EventInformation = () => {
                 event.eventDays.map((day, idx) => {
                   const validEvents = [
                     day.linesIn && {
-                      time: formatLocalTime(day.linesIn),
+                      time: formatLocalTime(day.linesIn, event.timeZone), // Pass timeZone
                       text: "Call for 'Lines In'",
                     },
                     day.linesOut && {
-                      time: formatLocalTime(day.linesOut),
+                      time: formatLocalTime(day.linesOut, event.timeZone), // Pass timeZone
                       text: "Lines OUT",
                     },
                     day.boatsBack && {
-                      time: formatLocalTime(day.boatsBack),
+                      time: formatLocalTime(day.boatsBack, event.timeZone), // Pass timeZone
                       text: "All boats must be back in channel marker lines",
                     },
                     day.scaleOpen && {
-                      time: formatLocalTime(day.scaleOpen),
+                      time: formatLocalTime(day.scaleOpen, event.timeZone), // Pass timeZone
                       text: "Scale closes",
                     },
                   ].filter(Boolean);
@@ -145,7 +145,10 @@ const EventInformation = () => {
                     .map((item, index) => (
                       <div key={index} className="text-black">
                         {item.label === "Time" ? (
-                          `${item.label}: ${formatLocalTime(item.value)}`
+                          `${item.label}: ${formatLocalTime(
+                            item.value,
+                            event.timeZone
+                          )}` // Pass timeZone
                         ) : (
                           <span
                             dangerouslySetInnerHTML={{ __html: item.value }}
@@ -161,7 +164,7 @@ const EventInformation = () => {
       {Array.isArray(event.dinnerCeremony) &&
         event.dinnerCeremony.length > 0 &&
         event.dinnerCeremony.some((item) => item?.value?.trim()) && (
-          <div className=" award-dinner container">
+          <div className="award-dinner container">
             <h1>Dinner</h1>
             <img src={AwardLine} alt="decorative line" />
             <div className="mt-5">
@@ -170,7 +173,10 @@ const EventInformation = () => {
                 .map((item, index) => (
                   <div key={index}>
                     {item.label === "Time" ? (
-                      `${item.label}: ${formatLocalTime(item.value)}`
+                      `${item.label}: ${formatLocalTime(
+                        item.value,
+                        event.timeZone
+                      )}` // Pass timeZone
                     ) : (
                       <span dangerouslySetInnerHTML={{ __html: item.value }} />
                     )}

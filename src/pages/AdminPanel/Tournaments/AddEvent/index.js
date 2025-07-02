@@ -214,7 +214,13 @@ const Index = () => {
   const [showCustomSectionModal, setShowCustomSectionModal] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState(null);
   const [showCustomFieldModal, setShowCustomFieldModal] = useState(false);
+  const [timezone, setTimezone] = useState("");
 
+  // Generate timezone options
+  const timezoneOptions = Intl.supportedValuesOf("timeZone").map((tz) => ({
+    label: tz,
+    value: tz,
+  }));
   useEffect(() => {
     setRulesCustomFields((prev) => {
       const exists = prev.some((field) => field.label === "Add Calcutta");
@@ -297,7 +303,7 @@ const Index = () => {
       return toast.error("Description must be at least 10 characters.");
     if (!eventLogo) return toast.error("Event logo is required.");
     if (!tournamentLogo) return toast.error("Tournament logo is required.");
-
+    if (!timezone) return toast.error("Timezone is required.");
     if (!schedule.date) return toast.error("Schedule date is required.");
     if (!schedule.registrationTime)
       return toast.error("Registration time is required.");
@@ -348,6 +354,7 @@ const Index = () => {
         imageURL: eventLogo,
         tournamentImageURL: tournamentLogo,
         scoringRule: selectedRule,
+        timeZone: timezone,
         eventDays: eventDays.map((day) => ({
           date: day.date,
           linesIn: day.linesIn,
@@ -438,6 +445,7 @@ const Index = () => {
         reset();
         setTournamentLogo("");
         setEventLogo("");
+        setTimezone("");
         setSchedule({
           date: "",
           registrationTime: "",
@@ -804,6 +812,14 @@ const Index = () => {
                 required={true}
               />
               <Select
+                label="Select Timezone"
+                options={timezoneOptions}
+                onChange={(option) => setTimezone(option.value)}
+                value={timezone} // Pass the string value directly
+                required={true}
+              />
+
+              <Select
                 label="Select Scoring Rule"
                 options={scoringData}
                 onChange={(option) => setSelectedRule(option.value)}
@@ -1019,154 +1035,6 @@ const Index = () => {
         </ScheduleSection>
       )}
       {showRules && (
-        // <ScheduleSection
-        //   title="Rules"
-        //   onAdd={() => setShowRulesModal(true)}
-        //   onRemove={handleRemoveRulesField}
-        // >
-        //   <InputWrapper marginBottom="0">
-        //     <div className="d-flex flex-row align-items-center gap-2">
-        //       <label>Description</label>
-        //       <div style={{ color: "red" }}>*</div>
-        //     </div>
-        //     <CKEditor
-        //       editor={ClassicEditor}
-        //       data={rules.description || ""}
-        //       config={{
-        //         placeholder: "Write Rules Here",
-        //         heading: {
-        //           options: [
-        //             {
-        //               model: "paragraph",
-        //               title: "Paragraph",
-        //               class: "ck-heading_paragraph",
-        //             },
-        //             {
-        //               model: "heading1",
-        //               view: "h1",
-        //               title: "Heading 1",
-        //               class: "ck-heading_heading1",
-        //             },
-        //             {
-        //               model: "heading2",
-        //               view: "h2",
-        //               title: "Heading 2",
-        //               class: "ck-heading_heading2",
-        //             },
-        //             {
-        //               model: "heading3",
-        //               view: "h3",
-        //               title: "Heading 3",
-        //               class: "ck-heading_heading3",
-        //             },
-        //             {
-        //               model: "heading4",
-        //               view: "h4",
-        //               title: "Heading 4",
-        //               class: "ck-heading_heading4",
-        //             },
-        //             {
-        //               model: "heading5",
-        //               view: "h5",
-        //               title: "Heading 5",
-        //               class: "ck-heading_heading5",
-        //             },
-        //             {
-        //               model: "heading6",
-        //               view: "h6",
-        //               title: "Heading 6",
-        //               class: "ck-heading_heading6",
-        //             },
-        //           ],
-        //         },
-        //         toolbar: [
-        //           "undo",
-        //           "redo",
-        //           "|",
-        //           "heading",
-        //           "|",
-        //           "bold",
-        //           "italic",
-        //           "|",
-        //           "link",
-        //           "|",
-        //           "bulletedList",
-        //           "numberedList",
-        //           "|",
-        //           "blockQuote",
-        //           "|",
-        //           "insertTable",
-        //           "|",
-        //           "outdent",
-        //           "indent",
-        //           "|",
-        //           "alignment",
-        //           "|",
-        //           "formatPainter",
-        //           "|",
-        //           "mediaEmbed",
-        //         ],
-        //         removePlugins: [
-        //           "Image",
-        //           "ImageCaption",
-        //           "ImageStyle",
-        //           "ImageToolbar",
-        //           "ImageUpload",
-        //           "ImageInsert",
-        //           "Base64UploadAdapter",
-        //           "CKFinderUploadAdapter",
-        //           "EasyImage",
-        //           "CKBox",
-        //           "CKFinder",
-        //         ],
-        //       }}
-        //       onReady={(editor) => {
-        //         editor.ui.view.editable.element.style.minHeight = "125px";
-        //       }}
-        //       onChange={(_, editor) =>
-        //         handleRulesChange("description", editor.getData())
-        //       }
-        //     />
-        //   </InputWrapper>
-        //   <Button
-        //     variant="outline"
-        //     size="sm"
-        //     className="my-2"
-        //     onClick={() => {
-        //       const exists = rulesCustomFields.some(
-        //         (field) => field.label === "Add Calcutta"
-        //       );
-        //       if (!exists) {
-        //         setRulesCustomFields((prev) => [
-        //           ...prev,
-        //           {
-        //             label: "Add Calcutta",
-        //             value: "",
-        //             type: "editor",
-        //           },
-        //         ]);
-        //       }
-        //     }}
-        //   >
-        //     <FiPlus className="me-1" />
-        //     Add Calcutta
-        //   </Button>
-
-        //   <DynamicFields
-        //     fields={rulesCustomFields}
-        //     onChange={setRulesCustomFields}
-        //   />
-        //   <Modal
-        //     show={showRulesModal}
-        //     handleClose={() => setShowRulesModal(false)}
-        //     handleSave={() => {}}
-        //     header
-        //     footer={false}
-        //     headerTitle="Add Rules Field"
-        //   >
-        //     <AddFieldModalContent onSave={handleAddRulesField} />
-        //   </Modal>
-        // </ScheduleSection>
         <ScheduleSection
           title="Rules"
           onAdd={() => setShowRulesModal(true)}
