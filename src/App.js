@@ -62,7 +62,7 @@ function App() {
           <Router>
             <NavbarWrapper />
             <ScrollToTop />
-            <ChatBotIcon />
+            {/* <ChatBotIcon /> */}
 
             <Routes>
               {AuthRoutes()}

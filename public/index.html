@@ -39,5 +39,57 @@
     <div id="root"></div>
 
     <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <script>
+      window.pipedriveLeadboosterConfig = {
+        base: "leadbooster-chat.pipedrive.com",
+        companyId: 13135727,
+        playbookUuid: "2dfc1f0f-c0f2-4457-ad32-587aad0dfdcf",
+        version: 2,
+      };
+
+      (function () {
+        const w = window;
+
+        if (w.LeadBooster) {
+          console.warn("LeadBooster already exists");
+          return;
+        }
+
+        w.LeadBooster = {
+          q: [],
+          on: function (eventName, handler) {
+            this.q.push({ t: "o", n: eventName, h: handler });
+          },
+          trigger: function (eventName) {
+            this.q.push({ t: "t", n: eventName });
+          },
+        };
+
+        const script = document.createElement("script");
+        script.src = "https://leadbooster-chat.pipedrive.com/assets/loader.js";
+        script.async = true;
+        document.body.appendChild(script);
+      })();
+    </script>
+    <script>
+  (function(ss, ex) {
+    window.ldfdr = window.ldfdr || function() {
+      (ldfdr._q = ldfdr._q || []).push([].slice.call(arguments));
+    };
+
+    (function(d, s) {
+      const fs = d.getElementsByTagName(s)[0];
+
+      function ce(src) {
+        const cs = d.createElement(s);
+        cs.src = src;
+        cs.async = true;
+        fs.parentNode.insertBefore(cs, fs);
+      }
+
+      ce('https://sc.lfeeder.com/lftracker_v1_' + ss + (ex ? '_' + ex : '') + '.js');
+    })(document, 'script');
+  })('lAxoEaKNEVw4OYGd');
+</script>
   </body>
 </html>
